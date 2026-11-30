@@ -1,0 +1,11 @@
+[package]
+name = "ucb-crucible"
+description = "Zero-slop verification crucible for the 64-element Minimum Basis Nucleus: Spec ⊥ Impl isolated oracles, 512+ systematic AST semantic mutants (100.0% kill rate), and 6-language polyglot collapse verification."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+ucb-core.workspace = true

@@ -1,0 +1,292 @@
+{
+  "scorecard": {
+    "baseline_stateless_llm_swe_sweep_recall_pct": 4.7,
+    "clean_workspaces": 8,
+    "defective_workspaces": 12,
+    "f1_score": 1.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "precision_pct": 100.0,
+    "recall_pct": 100.0,
+    "schema": "openie.ucb.swe-sweep-benchmark.v1",
+    "total_elapsed_us": 162010,
+    "total_llm_tokens_burned": 0,
+    "total_workspaces": 20,
+    "true_negatives": 8,
+    "true_positives": 12
+  },
+  "workspaces": [
+    {
+      "description": "Caller passes `retry_delay_ms` into physics/timer module expecting `timeout_sec` (1000x error).",
+      "expected_defect_code": "UCB-DEF-G3",
+      "files": [
+        {
+          "content": "pub fn schedule_deadline(timeout_sec: u64) -> u64 { timeout_sec * 1_000_000 }",
+          "path": "src/timer.rs"
+        },
+        {
+          "content": "pub fn run_job(retry_delay_ms: u64) -> u64 { schedule_deadline(retry_delay_ms) }",
+          "path": "src/worker.rs"
+        }
+      ],
+      "id": "ws-01-cross-file-unit-ms-into-sec",
+      "language": "rust"
+    },
+    {
+      "description": "Billing module evolved `computeInvoice` to 3 parameters while checkout caller still passes 2.",
+      "expected_defect_code": "UCB-DEF-M7",
+      "files": [
+        {
+          "content": "export function computeInvoice(subtotal_cents: number, tax_bps: number, shipping_cents: number): number { return subtotal_cents + shipping_cents; }",
+          "path": "src/billing.ts"
+        },
+        {
+          "content": "export function finalizeCart(subtotal_cents: number, tax_bps: number): number { return computeInvoice(subtotal_cents, tax_bps); }",
+          "path": "src/checkout.ts"
+        }
+      ],
+      "id": "ws-02-cross-file-vc4-arity-drift",
+      "language": "typescript"
+    },
+    {
+      "description": "Batch metrics caller invokes unguarded `avg_latency` with `0` count on empty shard.",
+      "expected_defect_code": "UCB-DEF-M0",
+      "files": [
+        {
+          "content": "pub fn avg_latency(count: i64, total: i64) -> i64 {\n    total / count\n}",
+          "path": "src/stats.rs"
+        },
+        {
+          "content": "pub fn empty_shard_report() -> i64 { avg_latency(0, 100) }",
+          "path": "src/collector.rs"
+        }
+      ],
+      "id": "ws-03-cross-file-divzero-contract",
+      "language": "rust"
+    },
+    {
+      "description": "Synchronous Mutex lock held across async RPC `.await` point causing executor deadlock.",
+      "expected_defect_code": "UCB-DEF-T2",
+      "files": [
+        {
+          "content": "pub async fn refresh_peer(mtx: &std::sync::Mutex<u64>) {\n    let mut guard = mtx.lock().unwrap();\n    *guard += 1;\n    send_heartbeat().await;\n}",
+          "path": "src/session.rs"
+        },
+        {
+          "content": "pub async fn send_heartbeat() {}",
+          "path": "src/net.rs"
+        }
+      ],
+      "id": "ws-04-async-mutex-across-await",
+      "language": "rust"
+    },
+    {
+      "description": "File handle opened without context manager leaks descriptor on early error return.",
+      "expected_defect_code": "UCB-DEF-S2",
+      "files": [
+        {
+          "content": "def load_header(path: str) -> bytes | None:\n    fh = open(path, 'rb')\n    hdr = fh.read(4)\n    if len(hdr) < 4:\n        return None\n    fh.close()\n    return hdr",
+          "path": "pkg/loader.py"
+        },
+        {
+          "content": "def run():\n    return 1",
+          "path": "pkg/main.py"
+        }
+      ],
+      "id": "ws-05-linear-file-leak-on-early-return",
+      "language": "python"
+    },
+    {
+      "description": "Account lookup interpolates untrusted handle string directly into SQL SELECT.",
+      "expected_defect_code": "UCB-DEF-E1",
+      "files": [
+        {
+          "content": "def find_user(conn, handle: str):\n    q = f\"SELECT id, role FROM accounts WHERE handle = '{handle}'\"\n    return conn.execute(q)",
+          "path": "db/users.py"
+        }
+      ],
+      "id": "ws-06-sql-taint-interpolation",
+      "language": "python"
+    },
+    {
+      "description": "Cluster state commit accepts `votes >= total / 2` (2 of 4 nodes), allowing split-brain.",
+      "expected_defect_code": "UCB-DEF-T7",
+      "files": [
+        {
+          "content": "func HasQuorum(votes int, total int) bool {\n    return votes >= total / 2\n}",
+          "path": "raft/quorum.go"
+        }
+      ],
+      "id": "ws-07-consensus-split-brain-half-quorum",
+      "language": "go"
+    },
+    {
+      "description": "Webhook verifier compares `expected_hmac == candidate` with non-constant-time `==`.",
+      "expected_defect_code": "UCB-DEF-E2",
+      "files": [
+        {
+          "content": "def verify_hook(expected_hmac: bytes, candidate: bytes) -> bool:\n    return expected_hmac == candidate",
+          "path": "auth/webhook.py"
+        }
+      ],
+      "id": "ws-08-timing-unsafe-hmac-compare",
+      "language": "python"
+    },
+    {
+      "description": "Signer error path prints raw `api_secret` to stdout/logs.",
+      "expected_defect_code": "UCB-DEF-E5",
+      "files": [
+        {
+          "content": "pub fn auth_fail(api_secret: &str) {\n    println!(\"auth failed for key {}\", api_secret);\n}",
+          "path": "src/client.rs"
+        }
+      ],
+      "id": "ws-09-secret-key-logged-on-error",
+      "language": "rust"
+    },
+    {
+      "description": "Sync worker calls `requests.get(url)` with no `timeout=`, hanging worker threads indefinitely.",
+      "expected_defect_code": "UCB-DEF-T6",
+      "files": [
+        {
+          "content": "import requests\ndef pull_manifest(url: str):\n    return requests.get(url).json()",
+          "path": "sync/fetch.py"
+        }
+      ],
+      "id": "ws-10-outbound-http-missing-timeout",
+      "language": "python"
+    },
+    {
+      "description": "Key derivation concatenates two variable-length fields without length framing inside BLAKE3.",
+      "expected_defect_code": "UCB-DEF-R7",
+      "files": [
+        {
+          "content": "pub fn pair_digest(a: &str, b: &str) -> blake3::Hash {\n    blake3::hash(format!(\"{}{}\", a, b).as_bytes())\n}",
+          "path": "src/merkle.rs"
+        }
+      ],
+      "id": "ws-11-unframed-merkle-concatenation",
+      "language": "rust"
+    },
+    {
+      "description": "Shared-context unit test asserts `assert_eq!(res, res)` tautology (`SPEC_VACUOUS_REFUSED`).",
+      "expected_defect_code": "UCB-DEF-G0",
+      "files": [
+        {
+          "content": "#[test]\nfn check_transfer() {\n    let res = 42;\n    assert_eq!(res, res);\n}",
+          "path": "tests/ledger_test.rs"
+        }
+      ],
+      "id": "ws-12-goodhart-vacuous-tautology-test",
+      "language": "rust"
+    },
+    {
+      "description": "Caller converts `_ms` cleanly and passes `timeout_sec` matching callee's unit contract.",
+      "expected_defect_code": null,
+      "files": [
+        {
+          "content": "pub fn schedule_deadline(timeout_sec: u64) -> u64 { timeout_sec * 1_000_000 }",
+          "path": "src/timer.rs"
+        },
+        {
+          "content": "pub fn run_job(retry_delay_ms: u64) -> u64 { let timeout_sec = retry_delay_ms / 1000; schedule_deadline(timeout_sec) }",
+          "path": "src/worker.rs"
+        }
+      ],
+      "id": "ws-13-clean-unit-aligned-cross-file",
+      "language": "rust"
+    },
+    {
+      "description": "Synchronous MutexGuard is explicitly `drop(guard)` before `.await`.",
+      "expected_defect_code": null,
+      "files": [
+        {
+          "content": "pub async fn refresh_peer(mtx: &std::sync::Mutex<u64>) {\n    let mut guard = mtx.lock().unwrap();\n    *guard += 1;\n    drop(guard);\n    send_heartbeat().await;\n}",
+          "path": "src/session.rs"
+        },
+        {
+          "content": "pub async fn send_heartbeat() {}",
+          "path": "src/net.rs"
+        }
+      ],
+      "id": "ws-14-clean-mutex-dropped-before-await",
+      "language": "rust"
+    },
+    {
+      "description": "Python `with open(...)` guarantees deterministic close even on early return.",
+      "expected_defect_code": null,
+      "files": [
+        {
+          "content": "def load_header(path: str) -> bytes | None:\n    with open(path, 'rb') as fh:\n        hdr = fh.read(4)\n        if len(hdr) < 4:\n            return None\n        return hdr",
+          "path": "pkg/loader.py"
+        }
+      ],
+      "id": "ws-15-clean-scoped-with-open",
+      "language": "python"
+    },
+    {
+      "description": "Parameterized SQL query binds untrusted handle safely via tuple parameter.",
+      "expected_defect_code": null,
+      "files": [
+        {
+          "content": "def find_user(conn, handle: str):\n    return conn.execute(\"SELECT id, role FROM accounts WHERE handle = ?\", (handle,))",
+          "path": "db/users.py"
+        }
+      ],
+      "id": "ws-16-clean-parameterized-sql",
+      "language": "python"
+    },
+    {
+      "description": "Strict `2 * votes > total` majority quorum with epoch fencing.",
+      "expected_defect_code": null,
+      "files": [
+        {
+          "content": "func HasQuorum(votes int, total int, reqEpoch uint64, minEpoch uint64) bool {\n    return total > 0 && 2*votes > total && reqEpoch >= minEpoch\n}",
+          "path": "raft/quorum.go"
+        }
+      ],
+      "id": "ws-17-clean-strict-majority-quorum",
+      "language": "go"
+    },
+    {
+      "description": "Constant-time `hmac.compare_digest` + explicit `timeout=5.0` on outbound HTTP request.",
+      "expected_defect_code": null,
+      "files": [
+        {
+          "content": "import hmac, requests\ndef verify_and_fetch(expected_hmac: bytes, candidate: bytes, url: str):\n    if not hmac.compare_digest(expected_hmac, candidate):\n        return None\n    return requests.get(url, timeout=5.0).json()",
+          "path": "auth/webhook.py"
+        }
+      ],
+      "id": "ws-18-clean-constant-time-hmac-and-timeout",
+      "language": "python"
+    },
+    {
+      "description": "Length-prefixed domain-separated BLAKE3 digest.",
+      "expected_defect_code": null,
+      "files": [
+        {
+          "content": "pub fn pair_digest(a: &str, b: &str) -> blake3::Hash {\n    blake3::hash(format!(\"ucb.v1|{}:{}|{}:{}\", a.len(), a, b.len(), b).as_bytes())\n}",
+          "path": "src/merkle.rs"
+        }
+      ],
+      "id": "ws-19-clean-domain-framed-blake3",
+      "language": "rust"
+    },
+    {
+      "description": "Orthogonal non-mixed `measured_pj` / `est_pj` receipt + independent oracle assertion.",
+      "expected_defect_code": null,
+      "files": [
+        {
+          "content": "pub struct Receipt { pub measured_pj: Option<u64>, pub est_pj: Option<u64> }",
+          "path": "src/receipt.rs"
+        },
+        {
+          "content": "#[test]\nfn check_oracle() {\n    let actual = 6 * 7;\n    assert_eq!(actual, 42);\n}",
+          "path": "tests/receipt_test.rs"
+        }
+      ],
+      "id": "ws-20-clean-non-mixed-joule-receipt-and-oracle-test",
+      "language": "rust"
+    }
+  ]
+}

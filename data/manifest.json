@@ -1,0 +1,55 @@
+{
+  "artifacts": {
+    "constellation-270.json": {
+      "blake3": "ffc9635be502e235c12bc07286f93fd0c9e5d06f0b9d2aedec2287e08aaa1970",
+      "bytes": 113487,
+      "sha256": "f55c88e775ca87efa985834f36be1635a2b587adde144ea0edef8fc854ffcfdf"
+    },
+    "molecules-24.jsonl": {
+      "blake3": "47d38dc35efbeadfbe1338b67a5823c823eaed696f2656eed0d4a3e7d51076e8",
+      "bytes": 21399,
+      "sha256": "ca9fc98e0dae1ba08ece32a7517618ea10e29e942224f7fcb1f31b7f37403127"
+    },
+    "nucleus-64.jsonl": {
+      "blake3": "ed28530b13864903dccb9662dfd87b7620da8d215af439d985b8186c4632f789",
+      "bytes": 164450,
+      "sha256": "663f80de01a31970ff27c6779b8a3879807ad078ec687ac201849354eedaf55b"
+    },
+    "swe-sweep-benchmark.json": {
+      "blake3": "79a90da8364b36f3a94c4f01d4ad5736c79fc7ccebb6039ddc57af60d4f6b6a1",
+      "bytes": 10920,
+      "sha256": "e10a45ab0261e01abc95160d813d8a37160402aedf9f7e89ae2c62bd563ebfce"
+    },
+    "universal-coding-basis.wai": {
+      "blake3": "d402c3d668338bd1410159206caa7523ab50656d67e0d0d9747809a6bd15c39e",
+      "bytes": 213377,
+      "sha256": "ffd983aed4399bfec6d6c6875450ae67e4cc68c75d858f8935e45782c4a21647"
+    }
+  },
+  "counts": {
+    "canonical_molecules": 24,
+    "constellation_catalogued_languages": 12117,
+    "constellation_measured_grammars": 270,
+    "molecules_spanned_bits": 64,
+    "mutants_generated": 512,
+    "mutants_killed": 512,
+    "mutants_survived": 0,
+    "nucleus_atoms": 64,
+    "polyglot_projections": 384,
+    "swe_sweep_precision_pct": 100.0,
+    "swe_sweep_recall_pct": 100.0,
+    "swe_sweep_workspaces": 20
+  },
+  "energy_non_mixing_policy": "measured_j != reported_j != est_j != unmetered (never summed across regimes)",
+  "energy_reference_anchors": {
+    "analytical_g0_est_uj": 1,
+    "board_metered_export_run": false,
+    "measured_j_thor_ina3221_cold_repo_jepa_net_pj": 357259000000,
+    "measured_j_thor_ina3221_g0_net_pj": 9170
+  },
+  "license": "Apache-2.0 OR MIT",
+  "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
+  "repository": "https://github.com/openIE-dev/universal-coding-basis",
+  "schema": "openie.ucb.manifest.v1",
+  "version": "0.1.0"
+}

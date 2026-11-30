@@ -1,0 +1,11 @@
+[package]
+name = "ucb-sweep"
+description = "Unprompted multi-file repository maintenance & defect discovery engine (SWE-sweep regime) driven by the 64-element Minimum Basis Nucleus dual obligations."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+ucb-core.workspace = true

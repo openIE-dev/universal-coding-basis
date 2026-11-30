@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ucb-core",
+    "crates/ucb-crucible",
+    "crates/ucb-sweep",
+    "crates/ucb-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/openIE-dev/universal-coding-basis"
+
+[workspace.dependencies]
+blake3 = "1.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+ucb-core = { path = "crates/ucb-core" }
+ucb-crucible = { path = "crates/ucb-crucible" }
+ucb-sweep = { path = "crates/ucb-sweep" }

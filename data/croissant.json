@@ -1,0 +1,34 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/"
+  },
+  "@type": "Dataset",
+  "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
+  "description": "The 64-element Minimum Basis Nucleus (N64) informing software development and maintenance: 8 orthogonal CS strata x 8 irreducible basis elements, 100.0% AST semantic mutant-killed (512/512), 6-language polyglot collapse, 24 canonical software molecules, 270-grammar Constellation bridge, and 20-workspace unprompted SWE-sweep benchmark.",
+  "distribution": [
+    {
+      "@id": "nucleus-64.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "164450",
+      "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/dataset.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "nucleus-64.jsonl",
+      "sha256": "663f80de01a31970ff27c6779b8a3879807ad078ec687ac201849354eedaf55b"
+    },
+    {
+      "@id": "universal-coding-basis.wai",
+      "@type": "cr:FileObject",
+      "contentSize": "213377",
+      "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
+      "encodingFormat": "application/vnd.wai",
+      "name": "universal-coding-basis.wai",
+      "sha256": "ffd983aed4399bfec6d6c6875450ae67e4cc68c75d858f8935e45782c4a21647"
+    }
+  ],
+  "license": "https://spdx.org/licenses/Apache-2.0.html",
+  "name": "universal-coding-basis-n64",
+  "url": "https://scholar.askdavidc.ai/nucleus",
+  "version": "0.1.0"
+}

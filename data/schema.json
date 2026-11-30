@@ -1,0 +1,43 @@
+{
+  "$id": "https://scholar.askdavidc.ai/api/nucleus/schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "atom": {
+      "required": [
+        "atomic_number",
+        "bit_index",
+        "footprint_mask_hex",
+        "symbol",
+        "name",
+        "stratum",
+        "settled_standard",
+        "debruijn_form",
+        "structural_cid_blake3",
+        "isolated_ears_spec",
+        "algebraic_law",
+        "dual_defect_code",
+        "authority",
+        "projections"
+      ],
+      "type": "object"
+    },
+    "certificate": {
+      "required": [
+        "oracle_isolated_spec_perp_impl",
+        "mutants_generated",
+        "mutants_killed",
+        "mutants_survived",
+        "kill_rate_pct",
+        "gate_verdict",
+        "polyglot_6_collapse_verified"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "atom",
+    "certificate"
+  ],
+  "title": "Universal Coding Basis (N64) Certified Nucleus Record",
+  "type": "object"
+}

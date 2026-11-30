@@ -1,0 +1,20 @@
+[package]
+name = "ucb-cli"
+description = "CLI for generating, verifying, and running the Universal Coding Basis (N64) dataset, WAI1/Croissant 1.1 shards, and unprompted multi-file repository sweeps."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "ucb"
+path = "src/main.rs"
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ucb-core.workspace = true
+ucb-crucible.workspace = true
+ucb-sweep.workspace = true
