@@ -1,0 +1,11 @@
+[package]
+name = "ucb-omni"
+description = "True Omni-Compiler (3-ISA byte-exact ARM64, x86-64, and RISC-V RV64IM codegen + emulators, 9 optimizing tiers, 22 Horowitz/uops.info compute fabrics), 5-Axis Cross-Language Semantic Stress Preserver across 48 Unsiloed Languages, Stitch/Babble Wake-Sleep Library Learner, and DNULLMM1 Binary Null Control."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+blake3 = { version = "1.8", default-features = false }
+serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }

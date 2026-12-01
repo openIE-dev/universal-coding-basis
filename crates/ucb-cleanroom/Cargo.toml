@@ -1,0 +1,11 @@
+[package]
+name = "ucb-cleanroom"
+description = "Cleanroom Post-Coding Sovereignty & Trust Engine: rr/QEMU-style hash-chained deterministic record/replay, Hellman/salted temporal precomputation guard, SOC2 5-Criteria (CC/A/PI/C/P) compliance & sector verifier, SCIP IDE code-intelligence index emitter, and Strangler-Fig week-1 adoption planner."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+blake3 = { version = "1.8", default-features = false }
+serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }

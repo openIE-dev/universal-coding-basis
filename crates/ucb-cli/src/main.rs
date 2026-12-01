@@ -13,6 +13,7 @@ use ucb_core::{
     UNIVERSAL_CONSTRUCTS_TOTAL, canonical_molecules, lift_source_to_nucleus,
     molecules_union_footprint,
 };
+use ucb_cleanroom::run_cleanroom_benchmark;
 use ucb_crucible::run_full_crucible;
 use ucb_factory::{
     evaluate_sap_falsifiers_f1_to_f8, execute_8_station_factory, repair_workspace_unprompted,
@@ -23,6 +24,10 @@ use ucb_kepler::{
     synthesize_zero_llm_show_work,
 };
 use ucb_legacy::{lift_legacy_source, run_legacy_modernization_benchmark};
+use ucb_omni::{
+    canonical_10_omni_compilers_survey, canonical_22_compute_fabrics,
+    canonical_48_unsiloed_languages, run_omni_compiler_benchmark,
+};
 use ucb_sweep::{
     RepoFile, canonical_swe_sweep_corpus, run_swe_sweep_benchmark, sweep_repository_unprompted,
 };
@@ -142,9 +147,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             Ok(())
         }
+        "omni" => {
+            println!("{}", serde_json::to_string_pretty(&run_omni_compiler_benchmark())?);
+            Ok(())
+        }
+        "cleanroom" => {
+            println!("{}", serde_json::to_string_pretty(&run_cleanroom_benchmark())?);
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -160,6 +173,8 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let sap = evaluate_sap_falsifiers_f1_to_f8();
     let vcs = run_post_git_vcs_benchmark();
     let kepler = run_kepler_benchmark();
+    let omni = run_omni_compiler_benchmark();
+    let cleanroom = run_cleanroom_benchmark();
     let mol_union = molecules_union_footprint();
 
     let ok = crucible.certified_atoms == 64
@@ -191,12 +206,25 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && kepler.secded_silent_corruptions == 0
         && kepler.actuator_500hz_certified
         && kepler.wca_adversarial_false_allows_200 == 0
+        && omni.unsiloed_languages_count == 48
+        && omni.preserved_div_mod_mismatches_64 == 0
+        && omni.native_3isa_executions_tested == 240
+        && omni.native_3isa_divergences == 0
+        && omni.total_register_spills == 0
+        && omni.compute_fabrics_catalogued == 22
+        && omni.stitch_library.exact_lossless_roundtrip_verified
+        && omni.dnullmm1_control.pre_post_freeze_digest_identical
+        && cleanroom.replay_exact_fold_verified
+        && cleanroom.replay_single_byte_tamper_trapped
+        && cleanroom.temporal_and_hellman.fresh_challenge_defeats_precomputation
+        && cleanroom.soc2_trust.substrate_controls_verified == 8
+        && !cleanroom.strangler_adoption.switching_lock_in
         && mol_union.0 == u64::MAX
         && MEASURED_270_GRAMMARS.len() == 270;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "0.4.0",
+        "version": "0.5.0",
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -251,6 +279,23 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
             "secded_silent_corruptions": kepler.secded_silent_corruptions,
             "actuator_500hz_certified": kepler.actuator_500hz_certified,
             "wca_adversarial_false_allows_200": kepler.wca_adversarial_false_allows_200
+        },
+        "omni_compiler_and_unsiloing": {
+            "unsiloed_languages_count": omni.unsiloed_languages_count,
+            "preserved_div_mod_mismatches_64": omni.preserved_div_mod_mismatches_64,
+            "mercury_hlds_modes_lifted": omni.mercury_hlds_modes_lifted,
+            "native_3isa_executions_tested": omni.native_3isa_executions_tested,
+            "native_3isa_divergences": omni.native_3isa_divergences,
+            "compute_fabrics_catalogued": omni.compute_fabrics_catalogued,
+            "stitch_mdl_compression_x": omni.stitch_library.net_mdl_compression_ratio_x,
+            "dnullmm1_pre_post_freeze_identical": omni.dnullmm1_control.pre_post_freeze_digest_identical
+        },
+        "cleanroom_sovereignty_and_soc2": {
+            "replay_exact_fold_verified": cleanroom.replay_exact_fold_verified,
+            "replay_single_byte_tamper_trapped": cleanroom.replay_single_byte_tamper_trapped,
+            "hellman_fresh_salt_hits_200": cleanroom.temporal_and_hellman.hellman_fresh_salt_hits,
+            "soc2_substrate_controls_verified": cleanroom.soc2_trust.substrate_controls_verified,
+            "strangler_switching_lock_in": cleanroom.strangler_adoption.switching_lock_in
         }
     });
     println!("{}", serde_json::to_string_pretty(&out)?);
@@ -278,6 +323,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let vcs_scorecard = run_post_git_vcs_benchmark();
     let kepler_systems = canonical_12_non_llm_systems_matrix();
     let kepler_scorecard = run_kepler_benchmark();
+    let omni_fabrics = canonical_22_compute_fabrics();
+    let unsilo_langs = canonical_48_unsiloed_languages();
+    let omni_compilers = canonical_10_omni_compilers_survey();
+    let omni_scorecard = run_omni_compiler_benchmark();
+    let cleanroom_scorecard = run_cleanroom_benchmark();
 
     if repair_scorecard.defective_workspaces_repaired_to_zero != 12
         || legacy_scorecard.total_replay_divergences != 0
@@ -287,8 +337,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         || kepler_scorecard.regimes_synthesized_zero_llm != 8
         || kepler_scorecard.secded_silent_corruptions != 0
         || !kepler_scorecard.actuator_500hz_certified
+        || omni_scorecard.native_3isa_divergences != 0
+        || omni_scorecard.preserved_div_mod_mismatches_64 != 0
+        || !cleanroom_scorecard.replay_exact_fold_verified
     {
-        return Err("Refusing dataset export: factory/legacy/vcs/kepler/falsifier gate failed".into());
+        return Err("Refusing dataset export: factory/legacy/vcs/kepler/omni/cleanroom gate failed".into());
     }
 
     // 1. `nucleus-64.jsonl`
@@ -403,11 +456,36 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.4.0)
+    // 8c. `omni-fabrics-22.jsonl`, `unsilo-48-languages.jsonl`, & `cleanroom-soc2-benchmarks.json`
+    let p_omni_fabrics = out_dir.join("omni-fabrics-22.jsonl");
+    {
+        let mut f = fs::File::create(&p_omni_fabrics)?;
+        for row in &omni_fabrics {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let p_unsilo_langs = out_dir.join("unsilo-48-languages.jsonl");
+    {
+        let mut f = fs::File::create(&p_unsilo_langs)?;
+        for row in &unsilo_langs {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let p_cleanroom_bench = out_dir.join("cleanroom-soc2-benchmarks.json");
+    fs::write(
+        &p_cleanroom_bench,
+        serde_json::to_vec_pretty(&json!({
+            "omni_scorecard": &omni_scorecard,
+            "omni_compilers_10": &omni_compilers,
+            "cleanroom_scorecard": &cleanroom_scorecard,
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.5.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v4",
-        "version": "0.4.0",
+        "format": "openie.wai1.universal-coding-basis.v5",
+        "version": "0.5.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -424,6 +502,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "post_git_vcs_22_systems": &vcs_systems,
         "kepler_zero_llm_scorecard": &kepler_scorecard,
         "kepler_non_llm_12_systems": &kepler_systems,
+        "omni_compiler_scorecard": &omni_scorecard,
+        "omni_compute_fabrics_22": &omni_fabrics,
+        "unsiloed_languages_48": &unsilo_langs,
+        "cleanroom_scorecard": &cleanroom_scorecard,
         "nucleus_64": certified_records,
         "molecules_24": molecules,
     }))?;
@@ -476,6 +558,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let vcs_ben_bytes = fs::read(&p_vcs_bench)?;
     let kep_mat_bytes = fs::read(&p_kepler_matrix)?;
     let kep_ben_bytes = fs::read(&p_kepler_bench)?;
+    let fab_bytes = fs::read(&p_omni_fabrics)?;
+    let uns_bytes = fs::read(&p_unsilo_langs)?;
+    let cln_bytes = fs::read(&p_cleanroom_bench)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -490,11 +575,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-        "description": "The 64-element Minimum Basis Nucleus (N64), Lights-Out 8-Station Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), and Kepler Zero-LLM Program Synthesizer & 4 KB SECDED LUT6 Microcontroller Basis (ucb-kepler) dataset.",
+        "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), and Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom) dataset.",
         "distribution": [
             {
                 "@type": "cr:FileObject",
@@ -534,6 +619,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "omni-fabrics-22.jsonl",
+                "name": "omni-fabrics-22.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/omni/fabrics.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": fab_bytes.len().to_string(),
+                "sha256": sha256_hex(&fab_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -548,14 +642,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v4",
-        "version": "0.4.0",
+        "schema": "openie.ucb.manifest.v5",
+        "version": "0.5.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
         "live_factory_hub": "https://scholar.askdavidc.ai/factory",
         "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
         "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
+        "live_omni_hub": "https://scholar.askdavidc.ai/omni",
         "counts": {
             "nucleus_atoms": 64,
             "canonical_molecules": 24,
@@ -582,7 +677,12 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "kepler_non_llm_systems_audited": kepler_scorecard.non_llm_systems_audited,
             "kepler_regimes_synthesized_zero_llm": kepler_scorecard.regimes_synthesized_zero_llm,
             "kepler_lut6_bank_exact_bytes": kepler_scorecard.lut6_bank_exact_bytes,
-            "kepler_secded_single_bit_flips_healed_72": kepler_scorecard.secded_single_bit_flips_healed_72
+            "kepler_secded_single_bit_flips_healed_72": kepler_scorecard.secded_single_bit_flips_healed_72,
+            "omni_unsiloed_languages": omni_scorecard.unsiloed_languages_count,
+            "omni_native_3isa_executions": omni_scorecard.native_3isa_executions_tested,
+            "omni_native_3isa_divergences": omni_scorecard.native_3isa_divergences,
+            "omni_compute_fabrics": omni_scorecard.compute_fabrics_catalogued,
+            "cleanroom_soc2_controls_verified": cleanroom_scorecard.soc2_trust.substrate_controls_verified
         },
         "energy_non_mixing_policy": "measured_j != reported_j != est_j != unmetered (never summed across regimes)",
         "energy_reference_anchors": {
@@ -604,13 +704,16 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "vcs-ofpn-vs-git-benchmarks.json": { "bytes": vcs_ben_bytes.len(), "blake3": blake3::hash(&vcs_ben_bytes).to_hex().to_string(), "sha256": sha256_hex(&vcs_ben_bytes) },
             "kepler-non-llm-12.jsonl": { "bytes": kep_mat_bytes.len(), "blake3": blake3::hash(&kep_mat_bytes).to_hex().to_string(), "sha256": sha256_hex(&kep_mat_bytes) },
             "kepler-synthesis-benchmarks.json": { "bytes": kep_ben_bytes.len(), "blake3": blake3::hash(&kep_ben_bytes).to_hex().to_string(), "sha256": sha256_hex(&kep_ben_bytes) },
+            "omni-fabrics-22.jsonl": { "bytes": fab_bytes.len(), "blake3": blake3::hash(&fab_bytes).to_hex().to_string(), "sha256": sha256_hex(&fab_bytes) },
+            "unsilo-48-languages.jsonl": { "bytes": uns_bytes.len(), "blake3": blake3::hash(&uns_bytes).to_hex().to_string(), "sha256": sha256_hex(&uns_bytes) },
+            "cleanroom-soc2-benchmarks.json": { "bytes": cln_bytes.len(), "blake3": blake3::hash(&cln_bytes).to_hex().to_string(), "sha256": sha256_hex(&cln_bytes) },
             "universal-coding-basis.wai": { "bytes": wai_bytes.len(), "blake3": blake3::hash(&wai_bytes).to_hex().to_string(), "sha256": sha256_hex(&wai_bytes) }
         }
     });
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v0.4.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/VC5 + Kepler-ZeroLLM-4KB-MCU) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v0.5.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/VC5 + Kepler-4KB-MCU + Omni-3ISA-22Fabrics-48Langs + Cleanroom-SOC2) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

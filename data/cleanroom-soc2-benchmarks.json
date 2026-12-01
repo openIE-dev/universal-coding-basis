@@ -1,0 +1,354 @@
+{
+  "cleanroom_scorecard": {
+    "replay_exact_fold_verified": true,
+    "replay_single_byte_tamper_trapped": true,
+    "schema": "openie.ucb.cleanroom.scorecard.v1",
+    "soc2_trust": {
+      "controls": [
+        {
+          "cleanroom_mechanism": "Only Spec!=Impl mutant-killed & replay-verified Forms enter G0 store",
+          "control_id": "CC6.1",
+          "control_title": "Logical Admission Gate",
+          "criterion_family": "Security (CC)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "BLAKE3 hash-chained CleanroomReplayLog + CausalOpLog",
+          "control_id": "CC7.2",
+          "control_title": "Tamper-Evident Audit Chain",
+          "criterion_family": "Security (CC)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "AssureBoundary + WcaSafetyLatch refuse unverified or ModelGenerated promotion",
+          "control_id": "CC7.3",
+          "control_title": "Forged / Unverified Artifact Refusal",
+          "criterion_family": "Security (CC)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "O(1) CausalOpLog undo + state = fold(D) deterministic replay",
+          "control_id": "A1.2",
+          "control_title": "Deterministic Recovery & CoW Rollback",
+          "criterion_family": "Availability (A)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "512/512 AST mutant kill + LongDivisionProofReceipt replay",
+          "control_id": "PI1.1",
+          "control_title": "Complete & Non-Vacuous Verification",
+          "criterion_family": "Processing Integrity (PI)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "measured_j != reported_j != est_j != unmetered; Accounted != Modeled != Survey",
+          "control_id": "PI1.2",
+          "control_title": "Strict Telemetry & Cost Provenance",
+          "criterion_family": "Processing Integrity (PI)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "Nameless De Bruijn CIDs + 48B FastCDC context-scoped obliteration (0 B source egress)",
+          "control_id": "C1.1",
+          "control_title": "Zero-Knowledge-of-Source Sovereignty",
+          "criterion_family": "Confidentiality (C)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "Identifiers, comments & author PII stripped before Form hashing or FedAvg",
+          "control_id": "P3.1",
+          "control_title": "Zero-PII Structural Keys",
+          "criterion_family": "Privacy (P)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "Host KMS / AES-256-GCM volume wrapper around Cleanroom node storage",
+          "control_id": "C1.2",
+          "control_title": "Envelope Encryption at Rest / KMS",
+          "criterion_family": "Confidentiality (C)",
+          "status_label": "OPEN_DEPLOYMENT_INTEGRATION",
+          "verified_in_substrate": false
+        },
+        {
+          "cleanroom_mechanism": "OIDC partition scope binding to enterprise identity provider",
+          "control_id": "CC6.3",
+          "control_title": "Enterprise IdP / RBAC Role Binding",
+          "criterion_family": "Security (CC)",
+          "status_label": "OPEN_DEPLOYMENT_INTEGRATION",
+          "verified_in_substrate": false
+        }
+      ],
+      "criteria_families_covered": 5,
+      "forged_record_refused": true,
+      "honest_deployment_controls_open": [
+        "C1.2: Attach host KMS / AES-256-GCM disk encryption key at deployment",
+        "CC6.3: Bind OIDC partition scopes to org RBAC directory at deployment"
+      ],
+      "log_tamper_detected": true,
+      "raw_source_egress_blocked": true,
+      "schema": "openie.ucb.cleanroom.soc2.v1",
+      "sectors": [
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "On-prem sovereign airgap + reproducible WAI1 archival",
+          "deterministic_replay_audit": true,
+          "sector": "Government & Public Infrastructure"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "DO-178C / SPARK semantic bridge + 0-egress classified enclave",
+          "deterministic_replay_audit": true,
+          "sector": "Defense & Aerospace"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "500 Hz ISO/TS 15066 + wca.commit.v1 + 4 KB SECDED LUT6",
+          "deterministic_replay_audit": true,
+          "sector": "Industrial, Robotics & Automotive"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "COBOL COMP-3 bit-exact lift + SOC2 PI1.1/CC7.2 audit chain",
+          "deterministic_replay_audit": true,
+          "sector": "Enterprise Financial & Legacy"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "Deterministic replay log + zero-PII De Bruijn telemetry",
+          "deterministic_replay_audit": true,
+          "sector": "Healthcare & Medical Devices"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "Calibrated 22-fabric Joule placement + De Bruijn build cache",
+          "deterministic_replay_audit": true,
+          "sector": "Cloud & FinOps Platforms"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "#![no_std] 4 KB LUT6 + +simd128 offline WebAssembly",
+          "deterministic_replay_audit": true,
+          "sector": "Consumer Mobile & Wearables"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "Zero-account CLI, 48 unsiloed languages (incl. Nadeshiko/Ezhil/Wenyan)",
+          "deterministic_replay_audit": true,
+          "sector": "Maker, Hobbyist & Education"
+        }
+      ],
+      "substrate_controls_verified": 8
+    },
+    "strangler_adoption": {
+      "estimated_token_spend_saved_pct": 93.2,
+      "git_fast_export_reversible": true,
+      "ide_scip_drop_in_ready": true,
+      "rogers_diffusion_score_0_to_100": 96,
+      "schema": "openie.ucb.cleanroom.adoption.v1",
+      "scip_documents_indexed": 2,
+      "scip_symbols": [
+        {
+          "debruijn_form_cid": "9e7f76355d59254f",
+          "file_path": "src/ledger.rs",
+          "hover_documentation": "UCB Verified Form `9e7f76355d59` · G0 Reusable · Reversible via Git fast-export",
+          "scip_symbol": "scip-ucb cargo universal-coding-basis 0.5.0 `src/ledger.rs`/settle_fee()."
+        },
+        {
+          "debruijn_form_cid": "8cc8ec91c2d2a26c",
+          "file_path": "src/ledger.rs",
+          "hover_documentation": "UCB Verified Form `8cc8ec91c2d2` · G0 Reusable · Reversible via Git fast-export",
+          "scip_symbol": "scip-ucb cargo universal-coding-basis 0.5.0 `src/ledger.rs`/rebate()."
+        },
+        {
+          "debruijn_form_cid": "0cee9494b920a524",
+          "file_path": "src/actuator.rs",
+          "hover_documentation": "UCB Verified Form `0cee9494b920` · G0 Reusable · Reversible via Git fast-export",
+          "scip_symbol": "scip-ucb cargo universal-coding-basis 0.5.0 `src/actuator.rs`/step_pd()."
+        }
+      ],
+      "switching_lock_in": false,
+      "target_beachhead_module": "src/ledger.rs",
+      "week_1_break_even_ci_runs": 3
+    },
+    "temporal_and_hellman": {
+      "fresh_challenge_defeats_precomputation": true,
+      "hellman_fresh_salt_hits": 0,
+      "hellman_fresh_salt_trials": 200,
+      "hellman_unsalted_hits": 73,
+      "hellman_unsalted_trials": 200,
+      "persistent_branch_nodes_touched": 9,
+      "retroactive_recompute_steps_touched": 256,
+      "state_space_n": 1024
+    }
+  },
+  "omni_compilers_10": [
+    {
+      "id": "riken-tsukuba-omni",
+      "joule_placement_economy": false,
+      "name": "Omni Compiler (RIKEN R-CCS & Univ. Tsukuba)",
+      "omni_hardware_axis": true,
+      "omni_language_axis": false,
+      "origin_region": "Japan",
+      "spec_perp_impl_gate": false,
+      "summary_and_limit": "Pioneering Japanese C/Fortran -> XcodeML -> XcalableMP/OpenACC HPC source-to-source compiler; C/Fortran directive scope only"
+    },
+    {
+      "id": "llvm-mlir",
+      "joule_placement_economy": false,
+      "name": "Google / LLVM MLIR & OpenXLA",
+      "omni_hardware_axis": true,
+      "omni_language_axis": false,
+      "origin_region": "Global",
+      "spec_perp_impl_gate": false,
+      "summary_and_limit": "Multi-level hardware/tensor dialect lowering infrastructure; not a universal 270-grammar source unifier or Spec!=Impl gate"
+    },
+    {
+      "id": "llvm-gcc",
+      "joule_placement_economy": false,
+      "name": "LLVM & GCC",
+      "omni_hardware_axis": true,
+      "omni_language_axis": false,
+      "origin_region": "Global",
+      "spec_perp_impl_gate": false,
+      "summary_and_limit": "Industrial multi-ISA codegen backbones; re-parse text every build without cross-language AST canon or Joule economy"
+    },
+    {
+      "id": "uncol-tendra",
+      "joule_placement_economy": false,
+      "name": "UNCOL (1958) / ANDF / TenDRA",
+      "omni_hardware_axis": true,
+      "omni_language_axis": true,
+      "origin_region": "US / UK",
+      "spec_perp_impl_gate": false,
+      "summary_and_limit": "Classic M+N universal intermediate language attempts; lacked content-addressed graphs, semantic preservation, and verification gates"
+    },
+    {
+      "id": "graalvm-truffle",
+      "joule_placement_economy": false,
+      "name": "Oracle GraalVM / Truffle",
+      "omni_hardware_axis": false,
+      "omni_language_axis": true,
+      "origin_region": "Global",
+      "spec_perp_impl_gate": false,
+      "summary_and_limit": "Polyglot AST interpreters with partial-evaluation JIT on one host VM; lacks bare-metal 4KB MCU/LUT6 and multi-fabric placement"
+    },
+    {
+      "id": "modular-mojo-max",
+      "joule_placement_economy": false,
+      "name": "Modular Mojo & MAX",
+      "omni_hardware_axis": true,
+      "omni_language_axis": false,
+      "origin_region": "US",
+      "spec_perp_impl_gate": false,
+      "summary_and_limit": "One systems language targeting heterogeneous MLIR accelerators; single-language silo rather than 48-language unsiloed projection"
+    },
+    {
+      "id": "w3c-webassembly",
+      "joule_placement_economy": false,
+      "name": "W3C WebAssembly & Component Model",
+      "omni_hardware_axis": true,
+      "omni_language_axis": false,
+      "origin_region": "Global",
+      "spec_perp_impl_gate": false,
+      "summary_and_limit": "Portable sandboxed bytecode target; does not preserve source-to-source semantics or synthesize verified Forms from specs"
+    },
+    {
+      "id": "certimoon-moonbit",
+      "joule_placement_economy": false,
+      "name": "IDEA Shenzhen MoonBit & CertiMoon",
+      "omni_hardware_axis": true,
+      "omni_language_axis": false,
+      "origin_region": "China",
+      "spec_perp_impl_gate": true,
+      "summary_and_limit": "Fast Wasm/native algebraic toolchain with formal compiler verification; single-language scope rather than universal N64 basis"
+    },
+    {
+      "id": "openie-flowg",
+      "joule_placement_economy": true,
+      "name": "OpenIE flowG (Typed Hypergraph Precursor)",
+      "omni_hardware_axis": true,
+      "omni_language_axis": true,
+      "origin_region": "Global",
+      "spec_perp_impl_gate": false,
+      "summary_and_limit": "22 primitive nodes + 11 linear resource wires + Horowitz energy math; precursor prior to Spec!=Impl gates and G0 economy"
+    },
+    {
+      "id": "openie-ucb-omni",
+      "joule_placement_economy": true,
+      "name": "Universal Coding Basis v0.5.0 (ucb-omni)",
+      "omni_hardware_axis": true,
+      "omni_language_axis": true,
+      "origin_region": "Planetary Open",
+      "spec_perp_impl_gate": true,
+      "summary_and_limit": "Unites 270-grammar N64 lift, 5-axis semantic preservation (48 langs), Stitch library learning, 3-ISA native codegen (ARM64/x86-64/RV64IM) & 22-fabric Joule placement"
+    }
+  ],
+  "omni_scorecard": {
+    "compute_fabrics_catalogued": 22,
+    "cse_eliminated_total": 1,
+    "dnullmm1_control": {
+      "dev_entries_written": 128,
+      "fixed_point_scale_q": 1000000,
+      "frozen_digest_hex": "949dddd9aae6564e3494f6d3317c1314cea068d0e314e96e1f9cb09415dadb60",
+      "header_bytes": 64,
+      "magic": "DNULLMM1",
+      "pre_post_freeze_digest_identical": true,
+      "slot_bytes": 48,
+      "test_exact_hits": 128,
+      "test_probes_evaluated": 128,
+      "test_time_llm_calls": 0,
+      "th2_reducer_cap_ok": true,
+      "total_binary_bytes": 12352
+    },
+    "equivalence_fragments": {
+      "exp_log_homomorphism_decided": true,
+      "general_nested_transcendental_status": "BOUNDED_WITNESS_FALLBACK (Richardson's theorem: general sin/exp zero-equivalence is undecidable)",
+      "rational_cross_mul_decided": true,
+      "tan_half_angle_pythagorean_decided": true,
+      "undecidable_claim_refused": true
+    },
+    "fma_contractions_total": 10,
+    "kernels_compiled_3isa": 10,
+    "matrix_2d_stride_bijections_verified": 12,
+    "mercury_hlds_modes_lifted": 6,
+    "naive_div_mod_gotcha_mismatches_exposed": 32,
+    "native_3isa_divergences": 0,
+    "native_3isa_executions_tested": 240,
+    "no_std_and_forbid_unsafe": true,
+    "omni_compilers_surveyed": 10,
+    "preserved_div_mod_mismatches_64": 0,
+    "schema": "openie.ucb.omni.scorecard.v1",
+    "stitch_library": {
+      "compressed_corpus_bytes": 106,
+      "corpus_forms_count": 6,
+      "exact_lossless_roundtrip_verified": true,
+      "learned_primitives": [
+        {
+          "ast_chars_saved": 111,
+          "occurrences_replaced": 4,
+          "pattern_template": "(clamp (add (mul 240 #0) (mul 60 #1)) 0 1000)",
+          "symbol": "$lib_0"
+        },
+        {
+          "ast_chars_saved": 34,
+          "occurrences_replaced": 2,
+          "pattern_template": "(ite (ge #0 0) (add (mul 3 #0) #1) (sub #1 1))",
+          "symbol": "$lib_1"
+        }
+      ],
+      "library_table_bytes": 103,
+      "net_mdl_compression_ratio_x": 1.64,
+      "raw_corpus_bytes": 342
+    },
+    "total_register_spills": 0,
+    "unsiloed_languages_count": 48
+  }
+}

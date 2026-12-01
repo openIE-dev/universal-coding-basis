@@ -1,5 +1,10 @@
 {
   "artifacts": {
+    "cleanroom-soc2-benchmarks.json": {
+      "blake3": "e872324cf779be3f6259e91e289b73bd0bf520b08bf791b342fc9eec58994bbe",
+      "bytes": 14597,
+      "sha256": "f35d8a8edf23e718e1b8d7924aaf73ab2978c61fe65701b9fbbecc8e9866fe2f"
+    },
     "constellation-270.json": {
       "blake3": "ffc9635be502e235c12bc07286f93fd0c9e5d06f0b9d2aedec2287e08aaa1970",
       "bytes": 113487,
@@ -35,10 +40,15 @@
       "bytes": 164450,
       "sha256": "663f80de01a31970ff27c6779b8a3879807ad078ec687ac201849354eedaf55b"
     },
+    "omni-fabrics-22.jsonl": {
+      "blake3": "c2464a55cbe6541fdf9028c6263fdd17c4dbb6c3161ca3e096bc7baad17c5fc8",
+      "bytes": 5740,
+      "sha256": "3039b535bfc4bdcd5c0368ed14b4239655d6422c8da52e18f0e6a2ee9e0e9a7f"
+    },
     "swe-sweep-benchmark.json": {
-      "blake3": "4cec228da409a3032fbeb285c9b96074388290b6a084d2dbc003b48aa57aead4",
+      "blake3": "fe913b88c3337e39c2ea3ae8d895e065cc09170bed6bf0a45f2adf194cbae47f",
       "bytes": 10920,
-      "sha256": "707bb313aab086a5abcd60b2d5da1ddd3fe023eb880b49280c634ce043c09361"
+      "sha256": "45f411bcec4d48344d2514df48ca586019758e29e521ca7c10be6aba97b321c7"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -46,9 +56,14 @@
       "sha256": "2d0a29b1e390a7a8ebd37a4f45feb518ea78648ee810cd101b8072cbf4535532"
     },
     "universal-coding-basis.wai": {
-      "blake3": "f2795668a4a93bc296aee0154aabb4b8d16c3a554f365ab9b9ceb5bc7122de74",
-      "bytes": 257208,
-      "sha256": "fc0e3efd3602a7e08ed7d2d01825572b45dbc471b84915b392381d991c972729"
+      "blake3": "e23c2dfa56ad6cd7b223ebb3e6a58672d3e02a6fe9764018b8d62b484b23cd36",
+      "bytes": 289482,
+      "sha256": "39346c704057186cf982764f37da992ba6fe9c689a07ca0a64efa957b74d9b42"
+    },
+    "unsilo-48-languages.jsonl": {
+      "blake3": "d8856e6be81d96583242b1d7eb2ac70697a1fec2daf515606ad53155b1b29ed1",
+      "bytes": 18570,
+      "sha256": "3609f09aefc37e6ac7217c6335ecaa99613f4d768a0148a4ba7d945353b964cc"
     },
     "vcs-22-systems-matrix.jsonl": {
       "blake3": "ff61e3e22604d0bbf3115684c537af8ddb728c2ae466909cbde250b9c4910907",
@@ -63,6 +78,7 @@
   },
   "counts": {
     "canonical_molecules": 24,
+    "cleanroom_soc2_controls_verified": 8,
     "constellation_catalogued_languages": 12117,
     "constellation_measured_grammars": 270,
     "dark_campaign_steps": 1000,
@@ -79,6 +95,10 @@
     "mutants_survived": 0,
     "nucleus_atoms": 64,
     "ofpn_false_positive_conflicts": 0,
+    "omni_compute_fabrics": 22,
+    "omni_native_3isa_divergences": 0,
+    "omni_native_3isa_executions": 240,
+    "omni_unsiloed_languages": 48,
     "polyglot_projections": 384,
     "post_git_vcs_ingested_primitives": 7,
     "post_git_vcs_systems_audited": 22,
@@ -100,9 +120,10 @@
   "license": "Apache-2.0 OR MIT",
   "live_factory_hub": "https://scholar.askdavidc.ai/factory",
   "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
+  "live_omni_hub": "https://scholar.askdavidc.ai/omni",
   "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v4",
-  "version": "0.4.0"
+  "schema": "openie.ucb.manifest.v5",
+  "version": "0.5.0"
 }

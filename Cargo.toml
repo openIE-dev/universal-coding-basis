@@ -8,11 +8,13 @@ members = [
     "crates/ucb-factory",
     "crates/ucb-vcs",
     "crates/ucb-kepler",
+    "crates/ucb-omni",
+    "crates/ucb-cleanroom",
     "crates/ucb-cli",
 ]
 
 [workspace.package]
-version = "0.4.0"
+version = "0.5.0"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 repository = "https://github.com/openIE-dev/universal-coding-basis"
@@ -29,3 +31,5 @@ ucb-legacy = { path = "crates/ucb-legacy" }
 ucb-factory = { path = "crates/ucb-factory" }
 ucb-vcs = { path = "crates/ucb-vcs" }
 ucb-kepler = { path = "crates/ucb-kepler" }
+ucb-omni = { path = "crates/ucb-omni" }
+ucb-cleanroom = { path = "crates/ucb-cleanroom" }

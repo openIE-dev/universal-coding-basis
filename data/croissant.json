@@ -6,7 +6,7 @@
   },
   "@type": "Dataset",
   "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-  "description": "The 64-element Minimum Basis Nucleus (N64), Lights-Out 8-Station Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), and Kepler Zero-LLM Program Synthesizer & 4 KB SECDED LUT6 Microcontroller Basis (ucb-kepler) dataset.",
+  "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), and Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom) dataset.",
   "distribution": [
     {
       "@id": "nucleus-64.jsonl",
@@ -45,17 +45,26 @@
       "sha256": "50262bbf0b42bae017a13628763ce6e83d6c5cecea83752646146386732c2104"
     },
     {
+      "@id": "omni-fabrics-22.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "5740",
+      "contentUrl": "https://scholar.askdavidc.ai/api/omni/fabrics.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "omni-fabrics-22.jsonl",
+      "sha256": "3039b535bfc4bdcd5c0368ed14b4239655d6422c8da52e18f0e6a2ee9e0e9a7f"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "257208",
+      "contentSize": "289482",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "fc0e3efd3602a7e08ed7d2d01825572b45dbc471b84915b392381d991c972729"
+      "sha256": "39346c704057186cf982764f37da992ba6fe9c689a07ca0a64efa957b74d9b42"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "0.4.0"
+  "version": "0.5.0"
 }
