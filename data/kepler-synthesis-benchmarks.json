@@ -1,0 +1,149 @@
+{
+  "scorecard": {
+    "actuator_500hz_certified": true,
+    "actuator_certificate": {
+      "certified": true,
+      "control_rate_hz": 500,
+      "episodes_converged": 4,
+      "episodes_tested": 4,
+      "eu_2023_1230_module_a_digest_blake3": "c7f180c237b05675f470064c2735f7e4dbf81ec7300a05d6b2b0214b51dcaba9",
+      "horizon_steps_per_episode": 750,
+      "identified_dt_s": 0.002,
+      "iso_ts_15066_force_limit_n": 140.0,
+      "iso_ts_15066_pressure_limit_pa": 200000.0,
+      "nominal_dt_s": 0.002,
+      "peak_contact_force_n": 35.36,
+      "peak_contact_pressure_pa": 44199.76,
+      "synthesized_pd_debruijn_form": "(fn2 (div (add (mul 240 #0) (mul 60 #1)) 100))",
+      "total_wca_latch_ticks_checked": 3000,
+      "wca_false_allows_on_adversarial_200": 0,
+      "worst_final_error_mm": 0.4748
+    },
+    "arithmetic_long_division_verified": true,
+    "callgraph_synthesized_zero_llm": true,
+    "compiler_payback": {
+      "debruijn_cache_false_collisions": 0,
+      "debruijn_cache_mutant_trials": 500,
+      "debruijn_rebuild_energy_cut_max_x": 448.5,
+      "debruijn_rebuild_energy_cut_min_x": 167.8,
+      "naive_strip_false_collisions": 150,
+      "naive_strip_mutant_trials": 150,
+      "o2_to_o3_kernels_tested": 20,
+      "o2_to_o3_never_payback_kernels": 5,
+      "python_to_clang_o3_median_payback_runs": 2490,
+      "rust_precompiled_rlib_compile_energy_cut_x": 20.07,
+      "schema": "openie.ucb.rce_compile.payback.v1"
+    },
+    "contradictory_specs_rejected": 2,
+    "federated_4node_erank_24": 24.0,
+    "federated_raw_source_bytes_shared": 0,
+    "federated_world_model": {
+      "false_admissions": 0,
+      "holdout_erank_24": 24.0,
+      "latent_dim": 24,
+      "measured_j_g0_speedup_energy_cut_x": 38959542.0,
+      "measured_j_thor_cold_repo_jepa_net_pj": 357259000000,
+      "measured_j_thor_g0_net_pj": 9170,
+      "min_dimension_std": 0.3395,
+      "nodes": [
+        {
+          "isa_and_silicon": "aarch64 Apple M5 Max (macOS)",
+          "node_id": "node-0-apple-m5-max",
+          "private_forms_ingested": 240,
+          "raw_source_bytes_shared": 0
+        },
+        {
+          "isa_and_silicon": "x86_64 AMD Ryzen AI Max+ 395 (Linux)",
+          "node_id": "node-1-ryzen-ai-395",
+          "private_forms_ingested": 240,
+          "raw_source_bytes_shared": 0
+        },
+        {
+          "isa_and_silicon": "aarch64 NVIDIA Jetson AGX Thor (INA3221 rail)",
+          "node_id": "node-2-jetson-agx-thor",
+          "private_forms_ingested": 240,
+          "raw_source_bytes_shared": 0
+        },
+        {
+          "isa_and_silicon": "x86_64 Windows 11 Workstation",
+          "node_id": "node-3-win11-x86_64",
+          "private_forms_ingested": 240,
+          "raw_source_bytes_shared": 0
+        }
+      ],
+      "nodes_count": 4,
+      "raw_source_bytes_egressed_total": 0,
+      "repo_callgraph_tasks_total": 35,
+      "repo_callgraph_tasks_verified": 35,
+      "rust_python_c_alpha_drift": 0.0,
+      "unseen_holdout_specs_total": 96,
+      "unseen_holdout_specs_verified": 96,
+      "vicreg_gamma_floor": 0.3
+    },
+    "interface_economics": {
+      "cross_category_sum_refused": true,
+      "des10_handoff_energy_reduction_x": 75374.0,
+      "des10_json_handoff_measured_uj": 69894310.0,
+      "des10_ucb1_binary_handoff_measured_uj": 927.3,
+      "entries": [
+        {
+          "epistemic_category": "Accounted",
+          "failure_mechanism": "Unchecked lbf*s vs N*s impulse handoff across spacecraft ground/flight boundary",
+          "incident_or_study": "Mars Climate Orbiter (NASA Mishap Board, 1999)",
+          "reported_magnitude": "$327.6M USD"
+        },
+        {
+          "epistemic_category": "Accounted",
+          "failure_mechanism": "Ariane 4 inertial SRI 64->16-bit horizontal bias envelope reused unchecked under Ariane 5 trajectory",
+          "incident_or_study": "Ariane 5 Flight 501 / Cluster II (ESA Inquiry, 1996)",
+          "reported_magnitude": "214M ECU (Cluster II payload)"
+        },
+        {
+          "epistemic_category": "Modeled",
+          "failure_mechanism": "Counterfactual inadequate software testing & late boundary defect localization",
+          "incident_or_study": "NIST Planning Report 02-3 (Software Testing Infrastructure)",
+          "reported_magnitude": "$59.5B / yr (US, 2000 USD)"
+        },
+        {
+          "epistemic_category": "Modeled",
+          "failure_mechanism": "Manual re-entry & schema translation friction across unchecked tool handoffs",
+          "incident_or_study": "NIST Planning Report 04-2 (Capital Facilities Interoperability)",
+          "reported_magnitude": "$15.8B / yr (US CAD/eng)"
+        },
+        {
+          "epistemic_category": "Modeled",
+          "failure_mechanism": "Operational failures, legacy system drag, and unverified cross-module coupling",
+          "incident_or_study": "CISQ Cost of Poor Software Quality (US, 2022)",
+          "reported_magnitude": "$2.41T flow + $1.52T tech-debt stock"
+        },
+        {
+          "epistemic_category": "Survey",
+          "failure_mechanism": "Self-reported developer hours spent debugging bad code & brittle interfaces",
+          "incident_or_study": "Stripe / Harris Poll Developer Coefficient",
+          "reported_magnitude": "$85B / yr global wage-time"
+        }
+      ],
+      "ie2_expected_defect_loss_usd": 2000.0,
+      "ie2_manual_authoring_cost_usd": 450.0,
+      "ie2_n64_automated_check_cost_usd": 0.002,
+      "ie3_manual_public_good_underprovided": true,
+      "ie3_n64_dominant_equilibrium_adopted": true,
+      "non_addition_policy": "Accounted != Modeled != Survey != Projection (never summed into a single headline dollar number)",
+      "schema": "openie.ucb.interface_economics.ie2.v1"
+    },
+    "long_division_receipts_replayed_ok": 11,
+    "lut6_bank_exact_bytes": 4096,
+    "lut6_bit_exact_evals_64": 64,
+    "no_std_and_forbid_unsafe": true,
+    "non_llm_systems_audited": 12,
+    "nrf52832_64kb_sram_share_pct": 6.25,
+    "regimes_synthesized_zero_llm": 8,
+    "rj_f_latents_never_rendered": true,
+    "schema": "openie.ucb.kepler.scorecard.v1",
+    "secded_double_bit_flips_trapped_200": 200,
+    "secded_silent_corruptions": 0,
+    "secded_single_bit_flips_healed_72": 72,
+    "wca_adversarial_false_allows_200": 0
+  },
+  "systems_count": 12
+}

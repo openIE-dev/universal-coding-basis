@@ -18,6 +18,10 @@ use ucb_factory::{
     evaluate_sap_falsifiers_f1_to_f8, execute_8_station_factory, repair_workspace_unprompted,
     run_dark_1000_step_campaign, run_swe_sweep_repair_benchmark,
 };
+use ucb_kepler::{
+    IoWitnessProbe, KeplerIntentSpec, canonical_12_non_llm_systems_matrix, run_kepler_benchmark,
+    synthesize_zero_llm_show_work,
+};
 use ucb_legacy::{lift_legacy_source, run_legacy_modernization_benchmark};
 use ucb_sweep::{
     RepoFile, canonical_swe_sweep_corpus, run_swe_sweep_benchmark, sweep_repository_unprompted,
@@ -114,9 +118,33 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             Ok(())
         }
+        "kepler" => {
+            let clause = args
+                .get(1)
+                .map(String::as_str)
+                .unwrap_or("THE actuator pd loop SHALL compute (240*err + 60*derr)/100");
+            if clause == "benchmark" {
+                println!("{}", serde_json::to_string_pretty(&run_kepler_benchmark())?);
+            } else {
+                let sample = KeplerIntentSpec {
+                    spec_id: "cli-kepler-spec".to_string(),
+                    symbol_name: "synthesized_fn".to_string(),
+                    ears_clause: clause.to_string(),
+                    witness_probes: vec![
+                        IoWitnessProbe { x0: 100, x1: 0, expected_y: 240 },
+                        IoWitnessProbe { x0: 0, x1: 100, expected_y: 60 },
+                        IoWitnessProbe { x0: 200, x1: -100, expected_y: 420 },
+                    ],
+                    helper_probes: Vec::new(),
+                };
+                let receipt = synthesize_zero_llm_show_work(&sample);
+                println!("{}", serde_json::to_string_pretty(&receipt)?);
+            }
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -131,6 +159,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let dark = run_dark_1000_step_campaign();
     let sap = evaluate_sap_falsifiers_f1_to_f8();
     let vcs = run_post_git_vcs_benchmark();
+    let kepler = run_kepler_benchmark();
     let mol_union = molecules_union_footprint();
 
     let ok = crucible.certified_atoms == 64
@@ -153,12 +182,21 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && vcs.git_fast_import_roundtrip_exact
         && vcs.lore_pre_handler_defective_blocked
         && vcs.lore_pre_handler_clean_allowed
+        && vcs.vc5_name_free_conflict_g0_reuses == 4
+        && vcs.assure_unverified_cas_blocked
+        && kepler.regimes_synthesized_zero_llm == 8
+        && kepler.callgraph_synthesized_zero_llm
+        && kepler.lut6_bank_exact_bytes == 4096
+        && kepler.secded_single_bit_flips_healed_72 == 72
+        && kepler.secded_silent_corruptions == 0
+        && kepler.actuator_500hz_certified
+        && kepler.wca_adversarial_false_allows_200 == 0
         && mol_union.0 == u64::MAX
         && MEASURED_270_GRAMMARS.len() == 270;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "0.3.0",
+        "version": "0.4.0",
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -197,7 +235,22 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
             "ofpn_vs_git_diff3_false_conflicts": format!("{} vs {}", vcs.ofpn_false_positive_conflicts, vcs.git_diff3_false_positive_conflicts),
             "silent_semantic_breaks_caught": format!("{} vs {}", vcs.silent_semantic_breaks_caught_by_g7, vcs.silent_semantic_breaks_caught_by_git_diff3),
             "sparse_callgraph_hydration_savings_pct": vcs.sparse_callgraph_hydration_savings_pct,
+            "vc5_name_free_conflict_g0_reuses": vcs.vc5_name_free_conflict_g0_reuses,
+            "assure_unverified_cas_blocked": vcs.assure_unverified_cas_blocked,
             "git_and_lore_bridges_verified": vcs.git_fast_import_roundtrip_exact && vcs.lore_pre_handler_clean_allowed && vcs.lore_pre_handler_defective_blocked
+        },
+        "kepler_zero_llm_and_mcu_basis": {
+            "no_std_and_forbid_unsafe": kepler.no_std_and_forbid_unsafe,
+            "non_llm_systems_audited": kepler.non_llm_systems_audited,
+            "regimes_synthesized_zero_llm": kepler.regimes_synthesized_zero_llm,
+            "callgraph_synthesized_zero_llm": kepler.callgraph_synthesized_zero_llm,
+            "long_division_receipts_replayed_ok": kepler.long_division_receipts_replayed_ok,
+            "federated_4node_erank_24": kepler.federated_4node_erank_24,
+            "lut6_bank_exact_bytes": kepler.lut6_bank_exact_bytes,
+            "secded_single_bit_flips_healed_72": kepler.secded_single_bit_flips_healed_72,
+            "secded_silent_corruptions": kepler.secded_silent_corruptions,
+            "actuator_500hz_certified": kepler.actuator_500hz_certified,
+            "wca_adversarial_false_allows_200": kepler.wca_adversarial_false_allows_200
         }
     });
     println!("{}", serde_json::to_string_pretty(&out)?);
@@ -223,14 +276,19 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let sap_falsifiers = evaluate_sap_falsifiers_f1_to_f8();
     let vcs_systems = canonical_22_vcs_systems_matrix();
     let vcs_scorecard = run_post_git_vcs_benchmark();
+    let kepler_systems = canonical_12_non_llm_systems_matrix();
+    let kepler_scorecard = run_kepler_benchmark();
 
     if repair_scorecard.defective_workspaces_repaired_to_zero != 12
         || legacy_scorecard.total_replay_divergences != 0
         || sap_falsifiers.passing_count != 8
         || vcs_scorecard.ofpn_false_positive_conflicts != 0
         || vcs_scorecard.obliteration_historical_merkle_roots_broken != 0
+        || kepler_scorecard.regimes_synthesized_zero_llm != 8
+        || kepler_scorecard.secded_silent_corruptions != 0
+        || !kepler_scorecard.actuator_500hz_certified
     {
-        return Err("Refusing dataset export: factory/legacy/vcs/falsifier gate failed".into());
+        return Err("Refusing dataset export: factory/legacy/vcs/kepler/falsifier gate failed".into());
     }
 
     // 1. `nucleus-64.jsonl`
@@ -328,11 +386,28 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.3.0)
+    // 8b. `kepler-non-llm-12.jsonl` & `kepler-synthesis-benchmarks.json`
+    let p_kepler_matrix = out_dir.join("kepler-non-llm-12.jsonl");
+    {
+        let mut f = fs::File::create(&p_kepler_matrix)?;
+        for row in &kepler_systems {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let p_kepler_bench = out_dir.join("kepler-synthesis-benchmarks.json");
+    fs::write(
+        &p_kepler_bench,
+        serde_json::to_vec_pretty(&json!({
+            "scorecard": &kepler_scorecard,
+            "systems_count": kepler_systems.len(),
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.4.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v3",
-        "version": "0.3.0",
+        "format": "openie.wai1.universal-coding-basis.v4",
+        "version": "0.4.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -347,6 +422,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "sap_falsifiers": &sap_falsifiers,
         "post_git_vcs_scorecard": &vcs_scorecard,
         "post_git_vcs_22_systems": &vcs_systems,
+        "kepler_zero_llm_scorecard": &kepler_scorecard,
+        "kepler_non_llm_12_systems": &kepler_systems,
         "nucleus_64": certified_records,
         "molecules_24": molecules,
     }))?;
@@ -397,6 +474,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let fac_bytes = fs::read(&p_factory)?;
     let vcs_mat_bytes = fs::read(&p_vcs_matrix)?;
     let vcs_ben_bytes = fs::read(&p_vcs_bench)?;
+    let kep_mat_bytes = fs::read(&p_kepler_matrix)?;
+    let kep_ben_bytes = fs::read(&p_kepler_bench)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -411,11 +490,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-        "description": "The 64-element Minimum Basis Nucleus (N64), Lights-Out 8-Station Software Factory, and Post-Git Version Control Kernel (ucb-vcs) dataset: 8x8 CS strata, 512/512 AST semantic mutants killed under Spec != Impl, 24 canonical molecules, 270-grammar Constellation bridge, 16-module Legacy Estate Modernization corpus, 20-workspace unprompted SWE-sweep + CoW auto-repair, 1,000-step Zipf(0.85) dark campaign, and 22-system Game/Post-Git VCS audit + OFPN/FastCDC/LIVRPS/OpLog benchmarks.",
+        "description": "The 64-element Minimum Basis Nucleus (N64), Lights-Out 8-Station Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), and Kepler Zero-LLM Program Synthesizer & 4 KB SECDED LUT6 Microcontroller Basis (ucb-kepler) dataset.",
         "distribution": [
             {
                 "@type": "cr:FileObject",
@@ -446,6 +525,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "kepler-non-llm-12.jsonl",
+                "name": "kepler-non-llm-12.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/kepler/landscape.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": kep_mat_bytes.len().to_string(),
+                "sha256": sha256_hex(&kep_mat_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -460,13 +548,14 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v3",
-        "version": "0.3.0",
+        "schema": "openie.ucb.manifest.v4",
+        "version": "0.4.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
         "live_factory_hub": "https://scholar.askdavidc.ai/factory",
         "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
+        "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
         "counts": {
             "nucleus_atoms": 64,
             "canonical_molecules": 24,
@@ -488,12 +577,18 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "sap_falsifiers_passing": sap_falsifiers.passing_count,
             "post_git_vcs_systems_audited": vcs_scorecard.systems_audited,
             "post_git_vcs_ingested_primitives": vcs_scorecard.ingested_orthogonal_primitives,
-            "ofpn_false_positive_conflicts": vcs_scorecard.ofpn_false_positive_conflicts
+            "ofpn_false_positive_conflicts": vcs_scorecard.ofpn_false_positive_conflicts,
+            "vc5_name_free_conflict_g0_reuses": vcs_scorecard.vc5_name_free_conflict_g0_reuses,
+            "kepler_non_llm_systems_audited": kepler_scorecard.non_llm_systems_audited,
+            "kepler_regimes_synthesized_zero_llm": kepler_scorecard.regimes_synthesized_zero_llm,
+            "kepler_lut6_bank_exact_bytes": kepler_scorecard.lut6_bank_exact_bytes,
+            "kepler_secded_single_bit_flips_healed_72": kepler_scorecard.secded_single_bit_flips_healed_72
         },
         "energy_non_mixing_policy": "measured_j != reported_j != est_j != unmetered (never summed across regimes)",
         "energy_reference_anchors": {
             "measured_j_thor_ina3221_g0_net_pj": 9_170,
             "measured_j_thor_ina3221_cold_repo_jepa_net_pj": 357_259_000_000u64,
+            "measured_j_kria_ina260_wca_gate_pj": 11_428,
             "analytical_g0_est_uj": 1,
             "board_metered_export_run": false
         },
@@ -507,13 +602,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "factory-1000step-campaign.json": { "bytes": fac_bytes.len(), "blake3": blake3::hash(&fac_bytes).to_hex().to_string(), "sha256": sha256_hex(&fac_bytes) },
             "vcs-22-systems-matrix.jsonl": { "bytes": vcs_mat_bytes.len(), "blake3": blake3::hash(&vcs_mat_bytes).to_hex().to_string(), "sha256": sha256_hex(&vcs_mat_bytes) },
             "vcs-ofpn-vs-git-benchmarks.json": { "bytes": vcs_ben_bytes.len(), "blake3": blake3::hash(&vcs_ben_bytes).to_hex().to_string(), "sha256": sha256_hex(&vcs_ben_bytes) },
+            "kepler-non-llm-12.jsonl": { "bytes": kep_mat_bytes.len(), "blake3": blake3::hash(&kep_mat_bytes).to_hex().to_string(), "sha256": sha256_hex(&kep_mat_bytes) },
+            "kepler-synthesis-benchmarks.json": { "bytes": kep_ben_bytes.len(), "blake3": blake3::hash(&kep_ben_bytes).to_hex().to_string(), "sha256": sha256_hex(&kep_ben_bytes) },
             "universal-coding-basis.wai": { "bytes": wai_bytes.len(), "blake3": blake3::hash(&wai_bytes).to_hex().to_string(), "sha256": sha256_hex(&wai_bytes) }
         }
     });
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v0.3.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v0.4.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/VC5 + Kepler-ZeroLLM-4KB-MCU) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

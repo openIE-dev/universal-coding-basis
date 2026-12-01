@@ -1,0 +1,11 @@
+[package]
+name = "ucb-kepler"
+description = "Zero-LLM CEGIS + 8-Regime FormJEPA Program Synthesizer, Show-Your-Work Long-Division Proof Receipts, #![no_std] 4 KB (72,64) SECDED LUT6 Microcontroller Circuit Bank, wca.commit.v1 + 500 Hz ISO/TS 15066 Actuator Safety Latch, and IE2 / RCE-Compile Payback Analyzers."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+blake3 = { version = "1.8", default-features = false }
+serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }

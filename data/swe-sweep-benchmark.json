@@ -9,7 +9,7 @@
     "precision_pct": 100.0,
     "recall_pct": 100.0,
     "schema": "openie.ucb.swe-sweep-benchmark.v1",
-    "total_elapsed_us": 112708,
+    "total_elapsed_us": 131910,
     "total_llm_tokens_burned": 0,
     "total_workspaces": 20,
     "true_negatives": 8,

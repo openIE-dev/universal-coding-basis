@@ -848,6 +848,151 @@ pub struct AlgebraicConflict {
     pub resolution_hint: String,
 }
 
+// ── 5b. `rce-vc` Law `VC5` Name-Free Conflict Reuse, `AssureBoundary` & Scoped Delta Gate ──
+
+/// Compute the symmetric name-free `VC5` conflict signature `H(k_base, sort(k_head, k_theirs))`
+/// (`rce-vc.md`): invariant to slot path moves, function renames, and alpha-renaming of locals.
+#[must_use]
+pub fn compute_vc5_conflict_signature(
+    base_form_blake3: Option<&str>,
+    head_form_blake3: &str,
+    theirs_form_blake3: &str,
+) -> String {
+    let (lo, hi) = if head_form_blake3 <= theirs_form_blake3 {
+        (head_form_blake3, theirs_form_blake3)
+    } else {
+        (theirs_form_blake3, head_form_blake3)
+    };
+    let payload = format!("{}:{lo}:{hi}", base_form_blake3.unwrap_or("NONE"));
+    hex_encode(&blake3_bytes(b"rce.vc5.conflict_sig.v1", payload.as_bytes()))
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ConflictReuseVault {
+    resolved_by_vc5_sig: BTreeMap<String, String>,
+}
+
+impl ConflictReuseVault {
+    #[must_use]
+    pub fn empty_vault() -> Self {
+        Self::default()
+    }
+
+    pub fn record_verified_resolution(
+        &mut self,
+        conflict: &AlgebraicConflict,
+        verified_debruijn_form: &str,
+    ) -> String {
+        let sig = compute_vc5_conflict_signature(
+            conflict.base_form_blake3.as_deref(),
+            &conflict.side_a_form_blake3,
+            &conflict.side_b_form_blake3,
+        );
+        self.resolved_by_vc5_sig
+            .insert(sig.clone(), verified_debruijn_form.to_string());
+        sig
+    }
+
+    #[must_use]
+    pub fn lookup_g0_resolution(&self, conflict: &AlgebraicConflict) -> Option<&str> {
+        let sig = compute_vc5_conflict_signature(
+            conflict.base_form_blake3.as_deref(),
+            &conflict.side_a_form_blake3,
+            &conflict.side_b_form_blake3,
+        );
+        self.resolved_by_vc5_sig.get(&sig).map(String::as_str)
+    }
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+pub enum DeltaGateScope {
+    Unit,
+    Closure,
+    Global,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ScopedDeltaGateReport {
+    pub scope: DeltaGateScope,
+    pub total_workspace_nodes: usize,
+    pub inspected_nodes: usize,
+    pub findings_count: usize,
+}
+
+#[must_use]
+pub fn evaluate_scoped_delta_gate(
+    base_files: &[RepoFile],
+    candidate_files: &[RepoFile],
+    scope: DeltaGateScope,
+) -> ScopedDeltaGateReport {
+    let base_map: BTreeMap<String, String> = deconstruct_workspace_to_ofpn(base_files)
+        .into_iter()
+        .map(|n| (n.node_key, n.debruijn_form_blake3))
+        .collect();
+    let cand_nodes = deconstruct_workspace_to_ofpn(candidate_files);
+    let total = cand_nodes.len();
+
+    let changed_syms: Vec<String> = cand_nodes
+        .iter()
+        .filter(|n| base_map.get(&n.node_key) != Some(&n.debruijn_form_blake3))
+        .map(|n| n.symbol_or_actor.clone())
+        .collect();
+
+    let selected: Vec<OfpnNode> = match scope {
+        DeltaGateScope::Global => cand_nodes,
+        DeltaGateScope::Unit => cand_nodes
+            .into_iter()
+            .filter(|n| changed_syms.contains(&n.symbol_or_actor))
+            .collect(),
+        DeltaGateScope::Closure => {
+            let changed_set: BTreeSet<String> = changed_syms.into_iter().collect();
+            cand_nodes
+                .into_iter()
+                .filter(|n| {
+                    changed_set.contains(&n.symbol_or_actor)
+                        || n.referenced_symbols.iter().any(|r| changed_set.contains(r))
+                })
+                .collect()
+        }
+    };
+    let inspected = selected.len();
+    let scoped_files = materialize_ofpn_to_files(&selected);
+    let sweep = sweep_repository_unprompted(&scoped_files);
+    ScopedDeltaGateReport {
+        scope,
+        total_workspace_nodes: total,
+        inspected_nodes: inspected,
+        findings_count: sweep.findings_count,
+    }
+}
+
+/// `rcevc-core::assure` boundary: refuses to advance a `MutableCasStore` ref unless the
+/// candidate `Prolly` root is attested in `CausalOpLog` AND passes `G7` `SWE-sweep` (`0` findings).
+pub fn assure_and_swap_branch(
+    cas: &mut MutableCasStore,
+    oplog: &CausalOpLog,
+    branch: &str,
+    expected_old: [u8; 32],
+    candidate_nodes: &[OfpnNode],
+) -> Result<[u8; 32], String> {
+    let (cand_root, _) = compute_prolly_merkle_root(candidate_nodes);
+    let cand_hex = hex_encode(&cand_root);
+    let logged = oplog.entries().iter().any(|e| e.prolly_root_hex == cand_hex);
+    if !logged {
+        return Err("ASSURE_DENIED: candidate Prolly root is absent from CausalOpLog".to_string());
+    }
+    let files = materialize_ofpn_to_files(candidate_nodes);
+    let sweep = sweep_repository_unprompted(&files);
+    if sweep.findings_count > 0 {
+        return Err(format!(
+            "ASSURE_DENIED: G7 SWE-sweep intercepted {} defect(s)",
+            sweep.findings_count
+        ));
+    }
+    cas.compare_and_swap_branch(branch, expected_old, cand_root)?;
+    Ok(cand_root)
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ConcurrentMergeComparison {
     pub git_diff3_line_conflict: bool,
@@ -1365,6 +1510,9 @@ pub struct PostGitVcsScorecard {
     pub lore_pre_handler_defective_blocked: bool,
     pub lore_pre_handler_clean_allowed: bool,
     pub sparse_callgraph_hydration_savings_pct: f64,
+    pub vc5_name_free_conflict_g0_reuses: usize,
+    pub assure_unverified_cas_blocked: bool,
+    pub closure_delta_gate_caught_cross_file_break: bool,
 }
 
 #[must_use]
@@ -1550,6 +1698,102 @@ pub fn run_post_git_vcs_benchmark() -> PostGitVcsScorecard {
     }
     let sparse = compute_sparse_callgraph_view(&big_ws, &["dispatch_order".to_string()]);
 
+    // 6. `VC5` Name-Free Conflict Reuse across renamed slots/parameters (`4` trials) + `AssureBoundary` + `Closure` Delta Gate
+    let mut vc5_vault = ConflictReuseVault::empty_vault();
+    let seed_base = deconstruct_workspace_to_ofpn(&[RepoFile {
+        path: "src/billing_v1.rs".into(),
+        content: "pub fn fee(x: i64) -> i64 { x * 2 }".into(),
+    }]);
+    let seed_a = deconstruct_workspace_to_ofpn(&[RepoFile {
+        path: "src/billing_v1.rs".into(),
+        content: "pub fn fee(x: i64) -> i64 { x * 3 }".into(),
+    }]);
+    let seed_b = deconstruct_workspace_to_ofpn(&[RepoFile {
+        path: "src/billing_v1.rs".into(),
+        content: "pub fn fee(x: i64) -> i64 { x * 4 }".into(),
+    }]);
+    let seed_conflict = AlgebraicConflict {
+        node_key: "src/billing_v1.rs::fee".into(),
+        base_form_blake3: Some(seed_base[0].debruijn_form_blake3.clone()),
+        side_a_form_blake3: seed_a[0].debruijn_form_blake3.clone(),
+        side_b_form_blake3: seed_b[0].debruijn_form_blake3.clone(),
+        resolution_hint: "Seed conflict".into(),
+    };
+    vc5_vault.record_verified_resolution(&seed_conflict, "(fn1 (mul #0 5))");
+
+    let mut vc5_reuses = 0usize;
+    for r_idx in 0..4usize {
+        let ren_base = deconstruct_workspace_to_ofpn(&[RepoFile {
+            path: format!("src/renamed_mod_{r_idx}.rs"),
+            content: format!("pub fn tariff_{r_idx}(amt_{r_idx}: i64) -> i64 {{ amt_{r_idx} * 2 }}"),
+        }]);
+        let ren_a = deconstruct_workspace_to_ofpn(&[RepoFile {
+            path: format!("src/renamed_mod_{r_idx}.rs"),
+            content: format!("pub fn tariff_{r_idx}(val_a: i64) -> i64 {{ val_a * 4 }}"),
+        }]);
+        let ren_b = deconstruct_workspace_to_ofpn(&[RepoFile {
+            path: format!("src/renamed_mod_{r_idx}.rs"),
+            content: format!("pub fn tariff_{r_idx}(val_b: i64) -> i64 {{ val_b * 3 }}"),
+        }]);
+        let ren_conflict = AlgebraicConflict {
+            node_key: format!("src/renamed_mod_{r_idx}.rs::tariff_{r_idx}"),
+            base_form_blake3: Some(ren_base[0].debruijn_form_blake3.clone()),
+            side_a_form_blake3: ren_a[0].debruijn_form_blake3.clone(),
+            side_b_form_blake3: ren_b[0].debruijn_form_blake3.clone(),
+            resolution_hint: "Renamed slot + swapped branch order".into(),
+        };
+        if vc5_vault.lookup_g0_resolution(&ren_conflict) == Some("(fn1 (mul #0 5))") {
+            vc5_reuses += 1;
+        }
+    }
+
+    let mut assure_cas = MutableCasStore::empty();
+    let unlogged_nodes = deconstruct_workspace_to_ofpn(&[RepoFile {
+        path: "src/unlogged.rs".into(),
+        content: "pub fn rogue(z: i64) -> i64 { z + 99 }".into(),
+    }]);
+    let assure_blocked = assure_and_swap_branch(
+        &mut assure_cas,
+        &oplog,
+        "main",
+        [0u8; 32],
+        &unlogged_nodes,
+    )
+    .is_err()
+        && assure_and_swap_branch(&mut assure_cas, &oplog, "main", [0u8; 32], &init_nodes).is_ok();
+
+    let closure_rep = evaluate_scoped_delta_gate(
+        &[
+            RepoFile {
+                path: "src/callee.rs".into(),
+                content: "pub fn settle(x: i64) -> i64 { x + 1 }".into(),
+            },
+            RepoFile {
+                path: "src/caller.rs".into(),
+                content: "pub fn checkout(y: i64) -> i64 { settle(y) }".into(),
+            },
+            RepoFile {
+                path: "src/cold.rs".into(),
+                content: "pub fn untouched(z: i64) -> i64 { z * 2 }".into(),
+            },
+        ],
+        &[
+            RepoFile {
+                path: "src/callee.rs".into(),
+                content: "pub fn settle(x: i64, bps: i64) -> i64 { x + bps }".into(),
+            },
+            RepoFile {
+                path: "src/caller.rs".into(),
+                content: "pub fn checkout(y: i64) -> i64 { settle(y) }".into(),
+            },
+            RepoFile {
+                path: "src/cold.rs".into(),
+                content: "pub fn untouched(z: i64) -> i64 { z * 2 }".into(),
+            },
+        ],
+        DeltaGateScope::Closure,
+    );
+
     PostGitVcsScorecard {
         schema: "openie.ucb.vcs.scorecard.v1".to_string(),
         systems_audited: systems.len(),
@@ -1568,6 +1812,10 @@ pub fn run_post_git_vcs_benchmark() -> PostGitVcsScorecard {
         lore_pre_handler_defective_blocked: !lore_bad.allow_branch_push,
         lore_pre_handler_clean_allowed: lore_clean.allow_branch_push,
         sparse_callgraph_hydration_savings_pct: sparse.sparse_hydration_savings_pct,
+        vc5_name_free_conflict_g0_reuses: vc5_reuses,
+        assure_unverified_cas_blocked: assure_blocked,
+        closure_delta_gate_caught_cross_file_break: closure_rep.findings_count > 0
+            && closure_rep.inspected_nodes < closure_rep.total_workspace_nodes,
     }
 }
 
@@ -1672,5 +1920,8 @@ mod tests {
         assert!(sc.lore_pre_handler_defective_blocked);
         assert!(sc.lore_pre_handler_clean_allowed);
         assert!(sc.sparse_callgraph_hydration_savings_pct >= 75.0);
+        assert_eq!(sc.vc5_name_free_conflict_g0_reuses, 4);
+        assert!(sc.assure_unverified_cas_blocked);
+        assert!(sc.closure_delta_gate_caught_cross_file_break);
     }
 }

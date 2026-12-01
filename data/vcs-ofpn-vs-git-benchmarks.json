@@ -1,5 +1,7 @@
 {
   "scorecard": {
+    "assure_unverified_cas_blocked": true,
+    "closure_delta_gate_caught_cross_file_break": true,
     "concurrent_same_file_trials": 12,
     "fastcdc_shift_insert_chunk_reuse_pct": 96.0,
     "git_diff3_false_positive_conflicts": 12,
@@ -16,7 +18,8 @@
     "silent_semantic_breaks_caught_by_g7": 4,
     "silent_semantic_breaks_caught_by_git_diff3": 0,
     "sparse_callgraph_hydration_savings_pct": 90.0,
-    "systems_audited": 22
+    "systems_audited": 22,
+    "vc5_name_free_conflict_g0_reuses": 4
   },
   "systems_count": 22
 }
