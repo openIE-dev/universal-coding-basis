@@ -6,7 +6,7 @@
   },
   "@type": "Dataset",
   "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-  "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom), 24-Platform Ecosystem Matrix + 5-Plane Compositional Application Blueprint Engine (ucb-blueprint), and 18-Platform Flight DST/VOPR + ddmin + Cedar/FinOps + Zero-Token SRE Self-Healer (ucb-flight) dataset.",
+  "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom), 24-Platform Ecosystem Matrix + 5-Plane Compositional Application Blueprint Engine (ucb-blueprint), 18-Platform Flight DST/VOPR + ddmin + Cedar/FinOps + Zero-Token SRE Self-Healer (ucb-flight), and 18-Platform WCAG 2.2 AA / EAA Surface, Local-First Sync & Slopsquatting Eliminator (ucb-surface) dataset.",
   "distribution": [
     {
       "@id": "nucleus-64.jsonl",
@@ -72,17 +72,26 @@
       "sha256": "eb8f42cbec0398fe37e1d94c391423538a8ebd5cd167d58ae4a80378472674b7"
     },
     {
+      "@id": "surface-sync-supply-18.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "15076",
+      "contentUrl": "https://scholar.askdavidc.ai/api/surface/systems.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "surface-sync-supply-18.jsonl",
+      "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "323586",
+      "contentSize": "339129",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "1c22c8bfe91e6419a14634206638521904d285ebda91f99d5b69f024e3fd1d0f"
+      "sha256": "560264fac62bdb0a9cf6d48d6f6bd74f33124d545f77d47aee643e5f42f2b3cd"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "0.7.0"
+  "version": "0.8.0"
 }

@@ -1,0 +1,323 @@
+{
+  "surface_scorecard": {
+    "adversarial_surface_bugs_blocked": 4,
+    "adversarial_surface_bugs_total": 4,
+    "clean_surfaces_certified": 4,
+    "clean_torn_optimistic_rows": 0,
+    "clean_unauthorized_cached_rows": 0,
+    "g0_repeat_cache_hit_verified": true,
+    "llm_tokens_burned": 0,
+    "no_std_and_forbid_unsafe": true,
+    "platforms_audited": 18,
+    "target_ui_stacks_emitted": 4,
+    "total_shape_rls_probes_verified": 64,
+    "total_viewport_checks_passed": 28,
+    "transitive_micro_deps_eliminated": 264
+  },
+  "verified_surfaces_4": [
+    {
+      "blueprint_footprint_hex": "0x9121402810330007",
+      "dependencies": [
+        {
+          "ecosystem": "npm",
+          "has_postinstall_script": false,
+          "known_verified_registry_pkg": true,
+          "package_name": "is-even-pad-left-micro",
+          "replaceable_by_n64_molecule": "M02-BoundedScalarFormat",
+          "transitive_dep_count": 47
+        },
+        {
+          "ecosystem": "npm",
+          "has_postinstall_script": false,
+          "known_verified_registry_pkg": true,
+          "package_name": "tiny-debounce-throttle-util",
+          "replaceable_by_n64_molecule": "M11-BoundedRingDebounce",
+          "transitive_dep_count": 19
+        }
+      ],
+      "domain": "Scientific Search & Provenance",
+      "layout": {
+        "input_font_size_px": 16,
+        "interactive_target_min_px": 44,
+        "keyboard_focus_trap_present": false,
+        "max_card_nesting_depth": 1,
+        "min_content_card_width_px": 272,
+        "mobile_horizontal_padding_px": 16,
+        "primary_accent_ctas_above_fold": 1,
+        "prose_measure_ch": 68,
+        "section_vertical_gap_px": 48,
+        "top_nav_pillars": 5,
+        "unlabeled_interactive_controls": 0
+      },
+      "primary_action_label": "Search Verbatim Spoken Claims",
+      "surface_id": "s0-evidence-search-desk",
+      "sync": {
+        "entity_table": "saved_evidence_trails",
+        "optimistic_rebase_and_rollback_enabled": true,
+        "shape_blocks_anonymous_private_rows": true,
+        "shape_enforces_tenant_rls": true
+      },
+      "theme": {
+        "bg": {
+          "b": 17,
+          "g": 13,
+          "r": 11
+        },
+        "fg_body": {
+          "b": 243,
+          "g": 238,
+          "r": 236
+        },
+        "fg_muted": {
+          "b": 186,
+          "g": 168,
+          "r": 158
+        },
+        "focus_ring": {
+          "b": 192,
+          "g": 224,
+          "r": 70
+        },
+        "panel": {
+          "b": 32,
+          "g": 24,
+          "r": 20
+        },
+        "primary_accent": {
+          "b": 97,
+          "g": 175,
+          "r": 212
+        }
+      },
+      "title": "Calm Spoken-Evidence Search & Citation Desk"
+    },
+    {
+      "blueprint_footprint_hex": "0x9121402800330007",
+      "dependencies": [
+        {
+          "ecosystem": "npm",
+          "has_postinstall_script": false,
+          "known_verified_registry_pkg": true,
+          "package_name": "is-even-pad-left-micro",
+          "replaceable_by_n64_molecule": "M02-BoundedScalarFormat",
+          "transitive_dep_count": 47
+        },
+        {
+          "ecosystem": "npm",
+          "has_postinstall_script": false,
+          "known_verified_registry_pkg": true,
+          "package_name": "tiny-debounce-throttle-util",
+          "replaceable_by_n64_molecule": "M11-BoundedRingDebounce",
+          "transitive_dep_count": 19
+        }
+      ],
+      "domain": "Regulated Healthcare Local-First UI",
+      "layout": {
+        "input_font_size_px": 16,
+        "interactive_target_min_px": 44,
+        "keyboard_focus_trap_present": false,
+        "max_card_nesting_depth": 1,
+        "min_content_card_width_px": 272,
+        "mobile_horizontal_padding_px": 16,
+        "primary_accent_ctas_above_fold": 1,
+        "prose_measure_ch": 68,
+        "section_vertical_gap_px": 48,
+        "top_nav_pillars": 5,
+        "unlabeled_interactive_controls": 0
+      },
+      "primary_action_label": "Sign & Queue Patient Observation",
+      "surface_id": "s1-clinical-trial-sync-board",
+      "sync": {
+        "entity_table": "trial_observations",
+        "optimistic_rebase_and_rollback_enabled": true,
+        "shape_blocks_anonymous_private_rows": true,
+        "shape_enforces_tenant_rls": true
+      },
+      "theme": {
+        "bg": {
+          "b": 17,
+          "g": 13,
+          "r": 11
+        },
+        "fg_body": {
+          "b": 243,
+          "g": 238,
+          "r": 236
+        },
+        "fg_muted": {
+          "b": 186,
+          "g": 168,
+          "r": 158
+        },
+        "focus_ring": {
+          "b": 192,
+          "g": 224,
+          "r": 70
+        },
+        "panel": {
+          "b": 32,
+          "g": 24,
+          "r": 20
+        },
+        "primary_accent": {
+          "b": 97,
+          "g": 175,
+          "r": 212
+        }
+      },
+      "title": "Offline-Capable Clinical Trial Capture Board"
+    },
+    {
+      "blueprint_footprint_hex": "0x9128402200310007",
+      "dependencies": [
+        {
+          "ecosystem": "npm",
+          "has_postinstall_script": false,
+          "known_verified_registry_pkg": true,
+          "package_name": "is-even-pad-left-micro",
+          "replaceable_by_n64_molecule": "M02-BoundedScalarFormat",
+          "transitive_dep_count": 47
+        },
+        {
+          "ecosystem": "npm",
+          "has_postinstall_script": false,
+          "known_verified_registry_pkg": true,
+          "package_name": "tiny-debounce-throttle-util",
+          "replaceable_by_n64_molecule": "M11-BoundedRingDebounce",
+          "transitive_dep_count": 19
+        }
+      ],
+      "domain": "Autonomous SRE & Cloud Governance",
+      "layout": {
+        "input_font_size_px": 16,
+        "interactive_target_min_px": 44,
+        "keyboard_focus_trap_present": false,
+        "max_card_nesting_depth": 1,
+        "min_content_card_width_px": 272,
+        "mobile_horizontal_padding_px": 16,
+        "primary_accent_ctas_above_fold": 1,
+        "prose_measure_ch": 68,
+        "section_vertical_gap_px": 48,
+        "top_nav_pillars": 5,
+        "unlabeled_interactive_controls": 0
+      },
+      "primary_action_label": "Replay Shrunk VOPR Seed",
+      "surface_id": "s2-incident-flight-console",
+      "sync": {
+        "entity_table": "incident_runbooks",
+        "optimistic_rebase_and_rollback_enabled": true,
+        "shape_blocks_anonymous_private_rows": true,
+        "shape_enforces_tenant_rls": true
+      },
+      "theme": {
+        "bg": {
+          "b": 17,
+          "g": 13,
+          "r": 11
+        },
+        "fg_body": {
+          "b": 243,
+          "g": 238,
+          "r": 236
+        },
+        "fg_muted": {
+          "b": 186,
+          "g": 168,
+          "r": 158
+        },
+        "focus_ring": {
+          "b": 192,
+          "g": 224,
+          "r": 70
+        },
+        "panel": {
+          "b": 32,
+          "g": 24,
+          "r": 20
+        },
+        "primary_accent": {
+          "b": 97,
+          "g": 175,
+          "r": 212
+        }
+      },
+      "title": "Deterministic Incident & FinOps Command Console"
+    },
+    {
+      "blueprint_footprint_hex": "0x8021000810020003",
+      "dependencies": [
+        {
+          "ecosystem": "npm",
+          "has_postinstall_script": false,
+          "known_verified_registry_pkg": true,
+          "package_name": "is-even-pad-left-micro",
+          "replaceable_by_n64_molecule": "M02-BoundedScalarFormat",
+          "transitive_dep_count": 47
+        },
+        {
+          "ecosystem": "npm",
+          "has_postinstall_script": false,
+          "known_verified_registry_pkg": true,
+          "package_name": "tiny-debounce-throttle-util",
+          "replaceable_by_n64_molecule": "M11-BoundedRingDebounce",
+          "transitive_dep_count": 19
+        }
+      ],
+      "domain": "Cross-Device WebXR & Mobile Media",
+      "layout": {
+        "input_font_size_px": 16,
+        "interactive_target_min_px": 44,
+        "keyboard_focus_trap_present": false,
+        "max_card_nesting_depth": 1,
+        "min_content_card_width_px": 272,
+        "mobile_horizontal_padding_px": 16,
+        "primary_accent_ctas_above_fold": 1,
+        "prose_measure_ch": 68,
+        "section_vertical_gap_px": 48,
+        "top_nav_pillars": 5,
+        "unlabeled_interactive_controls": 0
+      },
+      "primary_action_label": "Play Synchronized Transcript",
+      "surface_id": "s3-spatial-museum-field-guide",
+      "sync": {
+        "entity_table": "listener_bookmarks",
+        "optimistic_rebase_and_rollback_enabled": true,
+        "shape_blocks_anonymous_private_rows": true,
+        "shape_enforces_tenant_rls": true
+      },
+      "theme": {
+        "bg": {
+          "b": 17,
+          "g": 13,
+          "r": 11
+        },
+        "fg_body": {
+          "b": 243,
+          "g": 238,
+          "r": 236
+        },
+        "fg_muted": {
+          "b": 186,
+          "g": 168,
+          "r": 158
+        },
+        "focus_ring": {
+          "b": 192,
+          "g": 224,
+          "r": 70
+        },
+        "panel": {
+          "b": 32,
+          "g": 24,
+          "r": 20
+        },
+        "primary_accent": {
+          "b": 97,
+          "g": 175,
+          "r": 212
+        }
+      },
+      "title": "Spatial & Mobile Accessible Audio Field Guide"
+    }
+  ]
+}

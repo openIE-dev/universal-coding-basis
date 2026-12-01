@@ -1,0 +1,15 @@
+[package]
+name = "ucb-surface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "18-platform Design-to-Code, Accessibility, Local-First Sync & Supply-Chain matrix and #![no_std] WCAG 2.2 AA / EU EAA & Anti-Slop Layout Prover, RLS-Scoped Optimistic Rebase Engine, AI Slopsquatting Eliminator & 4-Target Surface Emitter over N64"
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+ucb-core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

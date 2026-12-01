@@ -37,6 +37,10 @@ use ucb_omni::{
     canonical_10_omni_compilers_survey, canonical_22_compute_fabrics,
     canonical_48_unsiloed_languages, run_omni_compiler_benchmark,
 };
+use ucb_surface::{
+    canonical_4_verified_surfaces, canonical_18_surface_sync_and_supply_matrix,
+    run_surface_benchmark,
+};
 use ucb_sweep::{
     RepoFile, canonical_swe_sweep_corpus, run_swe_sweep_benchmark, sweep_repository_unprompted,
 };
@@ -172,9 +176,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&run_flight_benchmark())?);
             Ok(())
         }
+        "surface" => {
+            println!("{}", serde_json::to_string_pretty(&run_surface_benchmark())?);
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -194,6 +202,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let cleanroom = run_cleanroom_benchmark();
     let blueprint = run_blueprint_benchmark();
     let flight = run_flight_benchmark();
+    let surface = run_surface_benchmark();
     let mol_union = molecules_union_footprint();
 
     let ok = crucible.certified_atoms == 64
@@ -252,12 +261,18 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && flight.adversarial_day30_incidents_auto_healed == 4
         && flight.max_shrunk_counterexample_len <= 4
         && flight.g0_immunity_repeat_hit_verified
+        && surface.platforms_audited == 18
+        && surface.clean_surfaces_certified == 4
+        && surface.clean_unauthorized_cached_rows == 0
+        && surface.clean_torn_optimistic_rows == 0
+        && surface.adversarial_surface_bugs_blocked == 4
+        && surface.g0_repeat_cache_hit_verified
         && mol_union.0 == u64::MAX
         && MEASURED_270_GRAMMARS.len() == 270;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "0.7.0",
+        "version": "0.8.0",
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -350,6 +365,18 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
             "max_shrunk_counterexample_len": flight.max_shrunk_counterexample_len,
             "g0_immunity_repeat_hit_verified": flight.g0_immunity_repeat_hit_verified,
             "llm_tokens_burned": flight.llm_tokens_burned
+        },
+        "surface_wcag_local_first_sync_and_supply_chain": {
+            "platforms_audited": surface.platforms_audited,
+            "clean_surfaces_certified": surface.clean_surfaces_certified,
+            "total_viewport_checks_passed": surface.total_viewport_checks_passed,
+            "total_shape_rls_probes_verified": surface.total_shape_rls_probes_verified,
+            "clean_unauthorized_cached_rows": surface.clean_unauthorized_cached_rows,
+            "clean_torn_optimistic_rows": surface.clean_torn_optimistic_rows,
+            "transitive_micro_deps_eliminated": surface.transitive_micro_deps_eliminated,
+            "target_ui_stacks_emitted": surface.target_ui_stacks_emitted,
+            "adversarial_surface_bugs_blocked": format!("{}/{}", surface.adversarial_surface_bugs_blocked, surface.adversarial_surface_bugs_total),
+            "g0_repeat_cache_hit_verified": surface.g0_repeat_cache_hit_verified
         }
     });
     println!("{}", serde_json::to_string_pretty(&out)?);
@@ -388,6 +415,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let flight_systems = canonical_18_flight_and_sre_systems_matrix();
     let flight_presets = canonical_4_flight_topologies();
     let flight_scorecard = run_flight_benchmark();
+    let surface_systems = canonical_18_surface_sync_and_supply_matrix();
+    let surface_presets = canonical_4_verified_surfaces();
+    let surface_scorecard = run_surface_benchmark();
 
     if repair_scorecard.defective_workspaces_repaired_to_zero != 12
         || legacy_scorecard.total_replay_divergences != 0
@@ -404,8 +434,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         || bp_scorecard.adversarial_vibe_bugs_blocked != 4
         || flight_scorecard.hardened_invariant_violations != 0
         || flight_scorecard.adversarial_day30_incidents_auto_healed != 4
+        || surface_scorecard.clean_unauthorized_cached_rows != 0
+        || surface_scorecard.adversarial_surface_bugs_blocked != 4
     {
-        return Err("Refusing dataset export: factory/legacy/vcs/kepler/omni/cleanroom/blueprint/flight gate failed".into());
+        return Err("Refusing dataset export: factory/legacy/vcs/kepler/omni/cleanroom/blueprint/flight/surface gate failed".into());
     }
 
     // 1. `nucleus-64.jsonl`
@@ -579,11 +611,28 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.7.0)
+    // 8f. `surface-sync-supply-18.jsonl` & `surface-benchmarks.json`
+    let p_surface_sys = out_dir.join("surface-sync-supply-18.jsonl");
+    {
+        let mut f = fs::File::create(&p_surface_sys)?;
+        for row in &surface_systems {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let p_surface_bench = out_dir.join("surface-benchmarks.json");
+    fs::write(
+        &p_surface_bench,
+        serde_json::to_vec_pretty(&json!({
+            "surface_scorecard": &surface_scorecard,
+            "verified_surfaces_4": &surface_presets,
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.8.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v7",
-        "version": "0.7.0",
+        "format": "openie.wai1.universal-coding-basis.v8",
+        "version": "0.8.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -608,6 +657,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "software_ecosystems_24": &sw_ecosystems,
         "flight_scorecard": &flight_scorecard,
         "flight_reliability_18": &flight_systems,
+        "surface_scorecard": &surface_scorecard,
+        "surface_sync_supply_18": &surface_systems,
         "nucleus_64": certified_records,
         "molecules_24": molecules,
     }))?;
@@ -667,6 +718,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let bpb_bytes = fs::read(&p_blueprint_bench)?;
     let fls_bytes = fs::read(&p_flight_sys)?;
     let flb_bytes = fs::read(&p_flight_bench)?;
+    let sfs_bytes = fs::read(&p_surface_sys)?;
+    let sfb_bytes = fs::read(&p_surface_bench)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -681,11 +734,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-        "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom), 24-Platform Ecosystem Matrix + 5-Plane Compositional Application Blueprint Engine (ucb-blueprint), and 18-Platform Flight DST/VOPR + ddmin + Cedar/FinOps + Zero-Token SRE Self-Healer (ucb-flight) dataset.",
+        "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom), 24-Platform Ecosystem Matrix + 5-Plane Compositional Application Blueprint Engine (ucb-blueprint), 18-Platform Flight DST/VOPR + ddmin + Cedar/FinOps + Zero-Token SRE Self-Healer (ucb-flight), and 18-Platform WCAG 2.2 AA / EAA Surface, Local-First Sync & Slopsquatting Eliminator (ucb-surface) dataset.",
         "distribution": [
             {
                 "@type": "cr:FileObject",
@@ -752,6 +805,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "surface-sync-supply-18.jsonl",
+                "name": "surface-sync-supply-18.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/surface/systems.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": sfs_bytes.len().to_string(),
+                "sha256": sha256_hex(&sfs_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -766,8 +828,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v7",
-        "version": "0.7.0",
+        "schema": "openie.ucb.manifest.v8",
+        "version": "0.8.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -777,6 +839,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_omni_hub": "https://scholar.askdavidc.ai/omni",
         "live_blueprint_hub": "https://scholar.askdavidc.ai/blueprint",
         "live_flight_hub": "https://scholar.askdavidc.ai/flight",
+        "live_surface_hub": "https://scholar.askdavidc.ai/surface",
         "counts": {
             "nucleus_atoms": 64,
             "canonical_molecules": 24,
@@ -814,7 +877,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "adversarial_vibe_bugs_blocked": bp_scorecard.adversarial_vibe_bugs_blocked,
             "flight_systems_audited": flight_scorecard.reliability_and_sre_systems_audited,
             "flight_vopr_seeds_simulated": flight_scorecard.total_vopr_seeds_simulated,
-            "flight_day30_incidents_auto_healed": flight_scorecard.adversarial_day30_incidents_auto_healed
+            "flight_day30_incidents_auto_healed": flight_scorecard.adversarial_day30_incidents_auto_healed,
+            "surface_platforms_audited": surface_scorecard.platforms_audited,
+            "surface_clean_certified": surface_scorecard.clean_surfaces_certified,
+            "surface_adversarial_bugs_blocked": surface_scorecard.adversarial_surface_bugs_blocked
         },
         "energy_non_mixing_policy": "measured_j != reported_j != est_j != unmetered (never summed across regimes)",
         "energy_reference_anchors": {
@@ -843,13 +909,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "blueprint-benchmarks.json": { "bytes": bpb_bytes.len(), "blake3": blake3::hash(&bpb_bytes).to_hex().to_string(), "sha256": sha256_hex(&bpb_bytes) },
             "flight-reliability-18.jsonl": { "bytes": fls_bytes.len(), "blake3": blake3::hash(&fls_bytes).to_hex().to_string(), "sha256": sha256_hex(&fls_bytes) },
             "flight-benchmarks.json": { "bytes": flb_bytes.len(), "blake3": blake3::hash(&flb_bytes).to_hex().to_string(), "sha256": sha256_hex(&flb_bytes) },
+            "surface-sync-supply-18.jsonl": { "bytes": sfs_bytes.len(), "blake3": blake3::hash(&sfs_bytes).to_hex().to_string(), "sha256": sha256_hex(&sfs_bytes) },
+            "surface-benchmarks.json": { "bytes": sfb_bytes.len(), "blake3": blake3::hash(&sfb_bytes).to_hex().to_string(), "sha256": sha256_hex(&sfb_bytes) },
             "universal-coding-basis.wai": { "bytes": wai_bytes.len(), "blake3": blake3::hash(&wai_bytes).to_hex().to_string(), "sha256": sha256_hex(&wai_bytes) }
         }
     });
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v0.7.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/VC5 + Kepler-4KB-MCU + Omni-3ISA-22Fabrics-48Langs + Cleanroom-SOC2 + Blueprint-24Ecosystems + Flight-DST-Cedar-ZeroTokenSRE-18) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v0.8.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/VC5 + Kepler-4KB-MCU + Omni-3ISA-22Fabrics-48Langs + Cleanroom-SOC2 + Blueprint-24Ecosystems + Flight-DST-Cedar-ZeroTokenSRE-18 + Surface-WCAG22-LocalFirst-Slopsquatting-18) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

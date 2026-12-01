@@ -65,10 +65,20 @@
       "bytes": 17674,
       "sha256": "9140240262f753ab3e52824dfdcfe1ee35a68b442d49c1826f1ddc597cd532a6"
     },
+    "surface-benchmarks.json": {
+      "blake3": "4aad3ef1ab3039dd32f01397eec33d6abc1ab99c9c53842ea443e4bde3d6ae95",
+      "bytes": 9277,
+      "sha256": "f9b3c78575fabff2ed70c53f843eeac62c1d2987624b2152da3f525dd76a3e2d"
+    },
+    "surface-sync-supply-18.jsonl": {
+      "blake3": "1b4dd2b847f9e827674cbc52adb206df006fde993af4dfd93fc0148d670483dd",
+      "bytes": 15076,
+      "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
+    },
     "swe-sweep-benchmark.json": {
-      "blake3": "fb37438c8771cc1ebbdc17d7a4ad46217a1fc4b57307358ecef81f5859b5d3c6",
-      "bytes": 10919,
-      "sha256": "91794405628c8cb767846c424be2d95d0f33d3f417c3a752a8f4e297b7b6aea9"
+      "blake3": "be1672470db585bba6df83b84fddc1245bec2b90ffe60b27b97aa359966cec27",
+      "bytes": 10918,
+      "sha256": "69ac2290d1c18957ae2f7242e9fb98c2c17048c77989496338d8f20fc2de919c"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -76,9 +86,9 @@
       "sha256": "2d0a29b1e390a7a8ebd37a4f45feb518ea78648ee810cd101b8072cbf4535532"
     },
     "universal-coding-basis.wai": {
-      "blake3": "6e3e60dd4c4c7a97972a2a93287077329081684c449eb40359cf32267a3f6eb2",
-      "bytes": 323586,
-      "sha256": "1c22c8bfe91e6419a14634206638521904d285ebda91f99d5b69f024e3fd1d0f"
+      "blake3": "66f2c55ecc15d8fd9f573ac7972c2d8dc34381ad69d354bd7e22796a574ed2d1",
+      "bytes": 339129,
+      "sha256": "560264fac62bdb0a9cf6d48d6f6bd74f33124d545f77d47aee643e5f42f2b3cd"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "d8856e6be81d96583242b1d7eb2ac70697a1fec2daf515606ad53155b1b29ed1",
@@ -129,6 +139,9 @@
     "post_git_vcs_systems_audited": 22,
     "sap_falsifiers_passing": 8,
     "software_ecosystems_audited": 24,
+    "surface_adversarial_bugs_blocked": 4,
+    "surface_clean_certified": 4,
+    "surface_platforms_audited": 18,
     "swe_sweep_precision_pct": 100.0,
     "swe_sweep_recall_pct": 100.0,
     "swe_sweep_repaired_to_zero": 12,
@@ -150,8 +163,9 @@
   "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
   "live_omni_hub": "https://scholar.askdavidc.ai/omni",
   "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
+  "live_surface_hub": "https://scholar.askdavidc.ai/surface",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v7",
-  "version": "0.7.0"
+  "schema": "openie.ucb.manifest.v8",
+  "version": "0.8.0"
 }

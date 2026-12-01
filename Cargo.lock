@@ -226,7 +226,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
 name = "ucb-blueprint"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
@@ -236,7 +236,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-cleanroom"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
@@ -244,7 +244,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-cli"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
@@ -259,13 +259,14 @@ dependencies = [
  "ucb-kepler",
  "ucb-legacy",
  "ucb-omni",
+ "ucb-surface",
  "ucb-sweep",
  "ucb-vcs",
 ]
 
 [[package]]
 name = "ucb-core"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
@@ -274,7 +275,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-crucible"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "serde",
  "ucb-core",
@@ -282,7 +283,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-factory"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
@@ -296,7 +297,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-flight"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
@@ -306,7 +307,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-kepler"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
@@ -314,7 +315,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-legacy"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
@@ -324,15 +325,25 @@ dependencies = [
 
 [[package]]
 name = "ucb-omni"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
 ]
 
 [[package]]
+name = "ucb-surface"
+version = "0.8.0"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+ "ucb-core",
+]
+
+[[package]]
 name = "ucb-sweep"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "serde",
  "ucb-core",
@@ -340,7 +351,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-vcs"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "blake3",
  "serde",
