@@ -18,16 +18,7 @@ dependencies = [
  "cc",
  "cfg-if",
  "constant_time_eq",
- "cpufeatures 0.3.1",
-]
-
-[[package]]
-name = "block-buffer"
-version = "0.10.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
-dependencies = [
- "generic-array",
+ "cpufeatures",
 ]
 
 [[package]]
@@ -72,30 +63,11 @@ dependencies = [
 
 [[package]]
 name = "cpufeatures"
-version = "0.2.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
-dependencies = [
- "libc",
-]
-
-[[package]]
-name = "cpufeatures"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
 dependencies = [
  "libc",
-]
-
-[[package]]
-name = "crypto-common"
-version = "0.1.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
-dependencies = [
- "generic-array",
- "typenum",
 ]
 
 [[package]]
@@ -109,23 +81,13 @@ dependencies = [
 
 [[package]]
 name = "digest"
-version = "0.10.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
-dependencies = [
- "block-buffer 0.10.4",
- "crypto-common 0.1.7",
-]
-
-[[package]]
-name = "digest"
 version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
 dependencies = [
- "block-buffer 0.12.1",
+ "block-buffer",
  "const-oid",
- "crypto-common 0.2.2",
+ "crypto-common",
 ]
 
 [[package]]
@@ -133,16 +95,6 @@ name = "find-msvc-tools"
 version = "0.1.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
-
-[[package]]
-name = "generic-array"
-version = "0.14.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
-dependencies = [
- "typenum",
- "version_check",
-]
 
 [[package]]
 name = "hybrid-array"
@@ -240,24 +192,13 @@ dependencies = [
 
 [[package]]
 name = "sha2"
-version = "0.10.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
-dependencies = [
- "cfg-if",
- "cpufeatures 0.2.17",
- "digest 0.10.7",
-]
-
-[[package]]
-name = "sha2"
 version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
 dependencies = [
  "cfg-if",
- "cpufeatures 0.3.1",
- "digest 0.11.3",
+ "cpufeatures",
+ "digest",
 ]
 
 [[package]]
@@ -285,7 +226,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
 name = "ucb-blueprint"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
@@ -295,21 +236,22 @@ dependencies = [
 
 [[package]]
 name = "ucb-cleanroom"
-version = "0.9.0"
-dependencies = [
- "blake3",
- "serde",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "ucb-cli"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
  "serde_json",
- "sha2 0.11.3",
+ "sha2",
+]
+
+[[package]]
+name = "ucb-cli"
+version = "1.0.0"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+ "sha2",
  "ucb-blueprint",
  "ucb-cleanroom",
  "ucb-core",
@@ -317,6 +259,7 @@ dependencies = [
  "ucb-factory",
  "ucb-flight",
  "ucb-form",
+ "ucb-hourglass",
  "ucb-kepler",
  "ucb-legacy",
  "ucb-omni",
@@ -327,16 +270,16 @@ dependencies = [
 
 [[package]]
 name = "ucb-core"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
- "sha2 0.11.3",
+ "sha2",
 ]
 
 [[package]]
 name = "ucb-crucible"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "serde",
  "ucb-core",
@@ -344,12 +287,12 @@ dependencies = [
 
 [[package]]
 name = "ucb-factory"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
  "serde_json",
- "sha2 0.11.3",
+ "sha2",
  "ucb-core",
  "ucb-crucible",
  "ucb-legacy",
@@ -358,7 +301,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-flight"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
@@ -369,15 +312,23 @@ dependencies = [
 
 [[package]]
 name = "ucb-form"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "serde",
- "sha2 0.11.3",
+ "sha2",
+]
+
+[[package]]
+name = "ucb-hourglass"
+version = "1.0.0"
+dependencies = [
+ "serde",
+ "sha2",
 ]
 
 [[package]]
 name = "ucb-kepler"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
@@ -385,17 +336,17 @@ dependencies = [
 
 [[package]]
 name = "ucb-legacy"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
- "sha2 0.11.3",
+ "sha2",
  "ucb-core",
 ]
 
 [[package]]
 name = "ucb-omni"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
@@ -403,7 +354,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-surface"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
@@ -413,7 +364,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-sweep"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "serde",
  "ucb-core",
@@ -421,12 +372,12 @@ dependencies = [
 
 [[package]]
 name = "ucb-vcs"
-version = "0.9.0"
+version = "1.0.0"
 dependencies = [
  "blake3",
  "serde",
  "serde_json",
- "sha2 0.11.3",
+ "sha2",
  "ucb-core",
  "ucb-factory",
  "ucb-sweep",
@@ -437,12 +388,6 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-
-[[package]]
-name = "version_check"
-version = "0.9.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "zmij"

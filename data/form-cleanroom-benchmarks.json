@@ -1,12 +1,17 @@
 {
   "active_linguist_bidirectional_languages": 855,
   "cleanroom_scorecard": {
+    "agentrun_v1_anti_reward_hacking_verified": true,
+    "canon_json_400_vectors_verified": true,
     "cleanroom_receipt_v1_seal_verified": true,
+    "fuel_calibration_v1_fit_verified": true,
     "ledger_v1_float_free_idempotent": true,
+    "r_gate_182_rows_verified": true,
     "replay_exact_fold_verified": true,
     "replay_single_byte_tamper_trapped": true,
+    "review_v1_base_pinned_gate_verified": true,
     "sarif_and_openvex_emitted": true,
-    "schema": "openie.ucb.cleanroom.scorecard.v2",
+    "schema": "openie.ucb.cleanroom.scorecard.v3",
     "scip_protobuf_wire_bytes": 573,
     "shunt_reading_v1_admitted": true,
     "soc2_trust": {
@@ -154,6 +159,7 @@
       "substrate_controls_verified": 8
     },
     "software_rapl_refused_for_measured": true,
+    "spec_receipt_v1_golden_seal_verified": true,
     "strangler_adoption": {
       "estimated_token_spend_saved_pct": 93.2,
       "git_fast_export_reversible": true,

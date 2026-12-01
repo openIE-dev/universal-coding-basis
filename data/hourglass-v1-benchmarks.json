@@ -1,0 +1,138 @@
+{
+  "schema": "openie.ucb.hourglass.scorecard.v1",
+  "version": "1.0.0",
+  "no_std_and_forbid_unsafe": true,
+  "four_r_gate_gaps_closed": true,
+  "lean4_kernels_extracted": 6,
+  "lean4_total_custom_axioms": 0,
+  "lean4_total_sorry_tokens": 0,
+  "lean4_vector_mismatches": 0,
+  "sample_lean4_artifact": {
+    "kernel_id": "k1-counter-bounded",
+    "lean_version_target": "Lean 4.36.0",
+    "lean_module_source": "-- Auto-extracted by ucb-hourglass v1.0.0 (Charon/Aeneas pure LLBC discipline)\nnamespace OpenIE.Hourglass\n\ninductive ErrCode where\n  | arithOverflow\n  | divByZero\n  | fuelExhausted\n  deriving DecidableEq, Repr\n\ninductive Result (α : Type) where\n  | ok : α → Result α\n  | fail : ErrCode → Result α\n  | div : Result α\n  deriving DecidableEq, Repr\n\ndef i64Min : Int := -9223372036854775808\ndef i64Max : Int := 9223372036854775807\n\ndef bindRes {α β : Type} (r : Result α) (k : α → Result β) : Result β :=\n  match r with\n  | Result.ok v => k v\n  | Result.fail e => Result.fail e\n  | Result.div => Result.div\n\ndef checkI64 (x : Int) : Result Int :=\n  if i64Min ≤ x ∧ x ≤ i64Max then Result.ok x else Result.fail ErrCode.arithOverflow\n\ndef checkedAdd64 (a b : Int) : Result Int := checkI64 (a + b)\ndef checkedSub64 (a b : Int) : Result Int := checkI64 (a - b)\ndef checkedMul64 (a b : Int) : Result Int := checkI64 (a * b)\ndef checkedDiv64 (a b : Int) : Result Int :=\n  if b = 0 then Result.fail ErrCode.divByZero\n  else checkI64 (Int.tdiv a b)\n\ndef clamp64 (x lo hi : Int) : Int :=\n  if x < lo then lo else if x > hi then hi else x\n\ndef stepCounterBounded (a0 : Int) (a1 : Int) : Result Int :=\n  let v0 : Int := a0\n  let v1 : Int := a1\n  bindRes (checkedAdd64 v0 v1) (fun v2 =>\n    let v3 : Int := clamp64 v2 0 10000\n    Result.ok v3)\n\n#guard (stepCounterBounded 100 25) == (Result.ok 125)\n#guard (stepCounterBounded 0 (-15)) == (Result.ok 0)\n#guard (stepCounterBounded 9990 50) == (Result.ok 10000)\n#guard (stepCounterBounded (-120) 40) == (Result.ok 0)\n\ntheorem stepCounterBounded_replay_sound : (stepCounterBounded 100 25 = Result.ok 125) ∧ (stepCounterBounded 0 (-15) = Result.ok 0) ∧ (stepCounterBounded 9990 50 = Result.ok 10000) ∧ (stepCounterBounded (-120) 40 = Result.ok 0) := by decide\n\nend OpenIE.Hourglass\n",
+    "lean_source_sha256": "a649a94a32d8775a72ba1ae9e15267808da9049f5b9284fefc421f8a3c448497",
+    "vectors_replayed": 4,
+    "vector_mismatches": 0,
+    "purity": {
+      "custom_axioms_count": 0,
+      "sorry_or_admit_count": 0,
+      "unsafe_or_partial_count": 0,
+      "extern_ffi_count": 0,
+      "zero_axiom_admitted": true
+    }
+  },
+  "numeric_reconciliation": {
+    "kulisch_bits": 4352,
+    "permutations_tested": 6,
+    "naive_f64_distinct_drift_outputs": 3,
+    "kulisch_distinct_outputs": 1,
+    "kulisch_exact_value": 0.25,
+    "kulisch_register_sha256": "fec8fe6fb75d1562f477e9d6c842288fb72b157c262ac24303ee249161946f09",
+    "systolic_k512_zero_ulp_admitted": true,
+    "lut6_vs_fp32_crossover_macs": 4096,
+    "energy_basis": "est",
+    "non_arbiter": true
+  },
+  "abi_and_ffi": {
+    "isas_verified": 11,
+    "quadrants_covered": 4,
+    "canonical_11isa_divergences": 0,
+    "naive_endian_or_width_corruptions_caught": 7,
+    "s390x_msb_self_corrected": true,
+    "ffi_valid_slice_admitted": true,
+    "ffi_oob_refused": true,
+    "ffi_readonly_write_refused": true,
+    "ffi_neighbor_clobber_refused": true,
+    "profiles": [
+      {
+        "isa_id": "rv32im",
+        "width": "Bits32",
+        "byte_order": "LittleEndianLsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": true
+      },
+      {
+        "isa_id": "armv7a",
+        "width": "Bits32",
+        "byte_order": "LittleEndianLsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": true
+      },
+      {
+        "isa_id": "wasm32",
+        "width": "Bits32",
+        "byte_order": "LittleEndianLsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": true
+      },
+      {
+        "isa_id": "ppc32be",
+        "width": "Bits32",
+        "byte_order": "BigEndianMsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": true
+      },
+      {
+        "isa_id": "mips32be",
+        "width": "Bits32",
+        "byte_order": "BigEndianMsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": true
+      },
+      {
+        "isa_id": "aarch64",
+        "width": "Bits64",
+        "byte_order": "LittleEndianLsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": false
+      },
+      {
+        "isa_id": "x86_64",
+        "width": "Bits64",
+        "byte_order": "LittleEndianLsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": false
+      },
+      {
+        "isa_id": "rv64gc",
+        "width": "Bits64",
+        "byte_order": "LittleEndianLsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": false
+      },
+      {
+        "isa_id": "loongarch64",
+        "width": "Bits64",
+        "byte_order": "LittleEndianLsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": false
+      },
+      {
+        "isa_id": "s390x",
+        "width": "Bits64",
+        "byte_order": "BigEndianMsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": true
+      },
+      {
+        "isa_id": "sparc64",
+        "width": "Bits64",
+        "byte_order": "BigEndianMsb",
+        "canonical_digest_sha256": "a85ba2b36261d0dca4b6cbbc840fa8a441ec95200abba5c5623e7ddadeff99e5",
+        "naive_host_cast_corrupted": true
+      }
+    ]
+  },
+  "partition_and_sls": {
+    "arena_magic": "WAIOS-SLS-ZC1",
+    "power_cut_points_simulated": 48,
+    "torn_commits_observed": 0,
+    "pre_crash_recoveries": 47,
+    "post_commit_recoveries": 1,
+    "sel4_protection_domains": 37,
+    "sel4_passive_gates_zero_rw": true,
+    "sel4_i1_conservation_uj": 128,
+    "sel4_forged_writable_bypass_refused": true
+  }
+}

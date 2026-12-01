@@ -22,6 +22,7 @@ ucb-crucible.workspace = true
 ucb-factory.workspace = true
 ucb-flight.workspace = true
 ucb-form.workspace = true
+ucb-hourglass.workspace = true
 ucb-kepler.workspace = true
 ucb-legacy.workspace = true
 ucb-omni.workspace = true

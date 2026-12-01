@@ -1,0 +1,11 @@
+[package]
+name = "ucb-hourglass"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Hourglass v1.0.0 lower-waist closure (#![no_std]): zero-axiom Form-to-Lean-4.36 extraction (EXTRACT), 4,352-bit Kulisch exact superaccumulators (GPUREAL), 11-ISA endian/width FFI capability membrane (FFI), and Cinder crash-atomic single-level store + seL4 passive gates (PARTITION)."
+
+[dependencies]
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+sha2 = { workspace = true, default-features = false }

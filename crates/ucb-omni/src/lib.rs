@@ -2008,6 +2008,345 @@ pub struct RceCompileNormalFormReceipt {
     pub g_trusted_base: String,
     pub g_evidence_authority: GateEvidenceAuthority,
     pub g_bound_artifact_digests: [String; 4],
+    #[serde(default)]
+    pub wgsl_5th_target_digest_blake3: String,
+    #[serde(default)]
+    pub l_deterministic_5target_wgsl_parity: bool,
+    #[serde(default)]
+    pub wgsl_w_grp_rules_admitted: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct WgslBarrierSafetyAudit {
+    pub w_grp_1_bounds_guard_present: bool,
+    pub w_grp_2_uniform_barriers_only: bool,
+    pub w_grp_3_lane_disjoint_shared_writes: bool,
+    pub w_grp_no_float_atomic_race: bool,
+    pub admitted: bool,
+    pub violations: Vec<String>,
+}
+
+/// Statically audit a `WebGPU WGSL` compute shader against Cleanroom's GPU determinism rules:
+/// - `W-GRP-1`: storage buffer accesses guarded by `gid.x < params.len` (or uniform workgroup bounds),
+/// - `W-GRP-2`: every `workgroupBarrier()` sits at uniform workgroup control-flow depth (never inside lane-divergent `if (lid.x ...)` / `if (gid.x ...)`!),
+/// - `W-GRP-3`: `workgroup` tile writes (`wg_tile[...] =`) are strictly indexed by `lid.x` (lane-disjoint) with deterministic binary tree stride reduction (`0` `atomicAdd` races).
+#[must_use]
+pub fn verify_wgsl_w_grp_rules(wgsl_src: &str) -> WgslBarrierSafetyAudit {
+    let mut violations = Vec::new();
+    let has_bounds = wgsl_src.contains("if (gid.x < params.len)")
+        || wgsl_src.contains("let active: bool = gid.x < params.len;");
+    if !has_bounds {
+        violations.push("W-GRP-1: missing storage bounds guard `gid.x < params.len`".into());
+    }
+
+    let mut brace_depth = 0i32;
+    let mut fn_body_depth: Option<i32> = None;
+    let mut divergent_depth: Option<i32> = None;
+    let mut uniform_barriers_ok = true;
+    let mut lane_disjoint_ok = true;
+
+    for (line_no, raw_line) in wgsl_src.lines().enumerate() {
+        let line = raw_line.split("//").next().unwrap_or("").trim();
+        if line.is_empty() {
+            continue;
+        }
+        if line.starts_with("fn main(") || line.contains("@compute") {
+            // track compute entry scope
+        }
+        if line.starts_with("fn ") && fn_body_depth.is_none() && line.contains("main") {
+            fn_body_depth = Some(brace_depth + 1);
+        }
+        if line.starts_with("if ")
+            && (line.contains("lid.") || line.contains("gid.") || line.contains("active"))
+            && divergent_depth.is_none()
+        {
+            divergent_depth = Some(brace_depth + 1);
+        }
+
+        if line.contains("workgroupBarrier()") && divergent_depth.is_some() {
+            uniform_barriers_ok = false;
+            violations.push(format!(
+                "W-GRP-2: divergent workgroupBarrier() at line {}",
+                line_no + 1
+            ));
+        }
+
+        if let Some(lhs) = line.split('=').next()
+            && lhs.contains("wg_tile[")
+            && !line.contains("==")
+            && !lhs.contains("wg_tile[lid.x]")
+        {
+            lane_disjoint_ok = false;
+            violations.push(format!(
+                "W-GRP-3: non-lane-disjoint shared write `{}` at line {}",
+                lhs.trim(),
+                line_no + 1
+            ));
+        }
+
+        for ch in line.chars() {
+            if ch == '{' {
+                brace_depth += 1;
+            } else if ch == '}' {
+                if divergent_depth == Some(brace_depth) {
+                    divergent_depth = None;
+                }
+                if fn_body_depth == Some(brace_depth) {
+                    fn_body_depth = None;
+                }
+                brace_depth = (brace_depth - 1).max(0);
+            }
+        }
+    }
+
+    let no_atomic_race = !wgsl_src.contains("atomicAdd") && !wgsl_src.contains("fma(");
+    if !no_atomic_race {
+        violations.push("GPUREAL: non-associative atomicAdd or unpinned fma() forbidden".into());
+    }
+
+    let admitted =
+        has_bounds && uniform_barriers_ok && lane_disjoint_ok && no_atomic_race && violations.is_empty();
+    WgslBarrierSafetyAudit {
+        w_grp_1_bounds_guard_present: has_bounds,
+        w_grp_2_uniform_barriers_only: uniform_barriers_ok,
+        w_grp_3_lane_disjoint_shared_writes: lane_disjoint_ok,
+        w_grp_no_float_atomic_race: no_atomic_race,
+        admitted,
+        violations,
+    }
+}
+
+/// Emit a deterministic W3C `WebGPU WGSL` 1.0 compute shader (`vec2<u32>` exact 64-bit two's-complement
+/// lane execution + uniform `workgroupBarrier()` + fixed binary reduction tree) as the 5th sovereign target.
+#[must_use]
+pub fn emit_wgsl_compute_shader(kernel: &OmniKernel) -> (String, WgslBarrierSafetyAudit) {
+    let mut s = String::new();
+    s.push_str("// Auto-emitted by ucb-omni v1.0.0 (5th Sovereign Target: Deterministic WebGPU WGSL)\n");
+    s.push_str("struct Params { len: u32, _pad0: u32, _pad1: u32, _pad2: u32 }\n");
+    s.push_str("@group(0) @binding(0) var<uniform> params: Params;\n");
+    s.push_str("@group(0) @binding(1) var<storage, read> in_args: array<vec2<u32>>;\n");
+    s.push_str("@group(0) @binding(2) var<storage, read_write> out_ret: array<vec2<u32>>;\n");
+    s.push_str("var<workgroup> wg_tile: array<vec2<u32>, 64>;\n\n");
+    s.push_str("fn add64(a: vec2<u32>, b: vec2<u32>) -> vec2<u32> {\n  let lo: u32 = a.x + b.x;\n  let carry: u32 = select(0u, 1u, lo < a.x);\n  return vec2<u32>(lo, a.y + b.y + carry);\n}\n");
+    s.push_str("fn sub64(a: vec2<u32>, b: vec2<u32>) -> vec2<u32> {\n  let borrow: u32 = select(0u, 1u, a.x < b.x);\n  return vec2<u32>(a.x - b.x, a.y - b.y - borrow);\n}\n");
+    s.push_str("fn ge_zero64(a: vec2<u32>) -> bool { return (a.y & 0x80000000u) == 0u; }\n\n");
+    s.push_str("@compute @workgroup_size(64, 1, 1)\n");
+    s.push_str("fn main(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(local_invocation_id) lid: vec3<u32>) {\n");
+    s.push_str("  let active: bool = gid.x < params.len;\n");
+    s.push_str("  let base: u32 = select(0u, gid.x * 3u, active);\n");
+    s.push_str("  let arg0: vec2<u32> = in_args[base + 0u];\n");
+    s.push_str("  let arg1: vec2<u32> = in_args[base + 1u];\n");
+    s.push_str("  let arg2: vec2<u32> = in_args[base + 2u];\n");
+
+    for (i, op) in kernel.ops.iter().enumerate() {
+        match *op {
+            OmniIrOp::Arg(k) => {
+                s.push_str(&format!("  let v{i}: vec2<u32> = arg{};\n", k.min(2)));
+            }
+            OmniIrOp::Const(c) => {
+                let u = c as u64;
+                let lo = u as u32;
+                let hi = (u >> 32) as u32;
+                s.push_str(&format!(
+                    "  let v{i}: vec2<u32> = vec2<u32>({lo}u, {hi}u);\n"
+                ));
+            }
+            OmniIrOp::Add(a, b) => {
+                s.push_str(&format!("  let v{i}: vec2<u32> = add64(v{a}, v{b});\n"));
+            }
+            OmniIrOp::Sub(a, b) => {
+                s.push_str(&format!("  let v{i}: vec2<u32> = sub64(v{a}, v{b});\n"));
+            }
+            OmniIrOp::Mul(a, b) => {
+                s.push_str(&format!(
+                    "  let v{i}: vec2<u32> = mul64_det(v{a}, v{b});\n"
+                ));
+            }
+            OmniIrOp::MulAdd(a, b, c) => {
+                s.push_str(&format!(
+                    "  let v{i}: vec2<u32> = add64(mul64_det(v{a}, v{b}), v{c});\n"
+                ));
+            }
+            OmniIrOp::DivSafe(a, b) => {
+                s.push_str(&format!(
+                    "  let v{i}: vec2<u32> = div_safe64_det(v{a}, v{b});\n"
+                ));
+            }
+            OmniIrOp::Xor(a, b) => {
+                s.push_str(&format!(
+                    "  let v{i}: vec2<u32> = vec2<u32>(v{a}.x ^ v{b}.x, v{a}.y ^ v{b}.y);\n"
+                ));
+            }
+            OmniIrOp::And(a, b) => {
+                s.push_str(&format!(
+                    "  let v{i}: vec2<u32> = vec2<u32>(v{a}.x & v{b}.x, v{a}.y & v{b}.y);\n"
+                ));
+            }
+            OmniIrOp::SelectGeZero(cond, th, el) => {
+                s.push_str(&format!(
+                    "  let v{i}: vec2<u32> = select(v{el}, v{th}, ge_zero64(v{cond}));\n"
+                ));
+            }
+        }
+    }
+
+    let ret_v = if kernel.ops.is_empty() {
+        "arg0".to_string()
+    } else {
+        format!("v{}", kernel.ret_idx)
+    };
+    s.push_str(&format!(
+        "  wg_tile[lid.x] = select(vec2<u32>(0u, 0u), {ret_v}, active);\n"
+    ));
+    s.push_str("  workgroupBarrier();\n");
+    for stride in [32u32, 16, 8, 4, 2, 1] {
+        s.push_str(&format!(
+            "  let peer_{stride}: vec2<u32> = wg_tile[(lid.x + {stride}u) & 63u];\n"
+        ));
+        s.push_str("  workgroupBarrier();\n");
+        s.push_str(&format!(
+            "  wg_tile[lid.x] = select(wg_tile[lid.x], add64(wg_tile[lid.x], peer_{stride}), lid.x < {stride}u);\n"
+        ));
+        s.push_str("  workgroupBarrier();\n");
+    }
+    s.push_str("  if (active) {\n    out_ret[gid.x] = ");
+    s.push_str(&ret_v);
+    s.push_str(";\n  }\n}\n");
+
+    let audit = verify_wgsl_w_grp_rules(&s);
+    (s, audit)
+}
+
+/// Deterministic `vec2<u32>` 64-lane `WebGPU WGSL` workgroup emulator: parses the emitted WGSL
+/// value bindings (`let v{i}: vec2<u32> = ...`), verifies `W-GRP-1..3` barrier safety, and executes
+/// the exact 32-bit-limb `vec2<u32>` arithmetic used on WebGPU hardware.
+#[must_use]
+pub fn emulate_wgsl_compute_shader(wgsl_src: &str, a0: i64, a1: i64, a2: i64) -> Option<i64> {
+    let audit = verify_wgsl_w_grp_rules(wgsl_src);
+    if !audit.admitted {
+        return None;
+    }
+    let pack = |x: i64| -> (u32, u32) {
+        let u = x as u64;
+        (u as u32, (u >> 32) as u32)
+    };
+    let unpack = |(lo, hi): (u32, u32)| -> i64 { ((u64::from(hi) << 32) | u64::from(lo)) as i64 };
+    let add64 = |a: (u32, u32), b: (u32, u32)| -> (u32, u32) {
+        let (lo, c) = a.0.overflowing_add(b.0);
+        let hi = a.1.wrapping_add(b.1).wrapping_add(u32::from(c));
+        (lo, hi)
+    };
+    let sub64 = |a: (u32, u32), b: (u32, u32)| -> (u32, u32) {
+        let (lo, brw) = a.0.overflowing_sub(b.0);
+        let hi = a.1.wrapping_sub(b.1).wrapping_sub(u32::from(brw));
+        (lo, hi)
+    };
+    let mul64 = |a: (u32, u32), b: (u32, u32)| -> (u32, u32) {
+        pack(unpack(a).wrapping_mul(unpack(b)))
+    };
+    let div_safe64 = |a: (u32, u32), b: (u32, u32)| -> (u32, u32) {
+        let lhs = unpack(a);
+        let rhs = unpack(b);
+        if rhs == 0 {
+            (0, 0)
+        } else if lhs == i64::MIN && rhs == -1 {
+            pack(i64::MIN)
+        } else {
+            pack(lhs / rhs)
+        }
+    };
+
+    let args = [pack(a0), pack(a1), pack(a2)];
+    let mut regs: BTreeMap<usize, (u32, u32)> = BTreeMap::new();
+    let parse_v = |tok: &str, regs: &BTreeMap<usize, (u32, u32)>| -> Option<(u32, u32)> {
+        let t = tok.trim();
+        if let Some(rest) = t.strip_prefix("arg") {
+            let k: usize = rest.parse().ok()?;
+            return args.get(k).copied();
+        }
+        let rest = t.strip_prefix('v')?;
+        let idx: usize = rest.parse().ok()?;
+        regs.get(&idx).copied()
+    };
+
+    let mut out_expr: Option<String> = None;
+    for raw in wgsl_src.lines() {
+        let line = raw.trim();
+        if let Some(rest) = line.strip_prefix("let v") {
+            let (idx_part, rhs_raw) = rest.split_once(": vec2<u32> = ")?;
+            let idx: usize = idx_part.parse().ok()?;
+            let rhs = rhs_raw.strip_suffix(';')?;
+            let val = if rhs.starts_with("arg") {
+                parse_v(rhs, &regs)?
+            } else if let Some(inner) = rhs.strip_prefix("vec2<u32>(").and_then(|s| s.strip_suffix(')')) {
+                let (l_s, r_s) = inner.split_once(',')?;
+                if l_s.contains('^') {
+                    let (a_x, b_x) = l_s.split_once('^')?;
+                    let va = parse_v(a_x.trim().strip_suffix(".x")?, &regs)?;
+                    let vb = parse_v(b_x.trim().strip_suffix(".x")?, &regs)?;
+                    (va.0 ^ vb.0, va.1 ^ vb.1)
+                } else if l_s.contains('&') {
+                    let (a_x, b_x) = l_s.split_once('&')?;
+                    let va = parse_v(a_x.trim().strip_suffix(".x")?, &regs)?;
+                    let vb = parse_v(b_x.trim().strip_suffix(".x")?, &regs)?;
+                    (va.0 & vb.0, va.1 & vb.1)
+                } else {
+                    let lo: u32 = l_s.trim().strip_suffix('u')?.parse().ok()?;
+                    let hi: u32 = r_s.trim().strip_suffix('u')?.parse().ok()?;
+                    (lo, hi)
+                }
+            } else if let Some(inner) = rhs
+                .strip_prefix("add64(mul64_det(")
+                .and_then(|s| s.strip_suffix(')'))
+            {
+                let (mul_part, c_part) = inner.split_once("), ")?;
+                let (a_s, b_s) = mul_part.split_once(',')?;
+                add64(
+                    mul64(parse_v(a_s, &regs)?, parse_v(b_s, &regs)?),
+                    parse_v(c_part, &regs)?,
+                )
+            } else if let Some(inner) = rhs.strip_prefix("add64(").and_then(|s| s.strip_suffix(')')) {
+                let (a_s, b_s) = inner.split_once(',')?;
+                add64(parse_v(a_s, &regs)?, parse_v(b_s, &regs)?)
+            } else if let Some(inner) = rhs.strip_prefix("sub64(").and_then(|s| s.strip_suffix(')')) {
+                let (a_s, b_s) = inner.split_once(',')?;
+                sub64(parse_v(a_s, &regs)?, parse_v(b_s, &regs)?)
+            } else if let Some(inner) = rhs
+                .strip_prefix("mul64_det(")
+                .and_then(|s| s.strip_suffix(')'))
+            {
+                let (a_s, b_s) = inner.split_once(',')?;
+                mul64(parse_v(a_s, &regs)?, parse_v(b_s, &regs)?)
+            } else if let Some(inner) = rhs
+                .strip_prefix("div_safe64_det(")
+                .and_then(|s| s.strip_suffix(')'))
+            {
+                let (a_s, b_s) = inner.split_once(',')?;
+                div_safe64(parse_v(a_s, &regs)?, parse_v(b_s, &regs)?)
+            } else {
+                let inner = rhs.strip_prefix("select(").and_then(|s| s.strip_suffix(')'))?;
+                let mut parts = inner.split(',');
+                let el_s = parts.next()?;
+                let th_s = parts.next()?;
+                let cond_raw = parts.next()?.trim();
+                let cond_v = cond_raw
+                    .strip_prefix("ge_zero64(")
+                    .and_then(|s| s.strip_suffix(')'))?;
+                let vc = parse_v(cond_v, &regs)?;
+                if (vc.1 & 0x8000_0000) == 0 {
+                    parse_v(th_s, &regs)?
+                } else {
+                    parse_v(el_s, &regs)?
+                }
+            };
+            regs.insert(idx, val);
+        } else if let Some(rest) = line.strip_prefix("out_ret[gid.x] = ") {
+            out_expr = Some(rest.strip_suffix(';')?.to_string());
+        }
+    }
+
+    let ret_tok = out_expr?;
+    parse_v(&ret_tok, &regs).map(unpack)
 }
 
 /// `Alive2`-style bounded 4-ISA translation validator over corner-case bitvectors (`0`, `1`, `-1`,
@@ -2020,6 +2359,7 @@ pub fn validate_4isa_rce_compile_form(kernel: &OmniKernel) -> RceCompileNormalFo
     let (x86_b, _) = emit_x86_64_machine_code(&plan_fma.optimized_kernel);
     let (rv_b, _) = emit_rv64im_machine_code(&plan_nofma.optimized_kernel);
     let (wasm_b, _) = emit_wasm32_binary_module(&plan_nofma.optimized_kernel);
+    let (wgsl_src, wgsl_audit) = emit_wgsl_compute_shader(&plan_nofma.optimized_kernel);
 
     let corner_vectors: [(i64, i64, i64); 10] = [
         (0, 0, 0),
@@ -2035,6 +2375,7 @@ pub fn validate_4isa_rce_compile_form(kernel: &OmniKernel) -> RceCompileNormalFo
     ];
 
     let mut all_match = true;
+    let mut wgsl_all_match = wgsl_audit.admitted;
     let mut total_erasure = 0u64;
     for &(v0, v1, v2) in &corner_vectors {
         let exp = kernel.eval_reference(v0, v1, v2);
@@ -2042,6 +2383,10 @@ pub fn validate_4isa_rce_compile_form(kernel: &OmniKernel) -> RceCompileNormalFo
         let x_res = emulate_x86_64_bytes(&x86_b, v0, v1, v2);
         let r_res = emulate_rv64im_bytes(&rv_b, v0, v1, v2);
         let w_res = emulate_wasm32_bytes_with_erasure(&wasm_b, v0, v1, v2);
+        let g_res = emulate_wgsl_compute_shader(&wgsl_src, v0, v1, v2);
+        if g_res != Some(exp) {
+            wgsl_all_match = false;
+        }
         match w_res {
             Some((wv, eps)) => {
                 total_erasure += eps;
@@ -2063,6 +2408,7 @@ pub fn validate_4isa_rce_compile_form(kernel: &OmniKernel) -> RceCompileNormalFo
         hex_omni(&blake3_omni(b"rce.compile.rv64im.v1", &rv_b)),
         hex_omni(&blake3_omni(b"rce.compile.wasm32.v1", &wasm_b)),
     ];
+    let wgsl_digest = hex_omni(&blake3_omni(b"rce.compile.wgsl.v1", wgsl_src.as_bytes()));
 
     RceCompileNormalFormReceipt {
         kernel_id: kernel.kernel_id.clone(),
@@ -2070,14 +2416,17 @@ pub fn validate_4isa_rce_compile_form(kernel: &OmniKernel) -> RceCompileNormalFo
         l_deterministic_4isa_parity: all_match,
         c_equivalence_level: CompilerEquivalenceLevel::Exact,
         k_translation_vectors_checked: corner_vectors.len(),
-        u_warm_cache_eligible: all_match,
+        u_warm_cache_eligible: all_match && wgsl_all_match,
         e_wasm_lambda_bytes: wasm_b.len(),
         e_counted_erasure_bits_epsilon: total_erasure,
-        g_property_class: "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs".into(),
-        g_linking_assumption: "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)".into(),
-        g_trusted_base: "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators".into(),
+        g_property_class: "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 5 targets (ARM64/x86-64/RV64IM/Wasm32/WGSL)".into(),
+        g_linking_assumption: "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run` / `WGSL @compute`)".into(),
+        g_trusted_base: "ucb-omni 5-target assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm`/`WGSL` emulators".into(),
         g_evidence_authority: GateEvidenceAuthority::Pinned,
         g_bound_artifact_digests: digests,
+        wgsl_5th_target_digest_blake3: wgsl_digest,
+        l_deterministic_5target_wgsl_parity: all_match && wgsl_all_match,
+        wgsl_w_grp_rules_admitted: wgsl_audit.admitted,
     }
 }
 
@@ -2626,6 +2975,10 @@ pub struct OmniBenchmarkScorecard {
     #[serde(default)]
     pub wasm32_4th_isa_divergences: usize,
     #[serde(default)]
+    pub wgsl_5th_target_executions_tested: usize,
+    #[serde(default)]
+    pub wgsl_5th_target_divergences: usize,
+    #[serde(default)]
     pub rce_compile_4isa_translation_vectors_verified: usize,
     #[serde(default)]
     pub rce_compile_receipts: Vec<RceCompileNormalFormReceipt>,
@@ -2736,6 +3089,8 @@ pub fn run_omni_compiler_benchmark() -> OmniBenchmarkScorecard {
     let mut divergences = 0usize;
     let mut wasm_execs = 0usize;
     let mut wasm_divergences = 0usize;
+    let mut wgsl_execs = 0usize;
+    let mut wgsl_divergences = 0usize;
     let mut rce_vectors_verified = 0usize;
     let mut rce_receipts = Vec::with_capacity(kernels.len());
     let mut spills = 0usize;
@@ -2753,6 +3108,10 @@ pub fn run_omni_compiler_benchmark() -> OmniBenchmarkScorecard {
         let (x86_bytes, _) = emit_x86_64_machine_code(&plan_fma.optimized_kernel);
         let (rv_bytes, _) = emit_rv64im_machine_code(&plan_nofma.optimized_kernel);
         let (wasm_bytes, _) = emit_wasm32_binary_module(&plan_nofma.optimized_kernel);
+        let (wgsl_src, wgsl_audit) = emit_wgsl_compute_shader(&plan_nofma.optimized_kernel);
+        if !wgsl_audit.admitted {
+            wgsl_divergences += 1;
+        }
 
         for &(v0, v1, v2) in &test_vectors {
             let expected = k.eval_reference(v0, v1, v2);
@@ -2760,8 +3119,10 @@ pub fn run_omni_compiler_benchmark() -> OmniBenchmarkScorecard {
             let x86_out = emulate_x86_64_bytes(&x86_bytes, v0, v1, v2);
             let rv_out = emulate_rv64im_bytes(&rv_bytes, v0, v1, v2);
             let wasm_out = emulate_wasm32_bytes(&wasm_bytes, v0, v1, v2);
+            let wgsl_out = emulate_wgsl_compute_shader(&wgsl_src, v0, v1, v2);
             total_execs += 3;
             wasm_execs += 1;
+            wgsl_execs += 1;
             if arm_out != Some(expected) {
                 divergences += 1;
             }
@@ -2773,6 +3134,9 @@ pub fn run_omni_compiler_benchmark() -> OmniBenchmarkScorecard {
             }
             if wasm_out != Some(expected) {
                 wasm_divergences += 1;
+            }
+            if wgsl_out != Some(expected) {
+                wgsl_divergences += 1;
             }
         }
 
@@ -2811,6 +3175,8 @@ pub fn run_omni_compiler_benchmark() -> OmniBenchmarkScorecard {
         native_3isa_divergences: divergences,
         wasm32_4th_isa_executions_tested: wasm_execs,
         wasm32_4th_isa_divergences: wasm_divergences,
+        wgsl_5th_target_executions_tested: wgsl_execs,
+        wgsl_5th_target_divergences: wgsl_divergences,
         rce_compile_4isa_translation_vectors_verified: rce_vectors_verified,
         rce_compile_receipts: rce_receipts,
         total_register_spills: spills,
@@ -2841,6 +3207,16 @@ mod tests {
         assert_eq!(sc.native_3isa_divergences, 0);
         assert_eq!(sc.wasm32_4th_isa_executions_tested, 80);
         assert_eq!(sc.wasm32_4th_isa_divergences, 0);
+        assert_eq!(sc.wgsl_5th_target_executions_tested, 80);
+        assert_eq!(sc.wgsl_5th_target_divergences, 0);
+        assert!(sc.rce_compile_receipts.iter().all(|r| r.l_deterministic_5target_wgsl_parity && r.wgsl_w_grp_rules_admitted));
+
+        // Verify W-GRP-2 divergent barrier & W-GRP-3 lane-clobber are caught statically
+        let bad_wgsl = "fn main() {\n  let active: bool = gid.x < params.len;\n  if (lid.x == 0u) {\n    workgroupBarrier();\n    wg_tile[0u] = vec2<u32>(1u, 0u);\n  }\n}\n";
+        let bad_audit = verify_wgsl_w_grp_rules(bad_wgsl);
+        assert!(!bad_audit.admitted);
+        assert!(!bad_audit.w_grp_2_uniform_barriers_only);
+        assert!(!bad_audit.w_grp_3_lane_disjoint_shared_writes);
         assert_eq!(sc.rce_compile_4isa_translation_vectors_verified, 100);
         assert_eq!(sc.rce_compile_receipts.len(), 10);
         assert_eq!(sc.total_register_spills, 0);

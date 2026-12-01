@@ -1,12 +1,13 @@
 [package]
 name = "ucb-cleanroom"
-description = "Cleanroom Post-Coding Sovereignty & Trust Engine: rr/QEMU-style hash-chained deterministic record/replay, Hellman/salted temporal precomputation guard, SOC2 5-Criteria (CC/A/PI/C/P) compliance & sector verifier, SCIP IDE code-intelligence index emitter, and Strangler-Fig week-1 adoption planner."
+description = "Cleanroom v1.0.0 Post-Coding Sovereignty & Open-Spec Protocol Engine (#![no_std]): exact 12-member cleanroom-receipt/1 + 400-vector IEEE-754 canon_json, 182-row R-GATE failure-classes.csv, cleanroom-reading/1 & cleanroom-calibration/1 origin least-squares fit, base-pinned cleanroom-review/1 PR gate, and anti-reward-hacking cleanroom-agentrun/1 + AG-UI 1.0."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 
 [dependencies]
-blake3 = { version = "1.8", default-features = false }
-serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }
-sha2 = { version = "0.10", default-features = false }
+blake3 = { workspace = true, default-features = false }
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+serde_json = { workspace = true, default-features = false, features = ["alloc"] }
+sha2 = { workspace = true, default-features = false }

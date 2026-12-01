@@ -14,11 +14,12 @@ members = [
     "crates/ucb-blueprint",
     "crates/ucb-flight",
     "crates/ucb-surface",
+    "crates/ucb-hourglass",
     "crates/ucb-cli",
 ]
 
 [workspace.package]
-version = "0.9.0"
+version = "1.0.0"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 repository = "https://github.com/openIE-dev/universal-coding-basis"
@@ -41,3 +42,4 @@ ucb-cleanroom = { path = "crates/ucb-cleanroom" }
 ucb-blueprint = { path = "crates/ucb-blueprint" }
 ucb-flight = { path = "crates/ucb-flight" }
 ucb-surface = { path = "crates/ucb-surface" }
+ucb-hourglass = { path = "crates/ucb-hourglass" }

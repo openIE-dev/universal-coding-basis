@@ -19,7 +19,10 @@ use ucb_blueprint::{
     canonical_24_software_ecosystems_matrix, canonical_4_verified_blueprints,
     run_blueprint_benchmark,
 };
-use ucb_cleanroom::run_cleanroom_benchmark;
+use ucb_cleanroom::{
+    evaluate_r_gate_matrix, run_anti_reward_hacking_agentrun_demo, run_base_pinned_pr_review_demo,
+    run_cleanroom_benchmark,
+};
 use ucb_crucible::run_full_crucible;
 use ucb_factory::{
     evaluate_sap_falsifiers_f1_to_f8, execute_8_station_factory, repair_workspace_unprompted,
@@ -30,6 +33,9 @@ use ucb_flight::{
     run_flight_benchmark,
 };
 use ucb_form::run_form_benchmark;
+use ucb_hourglass::{
+    canonical_six_lean4_kernels, extract_kernel_to_lean4_module, run_hourglass_v1_verification,
+};
 use ucb_kepler::{
     IoWitnessProbe, KeplerIntentSpec, canonical_12_non_llm_systems_matrix, run_kepler_benchmark,
     synthesize_zero_llm_show_work,
@@ -186,9 +192,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&run_form_benchmark())?);
             Ok(())
         }
+        "hourglass" | "hourglass-verify" => {
+            println!("{}", serde_json::to_string_pretty(&run_hourglass_v1_verification())?);
+            Ok(())
+        }
+        "cleanroom-review" => {
+            let target = args.get(1).map(String::as_str);
+            let out = json!({
+                "r_gate_matrix": evaluate_r_gate_matrix(target, true),
+                "review_demo": run_base_pinned_pr_review_demo(),
+                "agentrun_demo": run_anti_reward_hacking_agentrun_demo(),
+            });
+            println!("{}", serde_json::to_string_pretty(&out)?);
+            Ok(())
+        }
+        "lean-extract" => {
+            let kernels = canonical_six_lean4_kernels();
+            let req_id = args.get(1).map(String::as_str).unwrap_or("k1-counter-bounded");
+            let chosen = kernels
+                .iter()
+                .find(|k| k.kernel_id == req_id || k.lean_ident == req_id)
+                .unwrap_or(&kernels[0]);
+            let art = extract_kernel_to_lean4_module(chosen, &[vec![100, 25], vec![0, -15]]);
+            println!("{}", art.lean_module_source);
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -210,6 +241,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let flight = run_flight_benchmark();
     let surface = run_surface_benchmark();
     let form = run_form_benchmark();
+    let hourglass = run_hourglass_v1_verification();
     let mol_union = molecules_union_footprint();
 
     let ok = crucible.certified_atoms == 64
@@ -283,17 +315,29 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && form.t8_fuel_budget_atomicity_verified
         && form.hopcroft_mealy_reference_machines_verified == 3
         && omni.wasm32_4th_isa_divergences == 0
+        && omni.wgsl_5th_target_divergences == 0
         && omni.rce_compile_4isa_translation_vectors_verified == 100
         && cleanroom.cleanroom_receipt_v1_seal_verified
+        && cleanroom.canon_json_400_vectors_verified
+        && cleanroom.spec_receipt_v1_golden_seal_verified
+        && cleanroom.r_gate_182_rows_verified
+        && cleanroom.review_v1_base_pinned_gate_verified
+        && cleanroom.agentrun_v1_anti_reward_hacking_verified
         && cleanroom.software_rapl_refused_for_measured
         && cleanroom.shunt_reading_v1_admitted
         && cleanroom.ledger_v1_float_free_idempotent
+        && hourglass.four_r_gate_gaps_closed
+        && hourglass.lean4_total_custom_axioms == 0
+        && hourglass.lean4_total_sorry_tokens == 0
+        && hourglass.numeric_reconciliation.kulisch_distinct_outputs == 1
+        && hourglass.abi_and_ffi.canonical_11isa_divergences == 0
+        && hourglass.partition_and_sls.torn_commits_observed == 0
         && mol_union.0 == u64::MAX
         && MEASURED_270_GRAMMARS.len() == 270;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "0.9.0",
+        "version": "1.0.0",
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -411,6 +455,25 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
             "software_rapl_refused_for_measured": cleanroom.software_rapl_refused_for_measured,
             "active_linguist_bidirectional_languages": ACTIVE_LINGUIST_BIDIRECTIONAL_TOTAL,
             "predicted_fabric_native_languages": LANGPREDICT_6_FABRIC_SPECS.len()
+        },
+        "hourglass_v1_lower_waist_closure": {
+            "four_r_gate_gaps_closed": hourglass.four_r_gate_gaps_closed,
+            "lean4_kernels_extracted": hourglass.lean4_kernels_extracted,
+            "lean4_total_custom_axioms": hourglass.lean4_total_custom_axioms,
+            "lean4_total_sorry_tokens": hourglass.lean4_total_sorry_tokens,
+            "kulisch_bits": hourglass.numeric_reconciliation.kulisch_bits,
+            "kulisch_distinct_outputs_across_6_permutations": hourglass.numeric_reconciliation.kulisch_distinct_outputs,
+            "wgsl_5th_target_executions_tested": omni.wgsl_5th_target_executions_tested,
+            "wgsl_5th_target_divergences": omni.wgsl_5th_target_divergences,
+            "isas_verified_11_quadrants": hourglass.abi_and_ffi.isas_verified,
+            "s390x_msb_self_corrected": hourglass.abi_and_ffi.s390x_msb_self_corrected,
+            "cinder_torn_commits_observed": hourglass.partition_and_sls.torn_commits_observed,
+            "sel4_protection_domains": hourglass.partition_and_sls.sel4_protection_domains,
+            "canon_json_400_vectors_verified": cleanroom.canon_json_400_vectors_verified,
+            "spec_receipt_v1_golden_seal_verified": cleanroom.spec_receipt_v1_golden_seal_verified,
+            "r_gate_182_rows_verified": cleanroom.r_gate_182_rows_verified,
+            "review_v1_base_pinned_gate_verified": cleanroom.review_v1_base_pinned_gate_verified,
+            "agentrun_v1_anti_reward_hacking_verified": cleanroom.agentrun_v1_anti_reward_hacking_verified
         }
     });
     println!("{}", serde_json::to_string_pretty(&out)?);
@@ -685,12 +748,18 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             writeln!(f, "{}", serde_json::to_string(row)?)?;
         }
     }
+    let hourglass_scorecard = run_hourglass_v1_verification();
+    let p_hourglass_bench = out_dir.join("hourglass-v1-benchmarks.json");
+    fs::write(
+        &p_hourglass_bench,
+        serde_json::to_vec_pretty(&hourglass_scorecard)?,
+    )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.9.0)
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.0.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v9",
-        "version": "0.9.0",
+        "format": "openie.wai1.universal-coding-basis.v10",
+        "version": "1.0.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -718,6 +787,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "surface_scorecard": &surface_scorecard,
         "surface_sync_supply_18": &surface_systems,
         "form_scorecard": &form_scorecard,
+        "hourglass_v1_scorecard": &hourglass_scorecard,
         "langpredict_6_fabrics": &LANGPREDICT_6_FABRIC_SPECS,
         "nucleus_64": certified_records,
         "molecules_24": molecules,
@@ -782,6 +852,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let sfb_bytes = fs::read(&p_surface_bench)?;
     let frm_bytes = fs::read(&p_form_bench)?;
     let lpr_bytes = fs::read(&p_langpredict)?;
+    let hgb_bytes = fs::read(&p_hourglass_bench)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -796,7 +867,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "0.9.0",
+        "version": "1.0.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -890,8 +961,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v9",
-        "version": "0.9.0",
+        "schema": "openie.ucb.manifest.v10",
+        "version": "1.0.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -903,6 +974,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_flight_hub": "https://scholar.askdavidc.ai/flight",
         "live_surface_hub": "https://scholar.askdavidc.ai/surface",
         "live_form_hub": "https://scholar.askdavidc.ai/form",
+        "live_hourglass_hub": "https://scholar.askdavidc.ai/hourglass",
         "counts": {
             "nucleus_atoms": 64,
             "canonical_molecules": 24,
@@ -980,6 +1052,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "surface-sync-supply-18.jsonl": { "bytes": sfs_bytes.len(), "blake3": blake3::hash(&sfs_bytes).to_hex().to_string(), "sha256": sha256_hex(&sfs_bytes) },
             "surface-benchmarks.json": { "bytes": sfb_bytes.len(), "blake3": blake3::hash(&sfb_bytes).to_hex().to_string(), "sha256": sha256_hex(&sfb_bytes) },
             "form-cleanroom-benchmarks.json": { "bytes": frm_bytes.len(), "blake3": blake3::hash(&frm_bytes).to_hex().to_string(), "sha256": sha256_hex(&frm_bytes) },
+            "hourglass-v1-benchmarks.json": { "bytes": hgb_bytes.len(), "blake3": blake3::hash(&hgb_bytes).to_hex().to_string(), "sha256": sha256_hex(&hgb_bytes) },
             "langpredict-6-fabrics.jsonl": { "bytes": lpr_bytes.len(), "blake3": blake3::hash(&lpr_bytes).to_hex().to_string(), "sha256": sha256_hex(&lpr_bytes) },
             "universal-coding-basis.wai": { "bytes": wai_bytes.len(), "blake3": blake3::hash(&wai_bytes).to_hex().to_string(), "sha256": sha256_hex(&wai_bytes) }
         }
@@ -987,7 +1060,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v0.9.0 (N64 + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-4ISA-22Fabrics-48Langs + Cleanroom-ReceiptV1-SCIP + Blueprint-24 + Flight-18 + Surface-18) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v1.0.0 (N64 + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );
