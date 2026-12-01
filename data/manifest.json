@@ -20,6 +20,16 @@
       "bytes": 7338,
       "sha256": "da6b5b8aedf97118cf33a71c324fdc85b65ee49ef57971675a7c1c1e67d54872"
     },
+    "flight-benchmarks.json": {
+      "blake3": "4933ef2c5613e4a2a9560fe516fa72797455ce9c3f03605c6faae064701f8ee3",
+      "bytes": 9763,
+      "sha256": "da190857fe6e743fef1bc064b7fbc7b3f1fecf85124c5bb84e795b2d146b9730"
+    },
+    "flight-reliability-18.jsonl": {
+      "blake3": "ac853f64a8f36ca59c5ecee788a9c7294b5199641b3c72dbd28c684351f0ab52",
+      "bytes": 15252,
+      "sha256": "eb8f42cbec0398fe37e1d94c391423538a8ebd5cd167d58ae4a80378472674b7"
+    },
     "kepler-non-llm-12.jsonl": {
       "blake3": "76475bf6691f221001f5bf44e575da5088d04d92191277d8bd9e0565abb07b64",
       "bytes": 6503,
@@ -56,9 +66,9 @@
       "sha256": "9140240262f753ab3e52824dfdcfe1ee35a68b442d49c1826f1ddc597cd532a6"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "10a2854b14c45964a02556ea7e5a651645fd1c0e32b8c108d6d244672d34b8ed",
-      "bytes": 10920,
-      "sha256": "2944f6eb12e2a3dff3a897c6888aabb52a9dd1a8c68b867d73d644dcc098e678"
+      "blake3": "fb37438c8771cc1ebbdc17d7a4ad46217a1fc4b57307358ecef81f5859b5d3c6",
+      "bytes": 10919,
+      "sha256": "91794405628c8cb767846c424be2d95d0f33d3f417c3a752a8f4e297b7b6aea9"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -66,9 +76,9 @@
       "sha256": "2d0a29b1e390a7a8ebd37a4f45feb518ea78648ee810cd101b8072cbf4535532"
     },
     "universal-coding-basis.wai": {
-      "blake3": "647edb6e956905f3d04a545f7f32d6b3e92d83e04dfd3a28f0c0587d103de81a",
-      "bytes": 307750,
-      "sha256": "c255dd97c4d19e88585fa8a46c9d0d62e9d28f7ba1562a31471689b5c173d5b5"
+      "blake3": "6e3e60dd4c4c7a97972a2a93287077329081684c449eb40359cf32267a3f6eb2",
+      "bytes": 323586,
+      "sha256": "1c22c8bfe91e6419a14634206638521904d285ebda91f99d5b69f024e3fd1d0f"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "d8856e6be81d96583242b1d7eb2ac70697a1fec2daf515606ad53155b1b29ed1",
@@ -94,6 +104,9 @@
     "constellation_catalogued_languages": 12117,
     "constellation_measured_grammars": 270,
     "dark_campaign_steps": 1000,
+    "flight_day30_incidents_auto_healed": 4,
+    "flight_systems_audited": 18,
+    "flight_vopr_seeds_simulated": 512,
     "kepler_lut6_bank_exact_bytes": 4096,
     "kepler_non_llm_systems_audited": 12,
     "kepler_regimes_synthesized_zero_llm": 8,
@@ -133,11 +146,12 @@
   "license": "Apache-2.0 OR MIT",
   "live_blueprint_hub": "https://scholar.askdavidc.ai/blueprint",
   "live_factory_hub": "https://scholar.askdavidc.ai/factory",
+  "live_flight_hub": "https://scholar.askdavidc.ai/flight",
   "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
   "live_omni_hub": "https://scholar.askdavidc.ai/omni",
   "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v6",
-  "version": "0.6.0"
+  "schema": "openie.ucb.manifest.v7",
+  "version": "0.7.0"
 }

@@ -1,0 +1,321 @@
+{
+  "flight_scorecard": {
+    "adversarial_day30_incidents_auto_healed": 4,
+    "adversarial_day30_incidents_caught": 4,
+    "adversarial_day30_incidents_injected": 4,
+    "forbid_dominance_verified_all": true,
+    "g0_immunity_repeat_hit_verified": true,
+    "hardened_invariant_violations": 0,
+    "hardened_topologies_certified": 4,
+    "llm_tokens_burned": 0,
+    "max_shrunk_counterexample_len": 2,
+    "min_shrink_reduction_ratio_x": 32.0,
+    "no_std_and_forbid_unsafe": true,
+    "reliability_and_sre_systems_audited": 18,
+    "total_cedar_lattice_probes": 384,
+    "total_cluster_events_simulated": 32768,
+    "total_vopr_seeds_simulated": 512
+  },
+  "verified_flight_topologies_4": [
+    {
+      "blueprint_footprint_hex": "0x9108402100310007",
+      "domain": "FinTech / Billing Sagas",
+      "finops": {
+        "circuit_breaker_enabled": true,
+        "cost_micro_usd_per_op": 250,
+        "energy_uj_per_op": 50000,
+        "hourly_budget_cap_usd": 90,
+        "hourly_joule_cap_kj": 20,
+        "max_retry_amplification": 8,
+        "peak_ingress_rps": 2000,
+        "tenant_rate_cap_rps": 80,
+        "webhook_or_agent_fanout": 5
+      },
+      "guards": {
+        "causal_monotonic_merge_enabled": true,
+        "epoch_fencing_tokens_enabled": true,
+        "idempotency_ledger_enabled": true,
+        "wal_fsync_barrier_enabled": true
+      },
+      "initial_endowment_units": 1000000,
+      "policies": [
+        {
+          "action": "write",
+          "effect": "permit",
+          "principal_role": "owner",
+          "resource": "ledger",
+          "rule_id": "owner-ledger-rw",
+          "when_tenant_match": true
+        },
+        {
+          "action": "write",
+          "effect": "permit",
+          "principal_role": "operator",
+          "resource": "workflow",
+          "rule_id": "operator-workflow-rw",
+          "when_tenant_match": true
+        },
+        {
+          "action": "read",
+          "effect": "permit",
+          "principal_role": "viewer",
+          "resource": "ledger",
+          "rule_id": "viewer-ledger-ro",
+          "when_tenant_match": true
+        },
+        {
+          "action": "read",
+          "effect": "permit",
+          "principal_role": "ai_agent",
+          "resource": "workflow",
+          "rule_id": "agent-workflow-read",
+          "when_tenant_match": true
+        },
+        {
+          "action": "delete",
+          "effect": "forbid",
+          "principal_role": "ai_agent",
+          "resource": "*",
+          "rule_id": "forbid-agent-delete",
+          "when_tenant_match": false
+        },
+        {
+          "action": "*",
+          "effect": "forbid",
+          "principal_role": "ai_agent",
+          "resource": "iam_config",
+          "rule_id": "forbid-agent-iam",
+          "when_tenant_match": false
+        }
+      ],
+      "replica_nodes": 5,
+      "title": "Multi-Region Payment Ledger & Webhook Outbox",
+      "topology_id": "payment-webhook-saga"
+    },
+    {
+      "blueprint_footprint_hex": "0x8004001200080003",
+      "domain": "Enterprise Agentic Control Plane",
+      "finops": {
+        "circuit_breaker_enabled": true,
+        "cost_micro_usd_per_op": 2000,
+        "energy_uj_per_op": 250000,
+        "hourly_budget_cap_usd": 150,
+        "hourly_joule_cap_kj": 25,
+        "max_retry_amplification": 10,
+        "peak_ingress_rps": 500,
+        "tenant_rate_cap_rps": 20,
+        "webhook_or_agent_fanout": 12
+      },
+      "guards": {
+        "causal_monotonic_merge_enabled": true,
+        "epoch_fencing_tokens_enabled": true,
+        "idempotency_ledger_enabled": true,
+        "wal_fsync_barrier_enabled": true
+      },
+      "initial_endowment_units": 500000,
+      "policies": [
+        {
+          "action": "write",
+          "effect": "permit",
+          "principal_role": "owner",
+          "resource": "ledger",
+          "rule_id": "owner-ledger-rw",
+          "when_tenant_match": true
+        },
+        {
+          "action": "write",
+          "effect": "permit",
+          "principal_role": "operator",
+          "resource": "workflow",
+          "rule_id": "operator-workflow-rw",
+          "when_tenant_match": true
+        },
+        {
+          "action": "read",
+          "effect": "permit",
+          "principal_role": "viewer",
+          "resource": "ledger",
+          "rule_id": "viewer-ledger-ro",
+          "when_tenant_match": true
+        },
+        {
+          "action": "read",
+          "effect": "permit",
+          "principal_role": "ai_agent",
+          "resource": "workflow",
+          "rule_id": "agent-workflow-read",
+          "when_tenant_match": true
+        },
+        {
+          "action": "delete",
+          "effect": "forbid",
+          "principal_role": "ai_agent",
+          "resource": "*",
+          "rule_id": "forbid-agent-delete",
+          "when_tenant_match": false
+        },
+        {
+          "action": "*",
+          "effect": "forbid",
+          "principal_role": "ai_agent",
+          "resource": "iam_config",
+          "rule_id": "forbid-agent-iam",
+          "when_tenant_match": false
+        }
+      ],
+      "replica_nodes": 3,
+      "title": "Autonomous AI Agent Tool-Execution Gateway",
+      "topology_id": "ai-agent-tool-gateway"
+    },
+    {
+      "blueprint_footprint_hex": "0x8108402100110005",
+      "domain": "Distributed Storage & VCS Replication",
+      "finops": {
+        "circuit_breaker_enabled": true,
+        "cost_micro_usd_per_op": 100,
+        "energy_uj_per_op": 20000,
+        "hourly_budget_cap_usd": 60,
+        "hourly_joule_cap_kj": 15,
+        "max_retry_amplification": 4,
+        "peak_ingress_rps": 4000,
+        "tenant_rate_cap_rps": 150,
+        "webhook_or_agent_fanout": 3
+      },
+      "guards": {
+        "causal_monotonic_merge_enabled": true,
+        "epoch_fencing_tokens_enabled": true,
+        "idempotency_ledger_enabled": true,
+        "wal_fsync_barrier_enabled": true
+      },
+      "initial_endowment_units": 250000,
+      "policies": [
+        {
+          "action": "write",
+          "effect": "permit",
+          "principal_role": "owner",
+          "resource": "ledger",
+          "rule_id": "owner-ledger-rw",
+          "when_tenant_match": true
+        },
+        {
+          "action": "write",
+          "effect": "permit",
+          "principal_role": "operator",
+          "resource": "workflow",
+          "rule_id": "operator-workflow-rw",
+          "when_tenant_match": true
+        },
+        {
+          "action": "read",
+          "effect": "permit",
+          "principal_role": "viewer",
+          "resource": "ledger",
+          "rule_id": "viewer-ledger-ro",
+          "when_tenant_match": true
+        },
+        {
+          "action": "read",
+          "effect": "permit",
+          "principal_role": "ai_agent",
+          "resource": "workflow",
+          "rule_id": "agent-workflow-read",
+          "when_tenant_match": true
+        },
+        {
+          "action": "delete",
+          "effect": "forbid",
+          "principal_role": "ai_agent",
+          "resource": "*",
+          "rule_id": "forbid-agent-delete",
+          "when_tenant_match": false
+        },
+        {
+          "action": "*",
+          "effect": "forbid",
+          "principal_role": "ai_agent",
+          "resource": "iam_config",
+          "rule_id": "forbid-agent-iam",
+          "when_tenant_match": false
+        }
+      ],
+      "replica_nodes": 5,
+      "title": "Edge-Replicated Prolly State Sync Cluster",
+      "topology_id": "collab-prolly-sync-cluster"
+    },
+    {
+      "blueprint_footprint_hex": "0x9108402200110007",
+      "domain": "Cyber-Physical & Edge Robotics Telemetry",
+      "finops": {
+        "circuit_breaker_enabled": true,
+        "cost_micro_usd_per_op": 150,
+        "energy_uj_per_op": 30000,
+        "hourly_budget_cap_usd": 55,
+        "hourly_joule_cap_kj": 12,
+        "max_retry_amplification": 6,
+        "peak_ingress_rps": 1200,
+        "tenant_rate_cap_rps": 90,
+        "webhook_or_agent_fanout": 4
+      },
+      "guards": {
+        "causal_monotonic_merge_enabled": true,
+        "epoch_fencing_tokens_enabled": true,
+        "idempotency_ledger_enabled": true,
+        "wal_fsync_barrier_enabled": true
+      },
+      "initial_endowment_units": 100000,
+      "policies": [
+        {
+          "action": "write",
+          "effect": "permit",
+          "principal_role": "owner",
+          "resource": "ledger",
+          "rule_id": "owner-ledger-rw",
+          "when_tenant_match": true
+        },
+        {
+          "action": "write",
+          "effect": "permit",
+          "principal_role": "operator",
+          "resource": "workflow",
+          "rule_id": "operator-workflow-rw",
+          "when_tenant_match": true
+        },
+        {
+          "action": "read",
+          "effect": "permit",
+          "principal_role": "viewer",
+          "resource": "ledger",
+          "rule_id": "viewer-ledger-ro",
+          "when_tenant_match": true
+        },
+        {
+          "action": "read",
+          "effect": "permit",
+          "principal_role": "ai_agent",
+          "resource": "workflow",
+          "rule_id": "agent-workflow-read",
+          "when_tenant_match": true
+        },
+        {
+          "action": "delete",
+          "effect": "forbid",
+          "principal_role": "ai_agent",
+          "resource": "*",
+          "rule_id": "forbid-agent-delete",
+          "when_tenant_match": false
+        },
+        {
+          "action": "*",
+          "effect": "forbid",
+          "principal_role": "ai_agent",
+          "resource": "iam_config",
+          "rule_id": "forbid-agent-iam",
+          "when_tenant_match": false
+        }
+      ],
+      "replica_nodes": 3,
+      "title": "Deterministic Fleet Actuator Command Bus",
+      "topology_id": "iot-fleet-command-bus"
+    }
+  ]
+}

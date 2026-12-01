@@ -1,0 +1,15 @@
+[package]
+name = "ucb-flight"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "18-platform Deterministic Simulation Testing / Policy / Autonomous SRE matrix and #![no_std] VOPR cluster simulator, Zeller ddmin trace shrinker, Cedar forbid>permit + FinOps/Joule prover, and Zero-Token Closed-Loop SRE self-healer over N64"
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+ucb-core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -11,11 +11,12 @@ members = [
     "crates/ucb-omni",
     "crates/ucb-cleanroom",
     "crates/ucb-blueprint",
+    "crates/ucb-flight",
     "crates/ucb-cli",
 ]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.7.0"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 repository = "https://github.com/openIE-dev/universal-coding-basis"
@@ -35,3 +36,4 @@ ucb-kepler = { path = "crates/ucb-kepler" }
 ucb-omni = { path = "crates/ucb-omni" }
 ucb-cleanroom = { path = "crates/ucb-cleanroom" }
 ucb-blueprint = { path = "crates/ucb-blueprint" }
+ucb-flight = { path = "crates/ucb-flight" }

@@ -6,7 +6,7 @@
   },
   "@type": "Dataset",
   "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-  "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom), and 24-Platform Ecosystem Matrix + 5-Plane Compositional Application Blueprint Engine (ucb-blueprint) dataset.",
+  "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom), 24-Platform Ecosystem Matrix + 5-Plane Compositional Application Blueprint Engine (ucb-blueprint), and 18-Platform Flight DST/VOPR + ddmin + Cedar/FinOps + Zero-Token SRE Self-Healer (ucb-flight) dataset.",
   "distribution": [
     {
       "@id": "nucleus-64.jsonl",
@@ -63,17 +63,26 @@
       "sha256": "9140240262f753ab3e52824dfdcfe1ee35a68b442d49c1826f1ddc597cd532a6"
     },
     {
+      "@id": "flight-reliability-18.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "15252",
+      "contentUrl": "https://scholar.askdavidc.ai/api/flight/systems.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "flight-reliability-18.jsonl",
+      "sha256": "eb8f42cbec0398fe37e1d94c391423538a8ebd5cd167d58ae4a80378472674b7"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "307750",
+      "contentSize": "323586",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "c255dd97c4d19e88585fa8a46c9d0d62e9d28f7ba1562a31471689b5c173d5b5"
+      "sha256": "1c22c8bfe91e6419a14634206638521904d285ebda91f99d5b69f024e3fd1d0f"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "0.6.0"
+  "version": "0.7.0"
 }

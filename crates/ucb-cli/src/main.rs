@@ -24,6 +24,10 @@ use ucb_factory::{
     evaluate_sap_falsifiers_f1_to_f8, execute_8_station_factory, repair_workspace_unprompted,
     run_dark_1000_step_campaign, run_swe_sweep_repair_benchmark,
 };
+use ucb_flight::{
+    canonical_4_flight_topologies, canonical_18_flight_and_sre_systems_matrix,
+    run_flight_benchmark,
+};
 use ucb_kepler::{
     IoWitnessProbe, KeplerIntentSpec, canonical_12_non_llm_systems_matrix, run_kepler_benchmark,
     synthesize_zero_llm_show_work,
@@ -164,9 +168,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&run_blueprint_benchmark())?);
             Ok(())
         }
+        "flight" => {
+            println!("{}", serde_json::to_string_pretty(&run_flight_benchmark())?);
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -185,6 +193,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let omni = run_omni_compiler_benchmark();
     let cleanroom = run_cleanroom_benchmark();
     let blueprint = run_blueprint_benchmark();
+    let flight = run_flight_benchmark();
     let mol_union = molecules_union_footprint();
 
     let ok = crucible.certified_atoms == 64
@@ -235,12 +244,20 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && blueprint.adversarial_vibe_bugs_blocked == 4
         && blueprint.day2_safe_upgrade_admitted
         && blueprint.g0_repeat_cache_hit_verified
+        && flight.reliability_and_sre_systems_audited == 18
+        && flight.hardened_topologies_certified == 4
+        && flight.hardened_invariant_violations == 0
+        && flight.forbid_dominance_verified_all
+        && flight.adversarial_day30_incidents_caught == 4
+        && flight.adversarial_day30_incidents_auto_healed == 4
+        && flight.max_shrunk_counterexample_len <= 4
+        && flight.g0_immunity_repeat_hit_verified
         && mol_union.0 == u64::MAX
         && MEASURED_270_GRAMMARS.len() == 270;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "0.6.0",
+        "version": "0.7.0",
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -320,6 +337,19 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
             "clean_cross_tenant_leaks": blueprint.clean_cross_tenant_leaks,
             "adversarial_vibe_bugs_blocked": blueprint.adversarial_vibe_bugs_blocked,
             "g0_repeat_cache_hit_verified": blueprint.g0_repeat_cache_hit_verified
+        },
+        "flight_dst_cedar_and_zero_token_sre": {
+            "reliability_and_sre_systems_audited": flight.reliability_and_sre_systems_audited,
+            "hardened_topologies_certified": flight.hardened_topologies_certified,
+            "total_vopr_seeds_simulated": flight.total_vopr_seeds_simulated,
+            "total_cluster_events_simulated": flight.total_cluster_events_simulated,
+            "hardened_invariant_violations": flight.hardened_invariant_violations,
+            "total_cedar_lattice_probes": flight.total_cedar_lattice_probes,
+            "forbid_dominance_verified_all": flight.forbid_dominance_verified_all,
+            "adversarial_day30_incidents_auto_healed": format!("{}/{}", flight.adversarial_day30_incidents_auto_healed, flight.adversarial_day30_incidents_injected),
+            "max_shrunk_counterexample_len": flight.max_shrunk_counterexample_len,
+            "g0_immunity_repeat_hit_verified": flight.g0_immunity_repeat_hit_verified,
+            "llm_tokens_burned": flight.llm_tokens_burned
         }
     });
     println!("{}", serde_json::to_string_pretty(&out)?);
@@ -355,6 +385,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let sw_ecosystems = canonical_24_software_ecosystems_matrix();
     let bp_presets = canonical_4_verified_blueprints();
     let bp_scorecard = run_blueprint_benchmark();
+    let flight_systems = canonical_18_flight_and_sre_systems_matrix();
+    let flight_presets = canonical_4_flight_topologies();
+    let flight_scorecard = run_flight_benchmark();
 
     if repair_scorecard.defective_workspaces_repaired_to_zero != 12
         || legacy_scorecard.total_replay_divergences != 0
@@ -369,8 +402,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         || !cleanroom_scorecard.replay_exact_fold_verified
         || bp_scorecard.clean_cross_tenant_leaks != 0
         || bp_scorecard.adversarial_vibe_bugs_blocked != 4
+        || flight_scorecard.hardened_invariant_violations != 0
+        || flight_scorecard.adversarial_day30_incidents_auto_healed != 4
     {
-        return Err("Refusing dataset export: factory/legacy/vcs/kepler/omni/cleanroom/blueprint gate failed".into());
+        return Err("Refusing dataset export: factory/legacy/vcs/kepler/omni/cleanroom/blueprint/flight gate failed".into());
     }
 
     // 1. `nucleus-64.jsonl`
@@ -527,11 +562,28 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.6.0)
+    // 8e. `flight-reliability-18.jsonl` & `flight-benchmarks.json`
+    let p_flight_sys = out_dir.join("flight-reliability-18.jsonl");
+    {
+        let mut f = fs::File::create(&p_flight_sys)?;
+        for row in &flight_systems {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let p_flight_bench = out_dir.join("flight-benchmarks.json");
+    fs::write(
+        &p_flight_bench,
+        serde_json::to_vec_pretty(&json!({
+            "flight_scorecard": &flight_scorecard,
+            "verified_flight_topologies_4": &flight_presets,
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.7.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v6",
-        "version": "0.6.0",
+        "format": "openie.wai1.universal-coding-basis.v7",
+        "version": "0.7.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -554,6 +606,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "cleanroom_scorecard": &cleanroom_scorecard,
         "blueprint_scorecard": &bp_scorecard,
         "software_ecosystems_24": &sw_ecosystems,
+        "flight_scorecard": &flight_scorecard,
+        "flight_reliability_18": &flight_systems,
         "nucleus_64": certified_records,
         "molecules_24": molecules,
     }))?;
@@ -611,6 +665,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let cln_bytes = fs::read(&p_cleanroom_bench)?;
     let eco_bytes = fs::read(&p_ecosystems)?;
     let bpb_bytes = fs::read(&p_blueprint_bench)?;
+    let fls_bytes = fs::read(&p_flight_sys)?;
+    let flb_bytes = fs::read(&p_flight_bench)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -625,11 +681,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-        "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom), and 24-Platform Ecosystem Matrix + 5-Plane Compositional Application Blueprint Engine (ucb-blueprint) dataset.",
+        "description": "The 64-element Minimum Basis Nucleus (N64), 8-Station Gate-First Software Factory, Post-Git Version Control Kernel (ucb-vcs + VC5), Kepler Zero-LLM 4 KB SECDED LUT6 Synthesizer (ucb-kepler), 3-ISA + 22-Fabric Omni-Compiler & 48-Language Semantic Unsiloer (ucb-omni), Cleanroom Sovereignty & SOC2 Trust Engine (ucb-cleanroom), 24-Platform Ecosystem Matrix + 5-Plane Compositional Application Blueprint Engine (ucb-blueprint), and 18-Platform Flight DST/VOPR + ddmin + Cedar/FinOps + Zero-Token SRE Self-Healer (ucb-flight) dataset.",
         "distribution": [
             {
                 "@type": "cr:FileObject",
@@ -687,6 +743,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "flight-reliability-18.jsonl",
+                "name": "flight-reliability-18.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/flight/systems.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": fls_bytes.len().to_string(),
+                "sha256": sha256_hex(&fls_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -701,8 +766,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v6",
-        "version": "0.6.0",
+        "schema": "openie.ucb.manifest.v7",
+        "version": "0.7.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -711,6 +776,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
         "live_omni_hub": "https://scholar.askdavidc.ai/omni",
         "live_blueprint_hub": "https://scholar.askdavidc.ai/blueprint",
+        "live_flight_hub": "https://scholar.askdavidc.ai/flight",
         "counts": {
             "nucleus_atoms": 64,
             "canonical_molecules": 24,
@@ -745,7 +811,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "cleanroom_soc2_controls_verified": cleanroom_scorecard.soc2_trust.substrate_controls_verified,
             "software_ecosystems_audited": bp_scorecard.software_ecosystems_audited,
             "clean_blueprints_certified": bp_scorecard.clean_blueprints_certified,
-            "adversarial_vibe_bugs_blocked": bp_scorecard.adversarial_vibe_bugs_blocked
+            "adversarial_vibe_bugs_blocked": bp_scorecard.adversarial_vibe_bugs_blocked,
+            "flight_systems_audited": flight_scorecard.reliability_and_sre_systems_audited,
+            "flight_vopr_seeds_simulated": flight_scorecard.total_vopr_seeds_simulated,
+            "flight_day30_incidents_auto_healed": flight_scorecard.adversarial_day30_incidents_auto_healed
         },
         "energy_non_mixing_policy": "measured_j != reported_j != est_j != unmetered (never summed across regimes)",
         "energy_reference_anchors": {
@@ -772,13 +841,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "cleanroom-soc2-benchmarks.json": { "bytes": cln_bytes.len(), "blake3": blake3::hash(&cln_bytes).to_hex().to_string(), "sha256": sha256_hex(&cln_bytes) },
             "software-ecosystems-24.jsonl": { "bytes": eco_bytes.len(), "blake3": blake3::hash(&eco_bytes).to_hex().to_string(), "sha256": sha256_hex(&eco_bytes) },
             "blueprint-benchmarks.json": { "bytes": bpb_bytes.len(), "blake3": blake3::hash(&bpb_bytes).to_hex().to_string(), "sha256": sha256_hex(&bpb_bytes) },
+            "flight-reliability-18.jsonl": { "bytes": fls_bytes.len(), "blake3": blake3::hash(&fls_bytes).to_hex().to_string(), "sha256": sha256_hex(&fls_bytes) },
+            "flight-benchmarks.json": { "bytes": flb_bytes.len(), "blake3": blake3::hash(&flb_bytes).to_hex().to_string(), "sha256": sha256_hex(&flb_bytes) },
             "universal-coding-basis.wai": { "bytes": wai_bytes.len(), "blake3": blake3::hash(&wai_bytes).to_hex().to_string(), "sha256": sha256_hex(&wai_bytes) }
         }
     });
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v0.6.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/VC5 + Kepler-4KB-MCU + Omni-3ISA-22Fabrics-48Langs + Cleanroom-SOC2 + Blueprint-24Ecosystems) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v0.7.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/VC5 + Kepler-4KB-MCU + Omni-3ISA-22Fabrics-48Langs + Cleanroom-SOC2 + Blueprint-24Ecosystems + Flight-DST-Cedar-ZeroTokenSRE-18) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );
