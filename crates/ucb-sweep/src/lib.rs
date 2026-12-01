@@ -78,6 +78,7 @@ pub struct RepoSweepReport {
 #[derive(Debug, Clone)]
 struct ExportedFnSig {
     file: String,
+    module_stem: String,
     arity: usize,
     param_units: Vec<Option<String>>,
     requires_non_zero_arg0: bool,
@@ -90,9 +91,9 @@ pub fn sweep_repository_unprompted(files: &[RepoFile]) -> RepoSweepReport {
     let t0 = WallTimer::start();
     let mut agg_fp = NucleusFootprint::empty();
     let mut findings: Vec<SweepFinding> = Vec::new();
-    let mut defs: HashMap<String, ExportedFnSig> = HashMap::new();
+    let mut defs: HashMap<String, Vec<ExportedFnSig>> = HashMap::new();
 
-    // Pass 1: Lift every file onto `N64`, index exported function contracts, and check local dual obligations
+    // Pass 1: Lift every file onto `N64`, index exported function contracts by `(module, fn_name)`, and check local dual obligations
     for f in files {
         let lifted = lift_source_to_nucleus(&f.content, lang_from_path(&f.path));
         agg_fp = agg_fp.union(NucleusFootprint(lifted.footprint_u64));
@@ -159,43 +160,164 @@ fn unit_suffix(ident: &str) -> Option<&'static str> {
     None
 }
 
-fn collect_exported_defs(f: &RepoFile, defs: &mut HashMap<String, ExportedFnSig>) {
+fn split_top_level_commas(s: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut depth_paren = 0i32;
+    let mut depth_angle = 0i32;
+    let mut depth_brack = 0i32;
+    let mut depth_brace = 0i32;
+    let mut in_str: Option<u8> = None;
+    let bytes = s.as_bytes();
+    let mut start = 0usize;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if let Some(q) = in_str {
+            if b == b'\\' {
+                i = (i + 2).min(bytes.len());
+                continue;
+            }
+            if b == q {
+                in_str = None;
+            }
+            i += 1;
+            continue;
+        }
+        match b {
+            b'"' => in_str = Some(b'"'),
+            b'(' => depth_paren += 1,
+            b')' => depth_paren = (depth_paren - 1).max(0),
+            b'<' => depth_angle += 1,
+            b'>' => {
+                if i == 0 || bytes[i - 1] != b'-' {
+                    depth_angle = (depth_angle - 1).max(0);
+                }
+            }
+            b'[' => depth_brack += 1,
+            b']' => depth_brack = (depth_brack - 1).max(0),
+            b'{' => depth_brace += 1,
+            b'}' => depth_brace = (depth_brace - 1).max(0),
+            b',' if depth_paren == 0 && depth_angle == 0 && depth_brack == 0 && depth_brace == 0 => {
+                out.push(s[start..i].trim());
+                start = i + 1;
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+    let tail = s[start..].trim();
+    if !tail.is_empty() {
+        out.push(tail);
+    }
+    out
+}
+
+fn module_stem_from_path(path: &str) -> String {
+    let base = path.rsplit('/').next().unwrap_or(path);
+    base.split('.').next().unwrap_or(base).to_string()
+}
+
+fn collect_exported_defs(f: &RepoFile, defs: &mut HashMap<String, Vec<ExportedFnSig>>) {
     let lines: Vec<&str> = f.content.lines().collect();
+    let mod_stem = module_stem_from_path(&f.path);
+    let mut impl_depth = 0i32;
+    let mut in_impl_header = false;
+
     for (idx, raw) in lines.iter().enumerate() {
         let line = raw.trim();
-        let sig_opt = if let Some(rest) = line.strip_prefix("pub fn ").or_else(|| line.strip_prefix("pub const fn ")) {
-            parse_fn_header(rest)
-        } else if let Some(rest) = line.strip_prefix("def ") {
-            if !rest.starts_with('_') && !rest.starts_with("test_") {
+        let code_line = mask_string_literals(line);
+        if code_line.starts_with("impl ") || code_line.starts_with("impl<") {
+            in_impl_header = true;
+        }
+        let in_type_impl = impl_depth > 0 || in_impl_header;
+
+        let sig_opt = if !in_type_impl {
+            if let Some(rest) = line
+                .strip_prefix("pub fn ")
+                .or_else(|| line.strip_prefix("pub const fn "))
+            {
+                parse_fn_header(rest)
+            } else if let Some(rest) = line.strip_prefix("def ") {
+                if !rest.starts_with('_') && !rest.starts_with("test_") {
+                    parse_fn_header(rest)
+                } else {
+                    None
+                }
+            } else if let Some(rest) = line.strip_prefix("export function ") {
+                parse_fn_header(rest)
+            } else if let Some(rest) = line.strip_prefix("func ") {
                 parse_fn_header(rest)
             } else {
                 None
             }
-        } else if let Some(rest) = line.strip_prefix("export function ") {
-            parse_fn_header(rest)
-        } else if let Some(rest) = line.strip_prefix("func ") {
-            parse_fn_header(rest)
         } else {
             None
         };
 
+        for ch in code_line.chars() {
+            if ch == '{' {
+                if in_impl_header {
+                    impl_depth += 1;
+                    in_impl_header = false;
+                } else if impl_depth > 0 {
+                    impl_depth += 1;
+                }
+            } else if ch == '}' && impl_depth > 0 {
+                impl_depth -= 1;
+            }
+        }
+
         if let Some((name, params)) = sig_opt {
-            // Check next 5 lines for explicit precondition `assert!(p0 != 0)` / `if p0 <= 0 { panic`
             let body_window: String = lines[idx..(idx + 6).min(lines.len())].join("\n");
             let req_nz = !params.is_empty()
-                && (body_window.contains("/ ") && body_window.contains(&params[0]) && !body_window.contains("== 0") && !body_window.contains("<= 0") && !body_window.contains("checked_div"));
+                && (body_window.contains("/ ")
+                    && body_window.contains(&params[0])
+                    && !body_window.contains("== 0")
+                    && !body_window.contains("<= 0")
+                    && !body_window.contains("checked_div"));
             let param_units = params.iter().map(|p| unit_suffix(p).map(String::from)).collect();
-            defs.insert(
-                name,
-                ExportedFnSig {
-                    file: f.path.clone(),
-                    arity: params.len(),
-                    param_units,
-                    requires_non_zero_arg0: req_nz,
-                },
-            );
+            defs.entry(name).or_default().push(ExportedFnSig {
+                file: f.path.clone(),
+                module_stem: mod_stem.clone(),
+                arity: params.len(),
+                param_units,
+                requires_non_zero_arg0: req_nz,
+            });
         }
     }
+}
+
+fn find_matching_close_paren(s: &str) -> Option<usize> {
+    let mut depth = 1i32;
+    let mut in_str = false;
+    let bytes = s.as_bytes();
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if in_str {
+            if bytes[i] == b'\\' {
+                i = (i + 2).min(bytes.len());
+                continue;
+            }
+            if bytes[i] == b'"' {
+                in_str = false;
+            }
+            i += 1;
+            continue;
+        }
+        match bytes[i] {
+            b'"' => in_str = true,
+            b'(' => depth += 1,
+            b')' => {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(i);
+                }
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+    None
 }
 
 fn parse_fn_header(rest: &str) -> Option<(String, Vec<String>)> {
@@ -206,18 +328,17 @@ fn parse_fn_header(rest: &str) -> Option<(String, Vec<String>)> {
         return None;
     }
     let after_open = &rest[open + 1..];
-    let close = after_open.find(')')?;
+    let close = find_matching_close_paren(after_open)?;
     let inside = after_open[..close].trim();
     if inside.is_empty() {
         return Some((name.to_string(), Vec::new()));
     }
     let mut params = Vec::new();
-    for raw_p in inside.split(',') {
+    for raw_p in split_top_level_commas(inside) {
         let p = raw_p.trim();
         if p.is_empty() || p == "self" || p == "&self" || p == "&mut self" {
             continue;
         }
-        // Extract parameter identifier across Rust (`x: i64`), Python (`x: int`), TS (`x: number`), Go (`x int64`), C (`int64_t x`)
         let before_colon = p.split(':').next().unwrap_or(p).split('=').next().unwrap_or(p).trim();
         let ident = before_colon
             .split_whitespace()
@@ -243,34 +364,33 @@ fn scan_file_obligations(f: &RepoFile, findings: &mut Vec<SweepFinding>) {
         let line = raw.trim();
         if line.starts_with("//")
             || (line.starts_with('#') && !line.starts_with("#["))
-            || line.contains("line.contains(")
             || line.starts_with("RepoFile {")
         {
             continue;
         }
         let code_only = mask_string_literals(line);
 
-        if line.contains("async fn ") || line.contains("async def ") || line.contains("async function ") {
+        if code_only.contains("async fn ") || code_only.contains("async def ") || code_only.contains("async function ") {
             in_async_fn = true;
             mutex_guard_active_line = None;
-        } else if (line.starts_with("pub fn ") || line.starts_with("fn ") || line.starts_with("def ") || line.starts_with("export function "))
-            && !line.contains("async ")
+        } else if (code_only.starts_with("pub fn ") || code_only.starts_with("fn ") || code_only.starts_with("def ") || code_only.starts_with("export function "))
+            && !code_only.contains("async ")
         {
             in_async_fn = false;
             mutex_guard_active_line = None;
             raw_open_active_line = None;
         }
 
-        // 1. T2 · Sync MutexGuard held across `.await`
-        if in_async_fn && (line.contains(".lock().unwrap()") || line.contains("std::sync::Mutex") && line.contains(".lock()")) {
+        // 1. T2 · Sync MutexGuard held across `.await` (inspected on literal-masked `code_only` — BUG-12 fix!)
+        if in_async_fn && (code_only.contains(".lock().unwrap()") || (code_only.contains("std::sync::Mutex") && code_only.contains(".lock()"))) {
             mutex_guard_active_line = Some(ln);
         }
-        if in_async_fn && line.contains("drop(") {
+        if in_async_fn && code_only.contains("drop(") {
             mutex_guard_active_line = None;
         }
         if in_async_fn
             && let Some(lock_ln) = mutex_guard_active_line
-            && line.contains(".await")
+            && code_only.contains(".await")
         {
             findings.push(SweepFinding {
                 defect_code: "UCB-DEF-T2".into(),
@@ -286,15 +406,15 @@ fn scan_file_obligations(f: &RepoFile, findings: &mut Vec<SweepFinding>) {
         }
 
         // 2. S2 / C6 · Python/C/TS raw `open(` without `with` / `close` before early return
-        if (line.contains("= open(") || line.contains("= fopen(")) && !line.starts_with("with ") {
+        if (code_only.contains("= open(") || code_only.contains("= fopen(")) && !code_only.starts_with("with ") {
             raw_open_active_line = Some(ln);
         }
-        if line.contains(".close()") || line.contains("fclose(") {
+        if code_only.contains(".close()") || code_only.contains("fclose(") {
             raw_open_active_line = None;
         }
         if let Some(open_ln) = raw_open_active_line
             && ln > open_ln
-            && (line.starts_with("return ") || line.contains(" return "))
+            && (code_only.starts_with("return ") || code_only.contains(" return "))
         {
             findings.push(SweepFinding {
                 defect_code: "UCB-DEF-S2".into(),
@@ -310,10 +430,12 @@ fn scan_file_obligations(f: &RepoFile, findings: &mut Vec<SweepFinding>) {
         }
 
         // 3. E1 · SQL / Shell String Interpolation Taint Sink
+        let is_string_matcher = code_only.contains(".contains(") || code_only.contains(".replace(");
         let is_doc_or_meta = line.starts_with("dual_defect_") || line.starts_with("summary:") || line.starts_with("description:");
         if !is_doc_or_meta
+            && !is_string_matcher
             && (line.contains("SELECT ") || line.contains("DELETE FROM ") || line.contains("UPDATE "))
-            && (line.contains("format!(") || line.contains("f\"") || line.contains("f'") || line.contains("`SELECT ") && line.contains("${"))
+            && (code_only.contains("format!(") || line.contains("= f\"") || line.contains("= f'") || (line.contains("`SELECT ") && line.contains("${")))
         {
             findings.push(SweepFinding {
                 defect_code: "UCB-DEF-E1".into(),
@@ -361,8 +483,8 @@ fn scan_file_obligations(f: &RepoFile, findings: &mut Vec<SweepFinding>) {
         }
 
         // 6. E5 · Secret Material Logged to Output / Error
-        if (line.contains("println!(") || line.contains("log::") || line.contains("console.error(") || line.contains("logger.error("))
-            && (line.contains("secret_key") || line.contains("api_secret") || line.contains("raw_password"))
+        if (code_only.contains("println!(") || code_only.contains("log::") || code_only.contains("console.error(") || code_only.contains("logger.error("))
+            && (code_only.contains("secret_key") || code_only.contains("api_secret") || code_only.contains("raw_password"))
             && !line.contains("[REDACTED]")
         {
             findings.push(SweepFinding {
@@ -378,7 +500,7 @@ fn scan_file_obligations(f: &RepoFile, findings: &mut Vec<SweepFinding>) {
         }
 
         // 7. T6 · Outbound Network Request Missing Explicit Timeout
-        if (line.contains("requests.get(") || line.contains("requests.post(")) && !line.contains("timeout=") {
+        if (code_only.contains("requests.get(") || code_only.contains("requests.post(")) && !code_only.contains("timeout=") {
             findings.push(SweepFinding {
                 defect_code: "UCB-DEF-T6".into(),
                 nucleus_symbol: "T6".into(),
@@ -393,8 +515,9 @@ fn scan_file_obligations(f: &RepoFile, findings: &mut Vec<SweepFinding>) {
 
         // 8. R7 · Unframed Hash Concatenation Collision (`hash(a + b)`)
         let stripped_colons = line.replace("::", "");
-        if (line.contains("sha256(") || line.contains("blake3::hash("))
-            && (line.contains(" + ") || line.contains("format!(\"{}{}\""))
+        if !is_string_matcher
+            && (code_only.contains("sha256(") || code_only.contains("blake3::hash("))
+            && (code_only.contains(" + ") || line.contains("format!(\"{}{}\""))
             && !stripped_colons.contains(':')
             && !stripped_colons.contains('|')
         {
@@ -411,8 +534,8 @@ fn scan_file_obligations(f: &RepoFile, findings: &mut Vec<SweepFinding>) {
         }
 
         // 9. M6 · Conflated Energy Regimes (`measured_pj + est_pj`)
-        if (line.contains("measured_pj") || line.contains("measured_j") || line.contains("reported_pj"))
-            && (line.contains("+ est_pj") || line.contains("+ est_j") || line.contains("+ analytical_est"))
+        if (code_only.contains("measured_pj") || code_only.contains("measured_j") || code_only.contains("reported_pj"))
+            && (code_only.contains("+ est_pj") || code_only.contains("+ est_j") || code_only.contains("+ analytical_est"))
         {
             findings.push(SweepFinding {
                 defect_code: "UCB-DEF-M6".into(),
@@ -428,10 +551,10 @@ fn scan_file_obligations(f: &RepoFile, findings: &mut Vec<SweepFinding>) {
 
         // 10. G0 / G1 · Goodhart Tautological / Vacuous Test Assertion
         if is_test_file
-            && (line.contains("assert!(true)")
-                || line.contains("assert True")
-                || line.contains("expect(true).toBe(true)")
-                || is_self_eq_assert(line))
+            && (code_only.contains("assert!(true)")
+                || code_only.contains("assert True")
+                || code_only.contains("expect(true).toBe(true)")
+                || is_self_eq_assert(&code_only))
         {
             findings.push(SweepFinding {
                 defect_code: "UCB-DEF-G0".into(),
@@ -461,6 +584,32 @@ fn mask_string_literals(line: &str) -> String {
     let mut out = String::with_capacity(line.len());
     let mut i = 0usize;
     while i < bytes.len() {
+        // Strip trailing `//` comments outside string literals
+        if i + 1 < bytes.len() && bytes[i] == b'/' && bytes[i + 1] == b'/' {
+            break;
+        }
+        // Handle Rust raw strings `r#"..."#` / `r"..."`
+        if bytes[i] == b'r' && i + 1 < bytes.len() && (bytes[i + 1] == b'#' || bytes[i + 1] == b'"') {
+            let mut hashes = 0usize;
+            let mut j = i + 1;
+            while j < bytes.len() && bytes[j] == b'#' {
+                hashes += 1;
+                j += 1;
+            }
+            if j < bytes.len() && bytes[j] == b'"' {
+                out.push_str("\"\"");
+                j += 1;
+                while j < bytes.len() {
+                    if bytes[j] == b'"' && j + hashes < bytes.len() && bytes[j + 1..=j + hashes].iter().all(|&b| b == b'#') {
+                        j += 1 + hashes;
+                        break;
+                    }
+                    j += 1;
+                }
+                i = j;
+                continue;
+            }
+        }
         if bytes[i] == b'"' {
             out.push_str("\"\"");
             i += 1;
@@ -485,16 +634,20 @@ fn mask_string_literals(line: &str) -> String {
 
 fn scan_cross_file_calls(
     f: &RepoFile,
-    defs: &HashMap<String, ExportedFnSig>,
+    defs: &HashMap<String, Vec<ExportedFnSig>>,
     findings: &mut Vec<SweepFinding>,
 ) {
+    let file_defines_local = |name: &str| -> bool {
+        defs.get(name)
+            .is_some_and(|list| list.iter().any(|s| s.file == f.path))
+    };
+
     for (idx, raw) in f.content.lines().enumerate() {
         let ln = idx + 1;
         let line = raw.trim();
         if line.starts_with("//") || line.starts_with('#') || line.starts_with("RepoFile {") {
             continue;
         }
-        // For single-line function definitions (`pub fn foo() { bar() }`), scan only the body after `{`
         let call_region = if line.starts_with("pub fn ")
             || line.starts_with("pub const fn ")
             || line.starts_with("pub async fn ")
@@ -509,34 +662,52 @@ fn scan_cross_file_calls(
                 None => continue,
             }
         } else if line.starts_with("def ") {
-            continue
+            continue;
         } else {
             line
         };
-        for (fn_name, sig) in defs {
-            if sig.file == f.path {
+        let masked_region = mask_string_literals(call_region);
+        for (fn_name, sig_list) in defs {
+            if file_defines_local(fn_name) {
                 continue;
             }
-            let needle = format!("{fn_name}(");
-            let Some(pos) = call_region.find(&needle) else {
+            let cross_sigs: Vec<&ExportedFnSig> =
+                sig_list.iter().filter(|s| s.file != f.path).collect();
+            if cross_sigs.is_empty() {
+                continue;
+            }
+            // Select target callee by explicit import stem if ambiguous (`BUG-12` multi-module fix)
+            let sig = if cross_sigs.len() == 1 {
+                cross_sigs[0]
+            } else if let Some(imported) = cross_sigs
+                .iter()
+                .copied()
+                .find(|s| f.content.contains(&s.module_stem))
+            {
+                imported
+            } else {
                 continue;
             };
-            // Ensure free-call word boundary before `fn_name(` (exclude method `.foo(` and path `::foo(`)
+
+            let needle = format!("{fn_name}(");
+            let Some(pos) = masked_region.find(&needle) else {
+                continue;
+            };
             if pos > 0 {
-                let prev = call_region.as_bytes()[pos - 1];
+                let prev = masked_region.as_bytes()[pos - 1];
                 if prev.is_ascii_alphanumeric() || prev == b'_' || prev == b'.' || prev == b':' {
                     continue;
                 }
             }
-            let after = &call_region[pos + needle.len()..];
-            let Some(close) = after.find(')') else {
+            let after = &masked_region[pos + needle.len()..];
+            let Some(close) = find_matching_close_paren(after) else {
                 continue;
             };
             let args_raw = after[..close].trim();
             let args: Vec<&str> = if args_raw.is_empty() {
                 Vec::new()
             } else {
-                args_raw.split(',').map(str::trim).collect()
+                split_top_level_commas(args_raw)
             };
 
             // Cross-file `M7` Stale Arity / Signature Conflict (`VC4`)
@@ -914,5 +1085,31 @@ mod tests {
         assert!((sc.recall_pct - 100.0).abs() < 1e-9);
         assert!((sc.precision_pct - 100.0).abs() < 1e-9);
         assert_eq!(sc.total_llm_tokens_burned, 0);
+
+        // BUG-12 regression test: generic `<K, V>` params and multi-module same-name functions must NEVER false-positive!
+        let generic_ws = vec![
+            RepoFile {
+                path: "src/cache_a.rs".into(),
+                content: "pub fn lookup_entry(table: std::collections::HashMap<String, i64>, key: &str) -> i64 { 0 }".into(),
+            },
+            RepoFile {
+                path: "src/caller.rs".into(),
+                content: "pub fn run(m: std::collections::HashMap<String, i64>) -> i64 { lookup_entry(m, \"k\") }".into(),
+            },
+            RepoFile {
+                path: "src/mod_one.rs".into(),
+                content: "pub fn helper(a: i64) -> i64 { a + 1 }".into(),
+            },
+            RepoFile {
+                path: "src/mod_two.rs".into(),
+                content: "pub fn helper(a: i64, b: i64) -> i64 { a + b }".into(),
+            },
+            RepoFile {
+                path: "src/consumer.rs".into(),
+                content: "use crate::mod_one::helper;\npub fn exec(x: i64) -> i64 { helper(x) }".into(),
+            },
+        ];
+        let rep = sweep_repository_unprompted(&generic_ws);
+        assert_eq!(rep.findings_count, 0, "unexpected findings: {:?}", rep.findings);
     }
 }

@@ -10,6 +10,7 @@ description = "18-platform Deterministic Simulation Testing / Policy / Autonomou
 blake3.workspace = true
 serde.workspace = true
 ucb-core.workspace = true
+ucb-form.workspace = true
 
 [dev-dependencies]
 serde_json.workspace = true

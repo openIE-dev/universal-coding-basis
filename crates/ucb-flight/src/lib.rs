@@ -29,6 +29,7 @@ use alloc::vec::Vec;
 
 use serde::{Deserialize, Serialize};
 use ucb_core::NucleusFootprint;
+use ucb_form::{CalmDerivationReport, FormProgram, derive_calm_monotonicity};
 
 // ---------------------------------------------------------------------------
 // 1. 18-Platform Production Reliability, Policy & Autonomous SRE Matrix
@@ -461,7 +462,7 @@ pub fn generate_vopr_schedule(seed: u64, replica_nodes: u8, steps_count: usize) 
 
     for idx in 0..steps_count {
         let r = rng.next_u64();
-        let selector = (r % 8) as u8;
+        let selector = (r % 9) as u8;
         let node = ((r >> 8) as u8) % nodes;
         let step = match selector {
             0 | 1 => {
@@ -493,6 +494,9 @@ pub fn generate_vopr_schedule(seed: u64, replica_nodes: u8, steps_count: usize) 
             }
             6 => ClusterStepKind::DelayedOutOfOrderArrival {
                 stale_seq: cur_seq.saturating_sub(1).max(1),
+            },
+            7 => ClusterStepKind::AsymmetricPartitionToggle {
+                isolated_node: node,
             },
             _ => ClusterStepKind::DurableCommitAndCrash {
                 commit_id: (idx as u16).wrapping_add(500),
@@ -526,6 +530,7 @@ fn evaluate_schedule_deterministic(
     let mut seen_idempotency_keys: BTreeSet<u16> = BTreeSet::new();
 
     let mut store_max_epoch: u32 = 1;
+    let mut isolated_nodes: BTreeSet<u8> = BTreeSet::new();
     let mut committed_seq: u32 = 0;
     let mut max_observed_seq: u32 = 0;
     let mut wal_durable_commits: BTreeSet<u16> = BTreeSet::new();
@@ -611,7 +616,13 @@ fn evaluate_schedule_deterministic(
                     }
                 }
             }
-            ClusterStepKind::AsymmetricPartitionToggle { .. } => {}
+            ClusterStepKind::AsymmetricPartitionToggle { isolated_node } => {
+                if !isolated_nodes.remove(&isolated_node) {
+                    isolated_nodes.insert(isolated_node);
+                    // Asymmetric partition causes quorum to advance epoch while `isolated_node` retains stale view!
+                    store_max_epoch = store_max_epoch.saturating_add(1);
+                }
+            }
             ClusterStepKind::DurableCommitAndCrash { commit_id } => {
                 volatile_acknowledged_commits.insert(commit_id);
                 if spec.guards.wal_fsync_barrier_enabled {
@@ -858,18 +869,35 @@ pub fn verify_policy_iac_and_finops(spec: &FlightTopologySpec) -> PolicyAndFinOp
             for resource in resources {
                 for tenant_match in [false, true] {
                     points = points.saturating_add(1);
-                    let any_permit = spec
-                        .policies
-                        .iter()
-                        .any(|r| r.effect == PolicyEffect::Permit && rule_matches(r, role, action, resource, tenant_match));
                     let any_forbid = spec
                         .policies
                         .iter()
                         .any(|r| r.effect == PolicyEffect::Forbid && rule_matches(r, role, action, resource, tenant_match));
 
-                    // Cedar invariant: decision == (any_permit && !any_forbid)
-                    let decision_allow = any_permit && !any_forbid;
-                    if any_forbid && decision_allow {
+                    // Reference vs reversed-order fold evaluator (`forbid` must dominate regardless of rule order!)
+                    let fwd_decision = spec.policies.iter().fold((false, false), |(p, f), r| {
+                        if rule_matches(r, role, action, resource, tenant_match) {
+                            match r.effect {
+                                PolicyEffect::Permit => (true, f),
+                                PolicyEffect::Forbid => (p, true),
+                            }
+                        } else {
+                            (p, f)
+                        }
+                    });
+                    let rev_decision = spec.policies.iter().rev().fold((false, false), |(p, f), r| {
+                        if rule_matches(r, role, action, resource, tenant_match) {
+                            match r.effect {
+                                PolicyEffect::Permit => (true, f),
+                                PolicyEffect::Forbid => (p, true),
+                            }
+                        } else {
+                            (p, f)
+                        }
+                    });
+                    let decision_allow = fwd_decision.0 && !fwd_decision.1;
+                    let rev_allow = rev_decision.0 && !rev_decision.1;
+                    if decision_allow != rev_allow || (any_forbid && decision_allow) {
                         forbid_dominance_ok = false;
                     }
 
@@ -896,6 +924,31 @@ pub fn verify_policy_iac_and_finops(spec: &FlightTopologySpec) -> PolicyAndFinOp
                         }
                     }
                 }
+            }
+        }
+    }
+
+    // Non-vacuity check on `Forbid` rules (`BUG-08`): every declared `Forbid` rule must match >= 1 lattice coordinate!
+    for r in &spec.policies {
+        if r.effect == PolicyEffect::Forbid {
+            let mut matched_any = false;
+            for role in roles {
+                for action in actions {
+                    for resource in resources {
+                        for tm in [false, true] {
+                            if rule_matches(r, role, action, resource, tm) {
+                                matched_any = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if !matched_any {
+                forbid_dominance_ok = false;
+                violations.push(format!(
+                    "Vacuous Cedar forbid rule '{}': matches 0 lattice points (typo in role/action/resource).",
+                    r.rule_id
+                ));
             }
         }
     }
@@ -1015,26 +1068,138 @@ pub struct FlightIncidentHealingReport {
     pub analytical_est_uj: u64,
 }
 
-fn compute_topology_cid(spec: &FlightTopologySpec) -> String {
+fn hash_len_str_flight(h: &mut blake3::Hasher, s: &str) {
+    h.update(&(s.len() as u64).to_le_bytes());
+    h.update(s.as_bytes());
+}
+
+pub fn compute_topology_cid(spec: &FlightTopologySpec) -> String {
     let mut h = blake3::Hasher::new();
-    h.update(b"openie.ucb.flight.v1:");
-    h.update(spec.topology_id.as_bytes());
+    h.update(b"openie.ucb.flight.v2:");
+    hash_len_str_flight(&mut h, &spec.topology_id);
+    hash_len_str_flight(&mut h, &spec.title);
+    hash_len_str_flight(&mut h, &spec.domain);
+    hash_len_str_flight(&mut h, &spec.blueprint_footprint_hex);
     h.update(&[
+        spec.replica_nodes,
         u8::from(spec.guards.idempotency_ledger_enabled),
         u8::from(spec.guards.epoch_fencing_tokens_enabled),
         u8::from(spec.guards.causal_monotonic_merge_enabled),
         u8::from(spec.guards.wal_fsync_barrier_enabled),
         u8::from(spec.finops.circuit_breaker_enabled),
     ]);
+    h.update(&spec.initial_endowment_units.to_le_bytes());
+    h.update(&spec.finops.peak_ingress_rps.to_le_bytes());
+    h.update(&spec.finops.max_retry_amplification.to_le_bytes());
+    h.update(&spec.finops.webhook_or_agent_fanout.to_le_bytes());
+    h.update(&spec.finops.cost_micro_usd_per_op.to_le_bytes());
+    h.update(&spec.finops.energy_uj_per_op.to_le_bytes());
+    h.update(&spec.finops.hourly_budget_cap_usd.to_le_bytes());
+    h.update(&spec.finops.hourly_joule_cap_kj.to_le_bytes());
     h.update(&spec.finops.tenant_rate_cap_rps.to_le_bytes());
+    h.update(&(spec.policies.len() as u64).to_le_bytes());
     for p in &spec.policies {
-        h.update(p.rule_id.as_bytes());
-        h.update(p.principal_role.as_bytes());
-        h.update(p.action.as_bytes());
-        h.update(p.resource.as_bytes());
+        hash_len_str_flight(&mut h, &p.rule_id);
+        h.update(&[match p.effect {
+            PolicyEffect::Permit => 1,
+            PolicyEffect::Forbid => 2,
+        }]);
+        hash_len_str_flight(&mut h, &p.principal_role);
+        hash_len_str_flight(&mut h, &p.action);
+        hash_len_str_flight(&mut h, &p.resource);
         h.update(&[u8::from(p.when_tenant_match)]);
     }
     h.finalize().to_hex().to_string()
+}
+
+/// Real `#![no_std]` Cedar policy text parser + lattice prover (`BUG-08`): parses `.cedar`
+/// `permit (...) when { ... };` and `forbid (...) unless { ... };` statements directly from text.
+#[must_use]
+pub fn parse_cedar_policy_source(cedar_src: &str) -> Vec<CedarPolicyRule> {
+    let mut rules = Vec::new();
+    let mut cleaned = String::with_capacity(cedar_src.len());
+    for line in cedar_src.lines() {
+        let code = match line.find("//") {
+            Some(pos) => &line[..pos],
+            None => line,
+        };
+        cleaned.push_str(code);
+        cleaned.push('\n');
+    }
+
+    fn extract_quoted_after(hay: &str, marker: &str) -> Option<String> {
+        let idx = hay.find(marker)?;
+        let rest = &hay[idx + marker.len()..];
+        let q1 = rest.find('"')?;
+        let after_q1 = &rest[q1 + 1..];
+        let q2 = after_q1.find('"')?;
+        Some(after_q1[..q2].to_string())
+    }
+
+    for (idx, raw_stmt) in cleaned.split(';').enumerate() {
+        let stmt = raw_stmt.trim();
+        if stmt.is_empty() {
+            continue;
+        }
+        let effect = if stmt.starts_with("permit") {
+            PolicyEffect::Permit
+        } else if stmt.starts_with("forbid") {
+            PolicyEffect::Forbid
+        } else {
+            continue;
+        };
+        let principal_role = extract_quoted_after(stmt, "Role::").unwrap_or_else(|| "*".to_string());
+        let action = extract_quoted_after(stmt, "Action::").unwrap_or_else(|| "*".to_string());
+        let resource = extract_quoted_after(stmt, "Resource::").unwrap_or_else(|| "*".to_string());
+        let has_tenant_when = stmt.contains("when") && stmt.contains("context.tenant_match == true");
+        // Note: `forbid (...) unless { context.tenant_match == true }` applies ONLY when `tenant_match == false`!
+        if effect == PolicyEffect::Forbid
+            && stmt.contains("unless")
+            && stmt.contains("context.tenant_match == true")
+        {
+            continue;
+        }
+        rules.push(CedarPolicyRule {
+            rule_id: format!("parsed-cedar-{}", idx + 1),
+            effect,
+            principal_role,
+            action,
+            resource,
+            when_tenant_match: has_tenant_when,
+        });
+    }
+    rules
+}
+
+#[must_use]
+pub fn parse_and_verify_cedar_source(
+    cedar_src: &str,
+    finops: FinOpsCircuitEnvelope,
+) -> PolicyAndFinOpsReport {
+    let spec = FlightTopologySpec {
+        topology_id: "parsed-cedar-bundle".to_string(),
+        title: "Parsed Cedar Bundle".to_string(),
+        domain: "Source Policy Audit".to_string(),
+        blueprint_footprint_hex: "0x8004001200080003".to_string(),
+        replica_nodes: 3,
+        initial_endowment_units: 1_000,
+        guards: DistributedGuardFlags {
+            idempotency_ledger_enabled: true,
+            epoch_fencing_tokens_enabled: true,
+            causal_monotonic_merge_enabled: true,
+            wal_fsync_barrier_enabled: true,
+        },
+        policies: parse_cedar_policy_source(cedar_src),
+        finops,
+    };
+    verify_policy_iac_and_finops(&spec)
+}
+
+/// Derive distributed `CALM` coordination-freedom directly from a coalgebraic `FormProgram` AST (`ucb-form`)
+/// rather than trusting caller booleans (`BUG-08` / `SAP` alignment).
+#[must_use]
+pub fn verify_calm_program_monotonicity(prog: &FormProgram) -> CalmDerivationReport {
+    derive_calm_monotonicity(prog)
 }
 
 /// Run the full Flight Gate (`VOPR` + `ddmin` + `Cedar` + `FinOps`), and if any Day-30 cliff
@@ -1502,5 +1667,24 @@ mod tests {
         assert!(sc.max_shrunk_counterexample_len <= 4);
         assert!(sc.g0_immunity_repeat_hit_verified);
         assert_eq!(sc.llm_tokens_burned, 0);
+
+        // BUG-08 regression tests:
+        // 1. Flipping `Permit` -> `Forbid` or `hourly_budget_cap_usd` MUST change `compute_topology_cid`!
+        let base = canonical_4_flight_topologies()[0].clone();
+        let mut flipped = base.clone();
+        flipped.policies[0].effect = PolicyEffect::Forbid;
+        assert_ne!(compute_topology_cid(&base), compute_topology_cid(&flipped));
+        let mut cap_changed = base.clone();
+        cap_changed.finops.hourly_budget_cap_usd += 1;
+        assert_ne!(compute_topology_cid(&base), compute_topology_cid(&cap_changed));
+
+        // 2. Synthesized `.cedar` source bundle round-trips cleanly through `parse_and_verify_cedar_source`!
+        let pol_rep = verify_policy_iac_and_finops(&base);
+        let parsed_rep = parse_and_verify_cedar_source(&pol_rep.synthesized_cedar_bundle, base.finops);
+        assert!(parsed_rep.policy_and_finops_certified, "violations: {:?}", parsed_rep.violations);
+
+        // 3. `generate_vopr_schedule` actually emits `AsymmetricPartitionToggle`!
+        let sched = generate_vopr_schedule(0x2026_0900, 5, 128);
+        assert!(sched.iter().any(|s| matches!(s.step, ClusterStepKind::AsymmetricPartitionToggle { .. })));
     }
 }

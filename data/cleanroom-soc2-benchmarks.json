@@ -1,8 +1,13 @@
 {
   "cleanroom_scorecard": {
+    "cleanroom_receipt_v1_seal_verified": true,
+    "ledger_v1_float_free_idempotent": true,
     "replay_exact_fold_verified": true,
     "replay_single_byte_tamper_trapped": true,
-    "schema": "openie.ucb.cleanroom.scorecard.v1",
+    "sarif_and_openvex_emitted": true,
+    "schema": "openie.ucb.cleanroom.scorecard.v2",
+    "scip_protobuf_wire_bytes": 573,
+    "shunt_reading_v1_admitted": true,
     "soc2_trust": {
       "controls": [
         {
@@ -147,12 +152,13 @@
       ],
       "substrate_controls_verified": 8
     },
+    "software_rapl_refused_for_measured": true,
     "strangler_adoption": {
       "estimated_token_spend_saved_pct": 93.2,
       "git_fast_export_reversible": true,
       "ide_scip_drop_in_ready": true,
       "rogers_diffusion_score_0_to_100": 96,
-      "schema": "openie.ucb.cleanroom.adoption.v1",
+      "schema": "openie.ucb.cleanroom.adoption.v2",
       "scip_documents_indexed": 2,
       "scip_symbols": [
         {
@@ -283,12 +289,12 @@
     {
       "id": "openie-ucb-omni",
       "joule_placement_economy": true,
-      "name": "Universal Coding Basis v0.5.0 (ucb-omni)",
+      "name": "Universal Coding Basis v0.9.0 (ucb-omni)",
       "omni_hardware_axis": true,
       "omni_language_axis": true,
       "origin_region": "Planetary Open",
       "spec_perp_impl_gate": true,
-      "summary_and_limit": "Unites 270-grammar N64 lift, 5-axis semantic preservation (48 langs), Stitch library learning, 3-ISA native codegen (ARM64/x86-64/RV64IM) & 22-fabric Joule placement"
+      "summary_and_limit": "Unites 270-grammar N64 lift, 5-axis semantic preservation (48 langs), Stitch library learning, 4-ISA codegen (ARM64/x86-64/RV64IM/Wasm32), RCE-Compile receipts & 22-fabric Joule placement"
     }
   ],
   "omni_scorecard": {
@@ -325,7 +331,210 @@
     "no_std_and_forbid_unsafe": true,
     "omni_compilers_surveyed": 10,
     "preserved_div_mod_mismatches_64": 0,
-    "schema": "openie.ucb.omni.scorecard.v1",
+    "rce_compile_4isa_translation_vectors_verified": 100,
+    "rce_compile_receipts": [
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 1240,
+        "e_wasm_lambda_bytes": 67,
+        "g_bound_artifact_digests": [
+          "f46cda4faf39661d248c0916c4d94d049de17dd4cde61075dde9174bb762b285",
+          "c20f8b2932ca6aaffdb18b626a6f5894f7e8bfc07c503e512ccedfa9e856e4ad",
+          "445a9cd62915e975d79c677bf456a52640241fff702fd2df73663b144daf3d30",
+          "ea6a7a17879c698577e75bc16dbb11be181d157fea157b748e817b34e65855bf"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k0-fma-dot",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "d5aaae34f657b69fbf33093d3c17a98e768551f4b2bab8d5c79e45540f95f1d8",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 1593,
+        "e_wasm_lambda_bytes": 74,
+        "g_bound_artifact_digests": [
+          "e95d095db1da96d0718c5b31f76aad4925ba8c00136fb1594a99a1c5865daeed",
+          "6b3ab70116351d51f64946c6e5f42169287341a1426586efb4445d6cdb48ae09",
+          "9c3225418c5eee307977c7a100fd06c13ed9bf5804aff26a9bb46a38ff76c933",
+          "a305f74155e274661e74966db6e800e16f589f4324d5d8f721f85ee426cfd153"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k1-cse-twin-product",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "76bc250f27558432e64b13d6de3cc34e0cab7f56465ea27563b1a18c2ddcdd2b",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 1270,
+        "e_wasm_lambda_bytes": 83,
+        "g_bound_artifact_digests": [
+          "ab39f9dab059b56b8edb6b233ec81361f0b56830b75e9d60d4574c526f6a291d",
+          "b39f617195d7c1b0acd10d142e7d4ae2492ff79a37f5b60b838314d91b5dd7e0",
+          "8a3241d973d0ce8dc5079c2d5a36182c78ef02d05b8b0b8c027da25139ee1bf5",
+          "6d086ab0567eef4a4307eb00f83b9c53477e9912f89a570e79ff75731c1bcb4a"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k2-relu-affine",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "47a4edb31bfaaada175ecb617212d6da8e3823e17d947f21f594d2a83d9bd93b",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 478,
+        "e_wasm_lambda_bytes": 83,
+        "g_bound_artifact_digests": [
+          "04ff76aa8d9d41fb998a4a0bfb41b369dd1c44bf25d6ffe183550eabe9840814",
+          "2df4806f65dcc93838f921c923dd40049328ae729e07911d16e8b6e32042550a",
+          "ea2fcdb736bfa02c13fc7d2fa2e9a79b114da87e2aaa17186b6dd072eaaf042f",
+          "dad01c60d61a44c44e7f82bdc95fa42b6df19437206e389d32538f141f5451bf"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k3-const-fold-affine",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "b7e7a25e6fc9e3e10224c374a42fafca5d8c2eee6e6d7a4d8e665ce396086b4a",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 1280,
+        "e_wasm_lambda_bytes": 133,
+        "g_bound_artifact_digests": [
+          "9e61dd2495c50608cb175b3c0e0fc36fa3a3f648eb02de131700a19939fb4fd8",
+          "b540b2fa04b38d9a559d6bb70e20ce13d9eaf9279ac64207e48e6c66d4b77ba7",
+          "aa58a8106116859af722cef341291b2124324a012d235d7a0cca5b278404d972",
+          "907e2d0ce0372cb4b7cfa3eaf36641378dbe0246722b483b5ea83ef1f841444b"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k4-pd-step",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "bdda60085651b1373761f8ac91b21c6e883b253f15bc3de8ec0dab675fd7ce41",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 1414,
+        "e_wasm_lambda_bytes": 79,
+        "g_bound_artifact_digests": [
+          "641a0fc98b197455d1b292e33ffebddea69e8fc6087b98b141330534aafc2732",
+          "86e0e9a3aa201a6ed1fc2938102bc4b955d26de0d878de22330356f0a8f42690",
+          "5f36c983b19169803684e3e95871b0761b8dd6a3c0bd75be409fd6cbf764615f",
+          "7e62c9d1cfa2a31fd36934295d83e4ee8adb0a9c64a75043ff22ac786ae47c6a"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k5-bitmix-packet",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "6791e02c01ad13da7ed3fff05336e22e6c50d3adbe764f94ca6123a2e2a2564d",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 1671,
+        "e_wasm_lambda_bytes": 85,
+        "g_bound_artifact_digests": [
+          "e8d6634cfc6c6e71775737da7695c4b2bb8a777a91230719f256e625f054b964",
+          "f4e04f59131649828f1615776c4f70bc0ce35d94e5ca18bedae9af1750664be8",
+          "10d753dec1256be67bb85efb2b2d27702c7c5d106fac1509cb2a0eef3a44b636",
+          "b92b58b15a190a0a94918e5b89fb1b51fb91e7e5b505b9fb43bf993d7283a2e3"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k6-horner-quad",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "c529e4339d08d92417caa243f854b2df9c796e50a6773a85351df6191e975e50",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 1480,
+        "e_wasm_lambda_bytes": 81,
+        "g_bound_artifact_digests": [
+          "36b002dff20562c718f4165d95396e82c6ba3abd02cc8965acca61827c97812b",
+          "32020c7782247604fd939bdc4756e6c0f0b24fe71f5a24d1030e96ba9b3b096b",
+          "14143175d6763ea5e508e5f2d43feef158454314c14feb9d57aea06ac06dc928",
+          "c8a4202d3d893994ead51f0ca18841c345774531acbae624cd0f7c7a11f0c924"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k7-symmetric-diff",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "55b6d4f3510c4c22420f88410816772d0ef9bb62dc40108de871d39912c550d2",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 1580,
+        "e_wasm_lambda_bytes": 90,
+        "g_bound_artifact_digests": [
+          "fedf2e89af97a7a32b08c02256f127135311302f7924f4886e8cbd22bc0c19be",
+          "fec7a6d3e8601cdf4b7705a69d150b2dae07a6dd3a89912282714d553ffbf60c",
+          "ea2f0efa2ef33aaddbbcceda6fa4423336c6eb105ae895250379660590cc339c",
+          "dbac188d1d146e44018cce7a47de23a44ae2d04ff69d48f12cf6019c151d9c11"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k8-piecewise-gain",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "54e9ad782b9feea7505aa9e4c9ef6167eacc5eb88e92b657ed302e2a026354c0",
+        "u_warm_cache_eligible": true
+      },
+      {
+        "c_equivalence_level": "exact",
+        "e_counted_erasure_bits_epsilon": 757,
+        "e_wasm_lambda_bytes": 81,
+        "g_bound_artifact_digests": [
+          "1ca15f91acd0714edc3c5bfa79b0e820b37cd380baa0d25459022e98f98a7ff7",
+          "818692eca9d3403dc84db1c7cafc4911042f7d43055aa46238579c2083ba4851",
+          "db2b0020b6e5295d7a0711cdd703af65bdb6532b2660ec01aedd30946d626df3",
+          "f8ebe9a6e94df2ebba4a10fd729c55edaaa3dce6851732f591cbe7fc46486a87"
+        ],
+        "g_evidence_authority": "pinned",
+        "g_linking_assumption": "Standalone pure ABI leaf (`AAPCS64` / `SysV x86-64` / `LP64` / `Wasm run`)",
+        "g_property_class": "Exact 64-bit wrapping arithmetic + trap-free DivSafe across 4 ISAs",
+        "g_trusted_base": "ucb-omni 4-ISA assemblers + hardware-faithful `#DE`/`RV64M`/`Wasm` emulators",
+        "k_translation_vectors_checked": 10,
+        "kernel_id": "k9-energy-envelope",
+        "l_deterministic_4isa_parity": true,
+        "r_canonical_digest_blake3": "a54777ef8cef9258f5470cb130ef4854433ce87c2da35e91dfee3842fd1680da",
+        "u_warm_cache_eligible": true
+      }
+    ],
+    "schema": "openie.ucb.omni.scorecard.v2",
     "stitch_library": {
       "compressed_corpus_bytes": 106,
       "corpus_forms_count": 6,
@@ -349,6 +558,8 @@
       "raw_corpus_bytes": 342
     },
     "total_register_spills": 0,
-    "unsiloed_languages_count": 48
+    "unsiloed_languages_count": 48,
+    "wasm32_4th_isa_divergences": 0,
+    "wasm32_4th_isa_executions_tested": 80
   }
 }

@@ -83,15 +83,15 @@
     {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "339129",
+      "contentSize": "353366",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "560264fac62bdb0a9cf6d48d6f6bd74f33124d545f77d47aee643e5f42f2b3cd"
+      "sha256": "b0e971fb7949f2345a412cbdbf5633f8fe6abe60636290f4c56704acfb9c637d"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "0.8.0"
+  "version": "0.9.0"
 }

@@ -1,0 +1,6 @@
+{"fabric_class":"quantum","predicted_language_name":"Superpose","missing_native_constructs":["qubit","superpose","entangle","measure","phase","gate","teleport","no_clone"]}
+{"fabric_class":"thermodynamic / reversible","predicted_language_name":"Landauer","missing_native_constructs":["reverse","dissipate","landauer","entropy_budget","heat","reversible_gate","energy_type"]}
+{"fabric_class":"spatial / dataflow","predicted_language_name":"Tessera","missing_native_constructs":["place","route","pipeline","spatial_loop","reconfig","bitstream"]}
+{"fabric_class":"neuromorphic","predicted_language_name":"Spike","missing_native_constructs":["spike","synapse","plasticity","event_time","membrane"]}
+{"fabric_class":"probabilistic","predicted_language_name":"Alea","missing_native_constructs":["sample","distribution","bernoulli","infer","pbit"]}
+{"fabric_class":"analog / in-memory","predicted_language_name":"Ohm","missing_native_constructs":["conductance","mac","crossbar","drift","analog_read"]}

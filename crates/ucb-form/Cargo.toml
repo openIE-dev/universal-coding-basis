@@ -1,0 +1,11 @@
+[package]
+name = "ucb-form"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Total coalgebraic Form P=(S,E,delta,D,lambda), Q32.32 exact physics, symmetric-lens LosslessFileCapsule, AST-derived CALM monotonicity, and Hopcroft Mealy Nerode dim(P)"
+
+[dependencies]
+serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }
+sha2 = { version = "0.11", default-features = false }

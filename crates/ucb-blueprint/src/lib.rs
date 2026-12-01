@@ -601,42 +601,77 @@ fn evaluate_rls_decision(
     }
 }
 
+fn push_len_str_bp(buf: &mut Vec<u8>, s: &str) {
+    buf.extend_from_slice(&(s.len() as u64).to_le_bytes());
+    buf.extend_from_slice(s.as_bytes());
+}
+
 fn canonical_blueprint_signature_bytes(
     spec: &AppBlueprintSpec,
     prior: Option<&AppBlueprintSpec>,
 ) -> Vec<u8> {
-    let mut s = format!(
-        "bp:{}:v{}:init={}|",
-        spec.blueprint_id, spec.revision, spec.initial_workflow_state
-    );
+    let mut out = Vec::with_capacity(512);
+    out.extend_from_slice(b"bp.sig.v2:");
+    push_len_str_bp(&mut out, &spec.blueprint_id);
+    push_len_str_bp(&mut out, &spec.title);
+    out.extend_from_slice(&spec.revision.to_le_bytes());
+    push_len_str_bp(&mut out, &spec.initial_workflow_state);
+
+    out.extend_from_slice(&(spec.entities.len() as u64).to_le_bytes());
     for e in &spec.entities {
-        s.push_str(&format!("E:{}:mt={}:", e.entity_name, e.multi_tenant));
+        push_len_str_bp(&mut out, &e.entity_name);
+        out.push(u8::from(e.multi_tenant));
+        out.extend_from_slice(&(e.fields.len() as u64).to_le_bytes());
         for f in &e.fields {
-            s.push_str(&format!("{}:{:?}:{},", f.name, f.field_type, f.required));
+            push_len_str_bp(&mut out, &f.name);
+            push_len_str_bp(&mut out, &format!("{:?}", f.field_type));
+            push_len_str_bp(&mut out, &f.si_unit_or_domain);
+            out.push(u8::from(f.required));
         }
     }
+
+    out.extend_from_slice(&(spec.rls_policies.len() as u64).to_le_bytes());
     for p in &spec.rls_policies {
-        s.push_str(&format!("P:{}:{:?}|", p.entity_name, p.mode));
+        push_len_str_bp(&mut out, &p.entity_name);
+        push_len_str_bp(&mut out, &format!("{:?}", p.mode));
     }
+
+    out.extend_from_slice(&(spec.reactive_dag.len() as u64).to_le_bytes());
     for n in &spec.reactive_dag {
-        s.push_str(&format!("D:{}:{}:{:?}|", n.node_id, n.node_kind, n.depends_on));
+        push_len_str_bp(&mut out, &n.node_id);
+        push_len_str_bp(&mut out, &n.node_kind);
+        push_len_str_bp(&mut out, &n.expression_summary);
+        out.extend_from_slice(&(n.depends_on.len() as u64).to_le_bytes());
+        for d in &n.depends_on {
+            push_len_str_bp(&mut out, d);
+        }
     }
+
+    out.extend_from_slice(&(spec.workflow_states.len() as u64).to_le_bytes());
     for st in &spec.workflow_states {
-        s.push_str(&format!(
-            "S:{}:term={}:fx={}|",
-            st.state_id, st.is_terminal, st.has_external_side_effect
-        ));
+        push_len_str_bp(&mut out, &st.state_id);
+        out.push(u8::from(st.is_terminal));
+        out.push(u8::from(st.has_external_side_effect));
     }
+
+    out.extend_from_slice(&(spec.workflow_transitions.len() as u64).to_le_bytes());
     for tr in &spec.workflow_transitions {
-        s.push_str(&format!(
-            "T:{}->{}@{}:comp={}|",
-            tr.from_state, tr.to_state, tr.event, tr.is_compensating_rollback
-        ));
+        push_len_str_bp(&mut out, &tr.from_state);
+        push_len_str_bp(&mut out, &tr.event);
+        push_len_str_bp(&mut out, &tr.guard_predicate);
+        push_len_str_bp(&mut out, &tr.to_state);
+        out.push(u8::from(tr.is_compensating_rollback));
     }
+
     if let Some(pr) = prior {
-        s.push_str(&format!("PRIOR:{}:v{}|", pr.blueprint_id, pr.revision));
+        out.push(1);
+        let pr_bytes = canonical_blueprint_signature_bytes(pr, None);
+        out.extend_from_slice(&(pr_bytes.len() as u64).to_le_bytes());
+        out.extend_from_slice(&pr_bytes);
+    } else {
+        out.push(0);
     }
-    s.into_bytes()
+    out
 }
 
 #[derive(Debug, Clone, Default)]
@@ -955,12 +990,30 @@ pub fn verify_and_compile_app_blueprint(
                 continue;
             };
             for old_f in &old_ent.fields {
-                if !new_ent.fields.iter().any(|nf| nf.name == old_f.name) {
-                    day2_safe = false;
-                    violations.push(format!(
-                        "DAY2_DESTRUCTIVE_DROP_COLUMN: `{}.{}` dropped without migration lens",
-                        old_ent.entity_name, old_f.name
-                    ));
+                match new_ent.fields.iter().find(|nf| nf.name == old_f.name) {
+                    None => {
+                        day2_safe = false;
+                        violations.push(format!(
+                            "DAY2_DESTRUCTIVE_DROP_COLUMN: `{}.{}` dropped without migration lens",
+                            old_ent.entity_name, old_f.name
+                        ));
+                    }
+                    Some(new_f) => {
+                        if new_f.field_type != old_f.field_type {
+                            day2_safe = false;
+                            violations.push(format!(
+                                "DAY2_INCOMPATIBLE_TYPE_CHANGE: `{}.{}` changed from {:?} to {:?} without explicit cast lens",
+                                old_ent.entity_name, old_f.name, old_f.field_type, new_f.field_type
+                            ));
+                        }
+                        if !old_f.required && new_f.required {
+                            day2_safe = false;
+                            violations.push(format!(
+                                "DAY2_NULLABILITY_TIGHTENING: `{}.{}` tightened from optional to NOT NULL without backfill default",
+                                old_ent.entity_name, old_f.name
+                            ));
+                        }
+                    }
                 }
             }
         }
@@ -1046,40 +1099,87 @@ fn emit_zero_lock_in_projections(
     spec: &AppBlueprintSpec,
     topo_order: &[String],
 ) -> ZeroLockInProjections {
-    let primary_ent = &spec.entities[0];
-    let table = primary_ent.entity_name.to_ascii_lowercase();
-
-    // 1. Clean PostgreSQL DDL + Mandatory Row-Level Security Policies
+    // 1. Clean PostgreSQL DDL + Mandatory Row-Level Security Policies (`USING` + `WITH CHECK` across ALL entities!)
     let mut sql = format!(
-        "-- Zero-Lock-In PostgreSQL DDL + Verified Multi-Tenant RLS ({} v{})\nCREATE TABLE IF NOT EXISTS {table} (\n",
+        "-- Zero-Lock-In PostgreSQL DDL + Verified Multi-Tenant RLS ({} v{})\n",
         spec.blueprint_id, spec.revision
     );
-    for (i, f) in primary_ent.fields.iter().enumerate() {
-        let col_ty = match f.field_type {
-            OntologyFieldType::UuidKey => "TEXT PRIMARY KEY",
-            OntologyFieldType::TenantKey => "TEXT NOT NULL",
-            OntologyFieldType::Int64Bounded { min, max } => {
-                let _ = (min, max);
-                "BIGINT NOT NULL"
-            }
-            OntologyFieldType::MoneyCentsNonNegative => "BIGINT NOT NULL CHECK (amount_cents >= 0)",
-            OntologyFieldType::CanonicalText { .. } => "TEXT NOT NULL",
-            OntologyFieldType::TimestampEpochMs => "BIGINT NOT NULL",
-            OntologyFieldType::StateEnumTag => "TEXT NOT NULL",
-        };
-        let comma = if i + 1 < primary_ent.fields.len() { "," } else { "" };
-        sql.push_str(&format!("  {} {col_ty}{comma}\n", f.name));
-    }
-    sql.push_str(&format!(
-        ");\nALTER TABLE {table} ENABLE ROW LEVEL SECURITY;\nCREATE POLICY {table}_tenant_isolation ON {table}\n  USING (tenant_id = current_setting('app.tenant_id', true));\n"
-    ));
-
-    // 2. Clean `#![forbid(unsafe_code)]` Rust Domain + RLS Guard + Statechart Reducer
-    let struct_name = primary_ent.entity_name.clone();
     let mut rs = format!(
-        "#![forbid(unsafe_code)]\n// Zero-Lock-In Rust Domain & Statechart ({} v{})\n#[derive(Debug, Clone, PartialEq, Eq)]\npub struct {struct_name} {{\n  pub id: String,\n  pub tenant_id: String,\n  pub state: String,\n}}\n\npub fn check_rls_access(actor_tenant: &str, row_tenant: &str, is_member: bool) -> bool {{\n  !actor_tenant.is_empty() && actor_tenant == row_tenant && is_member\n}}\n\npub fn step_workflow(state: &str, event: &str) -> Result<&'static str, &'static str> {{\n  match (state, event) {{\n",
+        "#![forbid(unsafe_code)]\n// Zero-Lock-In Rust Domain & Statechart ({} v{})\n",
         spec.blueprint_id, spec.revision
     );
+    let mut ts = format!(
+        "// Zero-Lock-In TypeScript Domain & Reactive DAG ({} v{})\n",
+        spec.blueprint_id, spec.revision
+    );
+    let mut py = format!(
+        "# Zero-Lock-In Python Domain & Workflow ({} v{})\nfrom dataclasses import dataclass\n\n",
+        spec.blueprint_id, spec.revision
+    );
+
+    for ent in &spec.entities {
+        let table = ent.entity_name.to_ascii_lowercase();
+        sql.push_str(&format!("CREATE TABLE IF NOT EXISTS {table} (\n"));
+        for (i, f) in ent.fields.iter().enumerate() {
+            let null_sql = if f.required { "NOT NULL" } else { "NULL" };
+            let col_ty = match f.field_type {
+                OntologyFieldType::UuidKey => "TEXT PRIMARY KEY".to_string(),
+                OntologyFieldType::TenantKey => format!("TEXT {null_sql}"),
+                OntologyFieldType::Int64Bounded { min, max } => {
+                    format!("BIGINT {null_sql} CHECK ({} BETWEEN {min} AND {max})", f.name)
+                }
+                OntologyFieldType::MoneyCentsNonNegative => {
+                    format!("BIGINT {null_sql} CHECK ({} >= 0)", f.name)
+                }
+                OntologyFieldType::CanonicalText { max_bytes } => {
+                    format!("TEXT {null_sql} CHECK (octet_length({}) <= {max_bytes})", f.name)
+                }
+                OntologyFieldType::TimestampEpochMs => format!("BIGINT {null_sql}"),
+                OntologyFieldType::StateEnumTag => format!("TEXT {null_sql}"),
+            };
+            let comma = if i + 1 < ent.fields.len() { "," } else { "" };
+            sql.push_str(&format!("  {} {col_ty}{comma}\n", f.name));
+        }
+        sql.push_str(");\n");
+        if ent.multi_tenant {
+            sql.push_str(&format!(
+                "ALTER TABLE {table} ENABLE ROW LEVEL SECURITY;\n\
+CREATE POLICY {table}_tenant_isolation ON {table} FOR ALL\n\
+  USING (tenant_id = current_setting('app.tenant_id', true))\n\
+  WITH CHECK (tenant_id = current_setting('app.tenant_id', true));\n"
+            ));
+        }
+
+        let struct_name = &ent.entity_name;
+        rs.push_str(&format!("#[derive(Debug, Clone, PartialEq, Eq)]\npub struct {struct_name} {{\n"));
+        ts.push_str(&format!("export interface {struct_name} {{\n"));
+        py.push_str(&format!("@dataclass(frozen=True)\nclass {struct_name}:\n"));
+        for f in &ent.fields {
+            let (rs_ty, ts_ty, py_ty) = match f.field_type {
+                OntologyFieldType::UuidKey
+                | OntologyFieldType::TenantKey
+                | OntologyFieldType::CanonicalText { .. }
+                | OntologyFieldType::StateEnumTag => ("String", "string", "str"),
+                OntologyFieldType::Int64Bounded { .. }
+                | OntologyFieldType::MoneyCentsNonNegative
+                | OntologyFieldType::TimestampEpochMs => ("i64", "number", "int"),
+            };
+            if f.required {
+                rs.push_str(&format!("  pub {}: {rs_ty},\n", f.name));
+                ts.push_str(&format!("  readonly {}: {ts_ty};\n", f.name));
+                py.push_str(&format!("    {}: {py_ty}\n", f.name));
+            } else {
+                rs.push_str(&format!("  pub {}: Option<{rs_ty}>,\n", f.name));
+                ts.push_str(&format!("  readonly {}?: {ts_ty};\n", f.name));
+                py.push_str(&format!("    {}: {py_ty} | None = None\n", f.name));
+            }
+        }
+        rs.push_str("}\n\n");
+        ts.push_str("}\n");
+        py.push('\n');
+    }
+
+    rs.push_str("pub fn check_rls_access(actor_tenant: &str, row_tenant: &str, is_member: bool) -> bool {\n  !actor_tenant.is_empty() && actor_tenant == row_tenant && is_member\n}\n\npub fn step_workflow(state: &str, event: &str) -> Result<&'static str, &'static str> {\n  match (state, event) {\n");
     for tr in &spec.workflow_transitions {
         rs.push_str(&format!(
             "    (\"{}\", \"{}\") => Ok(\"{}\"),\n",
@@ -1088,23 +1188,207 @@ fn emit_zero_lock_in_projections(
     }
     rs.push_str("    _ => Err(\"INVALID_TRANSITION\"),\n  }\n}\n");
 
-    // 3. Clean TypeScript Interface + RLS Guard + Topological Reactive Order
-    let ts = format!(
-        "// Zero-Lock-In TypeScript Domain & Reactive DAG ({} v{})\nexport interface {struct_name} {{\n  readonly id: string;\n  readonly tenantId: string;\n  readonly state: string;\n}}\nexport const REACTIVE_DAG_ORDER = {:?} as const;\nexport function assertTenantScope(actorTenant: string, row: {struct_name}): boolean {{\n  return actorTenant.length > 0 && actorTenant === row.tenantId;\n}}\n",
-        spec.blueprint_id, spec.revision, topo_order
-    );
-
-    // 4. Clean Python Service
-    let py = format!(
-        "# Zero-Lock-In Python Domain & Workflow ({} v{})\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass {struct_name}:\n    id: str\n    tenant_id: str\n    state: str = \"{}\"\n\ndef can_access(actor_tenant: str, row: {struct_name}) -> bool:\n    return bool(actor_tenant) and actor_tenant == row.tenant_id\n",
-        spec.blueprint_id, spec.revision, spec.initial_workflow_state
-    );
+    ts.push_str(&format!(
+        "export const REACTIVE_DAG_ORDER = {:?} as const;\nexport function assertTenantScope(actorTenant: string, rowTenant: string): boolean {{\n  return actorTenant.length > 0 && actorTenant === rowTenant;\n}}\n",
+        topo_order
+    ));
+    py.push_str("def can_access(actor_tenant: str, row_tenant: str) -> bool:\n    return bool(actor_tenant) and actor_tenant == row_tenant\n");
 
     ZeroLockInProjections {
         postgres_sql_with_rls: sql,
         rust_axum_domain: rs,
         typescript_zod_reducer: ts,
         python_fastapi_service: py,
+    }
+}
+
+/// Real `#![no_std]` PostgreSQL DDL & Row-Level Security (`RLS`) Source Parser & Verifier (`BUG-10`).
+/// Parses raw SQL statements (`CREATE TABLE`, `ALTER TABLE ... ENABLE ROW LEVEL SECURITY`,
+/// `CREATE POLICY ... ON ... FOR ... USING (...) WITH CHECK (...)`) instead of trusting caller enums.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct SqlRlsAuditReport {
+    pub tables_parsed: usize,
+    pub multi_tenant_tables: usize,
+    pub rls_enabled_tables: usize,
+    pub policies_parsed: usize,
+    pub strict_tenant_isolated: bool,
+    pub violations: Vec<String>,
+}
+
+fn extract_paren_clause_after_kw(upper: &str, orig: &str, kw: &str) -> Option<String> {
+    let idx = upper.find(kw)?;
+    let rest_u = &upper[idx + kw.len()..];
+    let rest_o = &orig[idx + kw.len()..];
+    let open_rel = rest_u.find('(')?;
+    let mut depth = 0usize;
+    for (i, b) in rest_o.as_bytes()[open_rel..].iter().enumerate() {
+        if *b == b'(' {
+            depth += 1;
+        } else if *b == b')' {
+            depth -= 1;
+            if depth == 0 {
+                return Some(rest_o[open_rel + 1..open_rel + i].trim().to_string());
+            }
+        }
+    }
+    None
+}
+
+fn expr_enforces_tenant_isolation(expr: &str) -> bool {
+    let low = expr.to_ascii_lowercase();
+    if low == "true" || low.contains("1=1") || low.contains("1 = 1") {
+        return false;
+    }
+    // Must compare `tenant_id` (or `org_id` / `workspace_id`) against a session/JWT binding
+    let has_tenant_col =
+        low.contains("tenant_id") || low.contains("org_id") || low.contains("workspace_id");
+    let has_eq = low.contains('=');
+    let has_session_src = low.contains("current_setting(")
+        || low.contains("auth.jwt()")
+        || low.contains("session.")
+        || low.contains("app.tenant_id")
+        || low.contains("jwt.claims");
+    has_tenant_col && has_eq && has_session_src
+}
+
+#[must_use]
+pub fn parse_and_verify_sql_rls(sql: &str) -> SqlRlsAuditReport {
+    let mut tables: BTreeMap<String, bool> = BTreeMap::new(); // table -> has_tenant_col
+    let mut rls_enabled: BTreeSet<String> = BTreeSet::new();
+    let mut table_read_ok: BTreeSet<String> = BTreeSet::new();
+    let mut table_write_ok: BTreeSet<String> = BTreeSet::new();
+    let mut policies_parsed = 0usize;
+    let mut violations = Vec::new();
+
+    // Strip `--` line comments cleanly
+    let mut cleaned = String::with_capacity(sql.len());
+    for line in sql.lines() {
+        let code = match line.find("--") {
+            Some(pos) => &line[..pos],
+            None => line,
+        };
+        cleaned.push_str(code);
+        cleaned.push('\n');
+    }
+
+    for raw_stmt in cleaned.split(';') {
+        let stmt = raw_stmt.trim();
+        if stmt.is_empty() {
+            continue;
+        }
+        let upper = stmt.to_ascii_uppercase();
+        let norm_words: Vec<&str> = upper.split_whitespace().collect();
+        if norm_words.len() >= 3 && norm_words[0] == "CREATE" && norm_words[1] == "TABLE" {
+            let mut idx = 2;
+            if norm_words.get(idx..idx + 3) == Some(&["IF", "NOT", "EXISTS"]) {
+                idx += 3;
+            }
+            if let Some(raw_tbl) = norm_words.get(idx) {
+                let tbl = raw_tbl
+                    .trim_matches(|c: char| c == '(' || c == '"' || c == '`')
+                    .to_ascii_lowercase();
+                let body = extract_paren_clause_after_kw(&upper, stmt, raw_tbl)
+                    .unwrap_or_default()
+                    .to_ascii_lowercase();
+                let has_tenant = body.contains("tenant_id")
+                    || body.contains("org_id")
+                    || body.contains("workspace_id");
+                tables.insert(tbl, has_tenant);
+            }
+        } else if norm_words.len() >= 6
+            && norm_words[0] == "ALTER"
+            && norm_words[1] == "TABLE"
+            && upper.contains("ENABLE ROW LEVEL SECURITY")
+        {
+            let mut idx = 2;
+            if norm_words.get(idx..idx + 2) == Some(&["IF", "EXISTS"]) {
+                idx += 2;
+            }
+            if norm_words.get(idx) == Some(&"ONLY") {
+                idx += 1;
+            }
+            if let Some(raw_tbl) = norm_words.get(idx) {
+                let tbl = raw_tbl.trim_matches('"').to_ascii_lowercase();
+                rls_enabled.insert(tbl);
+            }
+        } else if norm_words.len() >= 5 && norm_words[0] == "CREATE" && norm_words[1] == "POLICY" {
+            policies_parsed += 1;
+            let pol_name = norm_words[2].trim_matches('"').to_ascii_lowercase();
+            if let Some(on_pos) = norm_words.iter().position(|&w| w == "ON")
+                && let Some(raw_tbl) = norm_words.get(on_pos + 1)
+            {
+                let tbl = raw_tbl.trim_matches('"').to_ascii_lowercase();
+                let cmd = if let Some(for_pos) = norm_words.iter().position(|&w| w == "FOR") {
+                    norm_words.get(for_pos + 1).copied().unwrap_or("ALL")
+                } else {
+                    "ALL"
+                };
+
+                let using_expr = extract_paren_clause_after_kw(&upper, stmt, "USING");
+                let check_expr = extract_paren_clause_after_kw(&upper, stmt, "WITH CHECK");
+
+                let covers_read = matches!(cmd, "ALL" | "SELECT" | "UPDATE" | "DELETE");
+                let covers_write = matches!(cmd, "ALL" | "INSERT" | "UPDATE");
+
+                if covers_read {
+                    match &using_expr {
+                        Some(u) if expr_enforces_tenant_isolation(u) => {
+                            table_read_ok.insert(tbl.clone());
+                        }
+                        Some(u) => violations.push(format!(
+                            "SQL_RLS_WEAK_USING: policy `{pol_name}` on `{tbl}` USING ({u}) lacks tenant_id session predicate"
+                        )),
+                        None => violations.push(format!(
+                            "SQL_RLS_MISSING_USING: policy `{pol_name}` on `{tbl}` FOR {cmd} omits USING (...)"
+                        )),
+                    }
+                }
+                if covers_write {
+                    match &check_expr {
+                        Some(c) if expr_enforces_tenant_isolation(c) => {
+                            table_write_ok.insert(tbl.clone());
+                        }
+                        Some(c) => violations.push(format!(
+                            "SQL_RLS_WEAK_WITH_CHECK: policy `{pol_name}` on `{tbl}` WITH CHECK ({c}) lacks tenant_id session predicate"
+                        )),
+                        None => violations.push(format!(
+                            "SQL_RLS_MISSING_WITH_CHECK: policy `{pol_name}` on `{tbl}` FOR {cmd} omits WITH CHECK (...) — cross-tenant INSERT/UPDATE forgery open!"
+                        )),
+                    }
+                }
+            }
+        }
+    }
+
+    let mut mt_count = 0usize;
+    for (tbl, is_mt) in &tables {
+        if *is_mt {
+            mt_count += 1;
+            if !rls_enabled.contains(tbl) {
+                violations.push(format!(
+                    "SQL_RLS_DISABLED: multi-tenant table `{tbl}` lacks `ALTER TABLE {tbl} ENABLE ROW LEVEL SECURITY`"
+                ));
+            }
+            if !table_read_ok.contains(tbl) {
+                violations.push(format!(
+                    "SQL_RLS_UNPROTECTED_SELECT: multi-tenant table `{tbl}` lacks verified USING tenant predicate"
+                ));
+            }
+            if !table_write_ok.contains(tbl) {
+                violations.push(format!(
+                    "SQL_RLS_UNPROTECTED_WRITE: multi-tenant table `{tbl}` lacks verified WITH CHECK tenant predicate"
+                ));
+            }
+        }
+    }
+
+    SqlRlsAuditReport {
+        tables_parsed: tables.len(),
+        multi_tenant_tables: mt_count,
+        rls_enabled_tables: rls_enabled.len(),
+        policies_parsed,
+        strict_tenant_isolated: !tables.is_empty() && violations.is_empty(),
+        violations,
     }
 }
 
@@ -1393,5 +1677,25 @@ mod tests {
         assert!(sc.day2_rls_regression_blocked);
         assert!(sc.g0_repeat_cache_hit_verified);
         assert_eq!(sc.zero_vendor_lock_in_stacks_emitted, 4);
+
+        // BUG-10 regression test: emitted SQL passes `parse_and_verify_sql_rls`, while missing WITH CHECK or USING(true) fails!
+        let bp = &canonical_4_verified_blueprints()[0];
+        let art = verify_and_compile_app_blueprint(bp, None);
+        let sql = &art.projections.as_ref().expect("projections").postgres_sql_with_rls;
+        let clean_audit = parse_and_verify_sql_rls(sql);
+        assert!(clean_audit.strict_tenant_isolated, "violations: {:?}", clean_audit.violations);
+
+        let broken_no_with_check = "CREATE TABLE invoices (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL);\n\
+            ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;\n\
+            CREATE POLICY inv_pol ON invoices FOR ALL USING (tenant_id = current_setting('app.tenant_id', true));";
+        let bad1 = parse_and_verify_sql_rls(broken_no_with_check);
+        assert!(!bad1.strict_tenant_isolated);
+        assert!(bad1.violations.iter().any(|v| v.contains("WITH_CHECK")));
+
+        let broken_auth_any_tenant = "CREATE TABLE notes (id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL);\n\
+            ALTER TABLE notes ENABLE ROW LEVEL SECURITY;\n\
+            CREATE POLICY notes_pol ON notes FOR ALL USING (auth.role() = 'authenticated') WITH CHECK (auth.role() = 'authenticated');";
+        let bad2 = parse_and_verify_sql_rls(broken_auth_any_tenant);
+        assert!(!bad2.strict_tenant_isolated);
     }
 }

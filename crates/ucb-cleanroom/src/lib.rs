@@ -6,12 +6,20 @@
 
 extern crate alloc;
 
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+
+fn sha256_cln(bytes: &[u8]) -> [u8; 32] {
+    let d = Sha256::digest(bytes);
+    let mut out = [0u8; 32];
+    out.copy_from_slice(&d);
+    out
+}
 
 fn blake3_cln(domain: &[u8], payload: &[u8]) -> [u8; 32] {
     let mut h = blake3::Hasher::new();
@@ -466,7 +474,7 @@ pub fn build_scip_index_and_strangler_plan(
         .unwrap_or_else(|| "src/settlement.rs".to_string());
 
     StranglerFigAdoptionPlan {
-        schema: "openie.ucb.cleanroom.adoption.v1".to_string(),
+        schema: "openie.ucb.cleanroom.adoption.v2".to_string(),
         rogers_diffusion_score_0_to_100: 96,
         target_beachhead_module: beachhead,
         switching_lock_in: false,
@@ -479,11 +487,453 @@ pub fn build_scip_index_and_strangler_plan(
     }
 }
 
+// ── 5. Open-Spec `cleanroom-receipt/1`, `cleanroom-reading/1` & `cleanroom-ledger/1` ─────
+
+fn json_escape_no_std(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 4);
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+/// Canonical `cleanroom-receipt/1` (`cleanroom/docs/RECEIPT.md` §1): sorted keys, deterministic LF,
+/// zero wall-clock timestamp or hostname, sealed by `SHA-256("cleanroom-receipt/1\n" + unsealed_json)`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CleanroomReceiptV1 {
+    pub admit_verdict: String,
+    pub energy_class: String,
+    pub energy_uj: u64,
+    pub form_sha256: String,
+    pub fuel_steps: u128,
+    pub gear: String,
+    pub mutants_killed: u32,
+    pub mutants_total: u32,
+    pub schema: String,
+    pub seal_sha256: String,
+    pub spec_sha256: String,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub struct CleanroomReceiptSpec<'a> {
+    pub admit_verdict: &'a str,
+    pub gear: &'a str,
+    pub form_sha256: &'a str,
+    pub spec_sha256: &'a str,
+    pub fuel_steps: u128,
+    pub mutants_killed: u32,
+    pub mutants_total: u32,
+    pub energy_class: &'a str,
+    pub energy_uj: u64,
+}
+
+impl CleanroomReceiptV1 {
+    fn canonical_unsealed_json(&self) -> String {
+        // Strictly alphabetical top-level keys (`admit_verdict` .. `spec_sha256`, omitting `seal_sha256`)
+        format!(
+            "{{\"admit_verdict\":\"{}\",\"energy_class\":\"{}\",\"energy_uj\":{},\"form_sha256\":\"{}\",\"fuel_steps\":{},\"gear\":\"{}\",\"mutants_killed\":{},\"mutants_total\":{},\"schema\":\"cleanroom-receipt/1\",\"spec_sha256\":\"{}\"}}",
+            json_escape_no_std(&self.admit_verdict),
+            json_escape_no_std(&self.energy_class),
+            self.energy_uj,
+            json_escape_no_std(&self.form_sha256),
+            self.fuel_steps,
+            json_escape_no_std(&self.gear),
+            self.mutants_killed,
+            self.mutants_total,
+            json_escape_no_std(&self.spec_sha256),
+        )
+    }
+
+    #[must_use]
+    pub fn issue_sealed(spec: &CleanroomReceiptSpec<'_>) -> Self {
+        let mut draft = Self {
+            admit_verdict: spec.admit_verdict.to_string(),
+            energy_class: spec.energy_class.to_string(),
+            energy_uj: spec.energy_uj,
+            form_sha256: spec.form_sha256.to_string(),
+            fuel_steps: spec.fuel_steps,
+            gear: spec.gear.to_string(),
+            mutants_killed: spec.mutants_killed,
+            mutants_total: spec.mutants_total,
+            schema: "cleanroom-receipt/1".to_string(),
+            seal_sha256: String::new(),
+            spec_sha256: spec.spec_sha256.to_string(),
+        };
+        let unsealed = draft.canonical_unsealed_json();
+        let mut preimage = Vec::with_capacity(20 + unsealed.len());
+        preimage.extend_from_slice(b"cleanroom-receipt/1\n");
+        preimage.extend_from_slice(unsealed.as_bytes());
+        draft.seal_sha256 = hex_cln(&sha256_cln(&preimage));
+        draft
+    }
+
+    #[must_use]
+    pub fn to_canonical_json_lf(&self) -> String {
+        format!(
+            "{{\"admit_verdict\":\"{}\",\"energy_class\":\"{}\",\"energy_uj\":{},\"form_sha256\":\"{}\",\"fuel_steps\":{},\"gear\":\"{}\",\"mutants_killed\":{},\"mutants_total\":{},\"schema\":\"cleanroom-receipt/1\",\"seal_sha256\":\"{}\",\"spec_sha256\":\"{}\"}}\n",
+            json_escape_no_std(&self.admit_verdict),
+            json_escape_no_std(&self.energy_class),
+            self.energy_uj,
+            json_escape_no_std(&self.form_sha256),
+            self.fuel_steps,
+            json_escape_no_std(&self.gear),
+            self.mutants_killed,
+            self.mutants_total,
+            json_escape_no_std(&self.seal_sha256),
+            json_escape_no_std(&self.spec_sha256),
+        )
+    }
+
+    #[must_use]
+    pub fn verify_seal(&self) -> bool {
+        if self.schema != "cleanroom-receipt/1" {
+            return false;
+        }
+        let unsealed = self.canonical_unsealed_json();
+        let mut preimage = Vec::with_capacity(20 + unsealed.len());
+        preimage.extend_from_slice(b"cleanroom-receipt/1\n");
+        preimage.extend_from_slice(unsealed.as_bytes());
+        hex_cln(&sha256_cln(&preimage)) == self.seal_sha256
+    }
+}
+
+/// `cleanroom-reading/1` (`cleanroom/docs/RECEIPT.md` §2): physical DC rail shunt reading verifier.
+/// Strictly refuses software estimators (`RAPL`, `IOReport`, `macmon`, `powermetrics`, `NVML`, `hwmon`,
+/// `SMC`, `powercap`) when claiming `measured` provenance!
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct CleanroomReadingV1 {
+    pub sensor_driver: String,
+    pub claimed_class: String,
+    pub clock_offset_bound_ns: u64,
+    pub sample_period_ns: u64,
+    pub run_length_ns: u64,
+    pub gain_error_ppm: u32,
+    pub range_fixed: bool,
+    pub idle_pre_recorded: bool,
+    pub idle_post_recorded: bool,
+    pub net_uj: i64,
+    pub total_uncertainty_bound_uj: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum MeterVerificationVerdict {
+    AdmittedMeasured,
+    AdmittedReportedOrEst,
+    RefusedSoftwareEstimatorForMeasured,
+    RefusedAlignmentWindowTooShort,
+    RefusedGainOrAutorange,
+    RefusedMissingIdleBracket,
+    RefusedSignalBelowUncertaintyFloor,
+}
+
+#[must_use]
+pub fn verify_cleanroom_reading_v1(r: &CleanroomReadingV1) -> MeterVerificationVerdict {
+    let low = r.sensor_driver.to_ascii_lowercase();
+    let is_sw_estimator = [
+        "rapl",
+        "ioreport",
+        "macmon",
+        "powermetrics",
+        "nvml",
+        "hwmon",
+        "smc",
+        "powercap",
+    ]
+    .iter()
+    .any(|bad| low.contains(bad));
+
+    if r.claimed_class == "measured" {
+        if is_sw_estimator {
+            return MeterVerificationVerdict::RefusedSoftwareEstimatorForMeasured;
+        }
+        // `(clock_offset_bound_ns + sample_period_ns) / run_length_ns <= 0.01`
+        let num = u128::from(r.clock_offset_bound_ns) + u128::from(r.sample_period_ns);
+        if r.run_length_ns == 0 || num.saturating_mul(100) > u128::from(r.run_length_ns) {
+            return MeterVerificationVerdict::RefusedAlignmentWindowTooShort;
+        }
+        // `gain_error <= 0.25%` (`2_500 ppm`) and `range_fixed == true`
+        if r.gain_error_ppm > 2_500 || !r.range_fixed {
+            return MeterVerificationVerdict::RefusedGainOrAutorange;
+        }
+        if !r.idle_pre_recorded || !r.idle_post_recorded {
+            return MeterVerificationVerdict::RefusedMissingIdleBracket;
+        }
+        if r.net_uj <= 0 || (r.net_uj as u64) <= r.total_uncertainty_bound_uj {
+            return MeterVerificationVerdict::RefusedSignalBelowUncertaintyFloor;
+        }
+        MeterVerificationVerdict::AdmittedMeasured
+    } else {
+        MeterVerificationVerdict::AdmittedReportedOrEst
+    }
+}
+
+/// `cleanroom-ledger/1` (`cleanroom/docs/RECEIPT.md` §3): float-free integer `uusd` (`10^-6 USD`)
+/// and integer `uj` (`10^-6 J`, `1 uusd / J == $1 / MJ`) append-only billing ledger with `$5`
+/// refundable `hold`, idempotent `job_id`, and cumulative `ceil(total_uj / 1_000_000)` settlement.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct CleanroomLedgerV1 {
+    pub hold_uusd: u64,
+    pub cumulative_admitted_uj: u128,
+    pub billed_uusd: u64,
+    seen_job_ids: BTreeSet<String>,
+}
+
+impl CleanroomLedgerV1 {
+    pub const DEFAULT_HOLD_UUSD: u64 = 5_000_000; // $5.00 refundable hold
+
+    #[must_use]
+    pub fn with_standard_hold() -> Self {
+        Self {
+            hold_uusd: Self::DEFAULT_HOLD_UUSD,
+            cumulative_admitted_uj: 0,
+            billed_uusd: 0,
+            seen_job_ids: BTreeSet::new(),
+        }
+    }
+
+    /// Record an admitted job idempotently and update cumulative `ceil(total_uj / 1_000_000)` `uusd`.
+    pub fn record_admitted_job(&mut self, job_id: &str, job_uj: u64) -> Result<u64, &'static str> {
+        if !self.seen_job_ids.insert(job_id.to_string()) {
+            return Ok(self.billed_uusd); // Idempotent replay charges 0 extra uusd!
+        }
+        let next_uj = self.cumulative_admitted_uj.saturating_add(u128::from(job_uj));
+        // `1 uusd / J == ceil(total_uj / 1_000_000)`
+        let next_billed = next_uj.div_ceil(1_000_000) as u64;
+        if next_billed > self.hold_uusd {
+            self.seen_job_ids.remove(job_id);
+            return Err("LEDGER_HOLD_EXCEEDED");
+        }
+        self.cumulative_admitted_uj = next_uj;
+        self.billed_uusd = next_billed;
+        Ok(self.billed_uusd)
+    }
+
+    #[must_use]
+    pub const fn refundable_balance_uusd(&self) -> u64 {
+        self.hold_uusd.saturating_sub(self.billed_uusd)
+    }
+}
+
+// ── 6. Wire-Valid `SCIP` Protobuf Binary Index, `OASIS SARIF 2.1.0` & `OpenVEX v0.2` (`BUG-15`) ──
+
+fn push_pb_varint(buf: &mut Vec<u8>, mut val: u64) {
+    loop {
+        let mut byte = (val & 0x7F) as u8;
+        val >>= 7;
+        if val != 0 {
+            byte |= 0x80;
+        }
+        buf.push(byte);
+        if val == 0 {
+            break;
+        }
+    }
+}
+
+fn read_pb_varint(buf: &[u8], pos: &mut usize) -> Option<u64> {
+    let mut out = 0u64;
+    let mut shift = 0u32;
+    loop {
+        let b = *buf.get(*pos)?;
+        *pos += 1;
+        out |= u64::from(b & 0x7F) << shift;
+        if (b & 0x80) == 0 {
+            return Some(out);
+        }
+        shift += 7;
+        if shift >= 64 {
+            return None;
+        }
+    }
+}
+
+fn push_pb_len_field(buf: &mut Vec<u8>, field_num: u32, payload: &[u8]) {
+    let tag = (u64::from(field_num) << 3) | 2; // wire_type 2 = LEN
+    push_pb_varint(buf, tag);
+    push_pb_varint(buf, payload.len() as u64);
+    buf.extend_from_slice(payload);
+}
+
+/// Encode a wire-valid `scip.Index` Protocol Buffers binary (`index.scip`) per Sourcegraph `scip.proto`:
+/// - `Index.metadata` (`field 1`, `LEN`): `Metadata { version=0, tool_info=ToolInfo{name="ucb-cleanroom", version="0.9.0"} }`
+/// - `Index.documents` (`field 2`, repeated `LEN`): `Document { language="rust", relative_path=..., symbols=repeated SymbolInformation }`
+#[must_use]
+pub fn encode_scip_index_protobuf(plan: &StranglerFigAdoptionPlan) -> Vec<u8> {
+    let mut tool_info = Vec::new();
+    push_pb_len_field(&mut tool_info, 1, b"ucb-cleanroom"); // ToolInfo.name
+    push_pb_len_field(&mut tool_info, 2, b"0.9.0"); // ToolInfo.version
+
+    let mut metadata = Vec::new();
+    // Metadata.version = 0 (default proto3 varint), Metadata.project_root (field 2), Metadata.tool_info (field 3)
+    push_pb_len_field(&mut metadata, 2, b"file:///workspace");
+    push_pb_len_field(&mut metadata, 3, &tool_info);
+
+    let mut by_file: BTreeMap<&str, Vec<&ScipSymbolEntry>> = BTreeMap::new();
+    for sym in &plan.scip_symbols {
+        by_file.entry(sym.file_path.as_str()).or_default().push(sym);
+    }
+
+    let mut index_bytes = Vec::new();
+    push_pb_len_field(&mut index_bytes, 1, &metadata); // Index.metadata = field 1
+
+    for (rel_path, syms) in by_file {
+        let mut doc = Vec::new();
+        push_pb_len_field(&mut doc, 4, b"rust"); // Document.language = field 4
+        push_pb_len_field(&mut doc, 1, rel_path.as_bytes()); // Document.relative_path = field 1
+        for s in syms {
+            let mut sym_info = Vec::new();
+            push_pb_len_field(&mut sym_info, 1, s.scip_symbol.as_bytes()); // SymbolInformation.symbol = field 1
+            push_pb_len_field(&mut sym_info, 3, s.hover_documentation.as_bytes()); // documentation = field 3
+            push_pb_len_field(&mut doc, 3, &sym_info); // Document.symbols = field 3
+        }
+        push_pb_len_field(&mut index_bytes, 2, &doc); // Index.documents = field 2
+    }
+
+    index_bytes
+}
+
+/// Wire-level Protocol Buffers validator for `index.scip`: returns `(tool_name, docs_count, symbols_count)`.
+#[must_use]
+pub fn decode_scip_index_protobuf_summary(bytes: &[u8]) -> Option<(String, usize, usize)> {
+    let mut pos = 0usize;
+    let mut tool_name = String::new();
+    let mut docs = 0usize;
+    let mut syms = 0usize;
+
+    while pos < bytes.len() {
+        let tag = read_pb_varint(bytes, &mut pos)?;
+        let field_num = tag >> 3;
+        let wire_ty = tag & 0x07;
+        if wire_ty != 2 {
+            return None;
+        }
+        let len = read_pb_varint(bytes, &mut pos)? as usize;
+        let end = pos.checked_add(len)?;
+        let sub = bytes.get(pos..end)?;
+        pos = end;
+
+        if field_num == 1 {
+            // Metadata
+            let mut mpos = 0usize;
+            while mpos < sub.len() {
+                let mtag = read_pb_varint(sub, &mut mpos)?;
+                let mf = mtag >> 3;
+                let mw = mtag & 0x07;
+                if mw != 2 {
+                    return None;
+                }
+                let mlen = read_pb_varint(sub, &mut mpos)? as usize;
+                let mend = mpos.checked_add(mlen)?;
+                let msub = sub.get(mpos..mend)?;
+                mpos = mend;
+                if mf == 3 {
+                    // ToolInfo
+                    let mut tpos = 0usize;
+                    while tpos < msub.len() {
+                        let ttag = read_pb_varint(msub, &mut tpos)?;
+                        let tf = ttag >> 3;
+                        let tlen = read_pb_varint(msub, &mut tpos)? as usize;
+                        let tend = tpos.checked_add(tlen)?;
+                        let tsub = msub.get(tpos..tend)?;
+                        tpos = tend;
+                        if tf == 1 {
+                            tool_name = core::str::from_utf8(tsub).ok()?.to_string();
+                        }
+                    }
+                }
+            }
+        } else if field_num == 2 {
+            docs += 1;
+            let mut dpos = 0usize;
+            while dpos < sub.len() {
+                let dtag = read_pb_varint(sub, &mut dpos)?;
+                let df = dtag >> 3;
+                let dw = dtag & 0x07;
+                if dw != 2 {
+                    return None;
+                }
+                let dlen = read_pb_varint(sub, &mut dpos)? as usize;
+                let dend = dpos.checked_add(dlen)?;
+                let _ = sub.get(dpos..dend)?;
+                dpos = dend;
+                if df == 3 {
+                    syms += 1;
+                }
+            }
+        }
+    }
+    Some((tool_name, docs, syms))
+}
+
+/// Emit standard `OASIS SARIF 2.1.0` JSON (`https://json.schemastore.org/sarif-2.1.0.json`) for GitHub Code Scanning / IDE ingestion.
+#[must_use]
+pub fn emit_sarif_2_1_0_json(findings: &[(&str, &str, usize, &str)]) -> String {
+    let mut results = String::new();
+    for (i, &(rule_id, file, line, msg)) in findings.iter().enumerate() {
+        if i > 0 {
+            results.push(',');
+        }
+        results.push_str(&format!(
+            "{{\"ruleId\":\"{}\",\"level\":\"error\",\"message\":{{\"text\":\"{}\"}},\"locations\":[{{\"physicalLocation\":{{\"artifactLocation\":{{\"uri\":\"{}\"}},\"region\":{{\"startLine\":{}}}}}}}]}}",
+            json_escape_no_std(rule_id),
+            json_escape_no_std(msg),
+            json_escape_no_std(file),
+            line.max(1)
+        ));
+    }
+    format!(
+        "{{\"$schema\":\"https://json.schemastore.org/sarif-2.1.0.json\",\"version\":\"2.1.0\",\"runs\":[{{\"tool\":{{\"driver\":{{\"name\":\"ucb-cleanroom\",\"version\":\"0.9.0\"}}}},\"results\":[{results}]}}]}}"
+    )
+}
+
+/// Emit standard `OpenVEX v0.2.0` (`https://openvex.dev/ns/v0.2.0`) call-graph reachability statement.
+#[must_use]
+pub fn emit_openvex_v0_2_json(
+    cve_id: &str,
+    product_urn: &str,
+    reachable_in_ofpn_callgraph: bool,
+) -> String {
+    let (status, just_clause) = if reachable_in_ofpn_callgraph {
+        ("affected", String::new())
+    } else {
+        (
+            "not_affected",
+            ",\"justification\":\"vulnerable_code_not_in_execute_path\"".to_string(),
+        )
+    };
+    format!(
+        "{{\"@context\":\"https://openvex.dev/ns/v0.2.0\",\"@id\":\"urn:openie:vex:{}\",\"author\":\"ucb-cleanroom\",\"version\":1,\"statements\":[{{\"vulnerability\":{{\"name\":\"{}\"}},\"products\":[{{\"@id\":\"{}\"}}],\"status\":\"{}\"{just_clause}}}]}}",
+        json_escape_no_std(cve_id),
+        json_escape_no_std(cve_id),
+        json_escape_no_std(product_urn),
+        status
+    )
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CleanroomBenchmarkScorecard {
     pub schema: String,
     pub replay_exact_fold_verified: bool,
     pub replay_single_byte_tamper_trapped: bool,
+    #[serde(default)]
+    pub cleanroom_receipt_v1_seal_verified: bool,
+    #[serde(default)]
+    pub software_rapl_refused_for_measured: bool,
+    #[serde(default)]
+    pub shunt_reading_v1_admitted: bool,
+    #[serde(default)]
+    pub ledger_v1_float_free_idempotent: bool,
+    #[serde(default)]
+    pub scip_protobuf_wire_bytes: usize,
+    #[serde(default)]
+    pub sarif_and_openvex_emitted: bool,
     pub temporal_and_hellman: TemporalAndHellmanReport,
     pub soc2_trust: Soc2TrustReport,
     pub strangler_adoption: StranglerFigAdoptionPlan,
@@ -517,11 +967,76 @@ pub fn run_cleanroom_benchmark() -> CleanroomBenchmarkScorecard {
         ),
     ];
     let plan = build_scip_index_and_strangler_plan(&sample_mods);
+    let scip_pb = encode_scip_index_protobuf(&plan);
+    let scip_ok = decode_scip_index_protobuf_summary(&scip_pb)
+        == Some(("ucb-cleanroom".to_string(), 2, 3));
+
+    let receipt = CleanroomReceiptV1::issue_sealed(&CleanroomReceiptSpec {
+        admit_verdict: "admitted",
+        gear: "G0",
+        form_sha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        spec_sha256: "8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4",
+        fuel_steps: 64,
+        mutants_killed: 8,
+        mutants_total: 8,
+        energy_class: "est_j",
+        energy_uj: 26,
+    });
+    let mut forged_receipt = receipt.clone();
+    forged_receipt.mutants_killed = 7;
+    let receipt_ok = receipt.verify_seal() && !forged_receipt.verify_seal();
+
+    let rapl_refused = verify_cleanroom_reading_v1(&CleanroomReadingV1 {
+        sensor_driver: "intel-rapl-powercap".to_string(),
+        claimed_class: "measured".to_string(),
+        clock_offset_bound_ns: 1_000,
+        sample_period_ns: 100_000,
+        run_length_ns: 50_000_000,
+        gain_error_ppm: 500,
+        range_fixed: true,
+        idle_pre_recorded: true,
+        idle_post_recorded: true,
+        net_uj: 500,
+        total_uncertainty_bound_uj: 20,
+    }) == MeterVerificationVerdict::RefusedSoftwareEstimatorForMeasured;
+
+    let shunt_ok = verify_cleanroom_reading_v1(&CleanroomReadingV1 {
+        sensor_driver: "ti-ina228-dc-shunt".to_string(),
+        claimed_class: "measured".to_string(),
+        clock_offset_bound_ns: 50_000,
+        sample_period_ns: 100_000,
+        run_length_ns: 50_000_000, // (50us + 100us) / 50ms = 0.003 <= 0.01!
+        gain_error_ppm: 1_000,     // 0.10% <= 0.25%
+        range_fixed: true,
+        idle_pre_recorded: true,
+        idle_post_recorded: true,
+        net_uj: 420,
+        total_uncertainty_bound_uj: 15,
+    }) == MeterVerificationVerdict::AdmittedMeasured;
+
+    let mut ledger = CleanroomLedgerV1::with_standard_hold();
+    let b1 = ledger.record_admitted_job("job-001", 400_000).ok();
+    let b1_dup = ledger.record_admitted_job("job-001", 400_000).ok();
+    let b2 = ledger.record_admitted_job("job-002", 700_000).ok();
+    // 400_000 uJ -> ceil(0.4 J) = 1 uusd; +700_000 uJ = 1_100_000 uJ -> ceil(1.1 J) = 2 uusd!
+    let ledger_ok = b1 == Some(1) && b1_dup == Some(1) && b2 == Some(2);
+
+    let sarif = emit_sarif_2_1_0_json(&[("UCB-DEF-G3", "src/worker.rs", 12, "Unit mismatch")]);
+    let vex = emit_openvex_v0_2_json("CVE-2026-0001", "pkg:cargo/app@0.9.0", false);
+    let std_formats_ok = scip_ok
+        && sarif.contains("sarif-2.1.0.json")
+        && vex.contains("vulnerable_code_not_in_execute_path");
 
     CleanroomBenchmarkScorecard {
-        schema: "openie.ucb.cleanroom.scorecard.v1".to_string(),
+        schema: "openie.ucb.cleanroom.scorecard.v2".to_string(),
         replay_exact_fold_verified: exact_replay,
         replay_single_byte_tamper_trapped: tamper_trapped,
+        cleanroom_receipt_v1_seal_verified: receipt_ok,
+        software_rapl_refused_for_measured: rapl_refused,
+        shunt_reading_v1_admitted: shunt_ok,
+        ledger_v1_float_free_idempotent: ledger_ok,
+        scip_protobuf_wire_bytes: scip_pb.len(),
+        sarif_and_openvex_emitted: std_formats_ok,
         temporal_and_hellman: th,
         soc2_trust: soc2,
         strangler_adoption: plan,
@@ -533,10 +1048,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn cleanroom_replay_hellman_soc2_and_scip_adoption_verify() {
+    fn cleanroom_replay_hellman_soc2_receipt_shunt_ledger_and_scip_protobuf_verify() {
         let sc = run_cleanroom_benchmark();
         assert!(sc.replay_exact_fold_verified);
         assert!(sc.replay_single_byte_tamper_trapped);
+        assert!(sc.cleanroom_receipt_v1_seal_verified);
+        assert!(sc.software_rapl_refused_for_measured);
+        assert!(sc.shunt_reading_v1_admitted);
+        assert!(sc.ledger_v1_float_free_idempotent);
+        assert!(sc.scip_protobuf_wire_bytes > 64);
+        assert!(sc.sarif_and_openvex_emitted);
         assert!(sc.temporal_and_hellman.fresh_challenge_defeats_precomputation);
         assert_eq!(sc.temporal_and_hellman.hellman_fresh_salt_hits, 0);
         assert_eq!(sc.soc2_trust.criteria_families_covered, 5);

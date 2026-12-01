@@ -15,8 +15,8 @@
 
 use serde::{Deserialize, Serialize};
 use ucb_core::{
-    NUCLEUS_SPECS, NucleusAtom, VerificationAuthority, canonical_nucleus_atoms,
-    lift_source_to_nucleus, normalize_debruijn_skeleton,
+    NUCLEUS_SPECS, NucleusAtom, VerificationAuthority, alpha_rename_bound_identifiers,
+    canonical_nucleus_atoms, lift_source_to_nucleus, normalize_debruijn_skeleton,
 };
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -335,65 +335,13 @@ pub fn certify_nucleus_atom(atom: &NucleusAtom) -> CertifiedNucleusRecord {
 }
 
 fn alpha_rename_rust_identifiers(src: &str, salt: usize) -> String {
-    // Bijective alpha-renaming sigma(id) = `alpha_{salt}_{id}` across all non-keyword identifiers
-    let bytes = src.as_bytes();
-    let mut out = String::with_capacity(src.len() + 64);
-    let mut i = 0usize;
-    while i < bytes.len() {
-        let b = bytes[i];
-        if b == b'"' || b == b'\'' {
-            let quote = b;
-            // Distinguish Rust lifetime `'a` / `'_` from char literal `'x'` / `'\\'`
-            if quote == b'\'' {
-                let is_char_lit = (i + 2 < bytes.len() && bytes[i + 1] != b'\\' && bytes[i + 2] == b'\'')
-                    || (i + 3 < bytes.len() && bytes[i + 1] == b'\\' && bytes[i + 3] == b'\'');
-                if !is_char_lit {
-                    out.push('\'');
-                    i += 1;
-                    continue;
-                }
-            }
-            out.push(quote as char);
-            i += 1;
-            while i < bytes.len() {
-                if bytes[i] == b'\\' && i + 1 < bytes.len() {
-                    out.push(bytes[i] as char);
-                    out.push(bytes[i + 1] as char);
-                    i += 2;
-                    continue;
-                }
-                out.push(bytes[i] as char);
-                if bytes[i] == quote {
-                    i += 1;
-                    break;
-                }
-                i += 1;
-            }
-            continue;
+    // One authored lexical-binder semantics (`rce.md` §12.1): renames only bound identifiers
+    // while preserving `.method`/`.field` selectors and unbound external symbols.
+    let mut out = String::new();
+    for (idx, ch) in alpha_rename_bound_identifiers(src, salt).chars().enumerate() {
+        if idx == 0 || ch != '\r' {
+            out.push(ch);
         }
-        if b.is_ascii_digit() {
-            while i < bytes.len() && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_' || bytes[i] == b'.') {
-                out.push(bytes[i] as char);
-                i += 1;
-            }
-            continue;
-        }
-        if b.is_ascii_alphabetic() || b == b'_' {
-            let start = i;
-            i += 1;
-            while i < bytes.len() && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_') {
-                i += 1;
-            }
-            let tok = &src[start..i];
-            if ucb_core::lifter::is_reserved_structural_token(tok) {
-                out.push_str(tok);
-            } else {
-                out.push_str(&format!("alpha_{salt}_{tok}"));
-            }
-            continue;
-        }
-        out.push(b as char);
-        i += 1;
     }
     out
 }

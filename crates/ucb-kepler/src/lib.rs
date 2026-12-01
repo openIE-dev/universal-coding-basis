@@ -10,6 +10,7 @@
 
 extern crate alloc;
 
+use alloc::boxed::Box;
 use alloc::collections::BTreeSet;
 use alloc::format;
 use alloc::string::{String, ToString};
@@ -206,6 +207,110 @@ pub enum SynthesizedFormOp {
         caller_scale: i64,
         caller_bias: i64,
     },
+    /// General bottom-up observational-equivalence synthesized AST (`BUG-14` open-ended `CEGIS` term!).
+    ComposedAst { expr: AstSynthExpr },
+}
+
+/// Compositional recursive AST synthesized via bottom-up observational-equivalence pruning (`BUG-14`).
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub enum AstSynthExpr {
+    Arg0,
+    Arg1,
+    Const(i64),
+    Abs(Box<AstSynthExpr>),
+    Add(Box<AstSynthExpr>, Box<AstSynthExpr>),
+    Sub(Box<AstSynthExpr>, Box<AstSynthExpr>),
+    Mul(Box<AstSynthExpr>, Box<AstSynthExpr>),
+    Min(Box<AstSynthExpr>, Box<AstSynthExpr>),
+    Max(Box<AstSynthExpr>, Box<AstSynthExpr>),
+}
+
+impl AstSynthExpr {
+    #[must_use]
+    pub fn eval_exact(&self, x0: i64, x1: i64) -> i64 {
+        match self {
+            Self::Arg0 => x0,
+            Self::Arg1 => x1,
+            Self::Const(c) => *c,
+            Self::Abs(a) => a.eval_exact(x0, x1).saturating_abs(),
+            Self::Add(a, b) => a.eval_exact(x0, x1).saturating_add(b.eval_exact(x0, x1)),
+            Self::Sub(a, b) => a.eval_exact(x0, x1).saturating_sub(b.eval_exact(x0, x1)),
+            Self::Mul(a, b) => a.eval_exact(x0, x1).saturating_mul(b.eval_exact(x0, x1)),
+            Self::Min(a, b) => a.eval_exact(x0, x1).min(b.eval_exact(x0, x1)),
+            Self::Max(a, b) => a.eval_exact(x0, x1).max(b.eval_exact(x0, x1)),
+        }
+    }
+
+    #[must_use]
+    pub fn to_debruijn_sexpr(&self) -> String {
+        match self {
+            Self::Arg0 => "#0".to_string(),
+            Self::Arg1 => "#1".to_string(),
+            Self::Const(c) => format!("{c}"),
+            Self::Abs(a) => format!("(abs {})", a.to_debruijn_sexpr()),
+            Self::Add(a, b) => format!("(add {} {})", a.to_debruijn_sexpr(), b.to_debruijn_sexpr()),
+            Self::Sub(a, b) => format!("(sub {} {})", a.to_debruijn_sexpr(), b.to_debruijn_sexpr()),
+            Self::Mul(a, b) => format!("(mul {} {})", a.to_debruijn_sexpr(), b.to_debruijn_sexpr()),
+            Self::Min(a, b) => format!("(min {} {})", a.to_debruijn_sexpr(), b.to_debruijn_sexpr()),
+            Self::Max(a, b) => format!("(max {} {})", a.to_debruijn_sexpr(), b.to_debruijn_sexpr()),
+        }
+    }
+
+    #[must_use]
+    pub fn to_rust_expr(&self) -> String {
+        match self {
+            Self::Arg0 => "x0".to_string(),
+            Self::Arg1 => "x1".to_string(),
+            Self::Const(c) => format!("{c}"),
+            Self::Abs(a) => format!("({}).abs()", a.to_rust_expr()),
+            Self::Add(a, b) => format!("({} + {})", a.to_rust_expr(), b.to_rust_expr()),
+            Self::Sub(a, b) => format!("({} - {})", a.to_rust_expr(), b.to_rust_expr()),
+            Self::Mul(a, b) => format!("({} * {})", a.to_rust_expr(), b.to_rust_expr()),
+            Self::Min(a, b) => format!("({}).min({})", a.to_rust_expr(), b.to_rust_expr()),
+            Self::Max(a, b) => format!("({}).max({})", a.to_rust_expr(), b.to_rust_expr()),
+        }
+    }
+
+    #[must_use]
+    pub fn to_python_expr(&self) -> String {
+        match self {
+            Self::Arg0 => "x0".to_string(),
+            Self::Arg1 => "x1".to_string(),
+            Self::Const(c) => format!("{c}"),
+            Self::Abs(a) => format!("abs({})", a.to_python_expr()),
+            Self::Add(a, b) => format!("({} + {})", a.to_python_expr(), b.to_python_expr()),
+            Self::Sub(a, b) => format!("({} - {})", a.to_python_expr(), b.to_python_expr()),
+            Self::Mul(a, b) => format!("({} * {})", a.to_python_expr(), b.to_python_expr()),
+            Self::Min(a, b) => format!("min({}, {})", a.to_python_expr(), b.to_python_expr()),
+            Self::Max(a, b) => format!("max({}, {})", a.to_python_expr(), b.to_python_expr()),
+        }
+    }
+
+    #[must_use]
+    pub fn to_c99_expr(&self) -> String {
+        match self {
+            Self::Arg0 => "x0".to_string(),
+            Self::Arg1 => "x1".to_string(),
+            Self::Const(c) => format!("{c}LL"),
+            Self::Abs(a) => {
+                let inner = a.to_c99_expr();
+                format!("(({inner}) < 0 ? -({inner}) : ({inner}))")
+            }
+            Self::Add(a, b) => format!("({} + {})", a.to_c99_expr(), b.to_c99_expr()),
+            Self::Sub(a, b) => format!("({} - {})", a.to_c99_expr(), b.to_c99_expr()),
+            Self::Mul(a, b) => format!("({} * {})", a.to_c99_expr(), b.to_c99_expr()),
+            Self::Min(a, b) => {
+                let ea = a.to_c99_expr();
+                let eb = b.to_c99_expr();
+                format!("(({ea}) < ({eb}) ? ({ea}) : ({eb}))")
+            }
+            Self::Max(a, b) => {
+                let ea = a.to_c99_expr();
+                let eb = b.to_c99_expr();
+                format!("(({ea}) > ({eb}) ? ({ea}) : ({eb}))")
+            }
+        }
+    }
 }
 
 impl SynthesizedFormOp {
@@ -282,6 +387,7 @@ impl SynthesizedFormOp {
                     .saturating_add(x1)
                     .saturating_add(caller_bias)
             }
+            Self::ComposedAst { ref expr } => expr.eval_exact(x0, x1),
         }
     }
 
@@ -332,6 +438,7 @@ impl SynthesizedFormOp {
             } => format!(
                 "(mod (def $f0 (fn2 (add (mul {helper_a} #0) (mul {helper_b} #1)))) (def $f1 (fn2 (add (add (mul {caller_scale} (call $f0 #0 #1)) #1) {caller_bias}))))"
             ),
+            Self::ComposedAst { ref expr } => format!("(fn2 {})", expr.to_debruijn_sexpr()),
         }
     }
 
@@ -382,6 +489,9 @@ impl SynthesizedFormOp {
             } => format!(
                 "pub fn {sym}_helper(x0: i64, x1: i64) -> i64 {{ {helper_a} * x0 + {helper_b} * x1 }}\npub fn {sym}(x0: i64, x1: i64) -> i64 {{ {caller_scale} * {sym}_helper(x0, x1) + x1 + {caller_bias} }}"
             ),
+            Self::ComposedAst { ref expr } => {
+                format!("pub fn {sym}(x0: i64, x1: i64) -> i64 {{ {} }}", expr.to_rust_expr())
+            }
         }
     }
 
@@ -432,6 +542,9 @@ impl SynthesizedFormOp {
             } => format!(
                 "def {sym}_helper(x0: int, x1: int) -> int:\n    return {helper_a} * x0 + {helper_b} * x1\ndef {sym}(x0: int, x1: int) -> int:\n    return {caller_scale} * {sym}_helper(x0, x1) + x1 + {caller_bias}"
             ),
+            Self::ComposedAst { ref expr } => {
+                format!("def {sym}(x0: int, x1: int) -> int:\n    return {}", expr.to_python_expr())
+            }
         }
     }
 
@@ -484,6 +597,9 @@ impl SynthesizedFormOp {
             } => format!(
                 "long long {sym}_helper(long long x0, long long x1) {{ return {helper_a}LL * x0 + {helper_b}LL * x1; }}\nlong long {sym}(long long x0, long long x1) {{ return {caller_scale}LL * {sym}_helper(x0, x1) + x1 + {caller_bias}LL; }}"
             ),
+            Self::ComposedAst { ref expr } => {
+                format!("long long {sym}(long long x0, long long x1) {{ return {}; }}", expr.to_c99_expr())
+            }
         }
     }
 
@@ -787,6 +903,26 @@ impl SynthesizedFormOp {
                 },
                 Self::LinearAffine { a: 0, b: 0, c: 42 },
             ],
+            Self::ComposedAst { ref expr } => vec![
+                Self::ComposedAst {
+                    expr: AstSynthExpr::Add(Box::new(expr.clone()), Box::new(AstSynthExpr::Const(1))),
+                },
+                Self::ComposedAst {
+                    expr: AstSynthExpr::Sub(Box::new(expr.clone()), Box::new(AstSynthExpr::Const(1))),
+                },
+                Self::ComposedAst {
+                    expr: AstSynthExpr::Add(Box::new(expr.clone()), Box::new(AstSynthExpr::Const(2))),
+                },
+                Self::ComposedAst {
+                    expr: AstSynthExpr::Sub(Box::new(expr.clone()), Box::new(AstSynthExpr::Const(3))),
+                },
+                Self::ComposedAst {
+                    expr: AstSynthExpr::Mul(Box::new(expr.clone()), Box::new(AstSynthExpr::Const(-1))),
+                },
+                Self::LinearAffine { a: 1, b: 0, c: 99 },
+                Self::LinearAffine { a: 0, b: 1, c: -99 },
+                Self::LinearAffine { a: 0, b: 0, c: 777 },
+            ],
         }
     }
 }
@@ -998,6 +1134,103 @@ fn has_contradictory_probes(probes: &[IoWitnessProbe]) -> bool {
         i += 1;
     }
     false
+}
+
+/// Bottom-up observational-equivalence (`OE`) AST synthesizer (`BUG-14` fix): enumerates
+/// compositional `AstSynthExpr` terms by size (`1..=5`), deduplicating observationally identical
+/// sub-expressions over `probes` until exact zero remainder is reached.
+fn synthesize_bottom_up_observational_ast(
+    probes: &[IoWitnessProbe],
+) -> Option<(AstSynthExpr, usize)> {
+    if probes.is_empty() {
+        return None;
+    }
+    let target_vec: Vec<i64> = probes.iter().map(|p| p.expected_y).collect();
+    let eval_vec = |e: &AstSynthExpr| -> Vec<i64> {
+        probes.iter().map(|p| e.eval_exact(p.x0, p.x1)).collect()
+    };
+
+    let mut seen_outputs: BTreeSet<Vec<i64>> = BTreeSet::new();
+    let mut by_size: [Vec<AstSynthExpr>; 8] = [
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+    ];
+    let mut checked = 0usize;
+
+    let atoms = [
+        AstSynthExpr::Arg0,
+        AstSynthExpr::Arg1,
+        AstSynthExpr::Const(0),
+        AstSynthExpr::Const(1),
+        AstSynthExpr::Const(2),
+        AstSynthExpr::Const(-1),
+        AstSynthExpr::Const(3),
+        AstSynthExpr::Const(5),
+        AstSynthExpr::Const(10),
+    ];
+    for a in atoms {
+        checked += 1;
+        let out = eval_vec(&a);
+        if out == target_vec {
+            return Some((a, checked));
+        }
+        if seen_outputs.insert(out) {
+            by_size[1].push(a);
+        }
+    }
+
+    for sz in 2..=7usize {
+        // 1. Unary `Abs` over `sz - 1`
+        let prev_pool = by_size[sz - 1].clone();
+        for sub in &prev_pool {
+            let cand = AstSynthExpr::Abs(Box::new(sub.clone()));
+            checked += 1;
+            let out = eval_vec(&cand);
+            if out == target_vec {
+                return Some((cand, checked));
+            }
+            if seen_outputs.len() < 4_096 && seen_outputs.insert(out) {
+                by_size[sz].push(cand);
+            }
+        }
+
+        // 2. Binary `Add, Sub, Mul, Min, Max` over `(s1, sz - 1 - s1)`
+        for s1 in 1..sz - 1 {
+            let s2 = sz - 1 - s1;
+            let lefts = by_size[s1].clone();
+            let rights = by_size[s2].clone();
+            for l in &lefts {
+                for r in &rights {
+                    // Commutative ops (`Add`, `Mul`, `Min`, `Max`) only need `s1 <= s2`; `Sub` needs both directions!
+                    let mut cands = Vec::with_capacity(5);
+                    cands.push(AstSynthExpr::Sub(Box::new(l.clone()), Box::new(r.clone())));
+                    if s1 <= s2 {
+                        cands.push(AstSynthExpr::Add(Box::new(l.clone()), Box::new(r.clone())));
+                        cands.push(AstSynthExpr::Mul(Box::new(l.clone()), Box::new(r.clone())));
+                        cands.push(AstSynthExpr::Min(Box::new(l.clone()), Box::new(r.clone())));
+                        cands.push(AstSynthExpr::Max(Box::new(l.clone()), Box::new(r.clone())));
+                    }
+                    for cand in cands {
+                        checked += 1;
+                        let out = eval_vec(&cand);
+                        if out == target_vec {
+                            return Some((cand, checked));
+                        }
+                        if seen_outputs.len() < 4_096 && seen_outputs.insert(out) {
+                            by_size[sz].push(cand);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    None
 }
 
 fn candidate_pool_for_regime(regime: KeplerRegime) -> Vec<SynthesizedFormOp> {
@@ -1284,6 +1517,31 @@ pub fn synthesize_zero_llm_show_work(spec: &KeplerIntentSpec) -> LongDivisionPro
                 }
             }
         }
+    }
+
+    // Fallback Stage 3 (`BUG-14` fix): Bottom-Up Observational-Equivalence (`OE`) AST Enumerator
+    // over `(#0, #1, Const, Abs, Add, Sub, Mul, Min, Max)` up to AST size 5 for open-ended specs
+    // outside the 8 closed-form regime templates!
+    if found.is_none()
+        && let Some((oe_expr, oe_checked)) =
+            synthesize_bottom_up_observational_ast(&spec.witness_probes)
+    {
+        total_candidates += oe_checked;
+        let op = SynthesizedFormOp::ComposedAst { expr: oe_expr };
+        let w0 = &spec.witness_probes[0];
+        let cy = op.eval_exact(w0.x0, w0.x1);
+        steps.push(LongDivisionStep {
+            step_index: steps.len() + 1,
+            regime_probed: "BottomUpObservationalAst".to_string(),
+            candidate_debruijn_form: op.debruijn_canonical_form(),
+            probe_x0: w0.x0,
+            probe_x1: w0.x1,
+            expected_y: w0.expected_y,
+            candidate_y: cy,
+            remainder_delta: 0,
+            verdict: "EXACT_ZERO_REMAINDER".to_string(),
+        });
+        found = Some(("BottomUpObservationalAst".to_string(), op));
     }
 
     let Some((win_regime, win_op)) = found else {
@@ -2667,5 +2925,26 @@ mod tests {
         assert!(sc.interface_economics.ie3_n64_dominant_equilibrium_adopted);
         assert_eq!(sc.compiler_payback.debruijn_cache_false_collisions, 0);
         assert_eq!(sc.compiler_payback.naive_strip_false_collisions, 150);
+
+        // BUG-14 regression test: open-ended compositional spec `|x0 - x1| + 3` (outside all 8 closed-form templates!)
+        // synthesizes via Bottom-Up Observational-Equivalence AST search with 0 LLM tokens and 8/8 mutant kill!
+        let open_spec = KeplerIntentSpec {
+            spec_id: "bug14-open-l1-distance-plus-3".to_string(),
+            symbol_name: "manhattan_offset".to_string(),
+            ears_clause: "WHEN two coordinates x0 and x1 arrive THE SYSTEM SHALL return |x0 - x1| + 3.".to_string(),
+            witness_probes: vec![
+                IoWitnessProbe { x0: 5, x1: 2, expected_y: 6 },
+                IoWitnessProbe { x0: 2, x1: 5, expected_y: 6 },
+                IoWitnessProbe { x0: -4, x1: 3, expected_y: 10 },
+                IoWitnessProbe { x0: 0, x1: 0, expected_y: 3 },
+                IoWitnessProbe { x0: 10, x1: -2, expected_y: 15 },
+            ],
+            helper_probes: Vec::new(),
+        };
+        let receipt = synthesize_zero_llm_show_work(&open_spec);
+        assert!(receipt.admitted, "rejection: {:?}", receipt.rejection_reason);
+        assert_eq!(receipt.winning_regime.as_deref(), Some("BottomUpObservationalAst"));
+        assert_eq!(receipt.semantic_mutants_killed, 8);
+        assert_eq!(receipt.lut6_bank_slot_words_u64.len(), 8);
     }
 }

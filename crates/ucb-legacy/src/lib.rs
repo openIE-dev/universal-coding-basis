@@ -137,21 +137,131 @@ pub fn detect_legacy_dialect(source: &str, hint: Option<&str>) -> LegacyDialect 
     }
 }
 
+/// Extract exact COBOL `PIC` / `PICTURE` fractional decimal scale (`BUG-11` fix: scans `PIC`
+/// picture tokens specifically so `'V'` in `IDENTIFICATION DIVISION` never shadows `PIC S9(7)V9999`!).
 fn extract_cobol_scale(up: &str) -> u32 {
-    if let Some(idx) = up.find('V') {
-        let after = &up[idx + 1..];
-        if let Some(rest) = after.strip_prefix("9(")
-            && let Some(end) = rest.find(')')
-            && let Ok(n) = rest[..end].parse::<u32>()
+    let tokens: Vec<&str> = up.split_whitespace().collect();
+    for (i, &tok) in tokens.iter().enumerate() {
+        if (tok == "PIC" || tok == "PICTURE")
+            && let Some(&next) = tokens.get(i + 1)
         {
-            return n.min(9);
-        }
-        let n9 = after.chars().take_while(|&c| c == '9').count() as u32;
-        if n9 > 0 {
-            return n9.min(9);
+            let pic_tok = if next == "IS" {
+                tokens.get(i + 2).copied().unwrap_or("")
+            } else {
+                next
+            };
+            let pic = pic_tok.trim_end_matches('.');
+            if let Some(v_idx) = pic.find('V') {
+                let after = &pic[v_idx + 1..];
+                if let Some(rest) = after.strip_prefix("9(")
+                    && let Some(end) = rest.find(')')
+                    && let Ok(n) = rest[..end].parse::<u32>()
+                {
+                    return n.min(9);
+                }
+                let n9 = after.chars().take_while(|&c| c == '9').count() as u32;
+                if n9 > 0 {
+                    return n9.min(9);
+                }
+            } else if pic.contains('9') {
+                return 0;
+            }
         }
     }
     2
+}
+
+fn extract_cobol_primary_field(up: &str) -> String {
+    for line in up.lines() {
+        let toks: Vec<&str> = line.split_whitespace().collect();
+        if toks.len() >= 4
+            && matches!(toks[0], "01" | "05" | "10" | "77")
+            && (toks[2] == "PIC" || toks[2] == "PICTURE")
+        {
+            let cleaned: String = toks[1]
+                .chars()
+                .map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' })
+                .collect();
+            if !cleaned.is_empty() {
+                return cleaned;
+            }
+        }
+    }
+    "balance".to_string()
+}
+
+fn extract_fortran_subroutine_and_common(up: &str) -> (String, String) {
+    let mut sub_name = "kernel".to_string();
+    let mut common_block = "common_blk".to_string();
+    for line in up.lines() {
+        let trimmed = line.trim();
+        if let Some(rest) = trimmed.strip_prefix("SUBROUTINE ") {
+            let nm: String = rest
+                .chars()
+                .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                .map(|c| c.to_ascii_lowercase())
+                .collect();
+            if !nm.is_empty() {
+                sub_name = nm;
+            }
+        }
+        if let Some(idx) = trimmed.find("COMMON /") {
+            let after = &trimmed[idx + 8..];
+            let blk: String = after
+                .chars()
+                .take_while(|c| *c != '/' && (c.is_ascii_alphanumeric() || *c == '_'))
+                .map(|c| c.to_ascii_lowercase())
+                .collect();
+            if !blk.is_empty() {
+                common_block = blk;
+            }
+        }
+    }
+    (sub_name, common_block)
+}
+
+fn extract_c89_fn_name(source: &str) -> String {
+    if let Some(lp) = source.find('(') {
+        let before = source[..lp].trim();
+        if let Some(last) = before.split_whitespace().last() {
+            let cleaned = last.trim_start_matches('*');
+            if !cleaned.is_empty() && cleaned.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+                return cleaned.to_string();
+            }
+        }
+    }
+    "step_c89_frame".to_string()
+}
+
+fn extract_plsql_proc_or_table(up: &str) -> String {
+    let toks: Vec<&str> = up.split_whitespace().collect();
+    for (i, &w) in toks.iter().enumerate() {
+        if w == "PROCEDURE"
+            && let Some(raw) = toks.get(i + 1)
+        {
+            let nm: String = raw
+                .chars()
+                .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                .map(|c| c.to_ascii_lowercase())
+                .collect();
+            if !nm.is_empty() {
+                return nm;
+            }
+        }
+        if w == "UPDATE"
+            && let Some(raw) = toks.get(i + 1)
+        {
+            let nm: String = raw
+                .chars()
+                .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                .map(|c| c.to_ascii_lowercase())
+                .collect();
+            if !nm.is_empty() {
+                return format!("settle_{nm}");
+            }
+        }
+    }
+    "apply_settlement_tx".to_string()
 }
 
 /// Deterministically lifts a legacy `COBOL`, `Fortran`, `C89`, or `PL/SQL` source unit into
@@ -199,26 +309,27 @@ pub fn lift_legacy_source(source: &str, dialect_hint: Option<&str>) -> LiftedLeg
             } else {
                 SapF3EquivalenceScope::DecidableScaledFixedPointLinear
             };
+            let cob_field = extract_cobol_primary_field(&up);
             let sig = format!(
-                "Form(S=CobolLedgerState<scale=10^-{scale}>, E=SettlementEvent, delta=checked_fixed_point_step, D=SHA256Chain, lambda=LedgerReceipt)"
+                "Form(S=CobolLedgerState<{cob_field}, scale=10^-{scale}>, E=SettlementEvent, delta=checked_fixed_point_step, D=SHA256Chain, lambda=LedgerReceipt)"
             );
             let proj = format!(
                 "#![forbid(unsafe_code)]\n\
                  #[derive(Debug, Clone, Copy, PartialEq, Eq)]\n\
                  pub struct ScaledDecimal(i128); // Exact COMP-3 scale = 10^-{scale} ({scale_pow} subunits = 1.0)\n\n\
                  #[derive(Debug, Clone, Copy, PartialEq, Eq)]\n\
-                 pub struct CobolState {{ pub balance_subunits: i128, pub audit_seq: u64 }}\n\n\
-                 pub fn step_cobol_form(s: CobolState, delta_subunits: i128, rate_bps: i128, max_pic_subunits: i128) -> Result<CobolState, &'static str> {{\n\
+                 pub struct CobolState {{ pub {cob_field}_subunits: i128, pub audit_seq: u64 }}\n\n\
+                 pub fn step_cobol_{cob_field}(s: CobolState, delta_subunits: i128, rate_bps: i128, max_pic_subunits: i128) -> Result<CobolState, &'static str> {{\n\
                      let fee_num = delta_subunits.checked_mul(rate_bps).ok_or(\"PIC_OVERFLOW\")?;\n\
                      let fee = (fee_num + 5_000) / 10_000; // Deterministic COBOL ROUNDED half-up\n\
-                     let next_bal = s.balance_subunits\n\
+                     let next_bal = s.{cob_field}_subunits\n\
                          .checked_add(delta_subunits)\n\
                          .and_then(|v| v.checked_sub(fee))\n\
                          .ok_or(\"ON_SIZE_ERROR\")?;\n\
                      if next_bal < 0 || next_bal > max_pic_subunits {{\n\
                          return Err(\"PIC_RANGE_VIOLATION\");\n\
                      }}\n\
-                     Ok(CobolState {{ balance_subunits: next_bal, audit_seq: s.audit_seq + 1 }})\n\
+                     Ok(CobolState {{ {cob_field}_subunits: next_bal, audit_seq: s.audit_seq + 1 }})\n\
                  }}"
             );
             (scope, sig, proj)
@@ -250,22 +361,22 @@ pub fn lift_legacy_source(source: &str, dialect_hint: Option<&str>) -> LiftedLeg
                 description: "Fortran 1-based inclusive `DO I = 1, N` indexing causes fencepost out-of-bounds bugs in naive 0-based translations.".into(),
                 structural_remediation: "Lift `DO I = 1, N` to `samples.iter().copied()` / `0..samples.len()` checked slice iteration.".into(),
             });
-            let sig = "Form(S=ExplicitCommonBlockState, E=SampleSlice<'a, f64>, delta=total_finite_stencil, D=SHA256Chain, lambda=FiniteScalar)".to_string();
-            let proj = "#![forbid(unsafe_code)]\n\
+            let (sub_name, common_blk) = extract_fortran_subroutine_and_common(&up);
+            let sig = format!("Form(S=ExplicitCommonBlockState<{common_blk}>, E=SampleSlice<'a, f64>, delta=step_{sub_name}, D=SHA256Chain, lambda=FiniteScalar)");
+            let proj = format!("#![forbid(unsafe_code)]\n\
                  #[derive(Debug, Clone, Copy, PartialEq)]\n\
-                 pub struct ExplicitCommonState { pub gain: f64, pub clamp_max: f64 }\n\n\
-                 pub fn step_fortran_kernel(cfg: ExplicitCommonState, xs: &[f64]) -> Result<f64, &'static str> {\n\
-                     if !cfg.gain.is_finite() || !cfg.clamp_max.is_finite() || cfg.clamp_max <= 0.0 {\n\
+                 pub struct ExplicitCommon_{common_blk} {{ pub gain: f64, pub clamp_max: f64 }}\n\n\
+                 pub fn step_fortran_{sub_name}(cfg: ExplicitCommon_{common_blk}, xs: &[f64]) -> Result<f64, &'static str> {{\n\
+                     if !cfg.gain.is_finite() || !cfg.clamp_max.is_finite() || cfg.clamp_max <= 0.0 {{\n\
                          return Err(\"NON_FINITE_COMMON_PARAM\");\n\
-                     }\n\
+                     }}\n\
                      let mut acc = 0.0_f64;\n\
-                     for &x in xs {\n\
-                         if !x.is_finite() { return Err(\"NAN_OR_INF_INPUT\"); }\n\
+                     for &x in xs {{\n\
+                         if !x.is_finite() {{ return Err(\"NAN_OR_INF_INPUT\"); }}\n\
                          acc += (x * cfg.gain).clamp(-cfg.clamp_max, cfg.clamp_max);\n\
-                     }\n\
+                     }}\n\
                      Ok(acc)\n\
-                 }"
-            .to_string();
+                 }}");
             (SapF3EquivalenceScope::BoundedReplayAndMutantCertified, sig, proj)
         }
         LegacyDialect::AnsiC89 => {
@@ -287,19 +398,19 @@ pub fn lift_legacy_source(source: &str, dialect_hint: Option<&str>) -> LiftedLeg
                 description: "Signed `int` overflow in C89 is undefined behavior that optimizing compilers may elide.".into(),
                 structural_remediation: "Use explicit `i64::checked_add` / `checked_mul` returning `Result<_, &'static str>`.".into(),
             });
-            let sig = "Form(S=C89ControllerState, E=FramedBytes, delta=checked_tlv_step, D=SHA256Chain, lambda=ControllerVerdict)".to_string();
-            let proj = "#![forbid(unsafe_code)]\n\
+            let c_fn = extract_c89_fn_name(source);
+            let sig = format!("Form(S=C89ControllerState, E=FramedBytes, delta=checked_{c_fn}, D=SHA256Chain, lambda=ControllerVerdict)");
+            let proj = format!("#![forbid(unsafe_code)]\n\
                  #[derive(Debug, Clone, Copy, PartialEq, Eq)]\n\
-                 pub struct ControllerState { pub acc: i64, pub frames_ok: u64 }\n\n\
-                 pub fn step_c89_frame(s: ControllerState, frame: &[u8], max_len: usize) -> Result<ControllerState, &'static str> {\n\
-                     if frame.len() < 2 || frame.len() > max_len { return Err(\"FRAME_BOUNDS_REJECTED\"); }\n\
+                 pub struct ControllerState {{ pub acc: i64, pub frames_ok: u64 }}\n\n\
+                 pub fn checked_{c_fn}(s: ControllerState, frame: &[u8], max_len: usize) -> Result<ControllerState, &'static str> {{\n\
+                     if frame.len() < 2 || frame.len() > max_len {{ return Err(\"FRAME_BOUNDS_REJECTED\"); }}\n\
                      let declared = usize::from(frame[1]);\n\
                      let payload = frame.get(2..2 + declared).ok_or(\"TLV_TRUNCATED_SLICE\")?;\n\
                      let sum: i64 = payload.iter().map(|&b| i64::from(b)).sum();\n\
                      let next_acc = s.acc.checked_add(sum).ok_or(\"SIGNED_OVERFLOW_BLOCKED\")?;\n\
-                     Ok(ControllerState { acc: next_acc, frames_ok: s.frames_ok + 1 })\n\
-                 }"
-            .to_string();
+                     Ok(ControllerState {{ acc: next_acc, frames_ok: s.frames_ok + 1 }})\n\
+                 }}");
             (SapF3EquivalenceScope::DecidableScaledFixedPointLinear, sig, proj)
         }
         LegacyDialect::PlSqlBatch => {
@@ -315,26 +426,26 @@ pub fn lift_legacy_source(source: &str, dialect_hint: Option<&str>) -> LiftedLeg
                     structural_remediation: "Stage mutations in CoW map keyed by `(tx_id)` (`T3` + `E2`) before atomic commit.".into(),
                 });
             }
-            let sig = "Form(S=LedgerAccountsBTree, E=KeyedSettlementTx, delta=idempotent_staged_commit, D=SHA256Chain, lambda=CommitReceipt)".to_string();
-            let proj = "#![forbid(unsafe_code)]\n\
-                 use std::collections::{BTreeMap, BTreeSet};\n\n\
+            let proc_nm = extract_plsql_proc_or_table(&up);
+            let sig = format!("Form(S=LedgerAccountsBTree, E=KeyedSettlementTx, delta=idempotent_{proc_nm}, D=SHA256Chain, lambda=CommitReceipt)");
+            let proj = format!("#![forbid(unsafe_code)]\n\
+                 use std::collections::{{BTreeMap, BTreeSet}};\n\n\
                  #[derive(Debug, Clone, PartialEq, Eq, Default)]\n\
-                 pub struct BatchLedger { pub balances_cents: BTreeMap<String, i64>, pub seen_tx: BTreeSet<String> }\n\n\
-                 pub fn apply_settlement_tx(ledger: &BatchLedger, tx_id: &str, from: &str, to: &str, cents: i64) -> Result<BatchLedger, &'static str> {\n\
-                     if cents <= 0 { return Err(\"NON_POSITIVE_AMOUNT\"); }\n\
-                     if ledger.seen_tx.contains(tx_id) { return Ok(ledger.clone()); } // T3 idempotent replay\n\
+                 pub struct BatchLedger {{ pub balances_cents: BTreeMap<String, i64>, pub seen_tx: BTreeSet<String> }}\n\n\
+                 pub fn idempotent_{proc_nm}(ledger: &BatchLedger, tx_id: &str, from: &str, to: &str, cents: i64) -> Result<BatchLedger, &'static str> {{\n\
+                     if cents <= 0 {{ return Err(\"NON_POSITIVE_AMOUNT\"); }}\n\
+                     if ledger.seen_tx.contains(tx_id) {{ return Ok(ledger.clone()); }} // T3 idempotent replay\n\
                      let mut staged = ledger.clone(); // E2 transactional CoW staging\n\
                      let src_bal = *staged.balances_cents.get(from).ok_or(\"UNKNOWN_ACCOUNT\")?;\n\
                      let next_src = src_bal.checked_sub(cents).ok_or(\"OVERFLOW\")?;\n\
-                     if next_src < 0 { return Err(\"INSUFFICIENT_FUNDS\"); }\n\
+                     if next_src < 0 {{ return Err(\"INSUFFICIENT_FUNDS\"); }}\n\
                      let dst_bal = *staged.balances_cents.get(to).unwrap_or(&0);\n\
                      let next_dst = dst_bal.checked_add(cents).ok_or(\"OVERFLOW\")?;\n\
                      staged.balances_cents.insert(from.to_string(), next_src);\n\
                      staged.balances_cents.insert(to.to_string(), next_dst);\n\
                      staged.seen_tx.insert(tx_id.to_string());\n\
                      Ok(staged)\n\
-                 }"
-            .to_string();
+                 }}");
             (SapF3EquivalenceScope::DecidableScaledFixedPointLinear, sig, proj)
         }
     };
@@ -715,5 +826,17 @@ mod tests {
         assert!((sc.mutant_kill_rate_pct - 100.0).abs() < 1e-9);
         assert_eq!(sc.sap_f3_violations, 0);
         assert!(sc.air_gap_zero_egress_verified);
+
+        // BUG-11 regression test: `'V'` inside `IDENTIFICATION DIVISION` must NEVER shadow `PIC S9(7)V9999` (scale = 4)!
+        let pension = lift_legacy_source(
+            "IDENTIFICATION DIVISION.\nPROGRAM-ID. PENACC.\n01 BENEFIT PIC S9(7)V9999 COMP-3.\nPROCEDURE DIVISION.\n    COMPUTE BENEFIT ROUNDED = BENEFIT * 1.0025.",
+            None,
+        );
+        assert!(
+            pension.safe_rust_projection.contains("10^-4 (10000 subunits = 1.0)"),
+            "projection was:\n{}",
+            pension.safe_rust_projection
+        );
+        assert!(pension.safe_rust_projection.contains("benefit_subunits"));
     }
 }

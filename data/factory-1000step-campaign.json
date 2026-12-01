@@ -12,6 +12,8 @@
     "final_g0_hit_rate_pct": 93.18,
     "g0_lookup_hits": 874,
     "gated_factory_admitted_soundness_pct": 100.0,
+    "good_turing_singleton_count_n1": 0,
+    "good_turing_unseen_mass_hat_u": 0.0,
     "injected_faulty_proposals": 62,
     "live_workspace_corruptions": 0,
     "milestones": [
@@ -82,7 +84,8 @@
     "prefix_poisoning_regressions": 0,
     "ref_thor_ina3221_g0_dynamic_pj": 9170,
     "ref_thor_ina3221_g3_cold_dynamic_uj": 357000,
-    "schema": "openie.ucb.dark-campaign-1000.v1",
+    "schema": "openie.ucb.dark-campaign-1000.v2",
+    "th2_reducer_cap_verified": true,
     "total_steps": 1000,
     "ungated_100_station_spc_yield_pct": 13.26,
     "ungated_8_station_spc_yield_pct": 85.08,

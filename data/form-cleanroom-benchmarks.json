@@ -1,0 +1,281 @@
+{
+  "active_linguist_bidirectional_languages": 855,
+  "cleanroom_scorecard": {
+    "cleanroom_receipt_v1_seal_verified": true,
+    "ledger_v1_float_free_idempotent": true,
+    "replay_exact_fold_verified": true,
+    "replay_single_byte_tamper_trapped": true,
+    "sarif_and_openvex_emitted": true,
+    "schema": "openie.ucb.cleanroom.scorecard.v2",
+    "scip_protobuf_wire_bytes": 573,
+    "shunt_reading_v1_admitted": true,
+    "soc2_trust": {
+      "controls": [
+        {
+          "cleanroom_mechanism": "Only Spec!=Impl mutant-killed & replay-verified Forms enter G0 store",
+          "control_id": "CC6.1",
+          "control_title": "Logical Admission Gate",
+          "criterion_family": "Security (CC)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "BLAKE3 hash-chained CleanroomReplayLog + CausalOpLog",
+          "control_id": "CC7.2",
+          "control_title": "Tamper-Evident Audit Chain",
+          "criterion_family": "Security (CC)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "AssureBoundary + WcaSafetyLatch refuse unverified or ModelGenerated promotion",
+          "control_id": "CC7.3",
+          "control_title": "Forged / Unverified Artifact Refusal",
+          "criterion_family": "Security (CC)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "O(1) CausalOpLog undo + state = fold(D) deterministic replay",
+          "control_id": "A1.2",
+          "control_title": "Deterministic Recovery & CoW Rollback",
+          "criterion_family": "Availability (A)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "512/512 AST mutant kill + LongDivisionProofReceipt replay",
+          "control_id": "PI1.1",
+          "control_title": "Complete & Non-Vacuous Verification",
+          "criterion_family": "Processing Integrity (PI)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "measured_j != reported_j != est_j != unmetered; Accounted != Modeled != Survey",
+          "control_id": "PI1.2",
+          "control_title": "Strict Telemetry & Cost Provenance",
+          "criterion_family": "Processing Integrity (PI)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "Nameless De Bruijn CIDs + 48B FastCDC context-scoped obliteration (0 B source egress)",
+          "control_id": "C1.1",
+          "control_title": "Zero-Knowledge-of-Source Sovereignty",
+          "criterion_family": "Confidentiality (C)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "Identifiers, comments & author PII stripped before Form hashing or FedAvg",
+          "control_id": "P3.1",
+          "control_title": "Zero-PII Structural Keys",
+          "criterion_family": "Privacy (P)",
+          "status_label": "VERIFIED_BUILT_IN",
+          "verified_in_substrate": true
+        },
+        {
+          "cleanroom_mechanism": "Host KMS / AES-256-GCM volume wrapper around Cleanroom node storage",
+          "control_id": "C1.2",
+          "control_title": "Envelope Encryption at Rest / KMS",
+          "criterion_family": "Confidentiality (C)",
+          "status_label": "OPEN_DEPLOYMENT_INTEGRATION",
+          "verified_in_substrate": false
+        },
+        {
+          "cleanroom_mechanism": "OIDC partition scope binding to enterprise identity provider",
+          "control_id": "CC6.3",
+          "control_title": "Enterprise IdP / RBAC Role Binding",
+          "criterion_family": "Security (CC)",
+          "status_label": "OPEN_DEPLOYMENT_INTEGRATION",
+          "verified_in_substrate": false
+        }
+      ],
+      "criteria_families_covered": 5,
+      "forged_record_refused": true,
+      "honest_deployment_controls_open": [
+        "C1.2: Attach host KMS / AES-256-GCM disk encryption key at deployment",
+        "CC6.3: Bind OIDC partition scopes to org RBAC directory at deployment"
+      ],
+      "log_tamper_detected": true,
+      "raw_source_egress_blocked": true,
+      "schema": "openie.ucb.cleanroom.soc2.v1",
+      "sectors": [
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "On-prem sovereign airgap + reproducible WAI1 archival",
+          "deterministic_replay_audit": true,
+          "sector": "Government & Public Infrastructure"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "DO-178C / SPARK semantic bridge + 0-egress classified enclave",
+          "deterministic_replay_audit": true,
+          "sector": "Defense & Aerospace"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "500 Hz ISO/TS 15066 + wca.commit.v1 + 4 KB SECDED LUT6",
+          "deterministic_replay_audit": true,
+          "sector": "Industrial, Robotics & Automotive"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "COBOL COMP-3 bit-exact lift + SOC2 PI1.1/CC7.2 audit chain",
+          "deterministic_replay_audit": true,
+          "sector": "Enterprise Financial & Legacy"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "Deterministic replay log + zero-PII De Bruijn telemetry",
+          "deterministic_replay_audit": true,
+          "sector": "Healthcare & Medical Devices"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "Calibrated 22-fabric Joule placement + De Bruijn build cache",
+          "deterministic_replay_audit": true,
+          "sector": "Cloud & FinOps Platforms"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "#![no_std] 4 KB LUT6 + +simd128 offline WebAssembly",
+          "deterministic_replay_audit": true,
+          "sector": "Consumer Mobile & Wearables"
+        },
+        {
+          "airgap_zero_source_egress": true,
+          "deployment_posture": "Zero-account CLI, 48 unsiloed languages (incl. Nadeshiko/Ezhil/Wenyan)",
+          "deterministic_replay_audit": true,
+          "sector": "Maker, Hobbyist & Education"
+        }
+      ],
+      "substrate_controls_verified": 8
+    },
+    "software_rapl_refused_for_measured": true,
+    "strangler_adoption": {
+      "estimated_token_spend_saved_pct": 93.2,
+      "git_fast_export_reversible": true,
+      "ide_scip_drop_in_ready": true,
+      "rogers_diffusion_score_0_to_100": 96,
+      "schema": "openie.ucb.cleanroom.adoption.v2",
+      "scip_documents_indexed": 2,
+      "scip_symbols": [
+        {
+          "debruijn_form_cid": "9e7f76355d59254f",
+          "file_path": "src/ledger.rs",
+          "hover_documentation": "UCB Verified Form `9e7f76355d59` · G0 Reusable · Reversible via Git fast-export",
+          "scip_symbol": "scip-ucb cargo universal-coding-basis 0.5.0 `src/ledger.rs`/settle_fee()."
+        },
+        {
+          "debruijn_form_cid": "8cc8ec91c2d2a26c",
+          "file_path": "src/ledger.rs",
+          "hover_documentation": "UCB Verified Form `8cc8ec91c2d2` · G0 Reusable · Reversible via Git fast-export",
+          "scip_symbol": "scip-ucb cargo universal-coding-basis 0.5.0 `src/ledger.rs`/rebate()."
+        },
+        {
+          "debruijn_form_cid": "0cee9494b920a524",
+          "file_path": "src/actuator.rs",
+          "hover_documentation": "UCB Verified Form `0cee9494b920` · G0 Reusable · Reversible via Git fast-export",
+          "scip_symbol": "scip-ucb cargo universal-coding-basis 0.5.0 `src/actuator.rs`/step_pd()."
+        }
+      ],
+      "switching_lock_in": false,
+      "target_beachhead_module": "src/ledger.rs",
+      "week_1_break_even_ci_runs": 3
+    },
+    "temporal_and_hellman": {
+      "fresh_challenge_defeats_precomputation": true,
+      "hellman_fresh_salt_hits": 0,
+      "hellman_fresh_salt_trials": 200,
+      "hellman_unsalted_hits": 73,
+      "hellman_unsalted_trials": 200,
+      "persistent_branch_nodes_touched": 9,
+      "retroactive_recompute_steps_touched": 256,
+      "state_space_n": 1024
+    }
+  },
+  "form_scorecard": {
+    "calm_ast_derivation_verified": true,
+    "dimension_benchmarks": [
+      [
+        "unread_flag_counter",
+        {
+          "distinct_outputs": 4,
+          "eclass_algebraic_sha256": "ce1e24c3b8b427134edac80375a44b4a2a170dd151bbf256f500f18453e69a5c",
+          "exploration_exact_within_fuel": true,
+          "name_free_term_sha256": "bfc483a4f2ee9ade947c78554589fbba18ba700b7a4386f18c3597785b5bc0c2",
+          "nerode_dimension_dim_p": 4,
+          "reachable_states": 8,
+          "shape_ctl_sha256": "d57829c231e07ab00877be6def506e15cf51c6e65ef447f0973e62944f4f25bf",
+          "state_redundancy_bits": 1.0
+        }
+      ],
+      [
+        "mod6_parity_counter",
+        {
+          "distinct_outputs": 2,
+          "eclass_algebraic_sha256": "7ab962c3ec54500ce2827a076958c418f3743ea9365a543b02e5e7779786332b",
+          "exploration_exact_within_fuel": true,
+          "name_free_term_sha256": "e0a8d0320a592f913341b35d81bdaa32f05301595d053ccf83f79038073b9bdc",
+          "nerode_dimension_dim_p": 2,
+          "reachable_states": 6,
+          "shape_ctl_sha256": "a2f6f851efdbd67c7e54cedd4d45b54be37f54d45f77ed726ee2b8fa2178611a",
+          "state_redundancy_bits": 1.585
+        }
+      ],
+      [
+        "three_state_door",
+        {
+          "distinct_outputs": 4,
+          "eclass_algebraic_sha256": "9e73e576eeb79d11b511a6bc0132a747be22a82fc23905e2a260a73e01d905db",
+          "exploration_exact_within_fuel": true,
+          "name_free_term_sha256": "3135e3b38ce7df7c4766e8f732b77f44c067facb8079c76db35b77a850dac8c5",
+          "nerode_dimension_dim_p": 3,
+          "reachable_states": 3,
+          "shape_ctl_sha256": "7161a8babaec8eb33b5c7efdb0abd2f7ededb35de9cb869fda6d8d920a74e4bf",
+          "state_redundancy_bits": 0.0
+        }
+      ]
+    ],
+    "epistemic_scope_ledger": [
+      {
+        "corpus_or_domain_bound": "64 N64 atoms x 8 semantic mutants = 512 mutants; 384 projections",
+        "scope": "verified_on_fixed_in_repo_corpus",
+        "statement": "512/512 non-equivalent AST mutants killed under Spec != Impl isolation on the 64-atom reference basis.",
+        "subsystem": "ucb-crucible"
+      },
+      {
+        "corpus_or_domain_bound": "20-workspace in-repo multi-file fixture + crate self-sweep",
+        "scope": "verified_on_fixed_in_repo_corpus",
+        "statement": "20/20 workspace classification and 12/12 CoW auto-repairs on the held-out in-repo suite (not unbounded arbitrary Million-LoC codebases).",
+        "subsystem": "ucb-sweep & ucb-factory"
+      },
+      {
+        "corpus_or_domain_bound": "Finite Mealy state spaces, 96-point Cedar lattice, 128-probe multi-tenant RLS",
+        "scope": "proved_within_decidable_finite_domain",
+        "statement": "Exact Hopcroft Nerode quotient dim(P), rule-order-independent forbid dominance, and SQL WITH CHECK tenant isolation within finite domains.",
+        "subsystem": "ucb-form & ucb-flight"
+      },
+      {
+        "corpus_or_domain_bound": "Horowitz 2014 + uops.info analytical pJ priors (`est_j`)",
+        "scope": "calibrated_analytical_prior_est_j",
+        "statement": "Analytical energy placement priors kept strictly orthogonal to physical DC rail shunt readings (`measured_j`).",
+        "subsystem": "ucb-omni 22-fabric placement"
+      }
+    ],
+    "exact_tolerance_boundary_admitted": true,
+    "external_symbol_and_shadowing_separation_verified": true,
+    "gpu_feedback_into_exact_state_blocked": true,
+    "hopcroft_mealy_reference_machines_verified": 3,
+    "lossless_capsule_sha256_roundtrip_verified": true,
+    "mills_cleanroom_mttf_lower_bound_steps": 10.01,
+    "no_std_and_forbid_unsafe": true,
+    "q32_32_pythagorean_and_trig_exact": true,
+    "schema": "openie.ucb.form.scorecard.v1",
+    "six_band_cleanroom_b0_to_b5_extracted": true,
+    "t8_fuel_budget_atomicity_verified": true
+  },
+  "syntax_archetypes_total": 16
+}

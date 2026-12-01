@@ -29,6 +29,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 use ucb_core::{
     NucleusFootprint, detect_surface_language, lift_source_to_nucleus, normalize_debruijn_skeleton,
 };
@@ -1258,6 +1259,125 @@ pub fn export_git_fast_import_stream(branch: &str, message: &str, nodes: &[OfpnN
     out
 }
 
+/// `rce-vc.md` §4 Four-Level Semantic Change Classification (`NameOnly < Erratum < MeaningChange < InterfaceChange`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RceVcChangeClass {
+    NameOnly,
+    Erratum,
+    MeaningChange,
+    InterfaceChange,
+}
+
+fn exported_arity_of_source(source: &str) -> Option<usize> {
+    let first = source
+        .lines()
+        .find(|l| {
+            let t = l.trim();
+            !t.is_empty() && !t.starts_with("//") && !t.starts_with('#')
+        })?
+        .trim();
+    let open = first.find('(')?;
+    let close = first[open + 1..].find(')')?;
+    let inside = first[open + 1..open + 1 + close].trim();
+    if inside.is_empty() {
+        Some(0)
+    } else {
+        Some(
+            inside
+                .split(',')
+                .filter(|p| {
+                    let t = p.trim();
+                    !t.is_empty() && t != "self" && t != "&self" && t != "&mut self"
+                })
+                .count(),
+        )
+    }
+}
+
+/// Classify an `OFPN` node delta into the exact 4 `RCE-VC` semantic change levels (`rce-vc.md` §4).
+#[must_use]
+pub fn classify_rce_vc_change(before: &OfpnNode, after: &OfpnNode) -> RceVcChangeClass {
+    if before.symbol_or_actor != after.symbol_or_actor
+        || exported_arity_of_source(&before.canonical_source)
+            != exported_arity_of_source(&after.canonical_source)
+    {
+        return RceVcChangeClass::InterfaceChange;
+    }
+    if before.debruijn_form_blake3 == after.debruijn_form_blake3 {
+        if before.kind == OfpnNodeKind::SpecContract || after.kind == OfpnNodeKind::SpecContract {
+            RceVcChangeClass::Erratum
+        } else {
+            RceVcChangeClass::NameOnly
+        }
+    } else {
+        RceVcChangeClass::MeaningChange
+    }
+}
+
+/// Compute recursive dependency-closure unit keys `SHA256("rcevc/unit/v1\n" || form || sorted_callee_keys)`
+/// (`rce-vc.md` §3.2) with deterministic fixed-point convergence across recursive call cycles.
+#[must_use]
+pub fn compute_rce_vc_unit_closure_keys(nodes: &[OfpnNode]) -> BTreeMap<String, String> {
+    let mut symbol_to_key: BTreeMap<&str, &str> = BTreeMap::new();
+    for n in nodes {
+        symbol_to_key.insert(n.symbol_or_actor.as_str(), n.node_key.as_str());
+    }
+    let mut keys: BTreeMap<String, String> = nodes
+        .iter()
+        .map(|n| (n.node_key.clone(), n.debruijn_form_blake3.clone()))
+        .collect();
+
+    for _round in 0..nodes.len().clamp(1, 16) {
+        let mut next_keys = BTreeMap::new();
+        let mut changed = false;
+        for n in nodes {
+            let mut callee_digests: Vec<&str> = n
+                .referenced_symbols
+                .iter()
+                .filter_map(|sym| symbol_to_key.get(sym.as_str()))
+                .filter_map(|nk| keys.get(*nk).map(String::as_str))
+                .collect();
+            callee_digests.sort_unstable();
+            callee_digests.dedup();
+
+            let mut h = Sha256::new();
+            h.update(b"rcevc/unit/v1\n");
+            h.update(n.debruijn_form_blake3.as_bytes());
+            for cd in callee_digests {
+                h.update(b"\n");
+                h.update(cd.as_bytes());
+            }
+            let hex = hex_encode(&h.finalize());
+            if keys.get(&n.node_key).map(String::as_str) != Some(hex.as_str()) {
+                changed = true;
+            }
+            next_keys.insert(n.node_key.clone(), hex);
+        }
+        keys = next_keys;
+        if !changed {
+            break;
+        }
+    }
+    keys
+}
+
+/// Format standard `RCE-VC-*` Git commit trailers (`rce-vc.md` §7) for zero-friction Git interop.
+#[must_use]
+pub fn format_rce_vc_git_trailers(
+    prolly_root_hex: &str,
+    max_change: RceVcChangeClass,
+    scope: DeltaGateScope,
+    units_verified: usize,
+) -> String {
+    format!(
+        "RCE-VC-Root: {prolly_root_hex}\n\
+         RCE-VC-Change-Class: {max_change:?}\n\
+         RCE-VC-Gate-Scope: {scope:?}\n\
+         RCE-VC-Units-Verified: {units_verified}"
+    )
+}
+
 #[must_use]
 pub fn import_git_fast_import_stream(stream: &str) -> Vec<RepoFile> {
     let mut blobs: BTreeMap<String, String> = BTreeMap::new();
@@ -1923,5 +2043,51 @@ mod tests {
         assert_eq!(sc.vc5_name_free_conflict_g0_reuses, 4);
         assert!(sc.assure_unverified_cas_blocked);
         assert!(sc.closure_delta_gate_caught_cross_file_break);
+
+        // `rce-vc.md` regression test: 4-level change classification + recursive unit closure keys + Git trailers!
+        let ws1 = deconstruct_workspace_to_ofpn(&[
+            RepoFile {
+                path: "src/lib_math.rs".into(),
+                content: "pub fn helper(a: i64) -> i64 { a * 2 }".into(),
+            },
+            RepoFile {
+                path: "src/caller.rs".into(),
+                content: "pub fn run(v: i64) -> i64 { helper(v) + 1 }".into(),
+            },
+            RepoFile {
+                path: "src/unrelated.rs".into(),
+                content: "pub fn cold(z: i64) -> i64 { z - 3 }".into(),
+            },
+        ]);
+        let ws1_renamed = deconstruct_workspace_to_ofpn(&[RepoFile {
+            path: "src/lib_math.rs".into(),
+            content: "pub fn helper(alpha_param: i64) -> i64 { alpha_param * 2 }".into(),
+        }]);
+        assert_eq!(classify_rce_vc_change(&ws1[1], &ws1_renamed[0]), RceVcChangeClass::NameOnly);
+
+        let ws2 = deconstruct_workspace_to_ofpn(&[
+            RepoFile {
+                path: "src/lib_math.rs".into(),
+                content: "pub fn helper(a: i64) -> i64 { a * 5 }".into(),
+            },
+            RepoFile {
+                path: "src/caller.rs".into(),
+                content: "pub fn run(v: i64) -> i64 { helper(v) + 1 }".into(),
+            },
+            RepoFile {
+                path: "src/unrelated.rs".into(),
+                content: "pub fn cold(z: i64) -> i64 { z - 3 }".into(),
+            },
+        ]);
+        assert_eq!(classify_rce_vc_change(&ws1[1], &ws2[1]), RceVcChangeClass::MeaningChange);
+
+        let ck1 = compute_rce_vc_unit_closure_keys(&ws1);
+        let ck2 = compute_rce_vc_unit_closure_keys(&ws2);
+        // Changing `helper` propagates into `caller`'s recursive unit closure key while leaving `unrelated::cold` identical!
+        assert_ne!(ck1["src/caller.rs::run"], ck2["src/caller.rs::run"]);
+        assert_eq!(ck1["src/unrelated.rs::cold"], ck2["src/unrelated.rs::cold"]);
+
+        let trailers = format_rce_vc_git_trailers("abcd1234", RceVcChangeClass::MeaningChange, DeltaGateScope::Closure, 2);
+        assert!(trailers.contains("RCE-VC-Root: abcd1234"));
     }
 }

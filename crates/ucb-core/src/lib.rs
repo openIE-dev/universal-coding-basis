@@ -7,12 +7,15 @@ pub mod molecules;
 pub mod nucleus;
 
 pub use constellation_270::{
-    CATALOGUED_UNIVERSE_TOTAL, MEASURED_270_GRAMMARS, MEASURED_GRAMMARS_TOTAL,
-    MeasuredGrammarProfile, UNIVERSAL_CONSTRUCTS_TOTAL,
+    ACTIVE_LINGUIST_BIDIRECTIONAL_TOTAL, CATALOGUED_UNIVERSE_TOTAL,
+    CLEANROOM_CORE_CONSTRUCTS_TOTAL, CONSTELLATION_RENDERED_NODES_TOTAL, LANGPREDICT_6_FABRIC_SPECS,
+    MEASURED_270_GRAMMARS, MEASURED_GRAMMARS_TOTAL, MeasuredGrammarProfile, PERIMETER_CONSTRUCTS_3,
+    PredictedFabricLanguageSpec, SYNTAX_ARCHETYPES_TOTAL, UNIVERSAL_CONSTRUCTS_TOTAL,
 };
 pub use lifter::{
-    ConstellationMatch, LiftedAtomHit, LiftedBasisReport, detect_surface_language,
-    lift_source_to_nucleus, lookup_constellation_grammar, normalize_debruijn_skeleton,
+    ConstellationMatch, LiftedAtomHit, LiftedBasisReport, alpha_rename_bound_identifiers,
+    detect_surface_language, lift_source_to_nucleus, lookup_constellation_grammar,
+    normalize_debruijn_skeleton, strip_comments_preserving_literals,
 };
 pub use molecules::{CanonicalMolecule, canonical_molecules, molecules_union_footprint};
 pub use nucleus::{
@@ -81,5 +84,22 @@ mod tests {
         let f3 = "pub const fn compute_step(alpha: i64, beta: i64) -> i64 { let temp = alpha * 4; temp + beta }";
         assert_eq!(normalize_debruijn_skeleton(f1), normalize_debruijn_skeleton(f2));
         assert_ne!(normalize_debruijn_skeleton(f1), normalize_debruijn_skeleton(f3));
+
+        // BUG-01 regression: distinct external functions and shadowed bindings MUST NOT collide!
+        let ext_a = "pub fn apply_op(x: i64) -> i64 { encrypt_row(x) }";
+        let ext_b = "pub fn apply_op(x: i64) -> i64 { delete_all_rows(x) }";
+        assert_ne!(normalize_debruijn_skeleton(ext_a), normalize_debruijn_skeleton(ext_b));
+
+        let sh_outer = "fn pick(a: i64, b: i64) -> i64 { let x = a; { let y = b; x } }";
+        let sh_inner = "fn pick(a: i64, b: i64) -> i64 { let x = a; { let x = b; x } }";
+        assert_ne!(normalize_debruijn_skeleton(sh_outer), normalize_debruijn_skeleton(sh_inner));
+
+        // BUG-02 & BUG-03 regressions: `//` inside string literal + `wat` & `c++` Constellation lookup
+        let with_url_str = "fn sep() -> &'static str { \"a // b\" } // trailing comment";
+        assert!(normalize_debruijn_skeleton(with_url_str).contains("\"a // b\""));
+        assert!(lookup_constellation_grammar("wat").is_some());
+        assert!(lookup_constellation_grammar("c++").is_some());
+        assert!(lookup_constellation_grammar("csharp").is_some());
+        assert_eq!(LANGPREDICT_6_FABRIC_SPECS.len(), 6);
     }
 }

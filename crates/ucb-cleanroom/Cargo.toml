@@ -9,3 +9,4 @@ repository.workspace = true
 [dependencies]
 blake3 = { version = "1.8", default-features = false }
 serde = { version = "1.0", default-features = false, features = ["alloc", "derive"] }
+sha2 = { version = "0.10", default-features = false }
