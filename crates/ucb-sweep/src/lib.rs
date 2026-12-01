@@ -495,13 +495,21 @@ fn scan_cross_file_calls(
             continue;
         }
         // For single-line function definitions (`pub fn foo() { bar() }`), scan only the body after `{`
-        let call_region = if line.starts_with("pub fn ") || line.starts_with("export function ") || line.starts_with("func ") {
+        let call_region = if line.starts_with("pub fn ")
+            || line.starts_with("pub const fn ")
+            || line.starts_with("pub async fn ")
+            || line.starts_with("fn ")
+            || line.starts_with("const fn ")
+            || line.starts_with("async fn ")
+            || line.starts_with("export function ")
+            || line.starts_with("func ")
+        {
             match line.find('{') {
                 Some(brace) => &line[brace + 1..],
                 None => continue,
             }
         } else if line.starts_with("def ") {
-            continue;
+            continue
         } else {
             line
         };
@@ -513,10 +521,10 @@ fn scan_cross_file_calls(
             let Some(pos) = call_region.find(&needle) else {
                 continue;
             };
-            // Ensure word boundary before `fn_name(`
+            // Ensure free-call word boundary before `fn_name(` (exclude method `.foo(` and path `::foo(`)
             if pos > 0 {
                 let prev = call_region.as_bytes()[pos - 1];
-                if prev.is_ascii_alphanumeric() || prev == b'_' {
+                if prev.is_ascii_alphanumeric() || prev == b'_' || prev == b'.' || prev == b':' {
                     continue;
                 }
             }

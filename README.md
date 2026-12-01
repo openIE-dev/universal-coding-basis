@@ -34,7 +34,9 @@ Every element $n_k \in \mathcal{N}_{64}$ (`k = 0..63`, `1u64 << k`) is an irredu
 - **Orthogonal Spanning & Zero Dead Atoms:** `24` canonical software molecules across storage, RPC, double-entry ledgers, Ed25519 TOFU auth, bitemporal Merkle logs, SQL pagination, `500 Hz` actuator control, Wasm sandboxes, Kahn build graphs, Raft quorums, and Beneš-LUT6 routers span `0xffffffffffffffff` (**`64 / 64` bits**).
 - **Context-Isolated `100.0%` AST Semantic Mutant Kill:** **`512 / 512` (`100.0%`)** non-equivalent semantic mutants killed (`0` survivors; vacuous smoke-only specs refused `64 / 64` via `SPEC_VACUOUS_REFUSED`).
 - **Polyglot Collapse & Alpha-Invariance:** **`384` language realizations** (`64` atoms × `6` languages: `Rust`, `Python`, `TypeScript`, `C`, `Go`, `WAT/Wasm`) collapse `6.0×` onto `64` canonical `N64` coordinates; **`640 / 640`** identifier alpha-renamings exhibit `0` De Bruijn structural drift; bridged to **`270 / 270` measured Tree-sitter/HLDS grammars** across **`12,117` catalogued languages**.
-- **Unprompted Multi-File `SWE-sweep` Discovery:** Across the `20`-workspace multi-file benchmark corpus (`12` hidden cross-file/lifecycle/concurrency/taint/Goodhart defects + `8` clean paired workspaces), `ucb-sweep` achieves **`100.0%` recall and `100.0%` precision (`0` false alarms)** in microseconds at **`0` LLM tokens**.
+- **Unprompted Multi-File `SWE-sweep` Discovery & `CoW` Auto-Repair:** Across the `20`-workspace multi-file benchmark corpus (`12` hidden cross-file/lifecycle/concurrency/taint/Goodhart defects + `8` clean paired workspaces), `ucb-sweep` achieves **`100.0%` recall and `100.0%` precision (`0` false alarms)**, and `ucb-factory` synthesizes & `CoW`-verifies minimal repairs closing **`12 / 12` (`100.0%`)** defective workspaces to `0` residual findings with **`0` live state corruptions** and **`0` LLM tokens**.
+- **Legacy Enterprise Estate Modernization (`ucb-legacy`, `SAP-F8`):** Lifts **`16 / 16`** legacy `COBOL-85 COMP-3` packed-decimal, `FORTRAN 77 / Fortran 90` (`COMMON` blocks & 1-based `DO` arrays), `ANSI C89`, and `PL/SQL` settlement modules into `#![forbid(unsafe_code)]` Rust `Form`s with **`128 / 128` bit-exact replay parity**, **`64 / 64` (`100.0%`) translation mutants killed**, **`0` `SAP-F3` undecidability violations**, and **`0 B` source egress**.
+- **8-Station Gate-First Software Factory, `128 B UCB1` Binary AI-to-AI Quorum & `1,000`-Step Dark Campaign (`ucb-factory`, `SAP-F1..SAP-F8`):** Enforces `Proposer ⊥ Specifier ⊥ Gatekeeper ⊥ Memory` inside `128 B` `UCB1` binary envelopes (`>60%` wire reduction vs. UTF-8 chat JSON, blocking Goodhart shared-context collusion), crosses stateless token-loop analytical `est_j` at finite step **`N* <= 5`** across a `1,000`-step `Zipf(0.85)` dark campaign with **`0` prefix-poisoning regressions**, and passes **`8 / 8` `SAP-F1..SAP-F8` falsifier harnesses**.
 - **Strict Non-Mixing Energy Discipline:** Physical DC rail shunt `measured_j` (`9.17 nJ` net dynamic `G0` lookup vs. `0.357 J` cold `RepoFormJepa` on Jetson AGX Thor `TI INA3221`), hardware-counter `reported_j`, analytical `est_j` (`1 µJ`), and `unmetered` counts are never summed across boundaries.
 
 ---
@@ -60,10 +62,13 @@ cargo run -p ucb-cli -- sweep ./crates
 ## 4. Live Index, JouleDB Receipts & HTTP-206 Lakehouse (`Commons Scholar`)
 
 - **Interactive Periodic Nucleus & Sweeper:** `https://scholar.askdavidc.ai/nucleus`
-- **JSON Catalog & Scorecard:** `GET https://scholar.askdavidc.ai/api/nucleus`
+- **Lights-Out 8-Station Software Factory, Legacy Lifter & Triad Observatory:** `https://scholar.askdavidc.ai/factory`
+- **JSON Catalog & Scorecard:** `GET https://scholar.askdavidc.ai/api/nucleus` · `GET https://scholar.askdavidc.ai/api/factory`
 - **Live Code → `N64` `u64` Decomposer + JouleDB Receipt:** `POST https://scholar.askdavidc.ai/api/nucleus/decompose`
-- **Unprompted Multi-File `SWE-sweep` API:** `POST https://scholar.askdavidc.ai/api/nucleus/sweep`
-- **Dataset Shards (`JSONL` & HTTP-206 `WAI1`):** `https://scholar.askdavidc.ai/api/nucleus/dataset.jsonl` · `https://scholar.askdavidc.ai/api/nucleus/basis.wai`
+- **Research–Search–Coding Triad & 8-Station Factory API:** `POST https://scholar.askdavidc.ai/api/factory/run`
+- **Legacy `COBOL` / `Fortran` / `C89` / `PL-SQL` Lifter API:** `POST https://scholar.askdavidc.ai/api/nucleus/legacy-lift`
+- **Unprompted Multi-File `SWE-sweep` & `CoW` Auto-Repair APIs:** `POST https://scholar.askdavidc.ai/api/nucleus/sweep` · `POST https://scholar.askdavidc.ai/api/nucleus/repair`
+- **Dataset Shards (`JSONL` & HTTP-206 `WAI1`):** `https://scholar.askdavidc.ai/api/nucleus/dataset.jsonl` · `https://scholar.askdavidc.ai/api/factory/legacy.jsonl` · `https://scholar.askdavidc.ai/api/nucleus/basis.wai`
 
 ## License
 

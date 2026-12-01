@@ -226,7 +226,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
 name = "ucb-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "serde",
@@ -234,12 +234,14 @@ dependencies = [
  "sha2",
  "ucb-core",
  "ucb-crucible",
+ "ucb-factory",
+ "ucb-legacy",
  "ucb-sweep",
 ]
 
 [[package]]
 name = "ucb-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
  "serde",
@@ -248,15 +250,39 @@ dependencies = [
 
 [[package]]
 name = "ucb-crucible"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "ucb-core",
 ]
 
 [[package]]
+name = "ucb-factory"
+version = "0.2.0"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+ "sha2",
+ "ucb-core",
+ "ucb-crucible",
+ "ucb-legacy",
+ "ucb-sweep",
+]
+
+[[package]]
+name = "ucb-legacy"
+version = "0.2.0"
+dependencies = [
+ "blake3",
+ "serde",
+ "sha2",
+ "ucb-core",
+]
+
+[[package]]
 name = "ucb-sweep"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "ucb-core",

@@ -1,6 +1,6 @@
 [package]
 name = "ucb-cli"
-description = "CLI for generating, verifying, and running the Universal Coding Basis (N64) dataset, WAI1/Croissant 1.1 shards, and unprompted multi-file repository sweeps."
+description = "CLI for generating, verifying, and running the Universal Coding Basis (N64) dataset, Legacy Estate Lifter, 8-Station Software Factory, WAI1/Croissant 1.1 shards, and unprompted multi-file repository sweeps & repairs."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -17,4 +17,6 @@ serde_json.workspace = true
 sha2.workspace = true
 ucb-core.workspace = true
 ucb-crucible.workspace = true
+ucb-factory.workspace = true
+ucb-legacy.workspace = true
 ucb-sweep.workspace = true

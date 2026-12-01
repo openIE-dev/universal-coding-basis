@@ -1,0 +1,166 @@
+{
+  "dark_campaign": {
+    "amortization_crossing_step_n_star": 4,
+    "analytical_est_j_reduction_x": 15.62,
+    "bimodal_prefix_distractors_injected": 40,
+    "cold_synthesis_admissions": 64,
+    "cow_rollbacks_completed": 62,
+    "cumulative_cascade_analytical_est_uj": 320025874,
+    "cumulative_stateless_token_loop_analytical_est_uj": 5000000000,
+    "energy_non_mixing_enforced": true,
+    "final_event_log_sha256": "a7cc9bdf260b610e063f006c7a74450f9c2329f34bef99ac9797032998949dfd",
+    "final_g0_hit_rate_pct": 93.18,
+    "g0_lookup_hits": 874,
+    "gated_factory_admitted_soundness_pct": 100.0,
+    "injected_faulty_proposals": 62,
+    "live_workspace_corruptions": 0,
+    "milestones": [
+      {
+        "amortization_speedup_x": 1.0,
+        "cumulative_cascade_est_uj": 5000025,
+        "cumulative_g0_hits": 0,
+        "cumulative_stateless_llm_est_uj": 5000000,
+        "event_log_sha256_prefix": "f8e6072002ab6ec3",
+        "g0_hit_rate_pct": 0.0,
+        "step": 1
+      },
+      {
+        "amortization_speedup_x": 1.11,
+        "cumulative_cascade_est_uj": 45000251,
+        "cumulative_g0_hits": 1,
+        "cumulative_stateless_llm_est_uj": 50000000,
+        "event_log_sha256_prefix": "dfe8bf8669ad3d75",
+        "g0_hit_rate_pct": 10.0,
+        "step": 10
+      },
+      {
+        "amortization_speedup_x": 2.0,
+        "cumulative_cascade_est_uj": 125001272,
+        "cumulative_g0_hits": 22,
+        "cumulative_stateless_llm_est_uj": 250000000,
+        "event_log_sha256_prefix": "a51f8eaacbd7919e",
+        "g0_hit_rate_pct": 46.81,
+        "step": 50
+      },
+      {
+        "amortization_speedup_x": 2.63,
+        "cumulative_cascade_est_uj": 190002556,
+        "cumulative_g0_hits": 56,
+        "cumulative_stateless_llm_est_uj": 500000000,
+        "event_log_sha256_prefix": "33e253ab9827304a",
+        "g0_hit_rate_pct": 59.57,
+        "step": 100
+      },
+      {
+        "amortization_speedup_x": 4.46,
+        "cumulative_cascade_est_uj": 280006429,
+        "cumulative_g0_hits": 179,
+        "cumulative_stateless_llm_est_uj": 1250000000,
+        "event_log_sha256_prefix": "ad988afe99ca2e07",
+        "g0_hit_rate_pct": 76.17,
+        "step": 250
+      },
+      {
+        "amortization_speedup_x": 8.2,
+        "cumulative_cascade_est_uj": 305012908,
+        "cumulative_g0_hits": 408,
+        "cumulative_stateless_llm_est_uj": 2500000000,
+        "event_log_sha256_prefix": "fbb516b4181ce55f",
+        "g0_hit_rate_pct": 86.99,
+        "step": 500
+      },
+      {
+        "amortization_speedup_x": 15.62,
+        "cumulative_cascade_est_uj": 320025874,
+        "cumulative_g0_hits": 874,
+        "cumulative_stateless_llm_est_uj": 5000000000,
+        "event_log_sha256_prefix": "a7cc9bdf260b610e",
+        "g0_hit_rate_pct": 93.18,
+        "step": 1000
+      }
+    ],
+    "prefix_poisoning_regressions": 0,
+    "ref_thor_ina3221_g0_dynamic_pj": 9170,
+    "ref_thor_ina3221_g3_cold_dynamic_uj": 357000,
+    "schema": "openie.ucb.dark-campaign-1000.v1",
+    "total_steps": 1000,
+    "ungated_100_station_spc_yield_pct": 13.26,
+    "ungated_8_station_spc_yield_pct": 85.08,
+    "unique_obligations_crystallized": 64,
+    "zipf_exponent_s": 0.85
+  },
+  "legacy_summary": {
+    "total_modules": 16,
+    "total_replay_divergences": 0,
+    "total_replay_events": 128,
+    "total_translation_mutants_killed": 64
+  },
+  "repair_summary": {
+    "clean_workspaces_preserved_untouched": 8,
+    "defective_workspaces_repaired_to_zero": 12,
+    "live_state_corruptions": 0
+  },
+  "sap_falsifiers": {
+    "falsifiers": [
+      {
+        "id": "SAP-F1",
+        "measured_evidence": "Crosses stateless baseline at step N* = 4 (15.62x cumulative analytical est_j reduction across 1,000 steps; 93.18% G0 hit rate).",
+        "open_boundary_honesty_note": "Analytical est_j verified here; third-party independent external lab DC rail shunt replication remains open.",
+        "passed_in_harness": true,
+        "title": "Finite-Horizon Energy Amortization Crossing (`Zipf(0.85)` Stream)"
+      },
+      {
+        "id": "SAP-F2",
+        "measured_evidence": "12/12 (100.0%) hidden multi-file defects discovered & auto-repaired to 0 findings; 8/8 clean workspaces preserved untouched (0 tokens vs ~4.7% stateless LLM recall).",
+        "open_boundary_honesty_note": "Verified on 20-workspace multi-language benchmark and self-sweep; million-LoC external monorepo sweeps remain an active expansion.",
+        "passed_in_harness": true,
+        "title": "Unprompted Multi-File Defect Discovery & Verified Auto-Repair (`SWE-sweep`)"
+      },
+      {
+        "id": "SAP-F3",
+        "measured_evidence": "0/16 legacy lifters and 0/64 N64 atoms claim unbounded `forall inputs` equivalence outside decidable fragments.",
+        "open_boundary_honesty_note": "General loops and IEEE-754 floats carry explicit `BOUNDED_REPLAY_AND_MUTANT_CERTIFIED` scope.",
+        "passed_in_harness": true,
+        "title": "Rice / Richardson Undecidable Equivalence Honesty Boundary"
+      },
+      {
+        "id": "SAP-F4",
+        "measured_evidence": "270/270 Constellation grammar profiles indexed; single-unit N64 lift + sweep executes in < 1 ms in native Rust and wasm32 SIMD128.",
+        "open_boundary_honesty_note": "Full 270-grammar LSP diagnostics-on-type across multi-crate async workspaces remains open.",
+        "passed_in_harness": true,
+        "title": "Sub-16ms Interactive Polyglot Lifting & Edit-Time Gate Latency"
+      },
+      {
+        "id": "SAP-F5",
+        "measured_evidence": "512/512 (100.0%) AST semantic mutants killed; 64/64 vacuous smoke specs refused.",
+        "open_boundary_honesty_note": "Autoformalized prose-to-spec translation still requires witness/mutant non-vacuity checks.",
+        "passed_in_harness": true,
+        "title": "`Spec ⊥ Impl` Isolation & `100%` AST Mutant Kill Gate Against Vacuous Specs"
+      },
+      {
+        "id": "SAP-F6",
+        "measured_evidence": "4-role `UCB1` binary handoff = 512 B (>60% smaller than UTF-8 chat JSON); shared-context collusion deterministically rejected.",
+        "open_boundary_honesty_note": "Scaling beyond 4-to-10 specialist camps across distributed orgs remains open.",
+        "passed_in_harness": true,
+        "title": "Typed `128 B` `UCB1` Binary AI-to-AI Co-Work vs. `UTF-8` Chat Transcripts"
+      },
+      {
+        "id": "SAP-F7",
+        "measured_evidence": "62/62 faulty mid-trajectory mutations rolled back via CoW with 0 live corruptions and 0/40 prefix-poisoning regressions.",
+        "open_boundary_honesty_note": "Multi-week unattended CI fleet campaigns on external stateful services remain open.",
+        "passed_in_harness": true,
+        "title": "Dark Long-Horizon `CoW` Integrity & Prefix-Poisoning Immunity (`1,000` Steps)"
+      },
+      {
+        "id": "SAP-F8",
+        "measured_evidence": "16/16 legacy modules (128/128 replay events) verified with 0 divergences, 64/64 translation mutants killed, and 0 B source egress.",
+        "open_boundary_honesty_note": "Full mainframe JCL / CICS screen-map ecosystems remain an active engineering extension.",
+        "passed_in_harness": true,
+        "title": "Legacy `COBOL` / `Fortran` / `C89` / `PL-SQL` Replay Parity & Air-Gap Sovereignty"
+      }
+    ],
+    "passing_count": 8,
+    "schema": "openie.ucb.sap-falsifiers.v1",
+    "total_falsifiers": 8
+  }
+}

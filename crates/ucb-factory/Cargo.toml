@@ -1,0 +1,17 @@
+[package]
+name = "ucb-factory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "8-Station Gate-First Software Factory, 128B UCB1 Binary AI-to-AI Quorum, CoW SWE-sweep Auto-Repair, 1000-Step Dark Agent & SAP-F1..F8 Falsifiers"
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ucb-core.workspace = true
+ucb-crucible.workspace = true
+ucb-legacy.workspace = true
+ucb-sweep.workspace = true

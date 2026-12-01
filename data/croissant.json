@@ -6,7 +6,7 @@
   },
   "@type": "Dataset",
   "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-  "description": "The 64-element Minimum Basis Nucleus (N64) informing software development and maintenance: 8 orthogonal CS strata x 8 irreducible basis elements, 100.0% AST semantic mutant-killed (512/512), 6-language polyglot collapse, 24 canonical software molecules, 270-grammar Constellation bridge, and 20-workspace unprompted SWE-sweep benchmark.",
+  "description": "The 64-element Minimum Basis Nucleus (N64) and Gate-First Software Factory dataset informing software development and maintenance: 8x8 CS strata, 512/512 AST semantic mutants killed under Spec != Impl, 24 canonical software molecules, 270-grammar Constellation bridge, 16-module Legacy Estate Modernization corpus (COBOL COMP-3, Fortran, C89, PL/SQL with 128/128 exact replay & 64/64 mutant kills), 20-workspace unprompted SWE-sweep discovery + CoW auto-repair (12/12 closed), and 1,000-step Zipf(0.85) dark campaign.",
   "distribution": [
     {
       "@id": "nucleus-64.jsonl",
@@ -18,17 +18,26 @@
       "sha256": "663f80de01a31970ff27c6779b8a3879807ad078ec687ac201849354eedaf55b"
     },
     {
+      "@id": "legacy-modernization-16.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "11182",
+      "contentUrl": "https://scholar.askdavidc.ai/api/factory/legacy.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "legacy-modernization-16.jsonl",
+      "sha256": "e3d80e64a0d6a75b4d701055b6711927fe786698a527a60a01fe8e092cdbd0c8"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "213377",
+      "contentSize": "230835",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "ffd983aed4399bfec6d6c6875450ae67e4cc68c75d858f8935e45782c4a21647"
+      "sha256": "0667000cb17e88a7903ac97346227da7fc3cf56bf0012394efff252f29403765"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

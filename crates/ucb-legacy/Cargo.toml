@@ -1,0 +1,13 @@
+[package]
+name = "ucb-legacy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Legacy Estate Lifter (COBOL COMP-3, Fortran 77/90, Legacy C89, PL/SQL) -> N64 Form + Safe Rust Projection with SAP-F8 Replay & Mutant Verification"
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+sha2.workspace = true
+ucb-core.workspace = true
