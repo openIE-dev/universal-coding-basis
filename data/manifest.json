@@ -26,9 +26,9 @@
       "sha256": "663f80de01a31970ff27c6779b8a3879807ad078ec687ac201849354eedaf55b"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "e19fb5581f49e6246a95c7f616b92333d205b6e747a6adb3063fd817d8511b0a",
+      "blake3": "3b82925cd20bd85d476caea36aa99602639db0e17e4d99542dd371e1861d6d85",
       "bytes": 10920,
-      "sha256": "3c909db3efd4b3c6e58ffb0ba18f53947a8692bd892427c8132caa81aa1c58d8"
+      "sha256": "398e63517ffa3ee1b87caa95e07d0d3ec0293dd88a8485369219b0ddb38f0731"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -36,9 +36,19 @@
       "sha256": "2d0a29b1e390a7a8ebd37a4f45feb518ea78648ee810cd101b8072cbf4535532"
     },
     "universal-coding-basis.wai": {
-      "blake3": "dbb756853c2091bd50ca5385111685588bf621ff535df1bea79d54cd66731fad",
-      "bytes": 230835,
-      "sha256": "0667000cb17e88a7903ac97346227da7fc3cf56bf0012394efff252f29403765"
+      "blake3": "5195c7eede5f019c5d4294c5a5127e19ee1b21ae3dc6f937ad6b8553837166cc",
+      "bytes": 245553,
+      "sha256": "1afd9d93161938c092b3e2cfdc41c5c0aca7b5edb3350c425fc76003207264ba"
+    },
+    "vcs-22-systems-matrix.jsonl": {
+      "blake3": "ff61e3e22604d0bbf3115684c537af8ddb728c2ae466909cbde250b9c4910907",
+      "bytes": 14015,
+      "sha256": "dffc8150ebee663bf2085a79340e9509c83cab27fd637c183f465eb335ac3c8c"
+    },
+    "vcs-ofpn-vs-git-benchmarks.json": {
+      "blake3": "88fe1e3892d5e06dd45fad43deda85d5301c088a4e77b5f1b6cf6bc1773a9a4a",
+      "bytes": 796,
+      "sha256": "258821bc34c5d27bbb660bf9ba11de14021a115fa75b631caddaad80e5532e18"
     }
   },
   "counts": {
@@ -54,7 +64,10 @@
     "mutants_killed": 512,
     "mutants_survived": 0,
     "nucleus_atoms": 64,
+    "ofpn_false_positive_conflicts": 0,
     "polyglot_projections": 384,
+    "post_git_vcs_ingested_primitives": 7,
+    "post_git_vcs_systems_audited": 22,
     "sap_falsifiers_passing": 8,
     "swe_sweep_precision_pct": 100.0,
     "swe_sweep_recall_pct": 100.0,
@@ -71,7 +84,8 @@
   "license": "Apache-2.0 OR MIT",
   "live_factory_hub": "https://scholar.askdavidc.ai/factory",
   "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
+  "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v2",
-  "version": "0.2.0"
+  "schema": "openie.ucb.manifest.v3",
+  "version": "0.3.0"
 }

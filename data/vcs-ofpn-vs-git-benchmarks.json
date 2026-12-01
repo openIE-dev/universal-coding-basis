@@ -1,0 +1,22 @@
+{
+  "scorecard": {
+    "concurrent_same_file_trials": 12,
+    "fastcdc_shift_insert_chunk_reuse_pct": 96.0,
+    "git_diff3_false_positive_conflicts": 12,
+    "git_fast_import_roundtrip_exact": true,
+    "git_lfs_whole_blob_reuse_pct": 0.0,
+    "ingested_orthogonal_primitives": 7,
+    "lore_pre_handler_clean_allowed": true,
+    "lore_pre_handler_defective_blocked": true,
+    "obliteration_bytes_zeroed": 10892,
+    "obliteration_historical_merkle_roots_broken": 0,
+    "ofpn_false_positive_conflicts": 0,
+    "oplog_o1_undo_exact_restores": 1,
+    "schema": "openie.ucb.vcs.scorecard.v1",
+    "silent_semantic_breaks_caught_by_g7": 4,
+    "silent_semantic_breaks_caught_by_git_diff3": 0,
+    "sparse_callgraph_hydration_savings_pct": 90.0,
+    "systems_audited": 22
+  },
+  "systems_count": 22
+}

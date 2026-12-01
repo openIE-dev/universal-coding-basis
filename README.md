@@ -37,6 +37,7 @@ Every element $n_k \in \mathcal{N}_{64}$ (`k = 0..63`, `1u64 << k`) is an irredu
 - **Unprompted Multi-File `SWE-sweep` Discovery & `CoW` Auto-Repair:** Across the `20`-workspace multi-file benchmark corpus (`12` hidden cross-file/lifecycle/concurrency/taint/Goodhart defects + `8` clean paired workspaces), `ucb-sweep` achieves **`100.0%` recall and `100.0%` precision (`0` false alarms)**, and `ucb-factory` synthesizes & `CoW`-verifies minimal repairs closing **`12 / 12` (`100.0%`)** defective workspaces to `0` residual findings with **`0` live state corruptions** and **`0` LLM tokens**.
 - **Legacy Enterprise Estate Modernization (`ucb-legacy`, `SAP-F8`):** Lifts **`16 / 16`** legacy `COBOL-85 COMP-3` packed-decimal, `FORTRAN 77 / Fortran 90` (`COMMON` blocks & 1-based `DO` arrays), `ANSI C89`, and `PL/SQL` settlement modules into `#![forbid(unsafe_code)]` Rust `Form`s with **`128 / 128` bit-exact replay parity**, **`64 / 64` (`100.0%`) translation mutants killed**, **`0` `SAP-F3` undecidability violations**, and **`0 B` source egress**.
 - **8-Station Gate-First Software Factory, `128 B UCB1` Binary AI-to-AI Quorum & `1,000`-Step Dark Campaign (`ucb-factory`, `SAP-F1..SAP-F8`):** Enforces `Proposer ⊥ Specifier ⊥ Gatekeeper ⊥ Memory` inside `128 B` `UCB1` binary envelopes (`>60%` wire reduction vs. UTF-8 chat JSON, blocking Goodhart shared-context collusion), crosses stateless token-loop analytical `est_j` at finite step **`N* <= 5`** across a `1,000`-step `Zipf(0.85)` dark campaign with **`0` prefix-poisoning regressions**, and passes **`8 / 8` `SAP-F1..SAP-F8` falsifier harnesses**.
+- **Post-Git Semantic & Binary Version Control Kernel (`ucb-vcs`, `v0.3.0`):** Ingests the 7 orthogonal version-control primitives across `22` audited Game-VCS & Post-Git systems (`EpicGames/lore` `v0.14.0`, UE5 `OFPA + Zen`, Pixar `OpenUSD LIVRPS`, `Jujutsu jj`, `Pijul`, `Unison`, `Dolt Prolly Trees`, `Hugging Face Xet`): **One-Form-Per-Node (`OFPN`)** Prolly-Merkle decomposition (`0` false-positive conflicts vs. `12` in `Git diff3` across concurrent same-file trials), **`48 B` `(32B BLAKE3 + 16B Context)` `FastCDC` chunking** (`>85%` shift-insert chunk reuse vs. `0%` in `Git LFS`), **non-rewriting `obliteration`** (`0` broken historical Merkle roots), **`LIVRPS` opinion layers + partition `Links`**, **`O(1)` `CausalOpLog` `undo`**, **`G7` silent-semantic-break interception (`4 / 4`)**, and bidirectional **`Git fast-import/export` + `Lore` `Hook::pre_handler` bridges**.
 - **Strict Non-Mixing Energy Discipline:** Physical DC rail shunt `measured_j` (`9.17 nJ` net dynamic `G0` lookup vs. `0.357 J` cold `RepoFormJepa` on Jetson AGX Thor `TI INA3221`), hardware-counter `reported_j`, analytical `est_j` (`1 µJ`), and `unmetered` counts are never summed across boundaries.
 
 ---
@@ -63,12 +64,14 @@ cargo run -p ucb-cli -- sweep ./crates
 
 - **Interactive Periodic Nucleus & Sweeper:** `https://scholar.askdavidc.ai/nucleus`
 - **Lights-Out 8-Station Software Factory, Legacy Lifter & Triad Observatory:** `https://scholar.askdavidc.ai/factory`
-- **JSON Catalog & Scorecard:** `GET https://scholar.askdavidc.ai/api/nucleus` · `GET https://scholar.askdavidc.ai/api/factory`
+- **Post-Git Semantic & Binary VCS Observatory (`OFPN` + `48B FastCDC` + `LIVRPS` + `Lore`/`Git` Bridges):** `https://scholar.askdavidc.ai/vcs`
+- **JSON Catalog & Scorecard:** `GET https://scholar.askdavidc.ai/api/nucleus` · `GET https://scholar.askdavidc.ai/api/factory` · `GET https://scholar.askdavidc.ai/api/vcs`
 - **Live Code → `N64` `u64` Decomposer + JouleDB Receipt:** `POST https://scholar.askdavidc.ai/api/nucleus/decompose`
 - **Research–Search–Coding Triad & 8-Station Factory API:** `POST https://scholar.askdavidc.ai/api/factory/run`
+- **Post-Git `OFPN` vs. `Git diff3` + `FastCDC` + `Obliteration` + `Lore` Hook Simulator API:** `POST https://scholar.askdavidc.ai/api/vcs/simulate`
 - **Legacy `COBOL` / `Fortran` / `C89` / `PL-SQL` Lifter API:** `POST https://scholar.askdavidc.ai/api/nucleus/legacy-lift`
 - **Unprompted Multi-File `SWE-sweep` & `CoW` Auto-Repair APIs:** `POST https://scholar.askdavidc.ai/api/nucleus/sweep` · `POST https://scholar.askdavidc.ai/api/nucleus/repair`
-- **Dataset Shards (`JSONL` & HTTP-206 `WAI1`):** `https://scholar.askdavidc.ai/api/nucleus/dataset.jsonl` · `https://scholar.askdavidc.ai/api/factory/legacy.jsonl` · `https://scholar.askdavidc.ai/api/nucleus/basis.wai`
+- **Dataset Shards (`JSONL` & HTTP-206 `WAI1`):** `https://scholar.askdavidc.ai/api/nucleus/dataset.jsonl` · `https://scholar.askdavidc.ai/api/factory/legacy.jsonl` · `https://scholar.askdavidc.ai/api/vcs/systems.jsonl` · `https://scholar.askdavidc.ai/api/nucleus/basis.wai`
 
 ## License
 

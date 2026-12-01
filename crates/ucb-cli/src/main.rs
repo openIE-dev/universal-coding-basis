@@ -22,6 +22,10 @@ use ucb_legacy::{lift_legacy_source, run_legacy_modernization_benchmark};
 use ucb_sweep::{
     RepoFile, canonical_swe_sweep_corpus, run_swe_sweep_benchmark, sweep_repository_unprompted,
 };
+use ucb_vcs::{
+    canonical_22_vcs_systems_matrix, compute_prolly_merkle_root, deconstruct_workspace_to_ofpn,
+    run_post_git_vcs_benchmark,
+};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -87,9 +91,32 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&rep)?);
             Ok(())
         }
+        "vcs" => {
+            let target = args.get(1).map(String::as_str).unwrap_or("");
+            let scorecard = run_post_git_vcs_benchmark();
+            if !target.is_empty() && Path::new(target).exists() {
+                let mut files = Vec::new();
+                collect_source_files(Path::new(target), Path::new(target), &mut files)?;
+                let nodes = deconstruct_workspace_to_ofpn(&files);
+                let (root, buckets) = compute_prolly_merkle_root(&nodes);
+                let root_hex: String = root.iter().map(|b| format!("{b:02x}")).collect();
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "prolly_root_hex": root_hex,
+                        "prolly_buckets": buckets,
+                        "ofpn_nodes_count": nodes.len(),
+                        "scorecard": scorecard,
+                    }))?
+                );
+            } else {
+                println!("{}", serde_json::to_string_pretty(&scorecard)?);
+            }
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -103,6 +130,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let legacy_sc = run_legacy_modernization_benchmark();
     let dark = run_dark_1000_step_campaign();
     let sap = evaluate_sap_falsifiers_f1_to_f8();
+    let vcs = run_post_git_vcs_benchmark();
     let mol_union = molecules_union_footprint();
 
     let ok = crucible.certified_atoms == 64
@@ -118,12 +146,19 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && dark.live_workspace_corruptions == 0
         && dark.prefix_poisoning_regressions == 0
         && sap.passing_count == 8
+        && vcs.systems_audited == 22
+        && vcs.ofpn_false_positive_conflicts == 0
+        && vcs.obliteration_historical_merkle_roots_broken == 0
+        && vcs.silent_semantic_breaks_caught_by_g7 == 4
+        && vcs.git_fast_import_roundtrip_exact
+        && vcs.lore_pre_handler_defective_blocked
+        && vcs.lore_pre_handler_clean_allowed
         && mol_union.0 == u64::MAX
         && MEASURED_270_GRAMMARS.len() == 270;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "0.2.0",
+        "version": "0.3.0",
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -153,7 +188,17 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
             "cow_rollbacks": format!("{}/{} (0 corruptions)", dark.cow_rollbacks_completed, dark.injected_faulty_proposals),
             "prefix_poisoning_regressions": dark.prefix_poisoning_regressions
         },
-        "sap_falsifiers_passing": format!("{}/{}", sap.passing_count, sap.total_falsifiers)
+        "sap_falsifiers_passing": format!("{}/{}", sap.passing_count, sap.total_falsifiers),
+        "post_git_vcs_kernel": {
+            "systems_audited": vcs.systems_audited,
+            "ingested_primitives": vcs.ingested_orthogonal_primitives,
+            "fastcdc_shift_insert_reuse_pct": vcs.fastcdc_shift_insert_chunk_reuse_pct,
+            "obliteration_broken_merkle_roots": vcs.obliteration_historical_merkle_roots_broken,
+            "ofpn_vs_git_diff3_false_conflicts": format!("{} vs {}", vcs.ofpn_false_positive_conflicts, vcs.git_diff3_false_positive_conflicts),
+            "silent_semantic_breaks_caught": format!("{} vs {}", vcs.silent_semantic_breaks_caught_by_g7, vcs.silent_semantic_breaks_caught_by_git_diff3),
+            "sparse_callgraph_hydration_savings_pct": vcs.sparse_callgraph_hydration_savings_pct,
+            "git_and_lore_bridges_verified": vcs.git_fast_import_roundtrip_exact && vcs.lore_pre_handler_clean_allowed && vcs.lore_pre_handler_defective_blocked
+        }
     });
     println!("{}", serde_json::to_string_pretty(&out)?);
     if !ok {
@@ -176,12 +221,16 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let legacy_scorecard = run_legacy_modernization_benchmark();
     let dark_campaign = run_dark_1000_step_campaign();
     let sap_falsifiers = evaluate_sap_falsifiers_f1_to_f8();
+    let vcs_systems = canonical_22_vcs_systems_matrix();
+    let vcs_scorecard = run_post_git_vcs_benchmark();
 
     if repair_scorecard.defective_workspaces_repaired_to_zero != 12
         || legacy_scorecard.total_replay_divergences != 0
         || sap_falsifiers.passing_count != 8
+        || vcs_scorecard.ofpn_false_positive_conflicts != 0
+        || vcs_scorecard.obliteration_historical_merkle_roots_broken != 0
     {
-        return Err("Refusing dataset export: factory/legacy/falsifier gate failed".into());
+        return Err("Refusing dataset export: factory/legacy/vcs/falsifier gate failed".into());
     }
 
     // 1. `nucleus-64.jsonl`
@@ -262,11 +311,28 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 8. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.2.0)
+    // 8. `vcs-22-systems-matrix.jsonl` & `vcs-ofpn-vs-git-benchmarks.json`
+    let p_vcs_matrix = out_dir.join("vcs-22-systems-matrix.jsonl");
+    {
+        let mut f = fs::File::create(&p_vcs_matrix)?;
+        for row in &vcs_systems {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let p_vcs_bench = out_dir.join("vcs-ofpn-vs-git-benchmarks.json");
+    fs::write(
+        &p_vcs_bench,
+        serde_json::to_vec_pretty(&json!({
+            "scorecard": &vcs_scorecard,
+            "systems_count": vcs_systems.len(),
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v0.3.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v2",
-        "version": "0.2.0",
+        "format": "openie.wai1.universal-coding-basis.v3",
+        "version": "0.3.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -279,6 +345,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "legacy_modernization_scorecard": &legacy_scorecard,
         "dark_1000_step_campaign": &dark_campaign,
         "sap_falsifiers": &sap_falsifiers,
+        "post_git_vcs_scorecard": &vcs_scorecard,
+        "post_git_vcs_22_systems": &vcs_systems,
         "nucleus_64": certified_records,
         "molecules_24": molecules,
     }))?;
@@ -327,6 +395,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let rep_bytes = fs::read(&p_repairs)?;
     let leg_bytes = fs::read(&p_legacy)?;
     let fac_bytes = fs::read(&p_factory)?;
+    let vcs_mat_bytes = fs::read(&p_vcs_matrix)?;
+    let vcs_ben_bytes = fs::read(&p_vcs_bench)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -341,11 +411,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
-        "description": "The 64-element Minimum Basis Nucleus (N64) and Gate-First Software Factory dataset informing software development and maintenance: 8x8 CS strata, 512/512 AST semantic mutants killed under Spec != Impl, 24 canonical software molecules, 270-grammar Constellation bridge, 16-module Legacy Estate Modernization corpus (COBOL COMP-3, Fortran, C89, PL/SQL with 128/128 exact replay & 64/64 mutant kills), 20-workspace unprompted SWE-sweep discovery + CoW auto-repair (12/12 closed), and 1,000-step Zipf(0.85) dark campaign.",
+        "description": "The 64-element Minimum Basis Nucleus (N64), Lights-Out 8-Station Software Factory, and Post-Git Version Control Kernel (ucb-vcs) dataset: 8x8 CS strata, 512/512 AST semantic mutants killed under Spec != Impl, 24 canonical molecules, 270-grammar Constellation bridge, 16-module Legacy Estate Modernization corpus, 20-workspace unprompted SWE-sweep + CoW auto-repair, 1,000-step Zipf(0.85) dark campaign, and 22-system Game/Post-Git VCS audit + OFPN/FastCDC/LIVRPS/OpLog benchmarks.",
         "distribution": [
             {
                 "@type": "cr:FileObject",
@@ -367,6 +437,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "vcs-22-systems-matrix.jsonl",
+                "name": "vcs-22-systems-matrix.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/vcs/systems.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": vcs_mat_bytes.len().to_string(),
+                "sha256": sha256_hex(&vcs_mat_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -381,12 +460,13 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v2",
-        "version": "0.2.0",
+        "schema": "openie.ucb.manifest.v3",
+        "version": "0.3.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
         "live_factory_hub": "https://scholar.askdavidc.ai/factory",
+        "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
         "counts": {
             "nucleus_atoms": 64,
             "canonical_molecules": 24,
@@ -405,7 +485,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "legacy_replay_events": legacy_scorecard.total_replay_events,
             "legacy_translation_mutants_killed": legacy_scorecard.total_translation_mutants_killed,
             "dark_campaign_steps": dark_campaign.total_steps,
-            "sap_falsifiers_passing": sap_falsifiers.passing_count
+            "sap_falsifiers_passing": sap_falsifiers.passing_count,
+            "post_git_vcs_systems_audited": vcs_scorecard.systems_audited,
+            "post_git_vcs_ingested_primitives": vcs_scorecard.ingested_orthogonal_primitives,
+            "ofpn_false_positive_conflicts": vcs_scorecard.ofpn_false_positive_conflicts
         },
         "energy_non_mixing_policy": "measured_j != reported_j != est_j != unmetered (never summed across regimes)",
         "energy_reference_anchors": {
@@ -422,13 +505,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "swe-sweep-verified-repairs.jsonl": { "bytes": rep_bytes.len(), "blake3": blake3::hash(&rep_bytes).to_hex().to_string(), "sha256": sha256_hex(&rep_bytes) },
             "legacy-modernization-16.jsonl": { "bytes": leg_bytes.len(), "blake3": blake3::hash(&leg_bytes).to_hex().to_string(), "sha256": sha256_hex(&leg_bytes) },
             "factory-1000step-campaign.json": { "bytes": fac_bytes.len(), "blake3": blake3::hash(&fac_bytes).to_hex().to_string(), "sha256": sha256_hex(&fac_bytes) },
+            "vcs-22-systems-matrix.jsonl": { "bytes": vcs_mat_bytes.len(), "blake3": blake3::hash(&vcs_mat_bytes).to_hex().to_string(), "sha256": sha256_hex(&vcs_mat_bytes) },
+            "vcs-ofpn-vs-git-benchmarks.json": { "bytes": vcs_ben_bytes.len(), "blake3": blake3::hash(&vcs_ben_bytes).to_hex().to_string(), "sha256": sha256_hex(&vcs_ben_bytes) },
             "universal-coding-basis.wai": { "bytes": wai_bytes.len(), "blake3": blake3::hash(&wai_bytes).to_hex().to_string(), "sha256": sha256_hex(&wai_bytes) }
         }
     });
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v0.2.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v0.3.0 (N64 + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

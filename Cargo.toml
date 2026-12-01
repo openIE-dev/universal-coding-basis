@@ -6,11 +6,12 @@ members = [
     "crates/ucb-sweep",
     "crates/ucb-legacy",
     "crates/ucb-factory",
+    "crates/ucb-vcs",
     "crates/ucb-cli",
 ]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 repository = "https://github.com/openIE-dev/universal-coding-basis"
@@ -25,3 +26,4 @@ ucb-crucible = { path = "crates/ucb-crucible" }
 ucb-sweep = { path = "crates/ucb-sweep" }
 ucb-legacy = { path = "crates/ucb-legacy" }
 ucb-factory = { path = "crates/ucb-factory" }
+ucb-vcs = { path = "crates/ucb-vcs" }

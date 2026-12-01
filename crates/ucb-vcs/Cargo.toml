@@ -1,0 +1,16 @@
+[package]
+name = "ucb-vcs"
+description = "Post-Git Semantic & Binary Version Control Kernel: One-Form-Per-Node (OFPN), 48B (BLAKE3+Context) FastCDC chunking & history-preserving obliteration, LIVRPS opinion layers, Partition Links, Causal OpLog, Categorical Pushout + Leased Locks, and Git/Lore bridges."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ucb-core.workspace = true
+ucb-factory.workspace = true
+ucb-sweep.workspace = true

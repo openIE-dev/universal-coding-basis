@@ -20,3 +20,4 @@ ucb-crucible.workspace = true
 ucb-factory.workspace = true
 ucb-legacy.workspace = true
 ucb-sweep.workspace = true
+ucb-vcs.workspace = true
