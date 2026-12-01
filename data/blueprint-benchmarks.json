@@ -1,0 +1,530 @@
+{
+  "blueprint_scorecard": {
+    "adversarial_vibe_bugs_blocked": 4,
+    "adversarial_vibe_bugs_total": 4,
+    "ai_vibecoding_builders_count": 6,
+    "classic_nocode_paas_count": 11,
+    "clean_blueprints_certified": 4,
+    "clean_blueprints_total": 4,
+    "clean_cross_tenant_leaks": 0,
+    "day2_rls_regression_blocked": true,
+    "day2_safe_upgrade_admitted": true,
+    "enterprise_software_factories_count": 7,
+    "g0_repeat_cache_hit_verified": true,
+    "no_std_and_forbid_unsafe": true,
+    "schema": "openie.ucb.blueprint.scorecard.v1",
+    "software_ecosystems_audited": 24,
+    "total_rls_probes_verified": 128,
+    "zero_vendor_lock_in_stacks_emitted": 4
+  },
+  "verified_blueprints_4": [
+    {
+      "blueprint_id": "b0-clinical-trial-ledger",
+      "entities": [
+        {
+          "entity_name": "TrialDoseEvent",
+          "fields": [
+            {
+              "field_type": "UuidKey",
+              "name": "id",
+              "required": true,
+              "si_unit_or_domain": "uuid_v7"
+            },
+            {
+              "field_type": "TenantKey",
+              "name": "tenant_id",
+              "required": true,
+              "si_unit_or_domain": "tenant_urn"
+            },
+            {
+              "field_type": {
+                "Int64Bounded": {
+                  "max": 10000000,
+                  "min": 0
+                }
+              },
+              "name": "measured_value",
+              "required": true,
+              "si_unit_or_domain": "mg"
+            },
+            {
+              "field_type": "StateEnumTag",
+              "name": "state",
+              "required": true,
+              "si_unit_or_domain": "workflow_state"
+            }
+          ],
+          "multi_tenant": true
+        }
+      ],
+      "initial_workflow_state": "draft",
+      "reactive_dag": [
+        {
+          "depends_on": [],
+          "expression_summary": "entity_scan(TrialDoseEvent, tenant_id == $1)",
+          "node_id": "src_records",
+          "node_kind": "source_entity"
+        },
+        {
+          "depends_on": [
+            "src_records"
+          ],
+          "expression_summary": "filter(state != 'completed')",
+          "node_id": "active_queue",
+          "node_kind": "filtered_query"
+        },
+        {
+          "depends_on": [
+            "active_queue"
+          ],
+          "expression_summary": "count(*), sum(measured_value)",
+          "node_id": "kpi_summary",
+          "node_kind": "aggregate_kpi"
+        },
+        {
+          "depends_on": [
+            "active_queue",
+            "kpi_summary"
+          ],
+          "expression_summary": "CalmTable(active_queue) + StatStrip(kpi_summary)",
+          "node_id": "dashboard_table",
+          "node_kind": "ui_projection"
+        }
+      ],
+      "revision": 1,
+      "rls_policies": [
+        {
+          "entity_name": "TrialDoseEvent",
+          "mode": "StrictTenantAndRoleScoped"
+        }
+      ],
+      "title": "Multi-Site Clinical Trial Adverse-Event & Dose Ledger",
+      "workflow_states": [
+        {
+          "has_external_side_effect": false,
+          "is_terminal": false,
+          "state_id": "draft"
+        },
+        {
+          "has_external_side_effect": true,
+          "is_terminal": false,
+          "state_id": "dispatched"
+        },
+        {
+          "has_external_side_effect": false,
+          "is_terminal": true,
+          "state_id": "completed"
+        },
+        {
+          "has_external_side_effect": false,
+          "is_terminal": true,
+          "state_id": "compensated"
+        }
+      ],
+      "workflow_transitions": [
+        {
+          "event": "submit",
+          "from_state": "draft",
+          "guard_predicate": "measured_value >= 0",
+          "is_compensating_rollback": false,
+          "to_state": "dispatched"
+        },
+        {
+          "event": "confirm",
+          "from_state": "dispatched",
+          "guard_predicate": "receipt_verified == true",
+          "is_compensating_rollback": false,
+          "to_state": "completed"
+        },
+        {
+          "event": "abort_or_timeout",
+          "from_state": "dispatched",
+          "guard_predicate": "deadline_exceeded",
+          "is_compensating_rollback": true,
+          "to_state": "compensated"
+        }
+      ]
+    },
+    {
+      "blueprint_id": "b1-fleet-joule-billing",
+      "entities": [
+        {
+          "entity_name": "FleetJouleAct",
+          "fields": [
+            {
+              "field_type": "UuidKey",
+              "name": "id",
+              "required": true,
+              "si_unit_or_domain": "uuid_v7"
+            },
+            {
+              "field_type": "TenantKey",
+              "name": "tenant_id",
+              "required": true,
+              "si_unit_or_domain": "tenant_urn"
+            },
+            {
+              "field_type": {
+                "Int64Bounded": {
+                  "max": 10000000,
+                  "min": 0
+                }
+              },
+              "name": "measured_value",
+              "required": true,
+              "si_unit_or_domain": "microjoule"
+            },
+            {
+              "field_type": "StateEnumTag",
+              "name": "state",
+              "required": true,
+              "si_unit_or_domain": "workflow_state"
+            }
+          ],
+          "multi_tenant": true
+        }
+      ],
+      "initial_workflow_state": "draft",
+      "reactive_dag": [
+        {
+          "depends_on": [],
+          "expression_summary": "entity_scan(FleetJouleAct, tenant_id == $1)",
+          "node_id": "src_records",
+          "node_kind": "source_entity"
+        },
+        {
+          "depends_on": [
+            "src_records"
+          ],
+          "expression_summary": "filter(state != 'completed')",
+          "node_id": "active_queue",
+          "node_kind": "filtered_query"
+        },
+        {
+          "depends_on": [
+            "active_queue"
+          ],
+          "expression_summary": "count(*), sum(measured_value)",
+          "node_id": "kpi_summary",
+          "node_kind": "aggregate_kpi"
+        },
+        {
+          "depends_on": [
+            "active_queue",
+            "kpi_summary"
+          ],
+          "expression_summary": "CalmTable(active_queue) + StatStrip(kpi_summary)",
+          "node_id": "dashboard_table",
+          "node_kind": "ui_projection"
+        }
+      ],
+      "revision": 1,
+      "rls_policies": [
+        {
+          "entity_name": "FleetJouleAct",
+          "mode": "StrictTenantAndRoleScoped"
+        }
+      ],
+      "title": "Per-Joule Robot & Compute Fleet Metering Ledger",
+      "workflow_states": [
+        {
+          "has_external_side_effect": false,
+          "is_terminal": false,
+          "state_id": "draft"
+        },
+        {
+          "has_external_side_effect": true,
+          "is_terminal": false,
+          "state_id": "dispatched"
+        },
+        {
+          "has_external_side_effect": false,
+          "is_terminal": true,
+          "state_id": "completed"
+        },
+        {
+          "has_external_side_effect": false,
+          "is_terminal": true,
+          "state_id": "compensated"
+        }
+      ],
+      "workflow_transitions": [
+        {
+          "event": "submit",
+          "from_state": "draft",
+          "guard_predicate": "measured_value >= 0",
+          "is_compensating_rollback": false,
+          "to_state": "dispatched"
+        },
+        {
+          "event": "confirm",
+          "from_state": "dispatched",
+          "guard_predicate": "receipt_verified == true",
+          "is_compensating_rollback": false,
+          "to_state": "completed"
+        },
+        {
+          "event": "abort_or_timeout",
+          "from_state": "dispatched",
+          "guard_predicate": "deadline_exceeded",
+          "is_compensating_rollback": true,
+          "to_state": "compensated"
+        }
+      ]
+    },
+    {
+      "blueprint_id": "b2-supply-chain-escrow",
+      "entities": [
+        {
+          "entity_name": "EscrowMilestone",
+          "fields": [
+            {
+              "field_type": "UuidKey",
+              "name": "id",
+              "required": true,
+              "si_unit_or_domain": "uuid_v7"
+            },
+            {
+              "field_type": "TenantKey",
+              "name": "tenant_id",
+              "required": true,
+              "si_unit_or_domain": "tenant_urn"
+            },
+            {
+              "field_type": {
+                "Int64Bounded": {
+                  "max": 10000000,
+                  "min": 0
+                }
+              },
+              "name": "measured_value",
+              "required": true,
+              "si_unit_or_domain": "cents_usd"
+            },
+            {
+              "field_type": "StateEnumTag",
+              "name": "state",
+              "required": true,
+              "si_unit_or_domain": "workflow_state"
+            }
+          ],
+          "multi_tenant": true
+        }
+      ],
+      "initial_workflow_state": "draft",
+      "reactive_dag": [
+        {
+          "depends_on": [],
+          "expression_summary": "entity_scan(EscrowMilestone, tenant_id == $1)",
+          "node_id": "src_records",
+          "node_kind": "source_entity"
+        },
+        {
+          "depends_on": [
+            "src_records"
+          ],
+          "expression_summary": "filter(state != 'completed')",
+          "node_id": "active_queue",
+          "node_kind": "filtered_query"
+        },
+        {
+          "depends_on": [
+            "active_queue"
+          ],
+          "expression_summary": "count(*), sum(measured_value)",
+          "node_id": "kpi_summary",
+          "node_kind": "aggregate_kpi"
+        },
+        {
+          "depends_on": [
+            "active_queue",
+            "kpi_summary"
+          ],
+          "expression_summary": "CalmTable(active_queue) + StatStrip(kpi_summary)",
+          "node_id": "dashboard_table",
+          "node_kind": "ui_projection"
+        }
+      ],
+      "revision": 1,
+      "rls_policies": [
+        {
+          "entity_name": "EscrowMilestone",
+          "mode": "StrictTenantAndRoleScoped"
+        }
+      ],
+      "title": "Multi-Tenant Milestones & Quality-Gate Escrow",
+      "workflow_states": [
+        {
+          "has_external_side_effect": false,
+          "is_terminal": false,
+          "state_id": "draft"
+        },
+        {
+          "has_external_side_effect": true,
+          "is_terminal": false,
+          "state_id": "dispatched"
+        },
+        {
+          "has_external_side_effect": false,
+          "is_terminal": true,
+          "state_id": "completed"
+        },
+        {
+          "has_external_side_effect": false,
+          "is_terminal": true,
+          "state_id": "compensated"
+        }
+      ],
+      "workflow_transitions": [
+        {
+          "event": "submit",
+          "from_state": "draft",
+          "guard_predicate": "measured_value >= 0",
+          "is_compensating_rollback": false,
+          "to_state": "dispatched"
+        },
+        {
+          "event": "confirm",
+          "from_state": "dispatched",
+          "guard_predicate": "receipt_verified == true",
+          "is_compensating_rollback": false,
+          "to_state": "completed"
+        },
+        {
+          "event": "abort_or_timeout",
+          "from_state": "dispatched",
+          "guard_predicate": "deadline_exceeded",
+          "is_compensating_rollback": true,
+          "to_state": "compensated"
+        }
+      ]
+    },
+    {
+      "blueprint_id": "b3-incident-response-droid",
+      "entities": [
+        {
+          "entity_name": "IncidentTicket",
+          "fields": [
+            {
+              "field_type": "UuidKey",
+              "name": "id",
+              "required": true,
+              "si_unit_or_domain": "uuid_v7"
+            },
+            {
+              "field_type": "TenantKey",
+              "name": "tenant_id",
+              "required": true,
+              "si_unit_or_domain": "tenant_urn"
+            },
+            {
+              "field_type": {
+                "Int64Bounded": {
+                  "max": 10000000,
+                  "min": 0
+                }
+              },
+              "name": "measured_value",
+              "required": true,
+              "si_unit_or_domain": "milliseconds_mttr"
+            },
+            {
+              "field_type": "StateEnumTag",
+              "name": "state",
+              "required": true,
+              "si_unit_or_domain": "workflow_state"
+            }
+          ],
+          "multi_tenant": true
+        }
+      ],
+      "initial_workflow_state": "draft",
+      "reactive_dag": [
+        {
+          "depends_on": [],
+          "expression_summary": "entity_scan(IncidentTicket, tenant_id == $1)",
+          "node_id": "src_records",
+          "node_kind": "source_entity"
+        },
+        {
+          "depends_on": [
+            "src_records"
+          ],
+          "expression_summary": "filter(state != 'completed')",
+          "node_id": "active_queue",
+          "node_kind": "filtered_query"
+        },
+        {
+          "depends_on": [
+            "active_queue"
+          ],
+          "expression_summary": "count(*), sum(measured_value)",
+          "node_id": "kpi_summary",
+          "node_kind": "aggregate_kpi"
+        },
+        {
+          "depends_on": [
+            "active_queue",
+            "kpi_summary"
+          ],
+          "expression_summary": "CalmTable(active_queue) + StatStrip(kpi_summary)",
+          "node_id": "dashboard_table",
+          "node_kind": "ui_projection"
+        }
+      ],
+      "revision": 1,
+      "rls_policies": [
+        {
+          "entity_name": "IncidentTicket",
+          "mode": "StrictTenantAndRoleScoped"
+        }
+      ],
+      "title": "Governed Enterprise Incident Triage & Rollback Workflow",
+      "workflow_states": [
+        {
+          "has_external_side_effect": false,
+          "is_terminal": false,
+          "state_id": "draft"
+        },
+        {
+          "has_external_side_effect": true,
+          "is_terminal": false,
+          "state_id": "dispatched"
+        },
+        {
+          "has_external_side_effect": false,
+          "is_terminal": true,
+          "state_id": "completed"
+        },
+        {
+          "has_external_side_effect": false,
+          "is_terminal": true,
+          "state_id": "compensated"
+        }
+      ],
+      "workflow_transitions": [
+        {
+          "event": "submit",
+          "from_state": "draft",
+          "guard_predicate": "measured_value >= 0",
+          "is_compensating_rollback": false,
+          "to_state": "dispatched"
+        },
+        {
+          "event": "confirm",
+          "from_state": "dispatched",
+          "guard_predicate": "receipt_verified == true",
+          "is_compensating_rollback": false,
+          "to_state": "completed"
+        },
+        {
+          "event": "abort_or_timeout",
+          "from_state": "dispatched",
+          "guard_predicate": "deadline_exceeded",
+          "is_compensating_rollback": true,
+          "to_state": "compensated"
+        }
+      ]
+    }
+  ]
+}

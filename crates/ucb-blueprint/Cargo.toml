@@ -1,0 +1,15 @@
+[package]
+name = "ucb-blueprint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "24-platform No-Code / Vibe-Coding / Enterprise Software Factory matrix and #![no_std] 5-plane verified application blueprint synthesizer & zero-lock-in multi-stack emitter over N64"
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+ucb-core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
