@@ -1,0 +1,60 @@
+{
+  "evidence_class": "measured_j",
+  "host": "thor-aarch64-tegra",
+  "kernel": "Linux 6.8.12-1021-tegra aarch64",
+  "receipts": [
+    {
+      "acts": 150000,
+      "falsifier6_pass": true,
+      "host": "thor-aarch64-tegra",
+      "idle_drift_milli_pct": 215,
+      "ina238_carrier_gross_uj_separate": 34782807,
+      "ina3221_gross_module_uj": 24580347,
+      "ina3221_net_dynamic_module_uj": 1376060,
+      "ina3221_net_dynamic_pj_per_act": 9173733,
+      "kernel": "Linux 6.8.12-1021-tegra aarch64",
+      "samples_collected": 421,
+      "workload": "g0_lookup_batch_1000"
+    },
+    {
+      "acts": 20000,
+      "falsifier6_pass": true,
+      "host": "thor-aarch64-tegra",
+      "idle_drift_milli_pct": 3038,
+      "ina238_carrier_gross_uj_separate": 31622428,
+      "ina3221_gross_module_uj": 22056152,
+      "ina3221_net_dynamic_module_uj": 1196754,
+      "ina3221_net_dynamic_pj_per_act": 59837700,
+      "kernel": "Linux 6.8.12-1021-tegra aarch64",
+      "samples_collected": 370,
+      "workload": "sovereign_compile_3isa_elf64"
+    },
+    {
+      "acts": 25,
+      "falsifier6_pass": true,
+      "host": "thor-aarch64-tegra",
+      "idle_drift_milli_pct": 0,
+      "ina238_carrier_gross_uj_separate": 125152680,
+      "ina3221_gross_module_uj": 90466858,
+      "ina3221_net_dynamic_module_uj": 8931479,
+      "ina3221_net_dynamic_pj_per_act": 357259160000,
+      "kernel": "Linux 6.8.12-1021-tegra aarch64",
+      "samples_collected": 1448,
+      "workload": "repo_form_jepa_callgraph_synth"
+    },
+    {
+      "acts": 25,
+      "falsifier6_pass": true,
+      "host": "thor-aarch64-tegra",
+      "idle_drift_milli_pct": 878,
+      "ina238_carrier_gross_uj_separate": 131747892,
+      "ina3221_gross_module_uj": 95444572,
+      "ina3221_net_dynamic_module_uj": 9024869,
+      "ina3221_net_dynamic_pj_per_act": 360994760000,
+      "kernel": "Linux 6.8.12-1021-tegra aarch64",
+      "samples_collected": 1518,
+      "workload": "hil_500hz_actuator_cert"
+    }
+  ],
+  "shunt_non_mixing_law": "TI INA3221 module rails != TI INA238 carrier board rail (never summed)"
+}

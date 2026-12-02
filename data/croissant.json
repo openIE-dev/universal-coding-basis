@@ -90,17 +90,35 @@
       "sha256": "be01c36e1ca3aa7f0f8b400cd635c34a2da0032c6d4f0943a22345c481e6d48e"
     },
     {
+      "@id": "thor-ina3221-shunt-receipts.json",
+      "@type": "cr:FileObject",
+      "contentSize": "2073",
+      "contentUrl": "https://scholar.askdavidc.ai/api/fabric/thor-shunt-receipts.json",
+      "encodingFormat": "application/json",
+      "name": "thor-ina3221-shunt-receipts.json",
+      "sha256": "4393c58fe00fd877606487d461bf3e74235df396e7ba8441d3b09508c9c49d9c"
+    },
+    {
+      "@id": "basis-optimality.lean",
+      "@type": "cr:FileObject",
+      "contentSize": "2181",
+      "contentUrl": "https://scholar.askdavidc.ai/api/fabric/lean-mdl-proof.lean",
+      "encodingFormat": "text/plain",
+      "name": "basis-optimality.lean",
+      "sha256": "f1cc40d5f6ea9f36675fa6af1b16216f3c23744f6118e6ff4e636b710700cddb"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "365030",
+      "contentSize": "373679",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "a890a6db2e20e1101d0d7a4c6469c7aace8efc86b416a15963960b4702558053"
+      "sha256": "79072259e6e476644146d7e51f08d7df61615659d57f9c7760356592fe85679f"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

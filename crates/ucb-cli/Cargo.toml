@@ -20,6 +20,7 @@ ucb-core.workspace = true
 ucb-cleanroom.workspace = true
 ucb-cospan.workspace = true
 ucb-crucible.workspace = true
+ucb-fabric.workspace = true
 ucb-factory.workspace = true
 ucb-flight.workspace = true
 ucb-form.workspace = true

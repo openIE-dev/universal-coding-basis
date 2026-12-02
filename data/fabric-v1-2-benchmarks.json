@@ -1,0 +1,292 @@
+{
+  "fabric_scorecard": {
+    "all_fabric_v1_2_gates_admitted": true,
+    "cleanroom_r_price_1_budget_and_deps_verified": true,
+    "jepa_vicreg_and_r_proposer_independence_verified": true,
+    "lean4_and_kani_n64_mdl_proof_exported": true,
+    "lsp_edit_time_zero_escaped_errors_verified": true,
+    "r1_proposer_refused_in_1khz_loop": true,
+    "r1_rm_schedulability_and_rtos_verified": true,
+    "r2_shared_memory_race_caught_and_clean_admitted": true,
+    "r3_false_sharing_and_bank_conflict_verified": true,
+    "r4_gray_cdc_wcet_and_iso15066_eu2023_verified": true,
+    "r5_sdf_balance_22_fabrics_and_thor_shunts_verified": true,
+    "treesitter_node_types_ingestor_verified": true
+  },
+  "heterogeneous_22_fabrics": [
+    {
+      "est_muladd_femtojoules": 4600,
+      "fused_template": "vfmadd213ss xmm0, xmm1, xmm2",
+      "has_fma": true,
+      "has_tensor": false,
+      "kind": "Cpu",
+      "name": "cpu-x86",
+      "resident_memory_kib": 134217728,
+      "split_template": "mulss xmm0, xmm1; addss xmm0, xmm2"
+    },
+    {
+      "est_muladd_femtojoules": 4200,
+      "fused_template": "fmadd s0, s0, s1, s2",
+      "has_fma": true,
+      "has_tensor": false,
+      "kind": "Cpu",
+      "name": "cpu-arm64",
+      "resident_memory_kib": 16777216,
+      "split_template": "fmul s0, s0, s1; fadd s0, s0, s2"
+    },
+    {
+      "est_muladd_femtojoules": 3900,
+      "fused_template": "fmadd.s fa0, fa0, fa1, fa2",
+      "has_fma": true,
+      "has_tensor": false,
+      "kind": "Cpu",
+      "name": "cpu-riscv",
+      "resident_memory_kib": 4194304,
+      "split_template": "fmul.s fa0, fa0, fa1; fadd.s fa0, fa0, fa2"
+    },
+    {
+      "est_muladd_femtojoules": 950,
+      "fused_template": "fma.rn.f32 %f3, %f1, %f2, %f3;",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Gpu",
+      "name": "gpu-nvidia-ptx",
+      "resident_memory_kib": 83886080,
+      "split_template": "mul.f32 %f3, %f1, %f2; add.f32 %f3, %f3, %f4;"
+    },
+    {
+      "est_muladd_femtojoules": 980,
+      "fused_template": "v_fmac_f32 v0, v1, v2",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Gpu",
+      "name": "gpu-amd-cdna",
+      "resident_memory_kib": 134217728,
+      "split_template": "v_mul_f32 v0, v1, v2; v_add_f32 v0, v0, v3"
+    },
+    {
+      "est_muladd_femtojoules": 1050,
+      "fused_template": "fma(a, b, c)",
+      "has_fma": true,
+      "has_tensor": false,
+      "kind": "Gpu",
+      "name": "gpu-apple-metal",
+      "resident_memory_kib": 67108864,
+      "split_template": "(a * b) + c"
+    },
+    {
+      "est_muladd_femtojoules": 1400,
+      "fused_template": "fma(a, b, c)",
+      "has_fma": false,
+      "has_tensor": false,
+      "kind": "Gpu",
+      "name": "webgpu-wgsl",
+      "resident_memory_kib": 4194304,
+      "split_template": "(a * b) + c"
+    },
+    {
+      "est_muladd_femtojoules": 320,
+      "fused_template": "ane_fma_tile(A, B, C)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Tensor",
+      "name": "apple-ane",
+      "resident_memory_kib": 16777216,
+      "split_template": "ane_mul_tile(A, B); ane_add_tile(., C)"
+    },
+    {
+      "est_muladd_femtojoules": 390,
+      "fused_template": "tile_fma(TMM0, TMM1, TMM2)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Tensor",
+      "name": "intel-amx",
+      "resident_memory_kib": 67108864,
+      "split_template": "tile_mul(TMM0, TMM1); tile_add(TMM0, TMM2)"
+    },
+    {
+      "est_muladd_femtojoules": 280,
+      "fused_template": "mxu_fma(A, B, C)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Tensor",
+      "name": "google-tpu",
+      "resident_memory_kib": 100663296,
+      "split_template": "mxu_mul(A, B); vector_add(., C)"
+    },
+    {
+      "est_muladd_femtojoules": 340,
+      "fused_template": "cube_fma(A, B, C)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Tensor",
+      "name": "ascend-davinci",
+      "resident_memory_kib": 67108864,
+      "split_template": "cube_mul(A, B); vector_add(., C)"
+    },
+    {
+      "est_muladd_femtojoules": 360,
+      "fused_template": "nram_fma(A, B, C)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Tensor",
+      "name": "cambricon",
+      "resident_memory_kib": 33554432,
+      "split_template": "nram_mul(A, B); nram_add(., C)"
+    },
+    {
+      "est_muladd_femtojoules": 210,
+      "fused_template": "n0 = fma(a, b, c)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Dataflow",
+      "name": "tenstorrent-tensix",
+      "resident_memory_kib": 33554432,
+      "split_template": "n0 = mul(a, b); n1 = add(n0, c)"
+    },
+    {
+      "est_muladd_femtojoules": 190,
+      "fused_template": "n0 = fma(a, b, c)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Dataflow",
+      "name": "groq-lpu",
+      "resident_memory_kib": 235520,
+      "split_template": "n0 = mul(a, b); n1 = add(n0, c)"
+    },
+    {
+      "est_muladd_femtojoules": 185,
+      "fused_template": "pe_fma(a, b, c)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Dataflow",
+      "name": "cerebras-wse",
+      "resident_memory_kib": 46137344,
+      "split_template": "pe_mul(a, b); pe_add(., c)"
+    },
+    {
+      "est_muladd_femtojoules": 220,
+      "fused_template": "tile_fma(a, b, c)",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "Dataflow",
+      "name": "graphcore-ipu",
+      "resident_memory_kib": 921600,
+      "split_template": "tile_mul(a, b); tile_add(., c)"
+    },
+    {
+      "est_muladd_femtojoules": 175,
+      "fused_template": "pe[0].fma(a, b, c)",
+      "has_fma": true,
+      "has_tensor": false,
+      "kind": "Dataflow",
+      "name": "cgra",
+      "resident_memory_kib": 65536,
+      "split_template": "pe[0].mul(a, b); pe[1].add(., c)"
+    },
+    {
+      "est_muladd_femtojoules": 5200,
+      "fused_template": "f32.fma",
+      "has_fma": false,
+      "has_tensor": false,
+      "kind": "Wasm",
+      "name": "wasm",
+      "resident_memory_kib": 4194304,
+      "split_template": "local.get $a; local.get $b; f32.mul; local.get $c; f32.add"
+    },
+    {
+      "est_muladd_femtojoules": 4200,
+      "fused_template": "%2 = arith.mulf %0, %1; %3 = arith.addf %2, %c",
+      "has_fma": true,
+      "has_tensor": false,
+      "kind": "MlIr",
+      "name": "mlir",
+      "resident_memory_kib": 134217728,
+      "split_template": "%2 = arith.mulf %0, %1; %3 = arith.addf %2, %c"
+    },
+    {
+      "est_muladd_femtojoules": 4200,
+      "fused_template": "%2 = stablehlo.multiply %0, %1; %3 = stablehlo.add %2, %c",
+      "has_fma": true,
+      "has_tensor": false,
+      "kind": "MlIr",
+      "name": "stablehlo",
+      "resident_memory_kib": 134217728,
+      "split_template": "%2 = stablehlo.multiply %0, %1; %3 = stablehlo.add %2, %c"
+    },
+    {
+      "est_muladd_femtojoules": 950,
+      "fused_template": "a * b + c",
+      "has_fma": true,
+      "has_tensor": true,
+      "kind": "MlIr",
+      "name": "triton",
+      "resident_memory_kib": 83886080,
+      "split_template": "a * b + c"
+    },
+    {
+      "est_muladd_femtojoules": 4800,
+      "fused_template": "Mul(a, b) -> Add(., c)",
+      "has_fma": false,
+      "has_tensor": false,
+      "kind": "MlIr",
+      "name": "onnx",
+      "resident_memory_kib": 134217728,
+      "split_template": "Mul(a, b) -> Add(., c)"
+    }
+  ],
+  "thor_ina3221_shunt_receipts": [
+    {
+      "acts": 150000,
+      "falsifier6_pass": true,
+      "host": "thor-aarch64-tegra",
+      "idle_drift_milli_pct": 215,
+      "ina238_carrier_gross_uj_separate": 34782807,
+      "ina3221_gross_module_uj": 24580347,
+      "ina3221_net_dynamic_module_uj": 1376060,
+      "ina3221_net_dynamic_pj_per_act": 9173733,
+      "kernel": "Linux 6.8.12-1021-tegra aarch64",
+      "samples_collected": 421,
+      "workload": "g0_lookup_batch_1000"
+    },
+    {
+      "acts": 20000,
+      "falsifier6_pass": true,
+      "host": "thor-aarch64-tegra",
+      "idle_drift_milli_pct": 3038,
+      "ina238_carrier_gross_uj_separate": 31622428,
+      "ina3221_gross_module_uj": 22056152,
+      "ina3221_net_dynamic_module_uj": 1196754,
+      "ina3221_net_dynamic_pj_per_act": 59837700,
+      "kernel": "Linux 6.8.12-1021-tegra aarch64",
+      "samples_collected": 370,
+      "workload": "sovereign_compile_3isa_elf64"
+    },
+    {
+      "acts": 25,
+      "falsifier6_pass": true,
+      "host": "thor-aarch64-tegra",
+      "idle_drift_milli_pct": 0,
+      "ina238_carrier_gross_uj_separate": 125152680,
+      "ina3221_gross_module_uj": 90466858,
+      "ina3221_net_dynamic_module_uj": 8931479,
+      "ina3221_net_dynamic_pj_per_act": 357259160000,
+      "kernel": "Linux 6.8.12-1021-tegra aarch64",
+      "samples_collected": 1448,
+      "workload": "repo_form_jepa_callgraph_synth"
+    },
+    {
+      "acts": 25,
+      "falsifier6_pass": true,
+      "host": "thor-aarch64-tegra",
+      "idle_drift_milli_pct": 878,
+      "ina238_carrier_gross_uj_separate": 131747892,
+      "ina3221_gross_module_uj": 95444572,
+      "ina3221_net_dynamic_module_uj": 9024869,
+      "ina3221_net_dynamic_pj_per_act": 360994760000,
+      "kernel": "Linux 6.8.12-1021-tegra aarch64",
+      "samples_collected": 1518,
+      "workload": "hil_500hz_actuator_cert"
+    }
+  ]
+}

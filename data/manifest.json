@@ -1,5 +1,10 @@
 {
   "artifacts": {
+    "basis-optimality.lean": {
+      "blake3": "5606044cc4d9b46a30a376ecb049510f278149c679a8cb3676d14af50a5dada7",
+      "bytes": 2181,
+      "sha256": "f1cc40d5f6ea9f36675fa6af1b16216f3c23744f6118e6ff4e636b710700cddb"
+    },
     "blueprint-benchmarks.json": {
       "blake3": "c55bbc6e1b59c08a180a0767aedd7007a618cbd2660b9c672cc98be9f1df8be7",
       "bytes": 15029,
@@ -16,9 +21,14 @@
       "sha256": "0c0621372f4a240abd4d961ff062ec6b295e4b99fbff363898eff54f0ad03db9"
     },
     "cospan-v1-1-benchmarks.json": {
-      "blake3": "62134b5c9c574fde30ef4f6642568b92a05a6702893db1fb949eb2cdc417a0ab",
-      "bytes": 910,
-      "sha256": "1506df7005e799f41812e4912ca5bb0bc9cdfd61da66ffc7fe4a3e0f400d5dd5"
+      "blake3": "256877fa2bbca1a1c347375799619f36e815cd560665aa27b47e26f2ed595ff8",
+      "bytes": 911,
+      "sha256": "5d77c0e5f436a8fea94d3afe2a05f85841b0a22682f2ff2f2517f06142931996"
+    },
+    "fabric-v1-2-benchmarks.json": {
+      "blake3": "4df1d49f15cb13c0e37842816b415dfc25e979f69c4187136a19045330803f8a",
+      "bytes": 9186,
+      "sha256": "b6cb7dcfee8658b90c85d4725547e40da4d9c03826da5dc4243cfcdd90076251"
     },
     "factory-1000step-campaign.json": {
       "blake3": "06b3c247af7781888e3096b01cb0a585b13e560c506ec72e1cba6f4c0e660842",
@@ -101,19 +111,24 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "b1dce1ce2e9e563f382e282ed1b0988fcb445f76f216abf6b87831e19ad2d79c",
+      "blake3": "9d6da5340388ee441d6d92d939356a0bed345a45e99adbb16ddf962e8a75bb3f",
       "bytes": 10919,
-      "sha256": "35d66099df60fba6586d8bc69af0057382f19af9831631e9c558288a7b51df3f"
+      "sha256": "cf0f5c80076912b4f00361e4503830df7a2a1d664d5ca1237a66e3aaa22f6b29"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
       "bytes": 23081,
       "sha256": "2d0a29b1e390a7a8ebd37a4f45feb518ea78648ee810cd101b8072cbf4535532"
     },
+    "thor-ina3221-shunt-receipts.json": {
+      "blake3": "d93bf8c2c9ad48e52deb33d3eadeccc38986c60c06fe821782706230187532db",
+      "bytes": 2073,
+      "sha256": "4393c58fe00fd877606487d461bf3e74235df396e7ba8441d3b09508c9c49d9c"
+    },
     "universal-coding-basis.wai": {
-      "blake3": "d00230157641441ee4125fe175d4fc7c4c4c22fb56fe7d8ef2f315f3ca7370f0",
-      "bytes": 365030,
-      "sha256": "a890a6db2e20e1101d0d7a4c6469c7aace8efc86b416a15963960b4702558053"
+      "blake3": "4c9890dee6535be4ff18d7a8e8faa2633c290f653caffb2b1eba17025760502f",
+      "bytes": 373679,
+      "sha256": "79072259e6e476644146d7e51f08d7df61615659d57f9c7760356592fe85679f"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
@@ -189,6 +204,7 @@
   "license": "Apache-2.0 OR MIT",
   "live_blueprint_hub": "https://scholar.askdavidc.ai/blueprint",
   "live_cospan_hub": "https://scholar.askdavidc.ai/cospan",
+  "live_fabric_hub": "https://scholar.askdavidc.ai/fabric",
   "live_factory_hub": "https://scholar.askdavidc.ai/factory",
   "live_flight_hub": "https://scholar.askdavidc.ai/flight",
   "live_form_hub": "https://scholar.askdavidc.ai/form",
@@ -199,6 +215,6 @@
   "live_surface_hub": "https://scholar.askdavidc.ai/surface",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v11",
-  "version": "1.1.0"
+  "schema": "openie.ucb.manifest.v12",
+  "version": "1.2.0"
 }

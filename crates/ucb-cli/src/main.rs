@@ -29,6 +29,11 @@ use ucb_cospan::{
     verify_high_ratio_surface_sugar_collapse,
 };
 use ucb_crucible::run_full_crucible;
+use ucb_fabric::{
+    CleanroomTier, HETEROGENEOUS_22_FABRICS, ShuntSensorDomain, THOR_INA3221_MEASURED_RECEIPTS,
+    evaluate_cleanroom_r_price_1, export_n64_lean4_and_kani_proofs,
+    ingest_treesitter_node_types_json, run_fabric_v1_2_verification,
+};
 use ucb_factory::{
     evaluate_sap_falsifiers_f1_to_f8, execute_8_station_factory, repair_workspace_unprompted,
     run_dark_1000_step_campaign, run_swe_sweep_repair_benchmark,
@@ -205,6 +210,47 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&run_cospan_v1_1_verification())?);
             Ok(())
         }
+        "fabric" | "fabric-verify" => {
+            println!("{}", serde_json::to_string_pretty(&run_fabric_v1_2_verification())?);
+            Ok(())
+        }
+        "ingest-grammar" => {
+            let lang_id = args.get(1).map(String::as_str).unwrap_or("custom-grammar");
+            let nt_path = args
+                .get(2)
+                .ok_or("Usage: ucb ingest-grammar <LANG_ID> <PATH_TO_NODE_TYPES_JSON>")?;
+            let raw_nt = fs::read_to_string(nt_path)?;
+            let rep = ingest_treesitter_node_types_json(lang_id, lang_id, &raw_nt);
+            println!("{}", serde_json::to_string_pretty(&rep)?);
+            Ok(())
+        }
+        "lean-mdl-proof" => {
+            let bundle = export_n64_lean4_and_kani_proofs();
+            if args.get(1).map(String::as_str) == Some("--lean") {
+                print!("{}", bundle.lean_module_source);
+            } else {
+                println!("{}", serde_json::to_string_pretty(&bundle)?);
+            }
+            Ok(())
+        }
+        "price-calc" => {
+            let workload = args
+                .get(1)
+                .map(String::as_str)
+                .unwrap_or("sovereign_compile_3isa_elf64");
+            let invocations: u64 = args
+                .get(2)
+                .and_then(|s| s.parse().ok())
+                .unwrap_or(50_000);
+            let quote = evaluate_cleanroom_r_price_1(
+                CleanroomTier::PayDeveloper,
+                ShuntSensorDomain::TiIna3221Module,
+                workload,
+                invocations,
+            );
+            println!("{}", serde_json::to_string_pretty(&quote)?);
+            Ok(())
+        }
         "residual-mine" | "maximal-basis" => {
             let target = args.get(1).map(String::as_str).unwrap_or("./crates");
             let mut repo_files = Vec::new();
@@ -253,7 +299,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | residual-mine [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -277,6 +323,8 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let form = run_form_benchmark();
     let hourglass = run_hourglass_v1_verification();
     let cospan = run_cospan_v1_1_verification();
+    let fabric = run_fabric_v1_2_verification();
+    let exp_ledger = constellation_expansion_ledger();
     let mol_union = molecules_union_footprint();
 
     let ok = crucible.certified_atoms == 64
@@ -368,20 +416,25 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && hourglass.abi_and_ffi.canonical_11isa_divergences == 0
         && hourglass.partition_and_sls.torn_commits_observed == 0
         && cospan.all_5_cospan_pillars_admitted
+        && fabric.all_fabric_v1_2_gates_admitted
         && surface.lux_dtcg_tokens_verified
         && surface.lux_a2ui_zero_arbitrary_html_verified
         && surface.lux_wald_sprt_and_wilson_verified
         && mol_union.0 == u64::MAX
-        && MEASURED_270_GRAMMARS.len() == 270;
+        && MEASURED_270_GRAMMARS.len() == 270
+        && exp_ledger.len() == 16;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "1.1.0",
+        "version": "1.2.0",
+        "crates_total": 17,
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
         "constellation_measured_grammars": MEASURED_270_GRAMMARS.len(),
+        "constellation_expanded_grammars_total": MEASURED_270_GRAMMARS.len() + exp_ledger.len(),
         "constellation_catalogued_languages": CATALOGUED_UNIVERSE_TOTAL,
+        "fabric_v1_2_scorecard": fabric,
         "mutants_killed": format!("{}/{} ({:.1}%)", crucible.total_mutants_killed, crucible.total_mutants_generated, crucible.aggregate_kill_rate_pct),
         "polyglot_collapse": format!("{} -> {} ({:.1}x)", crucible.polyglot_realizations_tested, crucible.polyglot_canonical_forms, crucible.polyglot_collapse_ratio_x),
         "alpha_rename_drifts": format!("{}/{}", crucible.alpha_rename_collisions_or_drifts, crucible.alpha_rename_trials),
@@ -820,12 +873,49 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             writeln!(f, "{}", serde_json::to_string(row)?)?;
         }
     }
+    let exp_ledger = constellation_expansion_ledger();
+    let p_exp_ledger = out_dir.join("constellation-expansion-ledger.jsonl");
+    {
+        let mut f = fs::File::create(&p_exp_ledger)?;
+        for row in &exp_ledger {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let fabric_scorecard = run_fabric_v1_2_verification();
+    let proof_export = export_n64_lean4_and_kani_proofs();
+    if !fabric_scorecard.all_fabric_v1_2_gates_admitted || !proof_export.zero_axiom_purity_admitted {
+        return Err("Refusing dataset export: ucb-fabric v1.2.0 or Lean/Kani R-PROOF-EXPORT gate failed".into());
+    }
+    let p_fabric_bench = out_dir.join("fabric-v1-2-benchmarks.json");
+    fs::write(
+        &p_fabric_bench,
+        serde_json::to_vec_pretty(&json!({
+            "fabric_scorecard": &fabric_scorecard,
+            "heterogeneous_22_fabrics": HETEROGENEOUS_22_FABRICS,
+            "thor_ina3221_shunt_receipts": THOR_INA3221_MEASURED_RECEIPTS,
+        }))?,
+    )?;
+    let p_thor_shunts = out_dir.join("thor-ina3221-shunt-receipts.json");
+    fs::write(
+        &p_thor_shunts,
+        serde_json::to_vec_pretty(&json!({
+            "evidence_class": "measured_j",
+            "host": "thor-aarch64-tegra",
+            "kernel": "Linux 6.8.12-1021-tegra aarch64",
+            "shunt_non_mixing_law": "TI INA3221 module rails != TI INA238 carrier board rail (never summed)",
+            "receipts": THOR_INA3221_MEASURED_RECEIPTS,
+        }))?,
+    )?;
+    let p_lean_mdl = out_dir.join("basis-optimality.lean");
+    fs::write(&p_lean_mdl, proof_export.lean_module_source.as_bytes())?;
+    let p_kani_mdl = out_dir.join("basis-optimality-kani.rs");
+    fs::write(&p_kani_mdl, proof_export.kani_harness_source.as_bytes())?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.1.0)
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.2.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v11",
-        "version": "1.1.0",
+        "format": "openie.wai1.universal-coding-basis.v12",
+        "version": "1.2.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -855,6 +945,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "form_scorecard": &form_scorecard,
         "hourglass_v1_scorecard": &hourglass_scorecard,
         "cospan_v1_1_scorecard": &cospan_scorecard,
+        "fabric_v1_2_scorecard": &fabric_scorecard,
+        "thor_ina3221_measured_receipts": &THOR_INA3221_MEASURED_RECEIPTS,
+        "constellation_expansion_ledger": &exp_ledger,
         "interface_economics_7": &INTERFACE_ECONOMICS_PRIMARY_LEDGER,
         "langpredict_6_fabrics": &LANGPREDICT_6_FABRIC_SPECS,
         "nucleus_64": certified_records,
@@ -923,6 +1016,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let hgb_bytes = fs::read(&p_hourglass_bench)?;
     let csb_bytes = fs::read(&p_cospan_bench)?;
     let iel_bytes = fs::read(&p_ie_ledger)?;
+    let fbb_bytes = fs::read(&p_fabric_bench)?;
+    let thr_bytes = fs::read(&p_thor_shunts)?;
+    let lnm_bytes = fs::read(&p_lean_mdl)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -937,7 +1033,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -1026,6 +1122,24 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "thor-ina3221-shunt-receipts.json",
+                "name": "thor-ina3221-shunt-receipts.json",
+                "contentUrl": "https://scholar.askdavidc.ai/api/fabric/thor-shunt-receipts.json",
+                "encodingFormat": "application/json",
+                "contentSize": thr_bytes.len().to_string(),
+                "sha256": sha256_hex(&thr_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "basis-optimality.lean",
+                "name": "basis-optimality.lean",
+                "contentUrl": "https://scholar.askdavidc.ai/api/fabric/lean-mdl-proof.lean",
+                "encodingFormat": "text/plain",
+                "contentSize": lnm_bytes.len().to_string(),
+                "sha256": sha256_hex(&lnm_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -1040,8 +1154,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v11",
-        "version": "1.1.0",
+        "schema": "openie.ucb.manifest.v12",
+        "version": "1.2.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -1055,6 +1169,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_form_hub": "https://scholar.askdavidc.ai/form",
         "live_hourglass_hub": "https://scholar.askdavidc.ai/hourglass",
         "live_cospan_hub": "https://scholar.askdavidc.ai/cospan",
+        "live_fabric_hub": "https://scholar.askdavidc.ai/fabric",
         "counts": {
             "nucleus_atoms": 64,
             "canonical_molecules": 24,
@@ -1134,6 +1249,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "form-cleanroom-benchmarks.json": { "bytes": frm_bytes.len(), "blake3": blake3::hash(&frm_bytes).to_hex().to_string(), "sha256": sha256_hex(&frm_bytes) },
             "hourglass-v1-benchmarks.json": { "bytes": hgb_bytes.len(), "blake3": blake3::hash(&hgb_bytes).to_hex().to_string(), "sha256": sha256_hex(&hgb_bytes) },
             "cospan-v1-1-benchmarks.json": { "bytes": csb_bytes.len(), "blake3": blake3::hash(&csb_bytes).to_hex().to_string(), "sha256": sha256_hex(&csb_bytes) },
+            "fabric-v1-2-benchmarks.json": { "bytes": fbb_bytes.len(), "blake3": blake3::hash(&fbb_bytes).to_hex().to_string(), "sha256": sha256_hex(&fbb_bytes) },
+            "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
+            "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
             "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
             "langpredict-6-fabrics.jsonl": { "bytes": lpr_bytes.len(), "blake3": blake3::hash(&lpr_bytes).to_hex().to_string(), "sha256": sha256_hex(&lpr_bytes) },
             "universal-coding-basis.wai": { "bytes": wai_bytes.len(), "blake3": blake3::hash(&wai_bytes).to_hex().to_string(), "sha256": sha256_hex(&wai_bytes) }
@@ -1142,7 +1260,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v1.1.0 (16 Crates: N64 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v1.2.0 (17 Crates: N64 + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );
