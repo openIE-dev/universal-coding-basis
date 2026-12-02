@@ -1,0 +1,403 @@
+{
+  "jouletable_3seam_bindings": [
+    {
+      "binding_family": "joulehook/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "claude-code",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "joulehook/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "cursor",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "joulehook/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "windsurf",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "joulehook/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "antigravity",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "joulehook/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "opencode",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "joulehook/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "cline",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "joulehook/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "zed-jetbrains-neovim-acp",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "jouledesk/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "chat",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "jouledesk/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "forge",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "jouledesk/1",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "room",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    },
+    {
+      "binding_family": "joulehook/1 (via jouledesk editor class)",
+      "conformant": true,
+      "editor_converges_to_joulehook": true,
+      "gate_outside_model": true,
+      "host_or_surface": "editor",
+      "meter_at_model_boundary": true,
+      "receipt_jcr1_sealed": true
+    }
+  ],
+  "open_standards_24_matrix": [
+    {
+      "conformant": true,
+      "directory": "aac",
+      "executable_witness": "verify_cargo_and_os_standards::aac_v02",
+      "primary_invariant": "Locked motor-plan cells never shift; exactly L0..L2 run offline and all L0..L9 tiers bill 0 minor units",
+      "spec_version": "0.2.0-draft",
+      "standard_name": "AAC — Portable Communication Boards",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "aac/1"
+    },
+    {
+      "conformant": true,
+      "directory": "arl",
+      "executable_witness": "evaluate_arl_v14_and_fisher_holm",
+      "primary_invariant": "4-axis readiness cap (undisclosed energy <= ARL-3) + one-sided Fisher-Holm regression gate",
+      "spec_version": "1.4.0",
+      "standard_name": "ARL — AI Readiness Level & ARL-S",
+      "ucb_crate": "ucb-standards",
+      "wire_profile": "arl/1"
+    },
+    {
+      "conformant": true,
+      "directory": "eoc",
+      "executable_witness": "verify_cargo_and_os_standards::eoc_v1",
+      "primary_invariant": "Strict 4-stage Cache -> KV -> Graph -> Neural cascade invoking neural only when cheaper stages miss",
+      "spec_version": "1.0-spec",
+      "standard_name": "EOC — Energy-Optimised Compute",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "eoc/1"
+    },
+    {
+      "conformant": true,
+      "directory": "jcp",
+      "executable_witness": "evaluate_jcp_v03_and_joulecode_v02",
+      "primary_invariant": "Decide-outside-the-model Grant = capability x joule budget; tool output is Data never Control",
+      "spec_version": "0.3.0-draft",
+      "standard_name": "JCP — Joule Context Protocol",
+      "ucb_crate": "ucb-standards",
+      "wire_profile": "jcp/1"
+    },
+    {
+      "conformant": true,
+      "directory": "joule-code",
+      "executable_witness": "evaluate_jcp_v03_and_joulecode_v02",
+      "primary_invariant": "L0..L4 energy cascade with zero vendor bearer-token capture and JCR-1 receipts",
+      "spec_version": "0.2.0-draft",
+      "standard_name": "Joule Code — Federated Coding Cargo",
+      "ucb_crate": "ucb-standards",
+      "wire_profile": "joule-code/1"
+    },
+    {
+      "conformant": true,
+      "directory": "joule-os",
+      "executable_witness": "verify_cargo_and_os_standards::joule_os_v01",
+      "primary_invariant": "Undo-logged single-level store rolls back cleanly on power loss and AOT == JIT bit-for-bit",
+      "spec_version": "0.1.0-ref",
+      "standard_name": "Joule OS — Single-Level Store & UDA Runtime",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "joule-os/1"
+    },
+    {
+      "conformant": true,
+      "directory": "joule-ui",
+      "executable_witness": "validate_and_meter_joule_ui_v03",
+      "primary_invariant": "Exhaustive pure widget validation, on_<word> actions, 0 closures/HTML, 20 W fallback floor when counter absent",
+      "spec_version": "0.3.0",
+      "standard_name": "joule-ui — Accountable Declarative Widget Surfaces",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "joule-ui/1"
+    },
+    {
+      "conformant": true,
+      "directory": "jouleclaw",
+      "executable_witness": "verify_jouleclaw_notebook",
+      "primary_invariant": "L0..L4 omni-modal cascade + signed-citation personal notebook where user notes archive and never silently delete",
+      "spec_version": "0.1.0-ref",
+      "standard_name": "JouleClaw — Omni-Modal Runtime & Signed Notebooks",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "jouleclaw/1"
+    },
+    {
+      "conformant": true,
+      "directory": "joulecontract",
+      "executable_witness": "run_cospan_v1_1_verification",
+      "primary_invariant": "pre/post/inv/frame/ceiling composition with 22 demoted states and zero intra-batch netting",
+      "spec_version": "0.8.0-draft",
+      "standard_name": "JouleContract — Five-Clause Obligation Envelopes",
+      "ucb_crate": "ucb-cospan",
+      "wire_profile": "joulecontract/1"
+    },
+    {
+      "conformant": true,
+      "directory": "jouledesk",
+      "executable_witness": "evaluate_jouletable_3seam_binding",
+      "primary_invariant": "Signed-grant @joule binding across chat, forge, room, and editor (where editor == JouleHook)",
+      "spec_version": "0.1.0-draft",
+      "standard_name": "Joule Desk — Shared Teammate Surface Binding",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "jouledesk/1"
+    },
+    {
+      "conformant": true,
+      "directory": "joulehook",
+      "executable_witness": "compress_shell_output_v1",
+      "primary_invariant": "Gate/Meter/Receipt across 7 hosts + BLAKE3 compress/1 refusing shell-mutating cd/export/source/heredoc rewrites",
+      "spec_version": "0.1.0-draft.1",
+      "standard_name": "JouleHook — Host Extension 3-Seam & compress/1",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "joulehook/1"
+    },
+    {
+      "conformant": true,
+      "directory": "jouleplan",
+      "executable_witness": "verify_jouleplan_v01",
+      "primary_invariant": "Split-signed core/bounds descriptors + static forward-DAG/linear/AR-1/ModelIn verifier + InDoubt crash recovery",
+      "spec_version": "0.1.0-draft.8",
+      "standard_name": "JoulePlan — Described Operations & Verified Plans",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "jouleplan/1"
+    },
+    {
+      "conformant": true,
+      "directory": "joulespec",
+      "executable_witness": "evaluate_joulespec_v03",
+      "primary_invariant": "Label-free {kind, text} obligation IDs, NonGoal trapping, and E3/E4 counter-artifact falsifiability",
+      "spec_version": "0.3.0-draft.1",
+      "standard_name": "JouleSpec — Obligation-Addressed Specifications",
+      "ucb_crate": "ucb-standards",
+      "wire_profile": "joulespec/1"
+    },
+    {
+      "conformant": true,
+      "directory": "jouletable",
+      "executable_witness": "evaluate_jouletable_3seam_binding",
+      "primary_invariant": "Unified 3-seam contract (decide outside model, honest boundary meter, JCR-1 receipt) over JouleHook + JouleDesk",
+      "spec_version": "0.1.0-draft.1",
+      "standard_name": "Joule Table — Cross-Surface Gate-Meter-Receipt Contract",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "jouletable/1"
+    },
+    {
+      "conformant": true,
+      "directory": "map",
+      "executable_witness": "verify_cargo_and_os_standards::map_v01",
+      "primary_invariant": "4D (S2, altitude, time_bucket, LOD) Hilbert range planning + F0..F4 cascade with guaranteed F1:Base fallback",
+      "spec_version": "0.1.0-draft",
+      "standard_name": "Map — 4D Geospatial Tilesets & Fidelity Cascade",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "map/1"
+    },
+    {
+      "conformant": true,
+      "directory": "mesh",
+      "executable_witness": "route_and_meter_mesh_v01",
+      "primary_invariant": "Cheapest-sufficient fidelity x ceiling routing, one-time Presentation nonce, StoppedAtCeiling decode, System-One uj_per_decision",
+      "spec_version": "0.1.0-draft.1",
+      "standard_name": "Mesh — Energy-Accounted Inference Serving & Routing",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "mesh/1"
+    },
+    {
+      "conformant": true,
+      "directory": "openpay",
+      "executable_witness": "verify_cargo_and_os_standards::openpay_v01",
+      "primary_invariant": "Integer minor-unit typestate, balanced bi-temporal as_of double-entry ledger, card-capture vs instant-rail push gate",
+      "spec_version": "0.1.0-ref",
+      "standard_name": "OpenPay — Multi-Rail Typestate Payment Stack",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "openpay/1"
+    },
+    {
+      "conformant": true,
+      "directory": "pool",
+      "executable_witness": "evaluate_pool_v01_and_shared_attribution",
+      "primary_invariant": "Dual (uJ, device) guarantees, Estimator surplus refusal, shared HwShunt->ModelBased exact split, evidence-first preemption",
+      "spec_version": "0.1.0-draft.1",
+      "standard_name": "Pool — Multi-Tenant Joule & Device Scheduling",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "pool/1"
+    },
+    {
+      "conformant": true,
+      "directory": "proof",
+      "executable_witness": "evaluate_proof_v01_and_counter_liveness",
+      "primary_invariant": "T0..T3 solver escalation disclosing wasted_uj and preserving Ungrounded spec-grounding warnings",
+      "spec_version": "0.1.0-draft",
+      "standard_name": "Proof — Energy-Accounted Verification Cascade",
+      "ucb_crate": "ucb-standards",
+      "wire_profile": "proof/1"
+    },
+    {
+      "conformant": true,
+      "directory": "sandbox",
+      "executable_witness": "derive_sandbox_c16_isolation_tier",
+      "primary_invariant": "C16 9-channel negative-test + planted-open-control S0..S7 derivation and per-accelerator joule receipts",
+      "spec_version": "0.1.0-draft",
+      "standard_name": "Sandbox — Heterogeneous S0..S7 Fabric Isolation",
+      "ucb_crate": "ucb-standards",
+      "wire_profile": "sandbox/1"
+    },
+    {
+      "conformant": true,
+      "directory": "sense",
+      "executable_witness": "evaluate_sense_v01_stream",
+      "primary_invariant": "Monotonic HLC replay digest, integer [salience, novelty, uncertainty] k-sigma highlight, contextual OTP/link screening",
+      "spec_version": "0.1.0-draft",
+      "standard_name": "Sense — Ambient Afferent Context & Attention Budget",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "sense/1"
+    },
+    {
+      "conformant": true,
+      "directory": "smart-byte",
+      "executable_witness": "verify_cargo_and_os_standards::smart_byte_v1",
+      "primary_invariant": "Content-addressed signed cargo envelope with >2/3 deterministic lockstep cluster state-hash commit",
+      "spec_version": "1.0-spec",
+      "standard_name": "Smart Byte — Lockstep BFT Value Envelope",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "smart-byte/1"
+    },
+    {
+      "conformant": true,
+      "directory": "wai",
+      "executable_witness": "verify_cargo_and_os_standards::wai_core_10",
+      "primary_invariant": "Frozen Core 1.0 lock.json SHA-256 integrity + mandatory PNG/FLAC/zstd and AV1 Main@L4.1 video floor",
+      "spec_version": "core-1.0",
+      "standard_name": "WAI — Web AI Media Container & Core 1.0 Freeze",
+      "ucb_crate": "ucb-substrate",
+      "wire_profile": "WAI1/WAI2"
+    },
+    {
+      "conformant": true,
+      "directory": "webdsa",
+      "executable_witness": "execute_webdsa_search_and_archetype_closure",
+      "primary_invariant": "Program-queries-program invariant span search with 0 float embeddings + 16-archetype 855-language closure",
+      "spec_version": "0.1-draft",
+      "standard_name": "WebDSA — Native Medium Search & Synthesis",
+      "ucb_crate": "ucb-standards",
+      "wire_profile": "webdsa/1"
+    }
+  ],
+  "substrate_scorecard": {
+    "all_substrate_v1_4_gates_admitted": true,
+    "cargo_and_os_standards": {
+      "aac_motor_plan_locked_and_l0_l2_offline_free": true,
+      "eoc_4stage_cascade_verified": true,
+      "joule_os_sls_rollback_and_aot_eq_jit_verified": true,
+      "map_4d_hilbert_and_f1_base_fallback_verified": true,
+      "openpay_typestate_bitemporal_and_instant_rail_verified": true,
+      "smart_byte_bft_supermajority_verified": true,
+      "wai_core_10_lock_and_av1_floor_verified": true
+    },
+    "cleanroom_plant2_admitted_distinct": 1,
+    "cleanroom_plant2_adversarial_refused": 3,
+    "joule_ui_exhaustive_validator_and_20w_floor_verified": true,
+    "jouleclaw_archive_only_notebook_verified": true,
+    "joulehook_compress_v1_saves_bytes_and_blocks_cd": true,
+    "jouleplan_adversarial_defects_caught": 4,
+    "jouleplan_bounds_retune_preserves_id": true,
+    "jouleplan_clean_dag_admitted": true,
+    "jouleplan_core_tamper_changes_id": true,
+    "jouleplan_crash_recovery_safe": true,
+    "jouletable_bindings_verified": 11,
+    "mesh_cheapest_sufficient_and_ceiling_stop_verified": true,
+    "mesh_presentation_replay_blocked": true,
+    "mesh_system_one_decision_provenance_verified": true,
+    "open_standards_conformant": 24,
+    "open_standards_total": 24,
+    "pool_estimator_surplus_borrow_refused": true,
+    "pool_shared_hw_shunt_degraded_and_conserved": true,
+    "pool_zero_completed_kept_unmeasured": true,
+    "satiation_stop_rule_saves_waste_and_harm_uj": 4000,
+    "sense_hlc_replay_and_contextual_screen_verified": true,
+    "time_index_bounds": {
+      "board_metered": false,
+      "chain_len_t": 16,
+      "chains_m": 256,
+      "fresh_salt_200_trials_table_hits": 0,
+      "hellman_identity_t_times_m2_eq_n2": true,
+      "online_time_t": 256,
+      "postselected_pctc_d64_expected_repetitions": 4096,
+      "quantum_marginal_no_signalling_exact": true,
+      "state_space_n": 65536,
+      "total_memory_m_tot": 4096
+    },
+    "version": "1.4.0"
+  },
+  "time_as_an_index_bounds": {
+    "board_metered": false,
+    "chain_len_t": 16,
+    "chains_m": 256,
+    "fresh_salt_200_trials_table_hits": 0,
+    "hellman_identity_t_times_m2_eq_n2": true,
+    "online_time_t": 256,
+    "postselected_pctc_d64_expected_repetitions": 4096,
+    "quantum_marginal_no_signalling_exact": true,
+    "state_space_n": 65536,
+    "total_memory_m_tot": 4096
+  }
+}

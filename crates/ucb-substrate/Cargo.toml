@@ -1,0 +1,17 @@
+[package]
+name = "ucb-substrate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "24/24 Open-Standards Closure, Embodied Plant2 Episode Refinery & Task Satiation Engine (#![no_std]): JoulePlan v0.1 split-signed descriptors & static DAG/linear/AR-1/crash verifier, Pool v0.1 + Mesh v0.1 multi-tenant & decode-ceiling routing, JouleTable/JouleHook compress/1/JouleDesk/joule-ui v0.3/JouleClaw 3-seam accountability, Sense v0.1 HLC + access-code screening, AAC/Map/OpenPay/Smart-Byte/EOC/JouleOS/WAI Core 1.0, Cleanroom Plant2 replay gates, and Satiation C(z) + Hellman bounds."
+
+[dependencies]
+blake3 = { workspace = true, default-features = false }
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+sha2 = { workspace = true, default-features = false }
+ucb-core = { workspace = true }
+ucb-standards = { workspace = true }
+
+[dev-dependencies]
+serde_json.workspace = true

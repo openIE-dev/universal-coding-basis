@@ -117,17 +117,26 @@
       "sha256": "c81fd436534be4171a939bf8620ea0cda096c6f743addb80aba9072a6b3630d5"
     },
     {
+      "@id": "open-standards-24-matrix.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "8957",
+      "contentUrl": "https://scholar.askdavidc.ai/api/substrate/standards-24.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "open-standards-24-matrix.jsonl",
+      "sha256": "445606ef28f6005caab39b6102e82909f02d8cc0e0067cf3deddb0681b9da447"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "374330",
+      "contentSize": "385020",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "6cd1491d2c3dc1861d45a09ab1da516e552fcf58b65a378c40f223feb7deccf0"
+      "sha256": "9155452a7eff46e735b6d70d21ea3187c54350a44286d6657c0a1126aa20a803"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "1.3.0"
+  "version": "1.4.0"
 }

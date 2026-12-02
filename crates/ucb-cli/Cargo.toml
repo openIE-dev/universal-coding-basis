@@ -29,6 +29,7 @@ ucb-kepler.workspace = true
 ucb-legacy.workspace = true
 ucb-omni.workspace = true
 ucb-standards.workspace = true
+ucb-substrate.workspace = true
 ucb-surface.workspace = true
 ucb-sweep.workspace = true
 ucb-vcs.workspace = true

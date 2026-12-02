@@ -60,6 +60,13 @@ use ucb_standards::{
     canonical_jcr1_cbor_vectors, diff_joulespec_revisions, evaluate_arl_v14_and_fisher_holm,
     execute_webdsa_search_and_archetype_closure, run_open_standards_v1_3_verification,
 };
+use ucb_substrate::{
+    Ar1EffectClass, EnergyGrade, JoulePlanBounds, JoulePlanCore, JoulePlanReplayRule,
+    OPEN_STANDARDS_24_MATRIX, PoolGangClaim, PoolTenantEntitlement, attribute_shared_device_joules,
+    compress_shell_output_v1, evaluate_jouletable_3seam_matrix, evaluate_pool_v01_admission,
+    run_substrate_v1_4_verification, screen_sense_line_v01, sign_jouleplan_descriptor,
+    verify_time_as_an_index_bounds,
+};
 use ucb_surface::{
     canonical_4_verified_surfaces, canonical_18_surface_sync_and_supply_matrix,
     run_surface_benchmark,
@@ -367,9 +374,138 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", art.lean_module_source);
             Ok(())
         }
+        "substrate" | "substrate-verify" => {
+            let sc = run_substrate_v1_4_verification();
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "scorecard": sc,
+                    "open_standards_24_matrix": OPEN_STANDARDS_24_MATRIX,
+                    "jouletable_3seam_bindings": evaluate_jouletable_3seam_matrix(),
+                    "time_as_an_index_bounds": verify_time_as_an_index_bounds(),
+                }))?
+            );
+            Ok(())
+        }
+        "jouleplan-check" => {
+            let action = args
+                .get(1)
+                .map(String::as_str)
+                .unwrap_or("openpay.authorize_card");
+            let ceiling_uj: u64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(500);
+            let desc = sign_jouleplan_descriptor(
+                JoulePlanCore {
+                    profile: "jouleplan/1".into(),
+                    publisher_did: "did:key:z6MkSubstrateSteward".into(),
+                    action: action.into(),
+                    input_schema_b3: "b3:in_v1".into(),
+                    output_schema_b3: "b3:out_v1".into(),
+                    fault_schema_b3: "b3:fault_v1".into(),
+                    effect: Ar1EffectClass::Compensable,
+                    replay: JoulePlanReplayRule::Safe,
+                    inference: false,
+                    min_evidenced_rung: 3,
+                    reported_claim_rung: 3,
+                },
+                JoulePlanBounds {
+                    core_descriptor_id: String::new(),
+                    max_request_bytes: 1_024,
+                    max_response_bytes: 1_024,
+                    ceiling_estimator_uj: ceiling_uj,
+                    retry_horizon_ms: 30_000,
+                    max_attempts: 3,
+                },
+            )
+            .map_err(|e| format!("{e:?}"))?;
+            println!("{}", serde_json::to_string_pretty(&desc)?);
+            Ok(())
+        }
+        "pool-schedule" => {
+            let req_uj: u64 = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(5_000);
+            let tenants = vec![
+                PoolTenantEntitlement {
+                    tenant_id: "team.alpha".into(),
+                    root_id: "org.root".into(),
+                    guarantee_uj: 10_000,
+                    guarantee_devices: 2,
+                    used_uj: 8_000,
+                    used_devices: 1,
+                },
+                PoolTenantEntitlement {
+                    tenant_id: "team.beta".into(),
+                    root_id: "org.root".into(),
+                    guarantee_uj: 20_000,
+                    guarantee_devices: 4,
+                    used_uj: 5_000,
+                    used_devices: 1,
+                },
+            ];
+            let est = evaluate_pool_v01_admission(
+                &tenants,
+                50_000,
+                8,
+                &PoolGangClaim {
+                    claim_id: "claim.estimator".into(),
+                    tenant_id: "team.alpha".into(),
+                    gang_size: 2,
+                    devices_per_member: 1,
+                    total_estimate_uj: req_uj,
+                    grade: EnergyGrade::Estimator,
+                },
+            );
+            let obs = evaluate_pool_v01_admission(
+                &tenants,
+                50_000,
+                8,
+                &PoolGangClaim {
+                    claim_id: "claim.observed".into(),
+                    tenant_id: "team.alpha".into(),
+                    gang_size: 2,
+                    devices_per_member: 1,
+                    total_estimate_uj: req_uj,
+                    grade: EnergyGrade::ModelBased,
+                },
+            );
+            let split = attribute_shared_device_joules(
+                1_000,
+                EnergyGrade::HwShunt,
+                &[("team.alpha".into(), 1), ("team.beta".into(), 2)],
+            )
+            .map_err(|e| format!("{e:?}"))?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "estimator_verdict": est,
+                    "observed_verdict": obs,
+                    "shared_device_attribution": split,
+                }))?
+            );
+            Ok(())
+        }
+        "sense-screen" => {
+            let msg = args
+                .get(1)
+                .map(String::as_str)
+                .unwrap_or("Order 482910 shipped; verification code 739201 and reset https://id.example/reset?token=abc");
+            let screened = screen_sense_line_v01(msg);
+            let compressed = compress_shell_output_v1(
+                "cargo test",
+                "test a ... ok\ntest b ... ok\nwarning: unused\nwarning: unused\n",
+                0,
+                true,
+            );
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "screened_line": screened,
+                    "joulehook_compress_v1": compressed,
+                }))?
+            );
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -395,6 +531,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let cospan = run_cospan_v1_1_verification();
     let fabric = run_fabric_v1_2_verification();
     let standards = run_open_standards_v1_3_verification();
+    let substrate = run_substrate_v1_4_verification();
     let exp_ledger = constellation_expansion_ledger();
     let mol_union = molecules_union_footprint();
 
@@ -489,6 +626,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && cospan.all_5_cospan_pillars_admitted
         && fabric.all_fabric_v1_2_gates_admitted
         && standards.all_open_standards_v1_3_gates_admitted
+        && substrate.all_substrate_v1_4_gates_admitted
         && surface.lux_dtcg_tokens_verified
         && surface.lux_a2ui_zero_arbitrary_html_verified
         && surface.lux_wald_sprt_and_wilson_verified
@@ -498,8 +636,9 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "1.3.0",
-        "crates_total": 18,
+        "version": "1.4.0",
+        "crates_total": 19,
+        "open_standards_24_conformant": format!("{}/{}", substrate.open_standards_conformant, substrate.open_standards_total),
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -508,6 +647,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         "constellation_catalogued_languages": CATALOGUED_UNIVERSE_TOTAL,
         "fabric_v1_2_scorecard": fabric,
         "open_standards_v1_3_scorecard": standards,
+        "substrate_v1_4_scorecard": substrate,
         "mutants_killed": format!("{}/{} ({:.1}%)", crucible.total_mutants_killed, crucible.total_mutants_generated, crucible.aggregate_kill_rate_pct),
         "polyglot_collapse": format!("{} -> {} ({:.1}x)", crucible.polyglot_realizations_tested, crucible.polyglot_canonical_forms, crucible.polyglot_collapse_ratio_x),
         "alpha_rename_drifts": format!("{}/{}", crucible.alpha_rename_collisions_or_drifts, crucible.alpha_rename_trials),
@@ -1006,11 +1146,33 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.3.0)
+    let substrate_scorecard = run_substrate_v1_4_verification();
+    if !substrate_scorecard.all_substrate_v1_4_gates_admitted {
+        return Err("Refusing dataset export: ucb-substrate v1.4.0 gate failed".into());
+    }
+    let p_std24_matrix = out_dir.join("open-standards-24-matrix.jsonl");
+    {
+        let mut f = fs::File::create(&p_std24_matrix)?;
+        for row in OPEN_STANDARDS_24_MATRIX {
+            writeln!(f, "{}", serde_json::to_string(&row)?)?;
+        }
+    }
+    let p_substrate_conf = out_dir.join("substrate-v1-4-conformance.json");
+    fs::write(
+        &p_substrate_conf,
+        serde_json::to_vec_pretty(&json!({
+            "substrate_scorecard": &substrate_scorecard,
+            "open_standards_24_matrix": OPEN_STANDARDS_24_MATRIX,
+            "jouletable_3seam_bindings": evaluate_jouletable_3seam_matrix(),
+            "time_as_an_index_bounds": verify_time_as_an_index_bounds(),
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.4.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v13",
-        "version": "1.3.0",
+        "format": "openie.wai1.universal-coding-basis.v14",
+        "version": "1.4.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -1042,6 +1204,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "cospan_v1_1_scorecard": &cospan_scorecard,
         "fabric_v1_2_scorecard": &fabric_scorecard,
         "open_standards_v1_3_scorecard": &standards_scorecard,
+        "substrate_v1_4_scorecard": &substrate_scorecard,
+        "open_standards_24_matrix": &OPEN_STANDARDS_24_MATRIX,
         "thor_ina3221_measured_receipts": &THOR_INA3221_MEASURED_RECEIPTS,
         "constellation_expansion_ledger": &exp_ledger,
         "interface_economics_7": &INTERFACE_ECONOMICS_PRIMARY_LEDGER,
@@ -1117,6 +1281,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let lnm_bytes = fs::read(&p_lean_mdl)?;
     let std_bytes = fs::read(&p_standards_conf)?;
     let jcr_bytes = fs::read(&p_jcr1_vecs)?;
+    let s24_bytes = fs::read(&p_std24_matrix)?;
+    let sub_bytes = fs::read(&p_substrate_conf)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -1131,7 +1297,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "1.3.0",
+        "version": "1.4.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -1247,6 +1413,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "open-standards-24-matrix.jsonl",
+                "name": "open-standards-24-matrix.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/substrate/standards-24.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": s24_bytes.len().to_string(),
+                "sha256": sha256_hex(&s24_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -1261,8 +1436,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v13",
-        "version": "1.3.0",
+        "schema": "openie.ucb.manifest.v14",
+        "version": "1.4.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -1278,8 +1453,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_cospan_hub": "https://scholar.askdavidc.ai/cospan",
         "live_fabric_hub": "https://scholar.askdavidc.ai/fabric",
         "live_standards_hub": "https://scholar.askdavidc.ai/standards",
+        "live_substrate_hub": "https://scholar.askdavidc.ai/substrate",
         "counts": {
             "nucleus_atoms": 64,
+            "open_standards_total": substrate_scorecard.open_standards_total,
+            "open_standards_conformant": substrate_scorecard.open_standards_conformant,
             "canonical_molecules": 24,
             "molecules_spanned_bits": 64,
             "polyglot_projections": 384,
@@ -1360,6 +1538,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "fabric-v1-2-benchmarks.json": { "bytes": fbb_bytes.len(), "blake3": blake3::hash(&fbb_bytes).to_hex().to_string(), "sha256": sha256_hex(&fbb_bytes) },
             "open-standards-v1-3-conformance.json": { "bytes": std_bytes.len(), "blake3": blake3::hash(&std_bytes).to_hex().to_string(), "sha256": sha256_hex(&std_bytes) },
             "jcr1-det-cbor-vectors.jsonl": { "bytes": jcr_bytes.len(), "blake3": blake3::hash(&jcr_bytes).to_hex().to_string(), "sha256": sha256_hex(&jcr_bytes) },
+            "open-standards-24-matrix.jsonl": { "bytes": s24_bytes.len(), "blake3": blake3::hash(&s24_bytes).to_hex().to_string(), "sha256": sha256_hex(&s24_bytes) },
+            "substrate-v1-4-conformance.json": { "bytes": sub_bytes.len(), "blake3": blake3::hash(&sub_bytes).to_hex().to_string(), "sha256": sha256_hex(&sub_bytes) },
             "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
             "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
             "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
@@ -1370,7 +1550,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v1.3.0 (18 Crates: N64 + OpenStandards-JouleSpec-JCP-JouleCode-Proof-Sandbox-ARL-SATB-WebDSA + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v1.4.0 (19 Crates: N64 + Substrate-24of24-JoulePlan-Pool-Mesh-JouleTable-JouleHook-Sense-WAI-Plant2-Satiation + OpenStandards-JouleSpec-JCP-JouleCode-Proof-Sandbox-ARL-SATB-WebDSA + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

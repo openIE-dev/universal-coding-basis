@@ -226,7 +226,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
 name = "ucb-blueprint"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -236,7 +236,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-cleanroom"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -246,7 +246,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-cli"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -266,6 +266,7 @@ dependencies = [
  "ucb-legacy",
  "ucb-omni",
  "ucb-standards",
+ "ucb-substrate",
  "ucb-surface",
  "ucb-sweep",
  "ucb-vcs",
@@ -273,7 +274,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-core"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -282,7 +283,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-cospan"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -292,7 +293,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-crucible"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "serde",
  "ucb-core",
@@ -300,7 +301,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-fabric"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -310,7 +311,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-factory"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -324,7 +325,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-flight"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -335,7 +336,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-form"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "serde",
  "sha2",
@@ -343,7 +344,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-hourglass"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "serde",
  "sha2",
@@ -351,7 +352,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-kepler"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -359,7 +360,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-legacy"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -369,7 +370,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-omni"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -377,7 +378,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-standards"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -387,8 +388,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ucb-substrate"
+version = "1.4.0"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+ "sha2",
+ "ucb-core",
+ "ucb-standards",
+]
+
+[[package]]
 name = "ucb-surface"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
@@ -398,7 +411,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-sweep"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "serde",
  "ucb-core",
@@ -406,7 +419,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-vcs"
-version = "1.3.0"
+version = "1.4.0"
 dependencies = [
  "blake3",
  "serde",
