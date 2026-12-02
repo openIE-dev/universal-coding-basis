@@ -23,11 +23,12 @@ members = [
     "crates/ucb-quantum",
     "crates/ucb-dreaming",
     "crates/ucb-arrive",
+    "crates/ucb-threebody",
     "crates/ucb-cli",
 ]
 
 [workspace.package]
-version = "1.9.0"
+version = "2.0.0"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 repository = "https://github.com/openIE-dev/universal-coding-basis"
@@ -59,3 +60,4 @@ ucb-silicon = { path = "crates/ucb-silicon" }
 ucb-quantum = { path = "crates/ucb-quantum" }
 ucb-dreaming = { path = "crates/ucb-dreaming" }
 ucb-arrive = { path = "crates/ucb-arrive" }
+ucb-threebody = { path = "crates/ucb-threebody" }

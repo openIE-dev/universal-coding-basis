@@ -27,6 +27,12 @@ use ucb_arrive::{
     run_bonding_arrive_v1_9_verification, verify_bb_quotient_relay_bp,
     verify_fips197_sbox_and_d411_ledger,
 };
+use ucb_threebody::{
+    LANDAUER_V3_40_COHORT, THREEBODY_V2_16_GRAMMARS, evaluate_landauer_v3_geomean,
+    evaluate_three_body_solution_ratchet, evaluate_threebody_v2_0_custom,
+    evaluate_usage_cover_and_felleisen, resolve_call_target_semantics,
+    run_threebody_v2_0_verification,
+};
 use ucb_blueprint::{
     canonical_24_software_ecosystems_matrix, canonical_4_verified_blueprints,
     run_blueprint_benchmark,
@@ -904,9 +910,40 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&export_ucb_lean4_modules())?);
             Ok(())
         }
+        "threebody" | "threebody-verify" => {
+            let adv = args.get(1).is_some_and(|s| s == "adversarial" || s == "--adversarial");
+            let sc = evaluate_threebody_v2_0_custom(adv);
+            println!("{}", serde_json::to_string_pretty(&sc)?);
+            if !adv && !sc.all_threebody_v2_0_gates_admitted {
+                std::process::exit(1);
+            }
+            Ok(())
+        }
+        "landauer-v3" => {
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "summary": evaluate_landauer_v3_geomean(false),
+                    "cohort_40": LANDAUER_V3_40_COHORT,
+                }))?
+            );
+            Ok(())
+        }
+        "felleisen" => {
+            let callee = args.get(1).map(String::as_str).unwrap_or("tokio::spawn");
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "usage_and_felleisen": evaluate_usage_cover_and_felleisen(false),
+                    "call_target_sample": resolve_call_target_semantics(callee),
+                    "three_body_ratchet": evaluate_three_body_solution_ratchet(false),
+                }))?
+            );
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | bonding | bond-check [--corpus|DAG] | landauer-40 | accept-verify [MOL_IDX LANG] | derive [THETA_MILLI] [GAMMA] | d411-qec-verify | lean-ucb | handoff-channel | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | threebody-verify | landauer-v3 | felleisen [CALLEE] | bonding | bond-check [--corpus|DAG] | landauer-40 | accept-verify [MOL_IDX LANG] | derive [THETA_MILLI] [GAMMA] | d411-qec-verify | lean-ucb | handoff-channel | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -937,6 +974,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let quantum = run_quantum_v1_6_verification();
     let dreaming = run_dreaming_v1_7_verification();
     let bonding_arrive = run_bonding_arrive_v1_9_verification();
+    let threebody_v2 = run_threebody_v2_0_verification();
     let landauer_ranking = build_landauer_efficacy_ranking();
     let molecules_bonding_ok = verify_canonical_molecules_bonding_closure();
     let lean_proof_bundle = export_n64_lean4_and_kani_proofs();
@@ -1039,7 +1077,9 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && quantum.all_quantum_v1_6_gates_admitted
         && dreaming.all_dreaming_v1_7_gates_admitted
         && bonding_arrive.all_bonding_arrive_v1_9_gates_admitted
+        && threebody_v2.all_threebody_v2_0_gates_admitted
         && ARRIVAL_BONDING_16_GRAMMARS.len() == 16
+        && THREEBODY_V2_16_GRAMMARS.len() == 16
         && surface.lux_dtcg_tokens_verified
         && surface.lux_a2ui_zero_arbitrary_html_verified
         && surface.lux_wald_sprt_and_wilson_verified
@@ -1057,8 +1097,8 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "1.9.0",
-        "crates_total": 23,
+        "version": "2.0.0",
+        "crates_total": 24,
         "handoff_v1_8_realizability": {
             "landauer_limit_300k_yj_per_bit": LANDAUER_300K_YOCTOJOULES_PER_BIT,
             "selected_languages_e05_f025": landauer_ranking.selected_count,
@@ -1073,6 +1113,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         "measured_grammars_v1_6_total": quantum.measured_grammars_total,
         "measured_grammars_v1_7_total": dreaming.measured_grammars_total,
         "measured_grammars_v1_9_total": bonding_arrive.measured_grammars_total,
+        "measured_grammars_v2_0_total": threebody_v2.measured_grammars_total,
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -1081,6 +1122,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         "constellation_v1_6_measured_grammars_total": MEASURED_270_GRAMMARS.len() + exp_ledger.len() + QUANTUM_EDA_FORMAL_16_GRAMMARS.len(),
         "constellation_v1_7_measured_grammars_total": MEASURED_270_GRAMMARS.len() + exp_ledger.len() + QUANTUM_EDA_FORMAL_16_GRAMMARS.len() + DREAMING_RADHARD_DMA_16_GRAMMARS.len(),
         "constellation_v1_9_measured_grammars_total": bonding_arrive.measured_grammars_total,
+        "constellation_v2_0_measured_grammars_total": threebody_v2.measured_grammars_total,
         "constellation_catalogued_languages": CATALOGUED_UNIVERSE_TOTAL,
         "fabric_v1_2_scorecard": fabric,
         "open_standards_v1_3_scorecard": standards,
@@ -1089,6 +1131,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         "quantum_v1_6_scorecard": quantum,
         "dreaming_v1_7_scorecard": dreaming,
         "bonding_arrive_v1_9_scorecard": bonding_arrive,
+        "threebody_v2_0_scorecard": threebody_v2,
         "mutants_killed": format!("{}/{} ({:.1}%)", crucible.total_mutants_killed, crucible.total_mutants_generated, crucible.aggregate_kill_rate_pct),
         "polyglot_collapse": format!("{} -> {} ({:.1}x)", crucible.polyglot_realizations_tested, crucible.polyglot_canonical_forms, crucible.polyglot_collapse_ratio_x),
         "alpha_rename_drifts": format!("{}/{}", crucible.alpha_rename_collisions_or_drifts, crucible.alpha_rename_trials),
@@ -1735,14 +1778,44 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.9.0)
+    let threebody_scorecard = run_threebody_v2_0_verification();
+    if !threebody_scorecard.all_threebody_v2_0_gates_admitted {
+        return Err("Refusing dataset export: ucb-threebody v2.0.0 gate failed".into());
+    }
+    let p_landauer_v3 = out_dir.join("landauer-v3-40.jsonl");
+    {
+        let mut f = fs::File::create(&p_landauer_v3)?;
+        for row in LANDAUER_V3_40_COHORT {
+            writeln!(f, "{}", serde_json::to_string(&row)?)?;
+        }
+    }
+    let p_tb_grammars = out_dir.join("threebody-grammars-16.jsonl");
+    {
+        let mut f = fs::File::create(&p_tb_grammars)?;
+        for row in THREEBODY_V2_16_GRAMMARS {
+            writeln!(f, "{}", serde_json::to_string(&row)?)?;
+        }
+    }
+    let p_threebody_conf = out_dir.join("threebody-v2-0-conformance.json");
+    fs::write(
+        &p_threebody_conf,
+        serde_json::to_vec_pretty(&json!({
+            "threebody_v2_0_scorecard": &threebody_scorecard,
+            "threebody_grammars_16": THREEBODY_V2_16_GRAMMARS,
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v2.0.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v19",
-        "version": "1.9.0",
+        "format": "openie.wai1.universal-coding-basis.v20",
+        "version": "2.0.0",
         "license": "Apache-2.0 OR MIT",
         "handoff_v1_8_realizability": &handoff_v1_8_payload,
         "bonding_arrive_v1_9_scorecard": &bonding_scorecard,
+        "threebody_v2_0_scorecard": &threebody_scorecard,
+        "landauer_v3_40_cohort": &LANDAUER_V3_40_COHORT,
+        "threebody_v2_16_grammars": &THREEBODY_V2_16_GRAMMARS,
         "bond_interfaces_64": &bond_ifaces_64,
         "landauer_40_cohort": &LANDAUER_40_COHORT,
         "arrival_bonding_16_grammars": &ARRIVAL_BONDING_16_GRAMMARS,
@@ -1873,6 +1946,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let l40_bytes = fs::read(&p_landauer40)?;
     let agr_bytes = fs::read(&p_arr_grammars)?;
     let bnd_bytes = fs::read(&p_bonding_conf)?;
+    let lv3_bytes = fs::read(&p_landauer_v3)?;
+    let tgr_bytes = fs::read(&p_tb_grammars)?;
+    let tbc_bytes = fs::read(&p_threebody_conf)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -1887,7 +1963,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "1.9.0",
+        "version": "2.0.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -2066,6 +2142,33 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "arrival-bonding-16-grammars.jsonl",
+                "name": "arrival-bonding-16-grammars.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/bonding/grammars-16.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": agr_bytes.len().to_string(),
+                "sha256": sha256_hex(&agr_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "landauer-v3-40.jsonl",
+                "name": "landauer-v3-40.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/threebody/landauer-v3-40.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": lv3_bytes.len().to_string(),
+                "sha256": sha256_hex(&lv3_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "threebody-grammars-16.jsonl",
+                "name": "threebody-grammars-16.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/threebody/grammars-16.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": tgr_bytes.len().to_string(),
+                "sha256": sha256_hex(&tgr_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -2080,8 +2183,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v19",
-        "version": "1.9.0",
+        "schema": "openie.ucb.manifest.v20",
+        "version": "2.0.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -2102,9 +2205,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_quantum_hub": "https://scholar.askdavidc.ai/quantum",
         "live_dreaming_hub": "https://scholar.askdavidc.ai/dreaming",
         "live_bonding_hub": "https://scholar.askdavidc.ai/bonding",
+        "live_threebody_hub": "https://scholar.askdavidc.ai/threebody",
         "counts": {
             "nucleus_atoms": 64,
-            "crates_total": 23,
+            "crates_total": 24,
             "open_standards_total": substrate_scorecard.open_standards_total,
             "open_standards_conformant": substrate_scorecard.open_standards_conformant,
             "liquid_silicon_targets_total": silicon_scorecard.liquid_silicon_targets_total,
@@ -2112,6 +2216,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "measured_grammars_v1_6_total": quantum_scorecard.measured_grammars_total,
             "measured_grammars_v1_7_total": dreaming_scorecard.measured_grammars_total,
             "measured_grammars_v1_9_total": bonding_scorecard.measured_grammars_total,
+            "measured_grammars_v2_0_total": threebody_scorecard.measured_grammars_total,
             "canonical_molecules": 24,
             "molecules_spanned_bits": 64,
             "polyglot_projections": 384,
@@ -2206,6 +2311,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "landauer-40-cohort.jsonl": { "bytes": l40_bytes.len(), "blake3": blake3::hash(&l40_bytes).to_hex().to_string(), "sha256": sha256_hex(&l40_bytes) },
             "arrival-bonding-16-grammars.jsonl": { "bytes": agr_bytes.len(), "blake3": blake3::hash(&agr_bytes).to_hex().to_string(), "sha256": sha256_hex(&agr_bytes) },
             "bonding-arrive-v1-9-conformance.json": { "bytes": bnd_bytes.len(), "blake3": blake3::hash(&bnd_bytes).to_hex().to_string(), "sha256": sha256_hex(&bnd_bytes) },
+            "landauer-v3-40.jsonl": { "bytes": lv3_bytes.len(), "blake3": blake3::hash(&lv3_bytes).to_hex().to_string(), "sha256": sha256_hex(&lv3_bytes) },
+            "threebody-grammars-16.jsonl": { "bytes": tgr_bytes.len(), "blake3": blake3::hash(&tgr_bytes).to_hex().to_string(), "sha256": sha256_hex(&tgr_bytes) },
+            "threebody-v2-0-conformance.json": { "bytes": tbc_bytes.len(), "blake3": blake3::hash(&tbc_bytes).to_hex().to_string(), "sha256": sha256_hex(&tbc_bytes) },
             "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
             "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
             "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
@@ -2216,7 +2324,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v1.9.0 (23 Crates · 334 Measured Grammars + BondWord(u32) 256B Calculus + 144/144 Bond Mutants + ucb-arrive Ledger + 40-Language Landauer Re-Score + 144/144 Landed(m,L) Acceptance + Lean4 Bond/Arrive/Necessity + D410-D412 Quotient QEC) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v2.0.0 (24 Crates · 350 Measured Grammars + Landauer v3 selected23 & N_ops*sigma + Usage N_core & Felleisen Kernel + Three-Body TBS-F1..F6 + Perm-Matrix CSS & Pelagos + Qudit Weyl/OTOC/Boson + picture-dct/2 + JouleDB v0.39 SuRF) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

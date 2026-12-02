@@ -1,0 +1,14 @@
+[package]
+name = "ucb-threebody"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "24th-Crate Three-Body Solution & UCB v2.0.0 Kernel: Landauer v3 Geometric-Mean Efficacy (selected23, N_ops * sigma, A/B/C/D), Usage N_core + Call-Target Resolver + Cost-Weighted Cover + Felleisen Macro Kernel, TBS-F1..F6 & Market-Selection Gap, Permutation-Matrix CSS (arXiv:2611.28847) + Pelagos + from_dem Parity + sampler-v2, Qudit Sparse Weyl (d=3,4,6) + 1D OTOC + Gray-Code Glynn Boson Sampler, wai-inv:picture-dct/2 Integer JPEG IDCT, D423/D426 4-Shard Conformance, WJL1 Jam Latency, JouleDB v0.39 SuccinctRangeFilter & 350-Grammar Kernel (#![no_std], #![forbid(unsafe_code)])."
+
+[dependencies]
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+ucb-core = { workspace = true }
+
+[dev-dependencies]
+serde_json.workspace = true

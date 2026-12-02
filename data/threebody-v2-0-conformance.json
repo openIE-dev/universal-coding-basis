@@ -1,0 +1,441 @@
+{
+  "threebody_grammars_16": [
+    {
+      "canonical_name": "Weyl-Qudit-SPD",
+      "explicit_residuals": 0,
+      "family": "Quantum Qudit Dynamics",
+      "footprint_u64": 10448351431853474587,
+      "grammar_id": "qudit-weyl-z24",
+      "mapped_nodes": 42,
+      "named_nodes_total": 42,
+      "source_pin_sha256_prefix": "1267ed6d3c003875"
+    },
+    {
+      "canonical_name": "OTOC-1D-Replica",
+      "explicit_residuals": 0,
+      "family": "Quantum Correlators",
+      "footprint_u64": 10592466619929592587,
+      "grammar_id": "otoc-brickwork-replica",
+      "mapped_nodes": 38,
+      "named_nodes_total": 38,
+      "source_pin_sha256_prefix": "6281fb4308ee768c"
+    },
+    {
+      "canonical_name": "Boson-Glynn-Sampler",
+      "explicit_residuals": 0,
+      "family": "Photonic Quantum",
+      "footprint_u64": 15060107801845170970,
+      "grammar_id": "glynn-boson-loss",
+      "mapped_nodes": 36,
+      "named_nodes_total": 36,
+      "source_pin_sha256_prefix": "53c4e8e94847ecf3"
+    },
+    {
+      "canonical_name": "PermMatrix-CSS",
+      "explicit_residuals": 0,
+      "family": "Quantum LDPC Codes",
+      "footprint_u64": 10736582100212908819,
+      "grammar_id": "apm-cpm-css",
+      "mapped_nodes": 44,
+      "named_nodes_total": 44,
+      "source_pin_sha256_prefix": "fafb0e07faac4f4c"
+    },
+    {
+      "canonical_name": "Pelagos-Differential",
+      "explicit_residuals": 0,
+      "family": "QEC Benchmarking",
+      "footprint_u64": 12970367480928273170,
+      "grammar_id": "pelagos-mcnemar-harness",
+      "mapped_nodes": 31,
+      "named_nodes_total": 31,
+      "source_pin_sha256_prefix": "94bce4abc265b283"
+    },
+    {
+      "canonical_name": "QPU-SamplerV2-Seal",
+      "explicit_residuals": 0,
+      "family": "Quantum Providers",
+      "footprint_u64": 12764361328743682827,
+      "grammar_id": "sampler-v2-calibration",
+      "mapped_nodes": 34,
+      "named_nodes_total": 34,
+      "source_pin_sha256_prefix": "76c7d494f4908a23"
+    },
+    {
+      "canonical_name": "JPEG-T81-IDCT",
+      "explicit_residuals": 0,
+      "family": "Media Invariants",
+      "footprint_u64": 10457358334755082123,
+      "grammar_id": "itu-t81-picture-dct2",
+      "mapped_nodes": 48,
+      "named_nodes_total": 48,
+      "source_pin_sha256_prefix": "89f8953ac868e984"
+    },
+    {
+      "canonical_name": "WJL1-Jam-Clock",
+      "explicit_residuals": 0,
+      "family": "MoQ Ensemble Audio",
+      "footprint_u64": 10458576091128795931,
+      "grammar_id": "wjl1-jam-ensemble",
+      "mapped_nodes": 39,
+      "named_nodes_total": 39,
+      "source_pin_sha256_prefix": "c9e981c6be27a911"
+    },
+    {
+      "canonical_name": "MoQ-LiveEgress-Gap",
+      "explicit_residuals": 0,
+      "family": "Media Transport",
+      "footprint_u64": 10458558258428777242,
+      "grammar_id": "moq-cmaf-live-egress",
+      "mapped_nodes": 37,
+      "named_nodes_total": 37,
+      "source_pin_sha256_prefix": "59217b1be0258ca4"
+    },
+    {
+      "canonical_name": "SuRF-Louds-Filter",
+      "explicit_residuals": 0,
+      "family": "Succinct Storage",
+      "footprint_u64": 10457358337089603339,
+      "grammar_id": "jouledb-surf-trie",
+      "mapped_nodes": 41,
+      "named_nodes_total": 41,
+      "source_pin_sha256_prefix": "1afbf4bcaefec7f0"
+    },
+    {
+      "canonical_name": "PGM-Piecewise-Index",
+      "explicit_residuals": 0,
+      "family": "Learned Monotone Index",
+      "footprint_u64": 10448351135687378715,
+      "grammar_id": "jouledb-pgm-index",
+      "mapped_nodes": 35,
+      "named_nodes_total": 35,
+      "source_pin_sha256_prefix": "75969f207214eb01"
+    },
+    {
+      "canonical_name": "IEEE8023cz-Optical",
+      "explicit_residuals": 0,
+      "family": "Automotive Optical",
+      "footprint_u64": 13340817979353862939,
+      "grammar_id": "ieee-8023cz-optical-sto",
+      "mapped_nodes": 43,
+      "named_nodes_total": 43,
+      "source_pin_sha256_prefix": "75969f20318df902"
+    },
+    {
+      "canonical_name": "RFC9497-VOPRF-PSI",
+      "explicit_residuals": 0,
+      "family": "Zero-Knowledge Crypto",
+      "footprint_u64": 15070239522321204107,
+      "grammar_id": "voprf-rfc9497-zkpsi",
+      "mapped_nodes": 33,
+      "named_nodes_total": 33,
+      "source_pin_sha256_prefix": "c8b58e10acc49102"
+    },
+    {
+      "canonical_name": "WBSUBG61-Hoare-MHS",
+      "explicit_residuals": 0,
+      "family": "Abductive Verification",
+      "footprint_u64": 18240704391750358811,
+      "grammar_id": "wbsubg61-hoare-hitting",
+      "mapped_nodes": 46,
+      "named_nodes_total": 46,
+      "source_pin_sha256_prefix": "4170da5e3d868e03"
+    },
+    {
+      "canonical_name": "Felleisen-Macro-IR",
+      "explicit_residuals": 0,
+      "family": "Expressiveness Theory",
+      "footprint_u64": 10448351136707528519,
+      "grammar_id": "felleisen-macro-core",
+      "mapped_nodes": 29,
+      "named_nodes_total": 29,
+      "source_pin_sha256_prefix": "1d475861fellei91"
+    },
+    {
+      "canonical_name": "PeriodicStack-265",
+      "explicit_residuals": 0,
+      "family": "Hardware Gap Tensor",
+      "footprint_u64": 13339662393077270411,
+      "grammar_id": "periodic-stack-gap-dsl",
+      "mapped_nodes": 40,
+      "named_nodes_total": 40,
+      "source_pin_sha256_prefix": "20260408stack265"
+    }
+  ],
+  "threebody_v2_0_scorecard": {
+    "all_threebody_v2_0_gates_admitted": true,
+    "constellation_270_covered": 270,
+    "crates_total": 24,
+    "dct2_surf_moq_and_grammars": {
+      "added_v2_0_grammars": 16,
+      "admitted": true,
+      "baseline_v1_9_grammars": 334,
+      "d423_falsify_patches_caught": 27,
+      "d423_python_no_bytecode_and_gitignored_guard": true,
+      "d425_moq_overtaken_group_withheld_and_20s_e2ee_hold": true,
+      "d426_conformance_shards": [
+        "0/4",
+        "1/4",
+        "2/4",
+        "3/4"
+      ],
+      "d426_lpt_max_shard_minutes": 62,
+      "explicit_residuals_total": 0,
+      "jouledb_v039_cas_formats": 59,
+      "jouledb_v039_cdc_speedup_x": 101,
+      "picture_dct2_12bit_refused": true,
+      "picture_dct2_arithmetic_refused": true,
+      "picture_dct2_dc_flat_pixel": 255,
+      "picture_dct2_false_matches_of_47": 0,
+      "picture_dct2_id": "wai-inv:picture-dct/2",
+      "picture_dct2_published_top1_of_253": 252,
+      "surf_disjoint_range_pruned": true,
+      "surf_zero_false_negatives_verified": true,
+      "total_measured_grammars": 350,
+      "wjl1_jam_delay_bars_out_of_range_400": true,
+      "wjl1_jam_delay_bars_valid_admitted": true,
+      "wjl1_seq0_contiguous_grant_verified": true
+    },
+    "landauer_v3": {
+      "admitted": true,
+      "boundary_sensitive_languages": [
+        "JavaScript",
+        "TypeScript",
+        "Haskell",
+        "Dart"
+      ],
+      "class_a_restated_count": 24,
+      "class_b_aggregate_count": 1,
+      "class_c_imputed_count": 14,
+      "class_d_nonconvertible_count": 1,
+      "cohort_total": 40,
+      "demoted_from_v2": [
+        "Dart"
+      ],
+      "meaning_unit_c_constructs_range": [
+        169,
+        790
+      ],
+      "promoted_from_v2": [
+        "F#",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "selected23_count": 23,
+      "sensitivity_rmax_2_3_4_6_10": [
+        13,
+        20,
+        23,
+        26,
+        26
+      ],
+      "two_factor_pilot_samples": [
+        {
+          "implied_rho_x100": 100,
+          "lambda_i_x100": 100,
+          "language": "C",
+          "sigma_ratio_x100": 100
+        },
+        {
+          "implied_rho_x100": 104,
+          "lambda_i_x100": 130,
+          "language": "Rust",
+          "sigma_ratio_x100": 80
+        },
+        {
+          "implied_rho_x100": 245,
+          "lambda_i_x100": 163,
+          "language": "Go",
+          "sigma_ratio_x100": 150
+        },
+        {
+          "implied_rho_x100": 328,
+          "lambda_i_x100": 537,
+          "language": "JavaScript",
+          "sigma_ratio_x100": 61
+        },
+        {
+          "implied_rho_x100": 2587,
+          "lambda_i_x100": 980,
+          "language": "Erlang",
+          "sigma_ratio_x100": 264
+        },
+        {
+          "implied_rho_x100": 2400,
+          "lambda_i_x100": 4000,
+          "language": "Lua",
+          "sigma_ratio_x100": 60
+        },
+        {
+          "implied_rho_x100": 3744,
+          "lambda_i_x100": 7200,
+          "language": "Ruby",
+          "sigma_ratio_x100": 52
+        },
+        {
+          "implied_rho_x100": 3212,
+          "lambda_i_x100": 7300,
+          "language": "Python",
+          "sigma_ratio_x100": 44
+        }
+      ]
+    },
+    "measured_grammars_total": 350,
+    "post_d412_quantum_qec": {
+      "admitted": true,
+      "apm128_certified_distance": 6,
+      "apm128_proved_sector_weight": 5,
+      "catalogued_perm_codes_count": 11,
+      "clean_circulant_css_admitted": true,
+      "frame_same_qubit_cx00_refused": true,
+      "from_dem_d0d0_l0l0_cancelled_empty": true,
+      "from_dem_d0d1d1_shifted_exact": [
+        2
+      ],
+      "from_dem_l1_past_l0_refused": true,
+      "json_schemas_validated_total": 59,
+      "non_unit_slope_refused": true,
+      "odd_overlap_named_first_pair": true,
+      "openqasm_4th_standin_reverse_qubits_caught_of_4": 4,
+      "pelagos_3way_mcnemar_agreements_verified": true,
+      "perm_codes_schema_id": "wai.quantum.perm-codes/1",
+      "q707_qir_repeated_qubit_documented": true,
+      "sampler_v2_calibration_named_sealed": true,
+      "sampler_v2_date_as_id_refused": true
+    },
+    "schema": "openie.ucb.threebody.v2.0",
+    "three_body_ratchet": {
+      "all_6_falsifiers_holding": true,
+      "falsifiers_tbs_f1_to_f6": [
+        {
+          "diagnostic": "One verified G0 reuse turn reduces unchecked handoffs (18 -> 0) and dynamic energy (357,259 uJ -> 9.17 nJ).",
+          "id": "TBS-F1",
+          "interface_body_edge": "Directed Cycle Ratchet (Theory -> Language -> Fabric -> Theory)",
+          "passed": true
+        },
+        {
+          "diagnostic": "7-stratum expressiveness E(L) separates verification/concurrency-complete languages from high-node-count markup/DSLs.",
+          "id": "TBS-F2",
+          "interface_body_edge": "Intent <-> Language (7-Stratum Expressiveness vs Node Count)",
+          "passed": true
+        },
+        {
+          "diagnostic": "Homomorphic A3 byte-to-BondTerm compression separates ceremonial boilerplate from uniform-entropy sugar.",
+          "id": "TBS-F3",
+          "interface_body_edge": "Intent <-> Language (Kolmogorov Proxy vs Shannon Redundancy)",
+          "passed": true
+        },
+        {
+          "diagnostic": "F-4 retired: constructs outside f(theta, gamma, S) surface in explicit residual_node_types instead of silent catch-alls.",
+          "id": "TBS-F4",
+          "interface_body_edge": "Intent <-> Language (Open-Vocabulary Residual Honesty)",
+          "passed": true
+        },
+        {
+          "diagnostic": "Every audited handoff defect maps uniquely to Intent-Language, Language-Fabric, or Vendor Market-Selection.",
+          "id": "TBS-F5",
+          "interface_body_edge": "Tri-Interface Completeness (Intent-Language / Language-Fabric / Market-Selection)",
+          "passed": true
+        },
+        {
+          "diagnostic": "Closing empty Periodic Stack cells (TMS320 FFT 440 ms -> 217 us; Tier-6 LUT 28.98 nJ) beats popular-slice emulation.",
+          "id": "TBS-F6",
+          "interface_body_edge": "Market-Selection (Hardware <-> Mathematics · 265-Primitive Periodic Stack)",
+          "passed": true
+        }
+      ],
+      "kolmogorov_proxy_redundancy_permille": 448,
+      "mendeleev_empty_neighbor_candidates": 19,
+      "periodic_stack_families": 34,
+      "periodic_stack_hardware_gaps": 232,
+      "periodic_stack_primitives": 265,
+      "periodic_stack_silicon_backed": 33,
+      "shannon_redundancy_permille": 312,
+      "study_id": "three-body-solution",
+      "turn0_joules_uj": 357259,
+      "turn0_unchecked_assumptions": 18,
+      "turn1_joules_uj": 9,
+      "turn1_unchecked_assumptions": 0
+    },
+    "usage_and_felleisen": {
+      "admitted": true,
+      "call_targets_resolved_to_concurrency_or_verification": 6,
+      "cost_weighted_cover_total_pj": 6650,
+      "cost_weighted_strictly_cheaper": true,
+      "declared_g1_ncore_theta25": 45,
+      "felleisen_effect_collapsing_macro_refused": true,
+      "felleisen_irreducible_atoms": 64,
+      "felleisen_macro_eliminable_sugar_count": 5,
+      "languages_passing_20k_nodes": 37,
+      "random23_mean_milli_sd_milli": [
+        70500,
+        5600
+      ],
+      "rosetta_commit_pin": "1d475861",
+      "sample_rules": [
+        {
+          "desugared_bond_dag": "V1 ; C2",
+          "macro_eliminable": true,
+          "preserves_port_and_effect_signature": true,
+          "surface_construct": "for_range_stmt"
+        },
+        {
+          "desugared_bond_dag": "V2 ; C7",
+          "macro_eliminable": true,
+          "preserves_port_and_effect_signature": true,
+          "surface_construct": "switch_dense_arms"
+        },
+        {
+          "desugared_bond_dag": "S0 ; S1",
+          "macro_eliminable": true,
+          "preserves_port_and_effect_signature": true,
+          "surface_construct": "augmented_assign_op"
+        },
+        {
+          "desugared_bond_dag": "C4 ; C3",
+          "macro_eliminable": true,
+          "preserves_port_and_effect_signature": true,
+          "surface_construct": "do_while_guarded"
+        },
+        {
+          "desugared_bond_dag": "V6 ; C0",
+          "macro_eliminable": true,
+          "preserves_port_and_effect_signature": true,
+          "surface_construct": "pipeline_thread_first"
+        }
+      ],
+      "selected23_declared_g1_ncore": 89,
+      "unweighted_cover_total_pj": 52250,
+      "usage_weighted_g1_ncore_rosetta_repos": [
+        19,
+        17
+      ],
+      "usage_weighted_g2_ncore_rosetta_repos": [
+        16,
+        14
+      ],
+      "zipf_s_g1_milli": 1720,
+      "zipf_s_g2_milli": 2150
+    },
+    "version": "2.0.0",
+    "weyl_otoc_and_boson": {
+      "admitted": true,
+      "glynn_all_ones_4x4_perm": 24,
+      "glynn_identity_4x4_perm": 1,
+      "hong_ou_mandel_50_50_perm": 0,
+      "otoc_1d_window_width_for_k2": 6,
+      "otoc_2d_echo_refused": true,
+      "otoc_replica_inversion_exact": true,
+      "otoc_tensor_cap_2pow24_enforced": true,
+      "qudit_supported_levels": [
+        3,
+        4,
+        6
+      ],
+      "short_photon_total_without_loss_refused": true,
+      "studio_32thread_photons_at_1s_x10": 261,
+      "uniform_loss_conditioned_admitted": true,
+      "unsupported_qudit_level_5_refused": true,
+      "z24_sixth_roots_sum_zero": true
+    }
+  }
+}

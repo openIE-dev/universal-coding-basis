@@ -180,17 +180,44 @@
       "sha256": "5527407c56871cdc016dbbba3fa5c7920dbfcd043c6b3741dc87725c4976b9e9"
     },
     {
+      "@id": "arrival-bonding-16-grammars.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "4475",
+      "contentUrl": "https://scholar.askdavidc.ai/api/bonding/grammars-16.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "arrival-bonding-16-grammars.jsonl",
+      "sha256": "795eab9dc67731dfc692448923bfb7f3156eb731ef0cf74400e639a61f7e2095"
+    },
+    {
+      "@id": "landauer-v3-40.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "9156",
+      "contentUrl": "https://scholar.askdavidc.ai/api/threebody/landauer-v3-40.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "landauer-v3-40.jsonl",
+      "sha256": "ef55811675ff19a693a78b9630938158e78b5d7e22b97c4578f58246c78adfb3"
+    },
+    {
+      "@id": "threebody-grammars-16.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "4022",
+      "contentUrl": "https://scholar.askdavidc.ai/api/threebody/grammars-16.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "threebody-grammars-16.jsonl",
+      "sha256": "c7655aea27a1b7c627998970d644477c45698d58fdb487d23c47ec52ff2f42eb"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "458130",
+      "contentSize": "478128",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "5823ba7cb69fcbe9550ee6a836a4713edb79437a11e5cf842cc0619a81bf9bd2"
+      "sha256": "bb86d55582e5741cd6a6909c250d41f77f2db15390c9e2ed3f700958ff7a8e93"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "1.9.0"
+  "version": "2.0.0"
 }
