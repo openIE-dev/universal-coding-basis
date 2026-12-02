@@ -9,6 +9,7 @@
 
 use serde::{Deserialize, Serialize};
 
+use crate::bond::{CANONICAL_24_BOND_DAGS_V2, canonicalize_bond_term, check_bond_against_declared, parse_bond_dag};
 use crate::nucleus::{NUCLEUS_SPECS, NucleusFootprint};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -24,6 +25,12 @@ pub struct CanonicalMolecule {
     pub composition_dag: String,
     pub auto_derived_obligations: Vec<String>,
     pub molecule_cid_blake3: String,
+    #[serde(default)]
+    pub typed_bond_dag_v2: String,
+    #[serde(default)]
+    pub molecule_cid_v2_blake3: String,
+    #[serde(default)]
+    pub well_bonded: bool,
 }
 
 struct RawMoleculeSpec {
@@ -246,6 +253,19 @@ pub fn canonical_molecules() -> Vec<CanonicalMolecule> {
             let cid = blake3::hash(format!("ucb/molecule/v1|{}|0x{:016x}|{}", m.id, fp.0, m.dag).as_bytes())
                 .to_hex()
                 .to_string();
+            let v2_dag = CANONICAL_24_BOND_DAGS_V2
+                .iter()
+                .find(|(id, _)| *id == m.id)
+                .map(|(_, d)| *d)
+                .unwrap_or(m.dag);
+            let (canon_v2_str, cid_v2, wb) = match parse_bond_dag(v2_dag) {
+                Ok(term) => {
+                    let (_, rendered, c2) = canonicalize_bond_term(&term);
+                    let ok = check_bond_against_declared(&term, fp.0).is_ok();
+                    (rendered, c2, ok)
+                }
+                Err(_) => (v2_dag.to_string(), String::new(), false),
+            };
             CanonicalMolecule {
                 id: m.id.into(),
                 domain: m.domain.into(),
@@ -258,6 +278,9 @@ pub fn canonical_molecules() -> Vec<CanonicalMolecule> {
                 composition_dag: m.dag.into(),
                 auto_derived_obligations: obligations,
                 molecule_cid_blake3: cid,
+                typed_bond_dag_v2: canon_v2_str,
+                molecule_cid_v2_blake3: cid_v2,
+                well_bonded: wb,
             }
         })
         .collect()

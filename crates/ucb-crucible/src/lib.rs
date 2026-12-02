@@ -14,6 +14,10 @@
 //!    surface collapse), and `640` randomized identifier alpha-renamings exhibit `0` structural drift.
 
 use serde::{Deserialize, Serialize};
+pub mod bond_mutants;
+pub use bond_mutants::{
+    BondMutantCrucibleReport, MoleculeBondMutantCertificate, run_bond_mutant_crucible,
+};
 use ucb_core::{
     NUCLEUS_SPECS, NucleusAtom, VerificationAuthority, alpha_rename_bound_identifiers,
     canonical_nucleus_atoms, lift_source_to_nucleus, normalize_debruijn_skeleton,

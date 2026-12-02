@@ -1,11 +1,27 @@
 #![forbid(unsafe_code)]
 //! `ucb-core` — The Minimum Basis Nucleus (`N64`) for Software Development and Maintenance.
 
+pub mod accept;
+pub mod bond;
 pub mod constellation_270;
 pub mod handoff_realizability;
 pub mod lifter;
 pub mod molecules;
 pub mod nucleus;
+
+pub use accept::{
+    AcceptanceCorpusReport, AcceptanceEnergyTag, AcceptanceReceipt, HomomorphicLiftOutput,
+    SurfaceTargetLang, diagnose_legacy_projection_leak, evaluate_landed_molecule_acceptance,
+    lift_molecule_homomorphic, project_molecule_homomorphic, project_term_homomorphic,
+    verify_all_24x6_landed_acceptances,
+};
+pub use bond::{
+    BOND_INTERFACES, BondError, BondInterface, BondInterfaceRow, BondTerm, BondValidationSummary,
+    BondWord, CANONICAL_24_BOND_DAGS_V2, COORD_ATOM_MASK, GUARD_ATOM_MASK, Sort,
+    canonical_24_bond_terms, canonicalize_bond_term, check_bond, check_bond_against_declared,
+    export_bond_interfaces_64, format_bond_term, parse_bond_dag, strata_mask_from_footprint,
+    verify_all_24_molecules_well_bonded,
+};
 
 pub use handoff_realizability::{
     ArrivalRegistrationReceipt, ArrivalSufficientState, ConstellationLandauerProfile,

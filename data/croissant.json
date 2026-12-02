@@ -101,11 +101,11 @@
     {
       "@id": "basis-optimality.lean",
       "@type": "cr:FileObject",
-      "contentSize": "3756",
+      "contentSize": "4055",
       "contentUrl": "https://scholar.askdavidc.ai/api/fabric/lean-mdl-proof.lean",
       "encodingFormat": "text/plain",
       "name": "basis-optimality.lean",
-      "sha256": "2cab8322de5f9c7f4e82678548c4df3d0b22e683365bbde33cbbf70a61fc7ba1"
+      "sha256": "2784596b26dba56509fabe069206ace354d1a7b0f095f12f75988c58de52e6aa"
     },
     {
       "@id": "jcr1-det-cbor-vectors.jsonl",
@@ -162,17 +162,35 @@
       "sha256": "d53af13aeff93e2f0d17d17b98f125004931f2629f0a1c64aa97ec461b9df3d5"
     },
     {
+      "@id": "bond-interfaces-64.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "13925",
+      "contentUrl": "https://scholar.askdavidc.ai/api/bonding/interfaces-64.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "bond-interfaces-64.jsonl",
+      "sha256": "ed9a7f1edddb0e12b8f489327fff473c6b1fa1a6f639cd87564bcbf6ef588913"
+    },
+    {
+      "@id": "landauer-40-cohort.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "10158",
+      "contentUrl": "https://scholar.askdavidc.ai/api/bonding/landauer-40.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "landauer-40-cohort.jsonl",
+      "sha256": "5527407c56871cdc016dbbba3fa5c7920dbfcd043c6b3741dc87725c4976b9e9"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "411776",
+      "contentSize": "458130",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "8362040b3035164fc192289385558a31974c4b5e6bad1c791227176798f91db6"
+      "sha256": "5823ba7cb69fcbe9550ee6a836a4713edb79437a11e5cf842cc0619a81bf9bd2"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "1.8.0"
+  "version": "1.9.0"
 }

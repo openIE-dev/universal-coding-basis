@@ -49,10 +49,9 @@ pub const fn compute_landauer_multiple_at_temp(
     let den = (bits as u128)
         .saturating_mul(LANDAUER_300K_RONTOJOULES_PER_BIT)
         .saturating_mul(t_mk as u128);
-    if den == 0 {
-        0
-    } else {
-        (num / den) as u64
+    match num.checked_div(den) {
+        Some(q) => q as u64,
+        None => 0,
     }
 }
 
@@ -122,6 +121,7 @@ pub struct LandauerEfficacyRankingReport {
 /// `E >= 0.50 && F >= 0.25` selects 21 languages and explicitly demotes `Python`, `JavaScript`,
 /// `TypeScript`, `Ruby`, and `Erlang`. Rankings under `Lambda` are invariant to uniform silicon
 /// node scaling (`alpha * E_op` preserves strict pairwise order).
+#[allow(clippy::type_complexity)]
 #[must_use]
 pub fn build_landauer_efficacy_ranking() -> LandauerEfficacyRankingReport {
     // (lang, family, E_milli, F_milli, V_milli, turing_complete, op_energy_pj_on_ref_fabric, bits_erased, rationale)
@@ -201,9 +201,6 @@ pub fn build_landauer_efficacy_ranking() -> LandauerEfficacyRankingReport {
                 f_m,
             )
         })
-        .collect::<Vec<_>>()
-        .into_iter()
-        .map(|t| t)
         .collect::<Vec<_>>()
         .into_iter()
         .map(|x| x.0)
@@ -450,6 +447,7 @@ impl ArrivalSufficientState {
     }
 
     /// Score and admit an arriving surface grammar in `O(1)` without re-deriving prior grammars.
+    #[allow(clippy::too_many_arguments)]
     pub fn arrive_grammar(
         &mut self,
         grammar_id: &str,

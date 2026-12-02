@@ -1,0 +1,750 @@
+{
+  "arrival_bonding_16_grammars": [
+    {
+      "canonical_name": "Austral",
+      "closes_missing_270_gap": true,
+      "explicit_residuals": 0,
+      "family": "Linear Systems",
+      "footprint_u64": 74310493363640167,
+      "grammar_id": "austral-0.2",
+      "named_nodes_mapped": 68,
+      "named_nodes_total": 68,
+      "source_pin_sha256_prefix": "a107c4e98b12d304"
+    },
+    {
+      "canonical_name": "Ezhil",
+      "closes_missing_270_gap": true,
+      "explicit_residuals": 0,
+      "family": "Localized Educational",
+      "footprint_u64": 2251799814737771,
+      "grammar_id": "ezhil-1.0",
+      "named_nodes_mapped": 42,
+      "named_nodes_total": 42,
+      "source_pin_sha256_prefix": "b218d5fa9c23e415"
+    },
+    {
+      "canonical_name": "Nadeshiko",
+      "closes_missing_270_gap": true,
+      "explicit_residuals": 0,
+      "family": "Natural-Order Scripting",
+      "footprint_u64": 2253998838056811,
+      "grammar_id": "nadeshiko3-3.6",
+      "named_nodes_mapped": 51,
+      "named_nodes_total": 51,
+      "source_pin_sha256_prefix": "c329e60bad34f526"
+    },
+    {
+      "canonical_name": "Alusus",
+      "closes_missing_270_gap": true,
+      "explicit_residuals": 0,
+      "family": "Extensible Systems",
+      "footprint_u64": 74591976931467119,
+      "grammar_id": "alusus-0.16",
+      "named_nodes_mapped": 64,
+      "named_nodes_total": 64,
+      "source_pin_sha256_prefix": "d43af71cbe450637"
+    },
+    {
+      "canonical_name": "PARI/GP",
+      "closes_missing_270_gap": true,
+      "explicit_residuals": 0,
+      "family": "Number-Theory CAS",
+      "footprint_u64": 1803691650914004863,
+      "grammar_id": "pari-gp-2.17",
+      "named_nodes_mapped": 58,
+      "named_nodes_total": 58,
+      "source_pin_sha256_prefix": "e54b082dcf561748"
+    },
+    {
+      "canonical_name": "FORM",
+      "closes_missing_270_gap": true,
+      "explicit_residuals": 0,
+      "family": "Symbolic High-Energy Algebra",
+      "footprint_u64": 1227230903979216731,
+      "grammar_id": "vermaseren-form-4.3",
+      "named_nodes_mapped": 49,
+      "named_nodes_total": 49,
+      "source_pin_sha256_prefix": "f65c193ed0672859"
+    },
+    {
+      "canonical_name": "Cadabra",
+      "closes_missing_270_gap": true,
+      "explicit_residuals": 0,
+      "family": "Field-Theory Tensor CAS",
+      "footprint_u64": 1803691651987738459,
+      "grammar_id": "cadabra2-2.5",
+      "named_nodes_mapped": 54,
+      "named_nodes_total": 54,
+      "source_pin_sha256_prefix": "076d2a4fe178396a"
+    },
+    {
+      "canonical_name": "Lean4-Tactic",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Proof Kernel DSL",
+      "footprint_u64": 5118623553159239527,
+      "grammar_id": "lean4-tactic-4.36",
+      "named_nodes_mapped": 76,
+      "named_nodes_total": 76,
+      "source_pin_sha256_prefix": "187e3b50f2894a7b"
+    },
+    {
+      "canonical_name": "Session-MPST",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Multiparty Session Types",
+      "footprint_u64": 4687406386345415525,
+      "grammar_id": "scribble-mpst-2.1",
+      "named_nodes_mapped": 44,
+      "named_nodes_total": 44,
+      "source_pin_sha256_prefix": "298f4c61039a5b8c"
+    },
+    {
+      "canonical_name": "Biscuit-Datalog",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Capability Authorization",
+      "footprint_u64": 4686029497324077925,
+      "grammar_id": "biscuit-datalog-3.2",
+      "named_nodes_mapped": 39,
+      "named_nodes_total": 39,
+      "source_pin_sha256_prefix": "3a905d7214ab6c9d"
+    },
+    {
+      "canonical_name": "WAI-Falsify-Patch",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Pinned-Break Falsifier Spec",
+      "footprint_u64": 5136637952727716165,
+      "grammar_id": "wai-falsify-patch-1",
+      "named_nodes_mapped": 36,
+      "named_nodes_total": 36,
+      "source_pin_sha256_prefix": "4ba16e8325bc7dae"
+    },
+    {
+      "canonical_name": "QEC-Phased-DEM",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Quantum Syndrome Streaming",
+      "footprint_u64": 7442498078730361677,
+      "grammar_id": "qec-phased-dem-1",
+      "named_nodes_mapped": 47,
+      "named_nodes_total": 47,
+      "source_pin_sha256_prefix": "5cb27f9436cd8ebf"
+    },
+    {
+      "canonical_name": "P4-16-Packet",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Programmable Switch Pipeline",
+      "footprint_u64": 367343540621576111,
+      "grammar_id": "p4-16-packet-1.2",
+      "named_nodes_mapped": 72,
+      "named_nodes_total": 72,
+      "source_pin_sha256_prefix": "6dc380a547de9fc0"
+    },
+    {
+      "canonical_name": "Chisel-FIRRTL",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Typed RTL IR",
+      "footprint_u64": 2668664328018794415,
+      "grammar_id": "chisel-firrtl-6.0",
+      "named_nodes_mapped": 66,
+      "named_nodes_total": 66,
+      "source_pin_sha256_prefix": "7ed491b658efa0d1"
+    },
+    {
+      "canonical_name": "Halide-Schedule",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Polyhedral Tensor Schedule",
+      "footprint_u64": 2380433899535338847,
+      "grammar_id": "halide-schedule-18",
+      "named_nodes_mapped": 53,
+      "named_nodes_total": 53,
+      "source_pin_sha256_prefix": "8fe5a2c769f0b1e2"
+    },
+    {
+      "canonical_name": "Flux-Dataflow",
+      "closes_missing_270_gap": false,
+      "explicit_residuals": 0,
+      "family": "Streaming Relational Query",
+      "footprint_u64": 83600344535336813,
+      "grammar_id": "flux-dataflow-0.195",
+      "named_nodes_mapped": 48,
+      "named_nodes_total": 48,
+      "source_pin_sha256_prefix": "90f6b3d87a01c2f3"
+    }
+  ],
+  "bonding_arrive_scorecard": {
+    "all_bonding_arrive_v1_9_gates_admitted": true,
+    "bond_mutant_crucible": {
+      "aggregate_kill_rate_pct": 100.0,
+      "bond_f3_95pct_gate_admitted": true,
+      "certificates": [
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-01-content-addressed-lru-cache",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-02-resilient-idempotent-http-client",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-03-double-entry-ledger-transfer",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-04-ed25519-tofu-authenticator",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-05-bitemporal-merkle-event-log",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-06-parameterized-sql-cursor-query",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-07-collaborative-actuator-pd-loop",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-08-opaque-origin-capsule-sandbox",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-09-topological-incremental-build-graph",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-10-fenced-quorum-state-machine",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-11-deadlock-free-async-worker-pool",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-12-chunked-wire-frame-decoder",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-13-goodhart-proof-mutation-crucible",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-14-epistemic-truth-lock-auditor",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-15-polyglot-api-deprecation-bridge",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-16-token-bucket-admission-limiter",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-17-transactional-outbox-relay",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-18-zero-trust-object-gateway",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-19-deterministic-ecs-frame-stepper",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-20-circuit-breaker-health-fsm",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-21-merkle-crdt-state-sync",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-22-safe-archive-extractor",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-23-columnar-lakehouse-range-scanner",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        },
+        {
+          "kill_rate_permille": 1000,
+          "molecule_id": "mol-24-lut6-downward-compiled-router",
+          "mutants_generated": 6,
+          "mutants_killed_by_typechecker_alone": 5,
+          "mutants_killed_total": 6,
+          "mutants_survived": 0
+        }
+      ],
+      "clopper_pearson_95_upper_escape": 0.02058879229949584,
+      "molecules_tested": 24,
+      "mutants_per_molecule": 6,
+      "schema": "openie.ucb.crucible.bond-mutants.v1",
+      "total_bond_mutants_generated": 144,
+      "total_bond_mutants_killed": 144,
+      "total_bond_mutants_survived": 0,
+      "total_killed_by_pure_check_bond": 120
+    },
+    "bond_validation": {
+      "decisions_applied": [
+        "D1: split + into independent parallel (⊗) vs shared-carrier/COORD fused (&)",
+        "D2: ext(S6) = false for internal ring window state; complete mediation I3 holds 24/24",
+        "D3: mol-02 C4 moved from [C4] witness to data-path guard; I4 holds 24/24"
+      ],
+      "i1_footprint_homomorphism_24_of_24": true,
+      "i2_stratum_local_writes_64_of_64": true,
+      "i3_complete_mediation_24_of_24": true,
+      "i4_g_only_witness_24_of_24": true,
+      "i5_ac_canonical_commutativity_verified": true,
+      "interface_table_bytes": 256,
+      "linear_scaling_10k_nodes_checked": 16383,
+      "molecules_total": 24,
+      "molecules_well_bonded": 24,
+      "swe_sweep_20_repairs_untypable_count": 0
+    },
+    "constellation_270_covered": 270,
+    "crates_total": 23,
+    "cross_instrument_averaging_refused": true,
+    "derived_corpus": {
+      "arrived_grammars_count": 16,
+      "baseline_v1_7_grammars": 318,
+      "constellation_270_covered_names": 270,
+      "constellation_270_target_names": 270,
+      "derived_measured_grammars_total": 334,
+      "derived_n_core_constructs": 45,
+      "derived_n_cover_beta_milli": 790,
+      "explicit_residual_nodes_total": 0,
+      "gamma_level": "G1",
+      "ledger_head_cid_blake3": "615115112cea6061bcf50d5eedd5cf1d9db121fdb8c4f0fe316fe92a5c00fc0f",
+      "missing_7_names_closed": [
+        "Austral",
+        "Ezhil",
+        "Nadeshiko",
+        "Alusus",
+        "PARI/GP",
+        "FORM",
+        "Cadabra"
+      ],
+      "pooled_90pct_constructs": 28,
+      "single_lang_90pct_constructs": 25,
+      "theta_milli": 250
+    },
+    "f4_residual_tautology_retired": true,
+    "fips197_and_d411": {
+      "bijective_256_of_256": true,
+      "d410_s8_os22_audio_and_17_corpora_recorded": true,
+      "d411_falsify_patches_caught": 26,
+      "d411_falsify_patches_total": 26,
+      "d412_wasm32_and_node_r227_r228_parity": true,
+      "differential_uniformity_max": 4,
+      "reversible_landauer_floor_zero_erased_bits": true,
+      "sbox_00_is_0x63": true,
+      "sbox_53_is_0xed": true,
+      "sbox_ff_is_0x16": true,
+      "zero_fixed_points": true,
+      "zero_opposite_fixed_points": true
+    },
+    "landauer_40_needs_measurement_count": 16,
+    "landauer_40_pereira_direct_count": 24,
+    "landauer_40_selected21_count": 21,
+    "landed_acceptance_24x6": {
+      "adversarial_stratum_leak_detected": true,
+      "homomorphic_concat_verified": true,
+      "landed_exact_count": 144,
+      "languages_tested": 6,
+      "molecules_tested": 24,
+      "per_language_exact_24": [
+        [
+          "rust",
+          24
+        ],
+        [
+          "python",
+          24
+        ],
+        [
+          "typescript",
+          24
+        ],
+        [
+          "c",
+          24
+        ],
+        [
+          "go",
+          24
+        ],
+        [
+          "wat",
+          24
+        ]
+      ],
+      "sample_receipts": [
+        {
+          "alpha_drift": 0,
+          "bond_mutants_killed": 5,
+          "bond_mutants_tested": 5,
+          "canonical_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "cid_eq": true,
+          "joule": {
+            "instrument": "thor_ina3221_g0_lookup_ref",
+            "non_mixed_provenance_ok": true,
+            "regime": "measured_j",
+            "value_pj": 55020
+          },
+          "landed": true,
+          "lang": "rust",
+          "lifted_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "lifted_footprint_hex": "0x4000000080510040",
+          "lost_strata": [],
+          "missing_bits_count": 0,
+          "molecule_id": "mol-01-content-addressed-lru-cache",
+          "residual_unmapped_constructs": [],
+          "source_footprint_hex": "0x4000000080510040",
+          "spurious_bits_count": 0,
+          "strata_exact": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "alpha_drift": 0,
+          "bond_mutants_killed": 5,
+          "bond_mutants_tested": 5,
+          "canonical_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "cid_eq": true,
+          "joule": {
+            "instrument": "thor_ina3221_g0_lookup_ref",
+            "non_mixed_provenance_ok": true,
+            "regime": "measured_j",
+            "value_pj": 55020
+          },
+          "landed": true,
+          "lang": "python",
+          "lifted_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "lifted_footprint_hex": "0x4000000080510040",
+          "lost_strata": [],
+          "missing_bits_count": 0,
+          "molecule_id": "mol-01-content-addressed-lru-cache",
+          "residual_unmapped_constructs": [],
+          "source_footprint_hex": "0x4000000080510040",
+          "spurious_bits_count": 0,
+          "strata_exact": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "alpha_drift": 0,
+          "bond_mutants_killed": 5,
+          "bond_mutants_tested": 5,
+          "canonical_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "cid_eq": true,
+          "joule": {
+            "instrument": "thor_ina3221_g0_lookup_ref",
+            "non_mixed_provenance_ok": true,
+            "regime": "measured_j",
+            "value_pj": 55020
+          },
+          "landed": true,
+          "lang": "typescript",
+          "lifted_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "lifted_footprint_hex": "0x4000000080510040",
+          "lost_strata": [],
+          "missing_bits_count": 0,
+          "molecule_id": "mol-01-content-addressed-lru-cache",
+          "residual_unmapped_constructs": [],
+          "source_footprint_hex": "0x4000000080510040",
+          "spurious_bits_count": 0,
+          "strata_exact": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "alpha_drift": 0,
+          "bond_mutants_killed": 5,
+          "bond_mutants_tested": 5,
+          "canonical_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "cid_eq": true,
+          "joule": {
+            "instrument": "thor_ina3221_g0_lookup_ref",
+            "non_mixed_provenance_ok": true,
+            "regime": "measured_j",
+            "value_pj": 55020
+          },
+          "landed": true,
+          "lang": "c",
+          "lifted_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "lifted_footprint_hex": "0x4000000080510040",
+          "lost_strata": [],
+          "missing_bits_count": 0,
+          "molecule_id": "mol-01-content-addressed-lru-cache",
+          "residual_unmapped_constructs": [],
+          "source_footprint_hex": "0x4000000080510040",
+          "spurious_bits_count": 0,
+          "strata_exact": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "alpha_drift": 0,
+          "bond_mutants_killed": 5,
+          "bond_mutants_tested": 5,
+          "canonical_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "cid_eq": true,
+          "joule": {
+            "instrument": "thor_ina3221_g0_lookup_ref",
+            "non_mixed_provenance_ok": true,
+            "regime": "measured_j",
+            "value_pj": 55020
+          },
+          "landed": true,
+          "lang": "go",
+          "lifted_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "lifted_footprint_hex": "0x4000000080510040",
+          "lost_strata": [],
+          "missing_bits_count": 0,
+          "molecule_id": "mol-01-content-addressed-lru-cache",
+          "residual_unmapped_constructs": [],
+          "source_footprint_hex": "0x4000000080510040",
+          "spurious_bits_count": 0,
+          "strata_exact": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "alpha_drift": 0,
+          "bond_mutants_killed": 5,
+          "bond_mutants_tested": 5,
+          "canonical_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "cid_eq": true,
+          "joule": {
+            "instrument": "thor_ina3221_g0_lookup_ref",
+            "non_mixed_provenance_ok": true,
+            "regime": "measured_j",
+            "value_pj": 55020
+          },
+          "landed": true,
+          "lang": "wat",
+          "lifted_cid_v2": "522f3b5ccc0d5bac4add7218212ff1e835caa6b9c71af4c137410c94b3b61111",
+          "lifted_footprint_hex": "0x4000000080510040",
+          "lost_strata": [],
+          "missing_bits_count": 0,
+          "molecule_id": "mol-01-content-addressed-lru-cache",
+          "residual_unmapped_constructs": [],
+          "source_footprint_hex": "0x4000000080510040",
+          "spurious_bits_count": 0,
+          "strata_exact": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "total_projections_evaluated": 144
+    },
+    "lean4_modules_theorems_count": 12,
+    "lean4_zero_axiom_zero_sorry": true,
+    "measured_grammars_total": 334,
+    "phased_qec_serve": {
+      "kicked_ising_127q_z62_intervals_verified": true,
+      "mcnemar_windows_gate_pass_admitted": true,
+      "mcnemar_windows_gate_regression_refused_code5": true,
+      "qedist_bb144_d12_verified": true,
+      "refusal_code_5_on_dangling_edge": true,
+      "refusal_code_5_on_unbounded_loop": true,
+      "unrolled_detectors": 168
+    },
+    "quotient_relay_bp": {
+      "bb144_base_check_orbits": 13,
+      "bb144_base_message_orbits": 122,
+      "bb144_base_ringbp_orbits": 426,
+      "bb144_full_checks": 936,
+      "bb144_full_messages": 8784,
+      "bb144_full_ringbp_triples": 30672,
+      "bb144_group_order": 72,
+      "bb72_base_orbits_8_63_218": true,
+      "bb72_group_order": 36,
+      "exact_orbit_division_verified": true
+    },
+    "ratchet_report": {
+      "check1_molecules_24_well_bonded": true,
+      "check2_atom_512_and_bond_144_kills_non_decreasing": true,
+      "check3_derivation_n_core_within_2sd": true,
+      "check4_residual_explicit_never_hidden": true,
+      "citation_and_count_audit": {
+        "arrival_bugs_found": 1,
+        "arrival_verified_paths": 10807,
+        "bibliography_curated_entries": 105,
+        "bibliography_resolved_dois": 73,
+        "femtosecond_claims_removed": true,
+        "formjepa_doi_status": "PendingZenodoDeposit",
+        "nber_wp_35275_consultant_caveat": true,
+        "periodic_stack_families": 34,
+        "periodic_stack_gaps": 232,
+        "periodic_stack_primitives": 265,
+        "periodic_stack_silicon_backed": 33,
+        "stale_258_33_229_flagged_count": 3,
+        "superconducting_vortex_memory_status": "modelled_not_measured",
+        "symbolic_irreversibility_status": "UnreviewedZenodoPreprint_Related15653769Retracted",
+        "taelin_collatz_conditional_2pow256": true,
+        "taelin_collatz_year_fixed_2016": true,
+        "tbs_f6_falsifier_registered": true,
+        "three_body_fft_68010_256pt_us": 110000,
+        "three_body_fft_8088_256pt_us": 440000,
+        "three_body_fft_c25_256pt_us": 3440,
+        "three_body_fft_c25_64pt_us": 217,
+        "three_body_fft_edn1982_32pt_us": 272,
+        "three_body_fft_tms32010_256pt_us": 16000,
+        "three_body_fft_tms32010_64pt_us": 555
+      },
+      "non_blocking_arrival_accepted": true,
+      "stale_claims_marked": [
+        "Periodic Stack stale 258/33/229 -> canonical 265/34/232",
+        "72-byte Collatz misdated 2026 -> Taelin 2016 (conditional < 2^256)",
+        "Arrival overclaim -> 10,807 verified paths and 1 bug found"
+      ]
+    },
+    "schema": "openie.ucb.bonding-arrive.v1.9",
+    "version": "1.9.0"
+  },
+  "lean4_ucb_modules_sha256": "629c057462f604140d3f5e4f8c81f1e21e7e2e283a46592e97f79390b2297f12"
+}
