@@ -2,9 +2,21 @@
 //! `ucb-core` — The Minimum Basis Nucleus (`N64`) for Software Development and Maintenance.
 
 pub mod constellation_270;
+pub mod handoff_realizability;
 pub mod lifter;
 pub mod molecules;
 pub mod nucleus;
+
+pub use handoff_realizability::{
+    ArrivalRegistrationReceipt, ArrivalSufficientState, ConstellationLandauerProfile,
+    FourAxisLanguageEntry, LANDAUER_300K_YOCTOJOULES_PER_BIT, LandauerEfficacyRankingReport,
+    LanguageCompressionSummary, ProjectionAcceptanceReceipt, ProjectionAcceptanceSignal,
+    ProjectionAcceptanceState, STRATUM_SHORT_CODES, StratumBondingReport,
+    build_landauer_efficacy_ranking, compute_landauer_multiple_300k,
+    compute_landauer_multiple_at_temp, evaluate_projection_acceptance, footprint_strata_mask,
+    language_compression_derivation_summary, score_constellation_270_landauer,
+    verify_assembly_stratum_bonding, verify_canonical_molecules_bonding_closure,
+};
 
 pub use constellation_270::{
     ACTIVE_LINGUIST_BIDIRECTIONAL_TOTAL, CATALOGUED_UNIVERSE_TOTAL,

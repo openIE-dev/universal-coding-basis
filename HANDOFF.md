@@ -41,3 +41,17 @@ See openIE-dev/universal-coding-basis README: N64 with 64/64 bits spanned by 24 
 - https://research.openie.dev/constellation/
 
 This handoff is ready for the dedicated UCB / Constellation implementation agent.
+
+---
+
+## Implementation Completion Receipt (`UCB v1.8.0` — 2026-12-02)
+
+All seven open implementation items are complete, kernel-verified, and exported in `UCB v1.8.0`:
+
+1. **Landauer-Multiple Efficacy Rewrite & Re-Rank (`crates/ucb-core/src/handoff_realizability.rs` + `data/landauer-realizability-v1-8.json`):** Efficacy is scored in exact SI multiples of $k_B T \ln 2$ at $300\text{ K}$ (`2.870979 zJ/bit = 2,871 yJ/bit = 2,870,979 rJ/bit`), proving hardware-invariant rank preservation across node shrink (`7x` CMOS scaling test), recording the `411`-grammar / `263`-of-`270` compression curve (`25` single-language / `28` pooled 90% coverage), and selecting `21` languages under $E \ge 0.5 \land F \ge 0.25$ while demoting `Python`, `JavaScript`, `TypeScript`, `Ruby`, and `Erlang`.
+2. **Citation Gap Closure (`research.openie.dev/constellation/references.bib`):** Merged `105` curated entries (`86` resolved, `73` DOIs), fixing Taelin `2016` ($n < 2^{256}$) 72-byte Collatz, marking Symbolic Irreversibility as unreviewed `2025` Zenodo preprints (related record `10.5281/zenodo.15653769` retracted), replacing FormJEPA placeholder DOI with `'Zenodo deposit pending'`, scoping Arrival to bounded finite-vector parity (`0 miscompilations` never claimed), anchoring Three-Body 64-point FFT strictly to verified `TI SPRU011` (`TMS32010` `555 µs` / `TMS320C25` `217 µs`) + `EDN 1982` (`TBS-F6`), adding NBER WP `35275` consultant-sample caveat, and marking superconducting vortex memory `modeled, not measured`.
+3. **Explicit 8-Stratum Channel Bonding (`verify_assembly_stratum_bonding` + `verify_canonical_molecules_bonding_closure`):** Enforces lossless preservation of every touched stratum (`I:Value .. VIII:Verification`) across composition (`576 / 576` canonical molecule pairs lossless; leaked strata & atom bits explicitly reported).
+4. **Fourth-Axis Verification Strengthened (`crates/ucb-fabric/src/lib.rs` -> `data/basis-optimality.lean`):** Expanded `OpenIE.BasisOptimality` to **`10` zero-axiom, zero-`sorry` Lean 4 theorems**, kernel-proving both sufficiency (`basis64_sufficient_reconstructs_all_24_molecules`) and necessity (`basis64_necessary_every_63bit_subbasis_breaks_molecule_fidelity`) alongside `stratum_bonding_homomorphism_24x24` and MDL optimality (`17,920` bits).
+5. **$O(1)$ Arrival Procedure (`ArrivalSufficientState::{arrive_grammar, arrive_fabric}`):** Incremental sufficient-statistic scoring for arriving surface grammars and physical fabrics without re-deriving prior grammars.
+6. **Explicit Projection Acceptance Signals (`evaluate_projection_acceptance`):** Closed-loop 4-state usability receipt (`UsabilityConfirmed`, `ToolchainAcceptedPendingUsabilityAck`, `RejectedChannelStratumLeak`, `RejectedUnusableProjection`) feeding usability back into the lower `N64` layer.
+7. **Constellation, Three-Body & Cleanroom Sync:** Updated `research.openie.dev/constellation/`, `/papers/three-body/`, `/papers/universal-coding-basis/`, and Cleanroom (`rceforge` / `rcecli` / `cleanroom.openie.dev/workbench/`).

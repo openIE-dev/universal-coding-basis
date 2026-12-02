@@ -1,9 +1,9 @@
 {
   "artifacts": {
     "basis-optimality.lean": {
-      "blake3": "5606044cc4d9b46a30a376ecb049510f278149c679a8cb3676d14af50a5dada7",
-      "bytes": 2181,
-      "sha256": "f1cc40d5f6ea9f36675fa6af1b16216f3c23744f6118e6ff4e636b710700cddb"
+      "blake3": "1177252c7530c99fe94b3e00576e8d45b200eabafa27c8b7cd5bbf76977f53a9",
+      "bytes": 3756,
+      "sha256": "2cab8322de5f9c7f4e82678548c4df3d0b22e683365bbde33cbbf70a61fc7ba1"
     },
     "blueprint-benchmarks.json": {
       "blake3": "c55bbc6e1b59c08a180a0767aedd7007a618cbd2660b9c672cc98be9f1df8be7",
@@ -85,6 +85,11 @@
       "bytes": 6286,
       "sha256": "b9115cb8c4ddaa26035589a27be5b7f66daf96d96be374037e14d67e834bebd5"
     },
+    "landauer-realizability-v1-8.json": {
+      "blake3": "c0763948244ee3916ec57765a3cb170fe1427bdf5bdd10fa6b0f39bc2554389a",
+      "bytes": 19496,
+      "sha256": "d53af13aeff93e2f0d17d17b98f125004931f2629f0a1c64aa97ec461b9df3d5"
+    },
     "langpredict-6-fabrics.jsonl": {
       "blake3": "aaa9ccb6f51469f45e01132462eac56932334a238c70ddfc4370e29267d01b91",
       "bytes": 995,
@@ -161,9 +166,9 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "22b77f7883ad11170655dd013231320b243cf860452422e8c9d292b4f4f7910a",
+      "blake3": "39d3e100506c5cd8d6d6e575b885cdb5ba4af08936c355fc8805ab5a67f27d74",
       "bytes": 10919,
-      "sha256": "18ec30f740aa99446b9b54986af579ef89381f4da492a18fe83b8be08f93d2c3"
+      "sha256": "a4e511b2b1a678628f89ea45cec25e284c99a8b817a607cf1f37a60fb3b8d1f0"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -176,9 +181,9 @@
       "sha256": "4393c58fe00fd877606487d461bf3e74235df396e7ba8441d3b09508c9c49d9c"
     },
     "universal-coding-basis.wai": {
-      "blake3": "88a7c3e050b1844b4108e13b99c6a9228e6a1c9c3640d0709d880b9b7e2e5ca5",
-      "bytes": 397230,
-      "sha256": "e70e9ff078814e283427c50328dfc57c6d4f8eb46becdbaeb27956d8dafcbc73"
+      "blake3": "d00cb0b0ccd18dbb173ebcad4111928b37cfc972c9772886a5e2c7702b04e856",
+      "bytes": 411776,
+      "sha256": "8362040b3035164fc192289385558a31974c4b5e6bad1c791227176798f91db6"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
@@ -277,6 +282,6 @@
   "live_surface_hub": "https://scholar.askdavidc.ai/surface",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v17",
-  "version": "1.7.0"
+  "schema": "openie.ucb.manifest.v18",
+  "version": "1.8.0"
 }

@@ -101,11 +101,11 @@
     {
       "@id": "basis-optimality.lean",
       "@type": "cr:FileObject",
-      "contentSize": "2181",
+      "contentSize": "3756",
       "contentUrl": "https://scholar.askdavidc.ai/api/fabric/lean-mdl-proof.lean",
       "encodingFormat": "text/plain",
       "name": "basis-optimality.lean",
-      "sha256": "f1cc40d5f6ea9f36675fa6af1b16216f3c23744f6118e6ff4e636b710700cddb"
+      "sha256": "2cab8322de5f9c7f4e82678548c4df3d0b22e683365bbde33cbbf70a61fc7ba1"
     },
     {
       "@id": "jcr1-det-cbor-vectors.jsonl",
@@ -153,17 +153,26 @@
       "sha256": "3a8c067f3511b35c2144a054fa4c76580ef1337f43004e262161dae63b4e4c54"
     },
     {
+      "@id": "landauer-realizability-v1-8.json",
+      "@type": "cr:FileObject",
+      "contentSize": "19496",
+      "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/landauer-realizability-v1-8.json",
+      "encodingFormat": "application/json",
+      "name": "landauer-realizability-v1-8.json",
+      "sha256": "d53af13aeff93e2f0d17d17b98f125004931f2629f0a1c64aa97ec461b9df3d5"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "397230",
+      "contentSize": "411776",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "e70e9ff078814e283427c50328dfc57c6d4f8eb46becdbaeb27956d8dafcbc73"
+      "sha256": "8362040b3035164fc192289385558a31974c4b5e6bad1c791227176798f91db6"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "1.7.0"
+  "version": "1.8.0"
 }

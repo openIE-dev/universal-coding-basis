@@ -10,10 +10,13 @@ use std::path::{Path, PathBuf};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use ucb_core::{
-    ACTIVE_LINGUIST_BIDIRECTIONAL_TOTAL, CATALOGUED_UNIVERSE_TOTAL, LANGPREDICT_6_FABRIC_SPECS,
-    MEASURED_270_GRAMMARS, MEASURED_GRAMMARS_TOTAL, SYNTAX_ARCHETYPES_TOTAL,
-    UNIVERSAL_CONSTRUCTS_TOTAL, canonical_molecules, lift_source_to_nucleus,
-    molecules_union_footprint,
+    ACTIVE_LINGUIST_BIDIRECTIONAL_TOTAL, ArrivalSufficientState, CATALOGUED_UNIVERSE_TOTAL,
+    LANDAUER_300K_YOCTOJOULES_PER_BIT, LANGPREDICT_6_FABRIC_SPECS, MEASURED_270_GRAMMARS,
+    MEASURED_GRAMMARS_TOTAL, ProjectionAcceptanceSignal, ProjectionAcceptanceState,
+    SYNTAX_ARCHETYPES_TOTAL, UNIVERSAL_CONSTRUCTS_TOTAL, build_landauer_efficacy_ranking,
+    canonical_molecules, evaluate_projection_acceptance, language_compression_derivation_summary,
+    lift_source_to_nucleus, molecules_union_footprint, score_constellation_270_landauer,
+    verify_assembly_stratum_bonding, verify_canonical_molecules_bonding_closure,
 };
 use ucb_blueprint::{
     canonical_24_software_ecosystems_matrix, canonical_4_verified_blueprints,
@@ -786,9 +789,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
             Ok(())
         }
+        "handoff-channel" | "landauer-verify" => {
+            let payload = build_handoff_v1_8_payload();
+            println!("{}", serde_json::to_string_pretty(&payload)?);
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | handoff-channel | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -818,6 +826,9 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let silicon = run_silicon_v1_5_verification();
     let quantum = run_quantum_v1_6_verification();
     let dreaming = run_dreaming_v1_7_verification();
+    let landauer_ranking = build_landauer_efficacy_ranking();
+    let molecules_bonding_ok = verify_canonical_molecules_bonding_closure();
+    let lean_proof_bundle = export_n64_lean4_and_kani_proofs();
     let exp_ledger = constellation_expansion_ledger();
     let mol_union = molecules_union_footprint();
 
@@ -923,12 +934,27 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && MEASURED_270_GRAMMARS.len() == 270
         && exp_ledger.len() == 16
         && QUANTUM_EDA_FORMAL_16_GRAMMARS.len() == 16
-        && DREAMING_RADHARD_DMA_16_GRAMMARS.len() == 16;
+        && DREAMING_RADHARD_DMA_16_GRAMMARS.len() == 16
+        && landauer_ranking.selected_count == 21
+        && landauer_ranking.demoted_count == 5
+        && landauer_ranking.hardware_invariance_verified
+        && molecules_bonding_ok
+        && lean_proof_bundle.theorems_count == 10
+        && lean_proof_bundle.zero_axiom_purity_admitted;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "1.7.0",
+        "version": "1.8.0",
         "crates_total": 22,
+        "handoff_v1_8_realizability": {
+            "landauer_limit_300k_yj_per_bit": LANDAUER_300K_YOCTOJOULES_PER_BIT,
+            "selected_languages_e05_f025": landauer_ranking.selected_count,
+            "demoted_languages_count": landauer_ranking.demoted_count,
+            "demoted_languages": landauer_ranking.demoted_languages,
+            "hardware_invariance_verified": landauer_ranking.hardware_invariance_verified,
+            "stratum_bonding_576_molecule_pairs_lossless": molecules_bonding_ok,
+            "lean4_zero_axiom_theorems_count": lean_proof_bundle.theorems_count,
+        },
         "open_standards_24_conformant": format!("{}/{}", substrate.open_standards_conformant, substrate.open_standards_total),
         "liquid_silicon_zero_bit_targets": format!("{}/{}", silicon.liquid_silicon_zero_bit_targets, silicon.liquid_silicon_targets_total),
         "measured_grammars_v1_6_total": quantum.measured_grammars_total,
@@ -1533,12 +1559,20 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.7.0)
+    let handoff_v1_8_payload = build_handoff_v1_8_payload();
+    let p_handoff_v1_8 = out_dir.join("landauer-realizability-v1-8.json");
+    fs::write(
+        &p_handoff_v1_8,
+        serde_json::to_vec_pretty(&handoff_v1_8_payload)?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.8.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v17",
-        "version": "1.7.0",
+        "format": "openie.wai1.universal-coding-basis.v18",
+        "version": "1.8.0",
         "license": "Apache-2.0 OR MIT",
+        "handoff_v1_8_realizability": &handoff_v1_8_payload,
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
         "swe_sweep_autorepair_scorecard": {
@@ -1660,6 +1694,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let qtm_bytes = fs::read(&p_quantum_conf)?;
     let dgr_bytes = fs::read(&p_drm_grammars)?;
     let drm_bytes = fs::read(&p_dreaming_conf)?;
+    let lnd_bytes = fs::read(&p_handoff_v1_8)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -1674,7 +1709,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "1.7.0",
+        "version": "1.8.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -1826,6 +1861,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "landauer-realizability-v1-8.json",
+                "name": "landauer-realizability-v1-8.json",
+                "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/landauer-realizability-v1-8.json",
+                "encodingFormat": "application/json",
+                "contentSize": lnd_bytes.len().to_string(),
+                "sha256": sha256_hex(&lnd_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -1840,8 +1884,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v17",
-        "version": "1.7.0",
+        "schema": "openie.ucb.manifest.v18",
+        "version": "1.8.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -1958,6 +2002,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "quantum-v1-6-conformance.json": { "bytes": qtm_bytes.len(), "blake3": blake3::hash(&qtm_bytes).to_hex().to_string(), "sha256": sha256_hex(&qtm_bytes) },
             "dreaming-radhard-dma-16-grammars.jsonl": { "bytes": dgr_bytes.len(), "blake3": blake3::hash(&dgr_bytes).to_hex().to_string(), "sha256": sha256_hex(&dgr_bytes) },
             "dreaming-v1-7-conformance.json": { "bytes": drm_bytes.len(), "blake3": blake3::hash(&drm_bytes).to_hex().to_string(), "sha256": sha256_hex(&drm_bytes) },
+            "landauer-realizability-v1-8.json": { "bytes": lnd_bytes.len(), "blake3": blake3::hash(&lnd_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnd_bytes) },
             "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
             "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
             "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
@@ -1968,11 +2013,92 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v1.7.0 (22 Crates · 318 Measured Grammars: N64 + Dreaming-FDM6Tier-SloshZV-DynamicPECZNE-PauliCheck-RCS78x40-RadHardDICE-TMR-EM10Yr-BareMetalDMA-Medium300I1-Roaring32-DBSPJoin-D269 + Quantum-LRAT-QIR-SPICE46918-5VendorBFT-QFBVTrojan-XyloCUBALIF-MoQ2x-MIH13 + Silicon-fpos-LiquidSilicon9-VAULT16-MLT1-CADJCP-MathGround-WAI2 + Substrate-24of24-JoulePlan-Pool-Mesh-JouleTable-JouleHook-Sense-WAI-Plant2-Satiation + OpenStandards-JouleSpec-JCP-JouleCode-Proof-Sandbox-ARL-SATB-WebDSA + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v1.8.0 (22 Crates · 318 Measured Grammars + Landauer-Multiple Efficacy + 8-Stratum Lossless Channel + 10-Theorem Zero-Axiom Lean4 Necessity/Sufficiency + O(1) Arrival + Projection Acceptance: N64 + Dreaming-FDM6Tier-SloshZV-DynamicPECZNE-PauliCheck-RCS78x40-RadHardDICE-TMR-EM10Yr-BareMetalDMA-Medium300I1-Roaring32-DBSPJoin-D269 + Quantum-LRAT-QIR-SPICE46918-5VendorBFT-QFBVTrojan-XyloCUBALIF-MoQ2x-MIH13 + Silicon-fpos-LiquidSilicon9-VAULT16-MLT1-CADJCP-MathGround-WAI2 + Substrate-24of24-JoulePlan-Pool-Mesh-JouleTable-JouleHook-Sense-WAI-Plant2-Satiation + OpenStandards-JouleSpec-JCP-JouleCode-Proof-Sandbox-ARL-SATB-WebDSA + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );
     Ok(())
+}
+
+fn build_handoff_v1_8_payload() -> serde_json::Value {
+    let compression = language_compression_derivation_summary();
+    let ranking = build_landauer_efficacy_ranking();
+    let constellation_landauer = score_constellation_270_landauer();
+    let molecules_closure = verify_canonical_molecules_bonding_closure();
+    let clean_bonding = verify_assembly_stratum_bonding(
+        &[0x0100_0001_0001_0101, 0x0200_0100_0100_0202],
+        0x0300_0101_0101_0303,
+        0,
+    );
+    let leaked_bonding = verify_assembly_stratum_bonding(
+        &[0x0100_0001_0001_0101, 0x0200_0100_0100_0202],
+        0x0000_0101_0101_0303,
+        0,
+    );
+    let mut arrival_state = ArrivalSufficientState::seeded_v1_8();
+    let arrived_grammar = arrival_state.arrive_grammar(
+        "dafny-4.9",
+        0.79,
+        0.95,
+        62,
+        64,
+        0x8141_0101_0101_0105,
+        128,
+    );
+    let arrived_fabric = arrival_state.arrive_fabric("sky130-lut6-cell", 18, 64, 300_000, false);
+
+    let confirmed_proj = evaluate_projection_acceptance(&ProjectionAcceptanceSignal {
+        target_language: "rust".to_string(),
+        source_footprint_u64: 0x0301_0101_0101_0103,
+        projected_footprint_u64: 0x0301_0101_0101_0103,
+        syntax_and_typecheck_ok: true,
+        debruijn_roundtrip_zero_drift: true,
+        isolated_spec_replay_ok: true,
+        downstream_usability_ack: true,
+    });
+    let leaked_proj = evaluate_projection_acceptance(&ProjectionAcceptanceSignal {
+        target_language: "python".to_string(),
+        source_footprint_u64: 0x0301_0101_0101_0103,
+        projected_footprint_u64: 0x0001_0101_0101_0103,
+        syntax_and_typecheck_ok: true,
+        debruijn_roundtrip_zero_drift: true,
+        isolated_spec_replay_ok: true,
+        downstream_usability_ack: true,
+    });
+    debug_assert_eq!(confirmed_proj.state, ProjectionAcceptanceState::UsabilityConfirmed);
+    debug_assert_eq!(leaked_proj.state, ProjectionAcceptanceState::RejectedChannelStratumLeak);
+
+    let lean_proof = export_n64_lean4_and_kani_proofs();
+
+    json!({
+        "schema": "openie.ucb.handoff-realizability.v1.8",
+        "version": "1.8.0",
+        "executive_model": "Meaning lives in the abstract N64 basis (64 orthogonal elements / 8 strata packed into u64). Surface languages are projections; strata imply lossless channel bonding rules (not a gate).",
+        "language_compression_derivation": compression,
+        "landauer_efficacy_ranking": ranking,
+        "constellation_270_landauer_sample_count": constellation_landauer.len(),
+        "constellation_270_landauer_top_12": &constellation_landauer[..12.min(constellation_landauer.len())],
+        "stratum_bonding": {
+            "canonical_24x24_molecules_closure_lossless": molecules_closure,
+            "sample_lossless_assembly": clean_bonding,
+            "sample_leaked_assembly": leaked_bonding,
+        },
+        "fourth_axis_lean4_verification": {
+            "lean_toolchain": lean_proof.lean_toolchain,
+            "theorems_count": lean_proof.theorems_count,
+            "custom_axioms_count": lean_proof.custom_axioms_count,
+            "sorry_or_admit_count": lean_proof.sorry_or_admit_count,
+            "zero_axiom_purity_admitted": lean_proof.zero_axiom_purity_admitted,
+        },
+        "arrival_procedure_o1": {
+            "sample_grammar_arrival": arrived_grammar,
+            "sample_fabric_arrival": arrived_fabric,
+        },
+        "projection_acceptance_signals": {
+            "sample_confirmed_projection": confirmed_proj,
+            "sample_rejected_stratum_leak": leaked_proj,
+        }
+    })
 }
 
 fn cmd_sweep(dir: &Path) -> Result<(), Box<dyn std::error::Error>> {

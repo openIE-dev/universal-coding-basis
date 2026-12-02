@@ -1,0 +1,580 @@
+{
+  "arrival_procedure_o1": {
+    "sample_fabric_arrival": {
+      "arrival_id": "sky130-lut6-cell",
+      "arrival_kind": "fabric",
+      "complexity_class": "O(1) sufficient-statistic update",
+      "full_rederivation_performed": false,
+      "landauer_multiple_300k": 97963098,
+      "qualified_e05_f025": true,
+      "translation_validation_scope": "Fabric registered under modeled_j analytical (never mixed with measured_j)",
+      "updated_state": {
+        "cumulative_covered_strata_8bit": 255,
+        "fabric_count": 23,
+        "grammar_count": 319,
+        "max_landauer_multiple": 283004508218,
+        "min_landauer_multiple": 65308732,
+        "selected_e05_f025_count": 22
+      }
+    },
+    "sample_grammar_arrival": {
+      "arrival_id": "dafny-4.9",
+      "arrival_kind": "grammar",
+      "complexity_class": "O(1) sufficient-statistic update",
+      "full_rederivation_performed": false,
+      "landauer_multiple_300k": 337428452,
+      "qualified_e05_f025": true,
+      "translation_validation_scope": "Verified on 128/128 bounded translation-validation vectors (finite-probe parity; arbitrary-program '0 miscompilations' never claimed)",
+      "updated_state": {
+        "cumulative_covered_strata_8bit": 255,
+        "fabric_count": 22,
+        "grammar_count": 319,
+        "max_landauer_multiple": 283004508218,
+        "min_landauer_multiple": 65308732,
+        "selected_e05_f025_count": 22
+      }
+    }
+  },
+  "constellation_270_landauer_sample_count": 270,
+  "constellation_270_landauer_top_12": [
+    {
+      "constructs_c": 43,
+      "estimated_landauer_multiple_300k": 223138169,
+      "family": "Hardware HDL",
+      "id": "systemverilog",
+      "surface_per_construct": 14.3
+    },
+    {
+      "constructs_c": 47,
+      "estimated_landauer_multiple_300k": 484373100,
+      "family": "SQL",
+      "id": "sql",
+      "surface_per_construct": 12.4
+    },
+    {
+      "constructs_c": 41,
+      "estimated_landauer_multiple_300k": 217695775,
+      "family": "Hardware HDL",
+      "id": "verilog",
+      "surface_per_construct": 14.12
+    },
+    {
+      "constructs_c": 57,
+      "estimated_landauer_multiple_300k": 353755635,
+      "family": "C family",
+      "id": "apex",
+      "surface_per_construct": 9.84
+    },
+    {
+      "constructs_c": 51,
+      "estimated_landauer_multiple_300k": 1088478877,
+      "family": "Legacy / business",
+      "id": "al",
+      "surface_per_construct": 10.16
+    },
+    {
+      "constructs_c": 32,
+      "estimated_landauer_multiple_300k": 1153787610,
+      "family": "Legacy / business",
+      "id": "cobol",
+      "surface_per_construct": 15.94
+    },
+    {
+      "constructs_c": 44,
+      "estimated_landauer_multiple_300k": 141502254,
+      "family": "Hardware HDL",
+      "id": "vhdl",
+      "surface_per_construct": 6.84
+    },
+    {
+      "constructs_c": 71,
+      "estimated_landauer_multiple_300k": 288446902,
+      "family": "C family",
+      "id": "d",
+      "surface_per_construct": 4.0
+    },
+    {
+      "constructs_c": 44,
+      "estimated_landauer_multiple_300k": 386410001,
+      "family": "ML family",
+      "id": "ocaml",
+      "surface_per_construct": 6.27
+    },
+    {
+      "constructs_c": 44,
+      "estimated_landauer_multiple_300k": 380967607,
+      "family": "logic",
+      "id": "TLA+",
+      "surface_per_construct": 6.2
+    },
+    {
+      "constructs_c": 71,
+      "estimated_landauer_multiple_300k": 1023170145,
+      "family": "markup",
+      "id": "razor",
+      "surface_per_construct": 3.8
+    },
+    {
+      "constructs_c": 31,
+      "estimated_landauer_multiple_300k": 440833945,
+      "family": "IDL / serialization",
+      "id": "idl",
+      "surface_per_construct": 8.61
+    }
+  ],
+  "executive_model": "Meaning lives in the abstract N64 basis (64 orthogonal elements / 8 strata packed into u64). Surface languages are projections; strata imply lossless channel bonding rules (not a gate).",
+  "fourth_axis_lean4_verification": {
+    "custom_axioms_count": 0,
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "sorry_or_admit_count": 0,
+    "theorems_count": 10,
+    "zero_axiom_purity_admitted": true
+  },
+  "landauer_efficacy_ranking": {
+    "compression": {
+      "canonical_names_covered": 263,
+      "canonical_names_universe": 270,
+      "grammars_analyzed_total": 411,
+      "n64_orthogonal_elements": 64,
+      "n64_strata_count": 8,
+      "pooled_corpus_90pct_constructs": 28,
+      "single_language_90pct_constructs": 25,
+      "universal_constructs_total": 131
+    },
+    "demoted_count": 5,
+    "demoted_languages": [
+      "Erlang",
+      "TypeScript",
+      "JavaScript",
+      "Python",
+      "Ruby"
+    ],
+    "entries": [
+      {
+        "canonical_op_energy_pj": 12,
+        "expressiveness_e": 0.74,
+        "family": "Hardware HDL",
+        "formalism_f": 0.82,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 65308732,
+        "language": "SystemVerilog",
+        "rank": 1,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: cycle-accurate RTL + SVA formal miter equivalence",
+        "turing_complete": true,
+        "verification_v": 0.88
+      },
+      {
+        "canonical_op_energy_pj": 12,
+        "expressiveness_e": 0.73,
+        "family": "Hardware HDL",
+        "formalism_f": 0.84,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 65308732,
+        "language": "VHDL",
+        "rank": 2,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: strong subtype ranges + deterministic delta-cycle semantics",
+        "turing_complete": true,
+        "verification_v": 0.875
+      },
+      {
+        "canonical_op_energy_pj": 14,
+        "expressiveness_e": 0.76,
+        "family": "Hardware HDL",
+        "formalism_f": 0.79,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 76193521,
+        "language": "Chisel",
+        "rank": 3,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: FIRRTL typed hardware graph lowering to gate-level LUTs",
+        "turing_complete": true,
+        "verification_v": 0.85
+      },
+      {
+        "canonical_op_energy_pj": 39,
+        "expressiveness_e": 0.54,
+        "family": "Logic",
+        "formalism_f": 0.83,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 212253381,
+        "language": "Datalog",
+        "rank": 4,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: monotone polynomial-time fixpoint (CALM confluent)",
+        "turing_complete": false,
+        "verification_v": 0.885
+      },
+      {
+        "canonical_op_energy_pj": 43,
+        "expressiveness_e": 0.88,
+        "family": "Modern systems",
+        "formalism_f": 0.86,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 234022958,
+        "language": "Rust",
+        "rank": 5,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: affine ownership + #![no_std] zero-overhead lowering",
+        "turing_complete": true,
+        "verification_v": 0.89
+      },
+      {
+        "canonical_op_energy_pj": 43,
+        "expressiveness_e": 0.79,
+        "family": "Modern systems",
+        "formalism_f": 0.68,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 234022958,
+        "language": "Zig",
+        "rank": 6,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: explicit allocators + comptime specialization",
+        "turing_complete": true,
+        "verification_v": 0.76
+      },
+      {
+        "canonical_op_energy_pj": 43,
+        "expressiveness_e": 0.72,
+        "family": "C family",
+        "formalism_f": 0.52,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 234022958,
+        "language": "C",
+        "rank": 7,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: direct register/memory mapping when paired with CompCert/CBMC",
+        "turing_complete": true,
+        "verification_v": 0.68
+      },
+      {
+        "canonical_op_energy_pj": 44,
+        "expressiveness_e": 0.78,
+        "family": "Modern systems",
+        "formalism_f": 0.89,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 239465353,
+        "language": "ATS",
+        "rank": 8,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: proof-carrying linear views at C instruction parity",
+        "turing_complete": true,
+        "verification_v": 0.91
+      },
+      {
+        "canonical_op_energy_pj": 45,
+        "expressiveness_e": 0.81,
+        "family": "Modern systems",
+        "formalism_f": 0.88,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 244907747,
+        "language": "Ada / SPARK",
+        "rank": 9,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: GNATprove contracts + bounded stack WCET",
+        "turing_complete": true,
+        "verification_v": 0.925
+      },
+      {
+        "canonical_op_energy_pj": 46,
+        "expressiveness_e": 0.85,
+        "family": "C family",
+        "formalism_f": 0.56,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 250350141,
+        "language": "C++20",
+        "rank": 10,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: constexpr zero-cost templates under bounded profile",
+        "turing_complete": true,
+        "verification_v": 0.7
+      },
+      {
+        "canonical_op_energy_pj": 48,
+        "expressiveness_e": 0.89,
+        "family": "Proof assistants",
+        "formalism_f": 0.98,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 261234930,
+        "language": "Lean 4",
+        "rank": 11,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: zero-axiom kernel verification + unboxed C/LLVM emission",
+        "turing_complete": true,
+        "verification_v": 0.99
+      },
+      {
+        "canonical_op_energy_pj": 49,
+        "expressiveness_e": 0.71,
+        "family": "IR / Bytecode",
+        "formalism_f": 0.76,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 266677325,
+        "language": "Wasm / WAT",
+        "rank": 12,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: deterministic stack validation + linear memory sandbox",
+        "turing_complete": true,
+        "verification_v": 0.845
+      },
+      {
+        "canonical_op_energy_pj": 50,
+        "expressiveness_e": 0.86,
+        "family": "Proof assistants",
+        "formalism_f": 0.94,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 272119719,
+        "language": "F*",
+        "rank": 13,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: Dijkstra monads + KaRaMeL zero-boxing C lowering",
+        "turing_complete": true,
+        "verification_v": 0.955
+      },
+      {
+        "canonical_op_energy_pj": 52,
+        "expressiveness_e": 0.87,
+        "family": "Proof assistants",
+        "formalism_f": 0.97,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 283004508,
+        "language": "Coq / Rocq",
+        "rank": 14,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: Calculus of Inductive Constructions + certified extraction",
+        "turing_complete": true,
+        "verification_v": 0.985
+      },
+      {
+        "canonical_op_energy_pj": 54,
+        "expressiveness_e": 0.77,
+        "family": "Logic",
+        "formalism_f": 0.85,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 293889296,
+        "language": "Mercury",
+        "rank": 15,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: declared purity, determinism, and uniqueness modes",
+        "turing_complete": true,
+        "verification_v": 0.87
+      },
+      {
+        "canonical_op_energy_pj": 55,
+        "expressiveness_e": 0.84,
+        "family": "Proof assistants",
+        "formalism_f": 0.91,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 299331691,
+        "language": "Idris 2",
+        "rank": 16,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: Quantitative Type Theory (0/1/omega) linear bit erasure",
+        "turing_complete": true,
+        "verification_v": 0.93
+      },
+      {
+        "canonical_op_energy_pj": 58,
+        "expressiveness_e": 0.85,
+        "family": "Proof assistants",
+        "formalism_f": 0.95,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 315658874,
+        "language": "Agda",
+        "rank": 17,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: Martin-Lof dependent types + totality checker",
+        "turing_complete": true,
+        "verification_v": 0.96
+      },
+      {
+        "canonical_op_energy_pj": 62,
+        "expressiveness_e": 0.62,
+        "family": "Relational",
+        "formalism_f": 0.72,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 337428452,
+        "language": "SQL",
+        "rank": 18,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: Codd relational algebra + recursive CTE fixpoints",
+        "turing_complete": true,
+        "verification_v": 0.81
+      },
+      {
+        "canonical_op_energy_pj": 64,
+        "expressiveness_e": 0.8,
+        "family": "Proof assistants",
+        "formalism_f": 0.87,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 348313240,
+        "language": "Dafny",
+        "rank": 19,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: preconditions/postconditions/variants verified pre-codegen",
+        "turing_complete": true,
+        "verification_v": 0.915
+      },
+      {
+        "canonical_op_energy_pj": 68,
+        "expressiveness_e": 0.83,
+        "family": "ML family",
+        "formalism_f": 0.78,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 370082818,
+        "language": "OCaml",
+        "rank": 20,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: Hindley-Milner + module functors with native compilation",
+        "turing_complete": true,
+        "verification_v": 0.82
+      },
+      {
+        "canonical_op_energy_pj": 76,
+        "expressiveness_e": 0.84,
+        "family": "Haskell family",
+        "formalism_f": 0.81,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 413621973,
+        "language": "Haskell",
+        "rank": 21,
+        "selected_e05_f025": true,
+        "status_rationale": "Selected: purity + LiquidHaskell refinement types",
+        "turing_complete": true,
+        "verification_v": 0.835
+      },
+      {
+        "canonical_op_energy_pj": 7400,
+        "expressiveness_e": 0.69,
+        "family": "BEAM / concurrent",
+        "formalism_f": 0.21,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 40273718477,
+        "language": "Erlang",
+        "rank": 22,
+        "selected_e05_f025": false,
+        "status_rationale": "Demoted (F = 0.21 < 0.25): dynamically tagged BEAM terms + copying mailbox heap churn",
+        "turing_complete": true,
+        "verification_v": 0.39
+      },
+      {
+        "canonical_op_energy_pj": 9800,
+        "expressiveness_e": 0.76,
+        "family": "JavaScript family",
+        "formalism_f": 0.22,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 53335465010,
+        "language": "TypeScript",
+        "rank": 23,
+        "selected_e05_f025": false,
+        "status_rationale": "Demoted (F = 0.22 < 0.25): structural types erased completely before V8 execution; unsound any/variance",
+        "turing_complete": true,
+        "verification_v": 0.34
+      },
+      {
+        "canonical_op_energy_pj": 10200,
+        "expressiveness_e": 0.74,
+        "family": "JavaScript family",
+        "formalism_f": 0.14,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 55512422765,
+        "language": "JavaScript",
+        "rank": 24,
+        "selected_e05_f025": false,
+        "status_rationale": "Demoted (F = 0.14 < 0.25): implicit coercion + deopt bailouts + NaN-boxed heap churn",
+        "turing_complete": true,
+        "verification_v": 0.24
+      },
+      {
+        "canonical_op_energy_pj": 45000,
+        "expressiveness_e": 0.78,
+        "family": "Python family",
+        "formalism_f": 0.18,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 244907747496,
+        "language": "Python",
+        "rank": 25,
+        "selected_e05_f025": false,
+        "status_rationale": "Demoted (F = 0.18 < 0.25): PyObject refcount + dict attribute lookup erases ~10^3x more bits/op",
+        "turing_complete": true,
+        "verification_v": 0.26
+      },
+      {
+        "canonical_op_energy_pj": 52000,
+        "expressiveness_e": 0.72,
+        "family": "Ruby family",
+        "formalism_f": 0.15,
+        "irreversible_bits_erased": 64,
+        "landauer_multiple_300k": 283004508218,
+        "language": "Ruby",
+        "rank": 26,
+        "selected_e05_f025": false,
+        "status_rationale": "Demoted (F = 0.15 < 0.25): open classes + dynamic method-cache invalidation",
+        "turing_complete": true,
+        "verification_v": 0.23
+      }
+    ],
+    "hardware_invariance_verified": true,
+    "landauer_300k_yj_per_bit": 2871,
+    "landauer_300k_zj_per_bit": 2.870979,
+    "selected_count": 21
+  },
+  "language_compression_derivation": {
+    "canonical_names_covered": 263,
+    "canonical_names_universe": 270,
+    "grammars_analyzed_total": 411,
+    "n64_orthogonal_elements": 64,
+    "n64_strata_count": 8,
+    "pooled_corpus_90pct_constructs": 28,
+    "single_language_90pct_constructs": 25,
+    "universal_constructs_total": 131
+  },
+  "projection_acceptance_signals": {
+    "sample_confirmed_projection": {
+      "diagnostic": "Projection usable: lossless N64 stratum preservation + toolchain clean + downstream ack",
+      "leaked_strata_mask_8bit": 0,
+      "state": "UsabilityConfirmed",
+      "target_language": "rust",
+      "usable_for_downstream": true
+    },
+    "sample_rejected_stratum_leak": {
+      "diagnostic": "Projection leaked N64 strata [\"VIII:Verification\"] (bits 0x0300000000000000)",
+      "leaked_strata_mask_8bit": 128,
+      "state": "RejectedChannelStratumLeak",
+      "target_language": "python",
+      "usable_for_downstream": false
+    }
+  },
+  "schema": "openie.ucb.handoff-realizability.v1.8",
+  "stratum_bonding": {
+    "canonical_24x24_molecules_closure_lossless": true,
+    "sample_leaked_assembly": {
+      "actual_strata_mask_8bit": 63,
+      "assembled_footprint_u64": 1103823438595,
+      "channel_lossless": false,
+      "component_count": 2,
+      "discharged_cospan_mask_u64": 0,
+      "leaked_atom_bits_u64": 216172782113783808,
+      "leaked_strata_mask_8bit": 128,
+      "leaked_strata_names": [
+        "VIII:Verification"
+      ],
+      "required_strata_mask_8bit": 191,
+      "union_input_footprint_u64": 216173885937222403
+    },
+    "sample_lossless_assembly": {
+      "actual_strata_mask_8bit": 191,
+      "assembled_footprint_u64": 216173885937222403,
+      "channel_lossless": true,
+      "component_count": 2,
+      "discharged_cospan_mask_u64": 0,
+      "leaked_atom_bits_u64": 0,
+      "leaked_strata_mask_8bit": 0,
+      "leaked_strata_names": [],
+      "required_strata_mask_8bit": 191,
+      "union_input_footprint_u64": 216173885937222403
+    }
+  },
+  "version": "1.8.0"
+}
