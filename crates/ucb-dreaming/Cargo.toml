@@ -1,0 +1,14 @@
+[package]
+name = "ucb-dreaming"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "22nd-Crate Six-Tier Formulaic Dreaming (FDM-6TIER-v1), Dynamic Mid-Circuit PEC/ZNE & Pauli-Check Bounds, Space/Avionics Rad-Hard 12T DICE/TMR/EM, Bare-Metal DMA/MMIO/IOMMU Verifier, D407-D409 300-Picture I1 Shards, RoaringBitmap32 + Bilinear DBSP & 318-Grammar Kernel (#![no_std], #![forbid(unsafe_code)])."
+
+[dependencies]
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+sha2 = { workspace = true, default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true

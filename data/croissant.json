@@ -144,17 +144,26 @@
       "sha256": "37a37a2988a42a16642c6ea11e451b08094d73e8ec10ad5731986b53c8751061"
     },
     {
+      "@id": "dreaming-radhard-dma-16-grammars.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "2946",
+      "contentUrl": "https://scholar.askdavidc.ai/api/dreaming/grammars-16.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "dreaming-radhard-dma-16-grammars.jsonl",
+      "sha256": "3a8c067f3511b35c2144a054fa4c76580ef1337f43004e262161dae63b4e4c54"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "393540",
+      "contentSize": "397230",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "1627cc2595d53129df5a6257de72ff3afc84098832740ec451f87d41dae0043e"
+      "sha256": "e70e9ff078814e283427c50328dfc57c6d4f8eb46becdbaeb27956d8dafcbc73"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "1.6.0"
+  "version": "1.7.0"
 }

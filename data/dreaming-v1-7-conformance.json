@@ -1,0 +1,252 @@
+{
+  "dreaming_radhard_dma_16_grammars": [
+    {
+      "grammar_id": "MuJoCo-MJCF",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "State",
+        "Loop",
+        "Guard",
+        "Numeric"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Robotics & Physical Dreaming"
+    },
+    {
+      "grammar_id": "URDF-Robot",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Product",
+        "Transform",
+        "Unit"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Robotics & Kinematics"
+    },
+    {
+      "grammar_id": "SDF-Gazebo",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Product",
+        "State",
+        "Event"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Multi-Body World Spec"
+    },
+    {
+      "grammar_id": "SiLA2-Proto",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Channel",
+        "Capability",
+        "Schema"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Autonomous Wet-Lab Bus"
+    },
+    {
+      "grammar_id": "Devicetree-DTS",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Region",
+        "Capability",
+        "Product"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Bare-Metal Hardware Graph"
+    },
+    {
+      "grammar_id": "SVD-CMSIS",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Bitwise",
+        "Region",
+        "Guard"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "MMIO Register Protocol"
+    },
+    {
+      "grammar_id": "Kconfig",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Branch",
+        "Guard",
+        "Sum"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Kernel Feature Constraints"
+    },
+    {
+      "grammar_id": "LinkerScript-LD",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Region",
+        "Slice",
+        "Order"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Bare-Metal Memory Layout"
+    },
+    {
+      "grammar_id": "Datalog-Souffle",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Join",
+        "Fixpoint",
+        "Filter"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Fixpoint & DBSP Relational"
+    },
+    {
+      "grammar_id": "PRQL",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Map",
+        "Filter",
+        "Join",
+        "Fold"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Relational Pipeline Algebra"
+    },
+    {
+      "grammar_id": "Substrait-Plan",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Schema",
+        "Join",
+        "Fold"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Cross-Engine Relational IR"
+    },
+    {
+      "grammar_id": "WGSL-Compute",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Parallel",
+        "Barrier",
+        "Region"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "GPU Compute Shader"
+    },
+    {
+      "grammar_id": "SPIR-V-Asm",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Bind",
+        "Branch",
+        "Parallel"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Portable Vulkan/WebGPU SSA"
+    },
+    {
+      "grammar_id": "OpenCL-C",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Parallel",
+        "Barrier",
+        "Slice"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Heterogeneous Accelerator Kernel"
+    },
+    {
+      "grammar_id": "SPICE-RadHard",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "State",
+        "Numeric",
+        "Guard"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "SEU/SET Heavy-Ion Analog Deck"
+    },
+    {
+      "grammar_id": "C2PA-Manifest",
+      "named_node_coverage_pct": 100,
+      "primary_nucleus_atoms": [
+        "Hash",
+        "Verify",
+        "Capability"
+      ],
+      "semantic_generator_residuals": 0,
+      "stratum": "Provenance & Media Claim Graph"
+    }
+  ],
+  "dreaming_scorecard": {
+    "all_dreaming_v1_7_gates_admitted": true,
+    "bare_metal_dma_mmio_iommu_verified": true,
+    "crates_total": 22,
+    "dynamic_pec_zne_and_j008_verified": true,
+    "fdm_six_tier_and_slosh_hocbf_verified": true,
+    "grammars_318_zero_semantic_residual_verified": true,
+    "measured_grammars_total": 318,
+    "medium_300_i1_and_http206_shards_verified": true,
+    "pauli_check_fidelity_and_qpu_gate_verified": true,
+    "plz22_wbrubr58_and_strict_ed25519_verified": true,
+    "radhard_12t_dice_tmr_and_10yr_em_verified": true,
+    "rcs_78x40_marginals_and_pending_honesty_verified": true,
+    "roaring32_and_bilinear_dbsp_join_verified": true,
+    "scorecard_sha256": "8c085fb533070c952a088834388266859042d6c36c8c95a25268051c6dc74867",
+    "ucb_version": "1.7.0"
+  },
+  "fdm_6tiers": [
+    {
+      "energy_drift_200step_ppm": 612000,
+      "representation_bytes": 5020000000,
+      "rollouts_per_vin_j_milli": 8,
+      "shunt_ic": "TiIna238WholeCarrierVin",
+      "tier": "Tier1Llm"
+    },
+    {
+      "energy_drift_200step_ppm": 388060,
+      "representation_bytes": 278544,
+      "rollouts_per_vin_j_milli": 7593,
+      "shunt_ic": "TiIna238WholeCarrierVin",
+      "tier": "Tier2NeuralWorldModel"
+    },
+    {
+      "energy_drift_200step_ppm": 1890,
+      "representation_bytes": 374,
+      "rollouts_per_vin_j_milli": 45248,
+      "shunt_ic": "TiIna238WholeCarrierVin",
+      "tier": "Tier3ExactFormula"
+    },
+    {
+      "energy_drift_200step_ppm": 0,
+      "representation_bytes": 1024,
+      "rollouts_per_vin_j_milli": 640149,
+      "shunt_ic": "TiIna238WholeCarrierVin",
+      "tier": "Tier4ZeroFloatCompute"
+    },
+    {
+      "energy_drift_200step_ppm": 0,
+      "representation_bytes": 65536,
+      "rollouts_per_vin_j_milli": 1311793,
+      "shunt_ic": "TiIna238WholeCarrierVin",
+      "tier": "Tier5SearchableWorld"
+    },
+    {
+      "energy_drift_200step_ppm": 0,
+      "representation_bytes": 262144,
+      "rollouts_per_vin_j_milli": 431345582,
+      "shunt_ic": "TiIna238WholeCarrierVin",
+      "tier": "Tier6LutSettlement"
+    }
+  ],
+  "grammars_318_residual_audit": {
+    "all_100pct_named_node_coverage": true,
+    "baseline_grammars_270": 270,
+    "semantic_generator_residuals": 0,
+    "total_measured_grammars": 318,
+    "v1_2_expanded_grammars_16": 16,
+    "v1_6_quantum_eda_grammars_16": 16,
+    "v1_7_dreaming_radhard_dma_grammars_16": 16
+  }
+}

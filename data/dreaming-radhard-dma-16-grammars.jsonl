@@ -1,0 +1,16 @@
+{"grammar_id":"MuJoCo-MJCF","stratum":"Robotics & Physical Dreaming","named_node_coverage_pct":100,"primary_nucleus_atoms":["State","Loop","Guard","Numeric"],"semantic_generator_residuals":0}
+{"grammar_id":"URDF-Robot","stratum":"Robotics & Kinematics","named_node_coverage_pct":100,"primary_nucleus_atoms":["Product","Transform","Unit"],"semantic_generator_residuals":0}
+{"grammar_id":"SDF-Gazebo","stratum":"Multi-Body World Spec","named_node_coverage_pct":100,"primary_nucleus_atoms":["Product","State","Event"],"semantic_generator_residuals":0}
+{"grammar_id":"SiLA2-Proto","stratum":"Autonomous Wet-Lab Bus","named_node_coverage_pct":100,"primary_nucleus_atoms":["Channel","Capability","Schema"],"semantic_generator_residuals":0}
+{"grammar_id":"Devicetree-DTS","stratum":"Bare-Metal Hardware Graph","named_node_coverage_pct":100,"primary_nucleus_atoms":["Region","Capability","Product"],"semantic_generator_residuals":0}
+{"grammar_id":"SVD-CMSIS","stratum":"MMIO Register Protocol","named_node_coverage_pct":100,"primary_nucleus_atoms":["Bitwise","Region","Guard"],"semantic_generator_residuals":0}
+{"grammar_id":"Kconfig","stratum":"Kernel Feature Constraints","named_node_coverage_pct":100,"primary_nucleus_atoms":["Branch","Guard","Sum"],"semantic_generator_residuals":0}
+{"grammar_id":"LinkerScript-LD","stratum":"Bare-Metal Memory Layout","named_node_coverage_pct":100,"primary_nucleus_atoms":["Region","Slice","Order"],"semantic_generator_residuals":0}
+{"grammar_id":"Datalog-Souffle","stratum":"Fixpoint & DBSP Relational","named_node_coverage_pct":100,"primary_nucleus_atoms":["Join","Fixpoint","Filter"],"semantic_generator_residuals":0}
+{"grammar_id":"PRQL","stratum":"Relational Pipeline Algebra","named_node_coverage_pct":100,"primary_nucleus_atoms":["Map","Filter","Join","Fold"],"semantic_generator_residuals":0}
+{"grammar_id":"Substrait-Plan","stratum":"Cross-Engine Relational IR","named_node_coverage_pct":100,"primary_nucleus_atoms":["Schema","Join","Fold"],"semantic_generator_residuals":0}
+{"grammar_id":"WGSL-Compute","stratum":"GPU Compute Shader","named_node_coverage_pct":100,"primary_nucleus_atoms":["Parallel","Barrier","Region"],"semantic_generator_residuals":0}
+{"grammar_id":"SPIR-V-Asm","stratum":"Portable Vulkan/WebGPU SSA","named_node_coverage_pct":100,"primary_nucleus_atoms":["Bind","Branch","Parallel"],"semantic_generator_residuals":0}
+{"grammar_id":"OpenCL-C","stratum":"Heterogeneous Accelerator Kernel","named_node_coverage_pct":100,"primary_nucleus_atoms":["Parallel","Barrier","Slice"],"semantic_generator_residuals":0}
+{"grammar_id":"SPICE-RadHard","stratum":"SEU/SET Heavy-Ion Analog Deck","named_node_coverage_pct":100,"primary_nucleus_atoms":["State","Numeric","Guard"],"semantic_generator_residuals":0}
+{"grammar_id":"C2PA-Manifest","stratum":"Provenance & Media Claim Graph","named_node_coverage_pct":100,"primary_nucleus_atoms":["Hash","Verify","Capability"],"semantic_generator_residuals":0}
