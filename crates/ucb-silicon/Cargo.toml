@@ -1,0 +1,15 @@
+[package]
+name = "ucb-silicon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "20th-Crate Hardware-to-Wafer Silicon & WAI1/WAI2 Conformance Kernel (#![no_std]): fpos content-addressed hardware discovery & total register-recipe derivation, Phase-6 Liquid Silicon confluent morphisms (WSLSZC01, exact Pythagorean Givens-butterfly, Mill Core + Titans integer LoRA, K=4 Cinder speculation, WLIQKV01 KV, 3-of-4 BFT), VAULT16 64 KB SRAM LUT6 + MLT1 5-mode codec + hle canary quarantine, openie-cad/MathGround physical-safety & CAD EnergyReceipt bridge, and deep WAI Core 1.0 / WAI2 (1.1) reader-limit & JWP verifier."
+
+[dependencies]
+blake3 = { workspace = true, default-features = false }
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+sha2 = { workspace = true, default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true

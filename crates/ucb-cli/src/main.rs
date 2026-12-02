@@ -55,6 +55,14 @@ use ucb_omni::{
     canonical_10_omni_compilers_survey, canonical_22_compute_fabrics,
     canonical_48_unsiloed_languages, run_omni_compiler_benchmark,
 };
+use ucb_silicon::{
+    FposRecipeStep, LIQUID_SILICON_9_TARGETS, audit_vault16_sram_budget, build_wai_container_bytes,
+    canonical_nrf52832_timer4_and_ficr, derive_fpos_register_plan,
+    encode_and_verify_mlt1_5mode_roundtrip, evaluate_k4_cinder_causal_speculation,
+    evaluate_mill_core_titans_plasticity_and_bft, inspect_wai_container_deep,
+    run_silicon_v1_5_verification, verify_9_target_pythagorean_confluence,
+    verify_cad_physics_kani_invariants, verify_mathground_silicon_and_rabitq,
+};
 use ucb_standards::{
     AI_READS_HUMAN_IMPEDANCE_TABLE, ArlCategoryArmCounts, ClauseKind, JouleSpecClause,
     canonical_jcr1_cbor_vectors, diff_joulespec_revisions, evaluate_arl_v14_and_fisher_holm,
@@ -503,9 +511,97 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
             Ok(())
         }
+        "silicon-verify" => {
+            let sc = run_silicon_v1_5_verification();
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "scorecard": sc,
+                    "liquid_silicon_9_targets": LIQUID_SILICON_9_TARGETS,
+                    "vault16_14bank_watch_sram": audit_vault16_sram_budget(14, 4_096, 4_096, 65_536),
+                    "mathground_silicon_safety": verify_mathground_silicon_and_rabitq(55_340, 1_848, 2_399, 256, 1, 320),
+                }))?
+            );
+            Ok(())
+        }
+        "fpos-derive" => {
+            let periph = args.get(1).map(String::as_str).unwrap_or("TIMER4");
+            let (timer4, ficr) = canonical_nrf52832_timer4_and_ficr();
+            let rep = if periph.eq_ignore_ascii_case("FICR") {
+                derive_fpos_register_plan(
+                    &ficr,
+                    &[FposRecipeStep::ReadField {
+                        register: "DEVICEID0".to_string(),
+                        field: "DEVICEID".to_string(),
+                    }],
+                )
+            } else {
+                derive_fpos_register_plan(
+                    &timer4,
+                    &[
+                        FposRecipeStep::WriteFieldNamed {
+                            register: "MODE".to_string(),
+                            field: "MODE".to_string(),
+                            value_name: "Timer".to_string(),
+                        },
+                        FposRecipeStep::WriteFieldNamed {
+                            register: "BITMODE".to_string(),
+                            field: "BITMODE".to_string(),
+                            value_name: "32Bit".to_string(),
+                        },
+                    ],
+                )
+            };
+            println!("{}", serde_json::to_string_pretty(&rep)?);
+            Ok(())
+        }
+        "liquid-morph" => {
+            let x: i64 = args.get(1).and_then(|s| s.parse().ok()).unwrap_or(25);
+            let y: i64 = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(-50);
+            let pyth = verify_9_target_pythagorean_confluence(&[(x, y), (100, 75)]);
+            let titans = evaluate_mill_core_titans_plasticity_and_bft(&[x, y, 3, 1], false);
+            let k4 = evaluate_k4_cinder_causal_speculation(
+                1_000,
+                [200, 200, 200, 200],
+                [150, 120, 180, 90],
+                2,
+            );
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "pythagorean_9target_confluence": pyth,
+                    "mill_core_titans_and_bft": titans,
+                    "k4_cinder_speculation": k4,
+                    "mlt1_dna_probe": encode_and_verify_mlt1_5mode_roundtrip(b"ACGTACGTACGTACGT"),
+                    "cad_kani_physics": verify_cad_physics_kani_invariants(&[1_200, 800, 400, 100], 2, 1, 10),
+                }))?
+            );
+            Ok(())
+        }
+        "wai-inspect" => {
+            let manifest_json = args.get(1).map(String::as_str).unwrap_or(
+                r#"{"wai":"1.1","width":1920,"height":1080,"level_idc":41,"fallback":"wai.video.av1"}"#,
+            );
+            let pin = "28e5ae4148e9d6023731911971f52f5728e5ae4148e9d6023731911971f52f57";
+            let container = build_wai_container_bytes(true, manifest_json, b"\x01\x02\x03\x04");
+            let rep = inspect_wai_container_deep(
+                &container,
+                true,
+                true,
+                true,
+                "wai.int.butterfly",
+                true,
+                Some(pin),
+                Some(pin),
+                "wai.video.av1",
+                &["jwp.group-receipt/1"],
+            );
+            println!("{}", serde_json::to_string_pretty(&rep)?);
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -532,6 +628,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let fabric = run_fabric_v1_2_verification();
     let standards = run_open_standards_v1_3_verification();
     let substrate = run_substrate_v1_4_verification();
+    let silicon = run_silicon_v1_5_verification();
     let exp_ledger = constellation_expansion_ledger();
     let mol_union = molecules_union_footprint();
 
@@ -627,6 +724,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && fabric.all_fabric_v1_2_gates_admitted
         && standards.all_open_standards_v1_3_gates_admitted
         && substrate.all_substrate_v1_4_gates_admitted
+        && silicon.all_silicon_v1_5_gates_admitted
         && surface.lux_dtcg_tokens_verified
         && surface.lux_a2ui_zero_arbitrary_html_verified
         && surface.lux_wald_sprt_and_wilson_verified
@@ -636,9 +734,10 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "1.4.0",
-        "crates_total": 19,
+        "version": "1.5.0",
+        "crates_total": 20,
         "open_standards_24_conformant": format!("{}/{}", substrate.open_standards_conformant, substrate.open_standards_total),
+        "liquid_silicon_zero_bit_targets": format!("{}/{}", silicon.liquid_silicon_zero_bit_targets, silicon.liquid_silicon_targets_total),
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -648,6 +747,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         "fabric_v1_2_scorecard": fabric,
         "open_standards_v1_3_scorecard": standards,
         "substrate_v1_4_scorecard": substrate,
+        "silicon_v1_5_scorecard": silicon,
         "mutants_killed": format!("{}/{} ({:.1}%)", crucible.total_mutants_killed, crucible.total_mutants_generated, crucible.aggregate_kill_rate_pct),
         "polyglot_collapse": format!("{} -> {} ({:.1}x)", crucible.polyglot_realizations_tested, crucible.polyglot_canonical_forms, crucible.polyglot_collapse_ratio_x),
         "alpha_rename_drifts": format!("{}/{}", crucible.alpha_rename_collisions_or_drifts, crucible.alpha_rename_trials),
@@ -1168,11 +1268,33 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.4.0)
+    let silicon_scorecard = run_silicon_v1_5_verification();
+    if !silicon_scorecard.all_silicon_v1_5_gates_admitted {
+        return Err("Refusing dataset export: ucb-silicon v1.5.0 gate failed".into());
+    }
+    let p_liq_targets = out_dir.join("liquid-silicon-9-targets.jsonl");
+    {
+        let mut f = fs::File::create(&p_liq_targets)?;
+        for row in LIQUID_SILICON_9_TARGETS {
+            writeln!(f, "{}", serde_json::to_string(&row)?)?;
+        }
+    }
+    let p_silicon_conf = out_dir.join("silicon-v1-5-conformance.json");
+    fs::write(
+        &p_silicon_conf,
+        serde_json::to_vec_pretty(&json!({
+            "silicon_scorecard": &silicon_scorecard,
+            "liquid_silicon_9_targets": LIQUID_SILICON_9_TARGETS,
+            "vault16_14bank_watch_sram": audit_vault16_sram_budget(14, 4_096, 4_096, 65_536),
+            "mathground_silicon_safety": verify_mathground_silicon_and_rabitq(55_340, 1_848, 2_399, 256, 1, 320),
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.5.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v14",
-        "version": "1.4.0",
+        "format": "openie.wai1.universal-coding-basis.v15",
+        "version": "1.5.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -1205,7 +1327,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "fabric_v1_2_scorecard": &fabric_scorecard,
         "open_standards_v1_3_scorecard": &standards_scorecard,
         "substrate_v1_4_scorecard": &substrate_scorecard,
+        "silicon_v1_5_scorecard": &silicon_scorecard,
         "open_standards_24_matrix": &OPEN_STANDARDS_24_MATRIX,
+        "liquid_silicon_9_targets": &LIQUID_SILICON_9_TARGETS,
         "thor_ina3221_measured_receipts": &THOR_INA3221_MEASURED_RECEIPTS,
         "constellation_expansion_ledger": &exp_ledger,
         "interface_economics_7": &INTERFACE_ECONOMICS_PRIMARY_LEDGER,
@@ -1283,6 +1407,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let jcr_bytes = fs::read(&p_jcr1_vecs)?;
     let s24_bytes = fs::read(&p_std24_matrix)?;
     let sub_bytes = fs::read(&p_substrate_conf)?;
+    let liq_bytes = fs::read(&p_liq_targets)?;
+    let sil_bytes = fs::read(&p_silicon_conf)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -1297,7 +1423,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "1.4.0",
+        "version": "1.5.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -1422,6 +1548,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "liquid-silicon-9-targets.jsonl",
+                "name": "liquid-silicon-9-targets.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/silicon/targets-9.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": liq_bytes.len().to_string(),
+                "sha256": sha256_hex(&liq_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -1436,8 +1571,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v14",
-        "version": "1.4.0",
+        "schema": "openie.ucb.manifest.v15",
+        "version": "1.5.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -1454,10 +1589,14 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_fabric_hub": "https://scholar.askdavidc.ai/fabric",
         "live_standards_hub": "https://scholar.askdavidc.ai/standards",
         "live_substrate_hub": "https://scholar.askdavidc.ai/substrate",
+        "live_silicon_hub": "https://scholar.askdavidc.ai/silicon",
         "counts": {
             "nucleus_atoms": 64,
+            "crates_total": 20,
             "open_standards_total": substrate_scorecard.open_standards_total,
             "open_standards_conformant": substrate_scorecard.open_standards_conformant,
+            "liquid_silicon_targets_total": silicon_scorecard.liquid_silicon_targets_total,
+            "liquid_silicon_zero_bit_targets": silicon_scorecard.liquid_silicon_zero_bit_targets,
             "canonical_molecules": 24,
             "molecules_spanned_bits": 64,
             "polyglot_projections": 384,
@@ -1540,6 +1679,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "jcr1-det-cbor-vectors.jsonl": { "bytes": jcr_bytes.len(), "blake3": blake3::hash(&jcr_bytes).to_hex().to_string(), "sha256": sha256_hex(&jcr_bytes) },
             "open-standards-24-matrix.jsonl": { "bytes": s24_bytes.len(), "blake3": blake3::hash(&s24_bytes).to_hex().to_string(), "sha256": sha256_hex(&s24_bytes) },
             "substrate-v1-4-conformance.json": { "bytes": sub_bytes.len(), "blake3": blake3::hash(&sub_bytes).to_hex().to_string(), "sha256": sha256_hex(&sub_bytes) },
+            "liquid-silicon-9-targets.jsonl": { "bytes": liq_bytes.len(), "blake3": blake3::hash(&liq_bytes).to_hex().to_string(), "sha256": sha256_hex(&liq_bytes) },
+            "silicon-v1-5-conformance.json": { "bytes": sil_bytes.len(), "blake3": blake3::hash(&sil_bytes).to_hex().to_string(), "sha256": sha256_hex(&sil_bytes) },
             "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
             "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
             "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
@@ -1550,7 +1691,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v1.4.0 (19 Crates: N64 + Substrate-24of24-JoulePlan-Pool-Mesh-JouleTable-JouleHook-Sense-WAI-Plant2-Satiation + OpenStandards-JouleSpec-JCP-JouleCode-Proof-Sandbox-ARL-SATB-WebDSA + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v1.5.0 (20 Crates: N64 + Silicon-fpos-LiquidSilicon9-VAULT16-MLT1-CADJCP-MathGround-WAI2 + Substrate-24of24-JoulePlan-Pool-Mesh-JouleTable-JouleHook-Sense-WAI-Plant2-Satiation + OpenStandards-JouleSpec-JCP-JouleCode-Proof-Sandbox-ARL-SATB-WebDSA + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

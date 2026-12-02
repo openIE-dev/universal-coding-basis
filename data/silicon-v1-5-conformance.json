@@ -1,0 +1,133 @@
+{
+  "liquid_silicon_9_targets": [
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "execution_surface": "Apple M3 Ultra WGSL/Metal persistent Givens-butterfly megakernel",
+      "primary_anchor": "XNU AMU / IOReport (305.2 us/tok K=4 collapse; BLAKE3 75c803d6)",
+      "substrate_family": "GPU_SRAM_MEGAKERNEL",
+      "target_id": "apple-m3-ultra-metal",
+      "target_index": 1,
+      "telemetry_regime": "reported_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "execution_surface": "AMD Zen 5 Radeon 8060S RADV Vulkan SPIR-V Givens-butterfly megakernel",
+      "primary_anchor": "Linux RAPL + amdgpu hwmon (5,910 tok/s WLIQKV01 decode)",
+      "substrate_family": "GPU_SRAM_MEGAKERNEL",
+      "target_id": "amd-zen5-radeon-8060s-vulkan",
+      "target_index": 2,
+      "telemetry_regime": "reported_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": true,
+      "execution_surface": "NVIDIA Jetson AGX Thor Blackwell Vulkan + TI INA238 physical shunt",
+      "primary_anchor": "TI INA238 VIN shunt (740.4 us/tok, 2.160 J measured_j)",
+      "substrate_family": "GPU_SRAM_SHUNT_METERED",
+      "target_id": "nvidia-thor-blackwell-vulkan",
+      "target_index": 3,
+      "telemetry_regime": "measured_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": true,
+      "execution_surface": "Qualcomm QCM6490 Adreno 643 Vulkan + qcom-battmgr PMIC rail",
+      "primary_anchor": "qcom_pmic 22.4 mJ WLIQKV01 decode (31.74x lower decode joules)",
+      "substrate_family": "EDGE_SOC_PMIC_METERED",
+      "target_id": "qualcomm-qcm6490-adreno643-vulkan",
+      "target_index": 4,
+      "telemetry_regime": "measured_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "execution_surface": "Cold-booted bare-metal seL4 Microkit 2.1.0 + Arm Cortex-M55",
+      "primary_anchor": "CapDL isolation + O(1) Cinder rollback (BLAKE3 c8a89b2d)",
+      "substrate_family": "CAPABILITY_MICROKERNEL_MCU",
+      "target_id": "sel4-microkit-2-1-cortex-m55",
+      "target_index": 5,
+      "telemetry_regime": "unmetered"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "execution_surface": "wasm32-wasip1 + cross-endian s390x/ppc64/rv64gc/rv32imac capsules",
+      "primary_anchor": "MSB/LSB wire canonicalization (0-bit cross-endian divergence)",
+      "substrate_family": "PORTABLE_CAPSULE_S390X",
+      "target_id": "wasm32-wasip1-cross-endian",
+      "target_index": 6,
+      "telemetry_regime": "unmetered"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "execution_surface": "Multiplier-free Verilog-2005 liquid_silicon_pe (II=1, 5-cycle)",
+      "primary_anchor": "Yosys 81,431 CMOS cells + 2,011 DFFs (Icarus 512/512 b46fa3c1)",
+      "substrate_family": "GATE_LEVEL_RTL_CMOS",
+      "target_id": "verilog2005-cmos-81431-cells",
+      "target_index": 7,
+      "telemetry_regime": "unmetered"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "execution_surface": "Xilinx Artix-7 (177.71 MHz) & Lattice iCE40HX8K (133.51 MHz) 0-DSP",
+      "primary_anchor": "2^32 exhaustive QF_BV SMT BMC (Bitwuzla + Z3 + Boolector)",
+      "substrate_family": "DUAL_VENDOR_FPGA_BITSTREAM",
+      "target_id": "artix7-ice40-zero-dsp-fpga",
+      "target_index": 8,
+      "telemetry_regime": "unmetered"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "execution_surface": "SkyWater 130 nm sky130_fd_sc_hd 80-step GDSII (67,600 um^2)",
+      "primary_anchor": "100.00 MHz 9-corner PVT WNS +0.000 ns, DRC=0, LVS=0, 226.75 pJ/vec",
+      "substrate_family": "FOUNDRY_WAFER_GDSII",
+      "target_id": "skywater-130nm-gdsii-photomask",
+      "target_index": 9,
+      "telemetry_regime": "est_j"
+    }
+  ],
+  "mathground_silicon_safety": {
+    "all_silicon_safety_gates_ok": true,
+    "iso16750_vbus_clamped_ok": true,
+    "rabitq_false_negatives": 0,
+    "rabitq_pruned_candidates": 63,
+    "rabitq_reranked_candidates": 1,
+    "reverse_polarity_efuse_ok": true,
+    "sky130_thin_oxide_tddb_ok": true,
+    "ucie_256b_flit_sto_ok": true
+  },
+  "silicon_scorecard": {
+    "all_silicon_v1_5_gates_admitted": true,
+    "cad_jcp_bridge_and_p26_mass_conservation_verified": true,
+    "crates_total": 20,
+    "fpos_host_uefi_pci_parity_verified": true,
+    "fpos_register_derive_and_ro_ficr_refusal_verified": true,
+    "liquid_k4_cinder_i1_conservation_verified": true,
+    "liquid_pythagorean_9target_confluence_verified": true,
+    "liquid_silicon_targets_total": 9,
+    "liquid_silicon_zero_bit_targets": 9,
+    "liquid_titans_plasticity_and_3of4_bft_verified": true,
+    "liquid_wliqkv01_and_non_mixing_verified": true,
+    "mathground_sky130_ucie_and_rabitq_zero_fn_verified": true,
+    "mlt1_5mode_roundtrip_and_hle_canary_verified": true,
+    "ucb_version": "1.5.0",
+    "vault16_64kb_sram_and_0x3c_apoptosis_verified": true,
+    "wai_core10_wai2_limits_ints_and_pin_verified": true
+  },
+  "vault16_14bank_watch_sram": {
+    "admitted": true,
+    "banks": 14,
+    "lut6_slots_total": 7168,
+    "nucleus_bytes": 4096,
+    "sram_limit_bytes": 65536,
+    "stack_bytes": 4096,
+    "total_sram_bytes": 65536,
+    "utilization_permille": 1000,
+    "vault_bytes": 57344
+  }
+}

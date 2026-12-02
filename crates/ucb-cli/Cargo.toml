@@ -28,6 +28,7 @@ ucb-hourglass.workspace = true
 ucb-kepler.workspace = true
 ucb-legacy.workspace = true
 ucb-omni.workspace = true
+ucb-silicon.workspace = true
 ucb-standards.workspace = true
 ucb-substrate.workspace = true
 ucb-surface.workspace = true
