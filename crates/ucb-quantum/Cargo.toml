@@ -1,0 +1,15 @@
+[package]
+name = "ucb-quantum"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "21st-Crate Quantum QEC Fault-Distance LRAT, Post-Layout 46,918-MOSFET SPICE, QF_BV Needle-Trojan, SynSense Xylo CUBA-LIF, joule-moq 2x Egress & 302-Grammar Kernel (#![no_std], #![forbid(unsafe_code)])."
+
+[dependencies]
+blake3 = { workspace = true, default-features = false }
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+sha2 = { workspace = true, default-features = false }
+
+[dev-dependencies]
+serde_json.workspace = true

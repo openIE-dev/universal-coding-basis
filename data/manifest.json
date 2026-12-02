@@ -115,6 +115,16 @@
       "bytes": 4056,
       "sha256": "b7e801661ad9f0f29d979d349fbdc6260150ad3c4e481fc36d048cb74de37373"
     },
+    "quantum-qec-spice-16-grammars.jsonl": {
+      "blake3": "9224f95efcddd3a6f005450ad5f93f3c1fbb338f2d901178a96688f4bb72b134",
+      "bytes": 3832,
+      "sha256": "37a37a2988a42a16642c6ea11e451b08094d73e8ec10ad5731986b53c8751061"
+    },
+    "quantum-v1-6-conformance.json": {
+      "blake3": "cac4a361da0d27e5c36753ebba93eb0038272c1ec989c9e2db8f0dcc72337571",
+      "bytes": 7494,
+      "sha256": "0ceb6bf0eeaee8d883bddb47c0e332318cb2a55adfab0481eb0c87503c261a96"
+    },
     "silicon-v1-5-conformance.json": {
       "blake3": "2393a7395a28f892d1ff21cd0dfa8300d885e6cd1606f9f37f38c1ebdbd46306",
       "bytes": 5249,
@@ -141,9 +151,9 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "a4209d5754e6f0b15457f4fa126ed5ff8468a6678c318822203e4e88acfac1b9",
+      "blake3": "5f0f729c8325476b04291488fa1dab594379cfc281466c337669957edd26fee7",
       "bytes": 10919,
-      "sha256": "6239f0010760bf1b4c9407d12f48e3ae8d1401bc5c786c3bd499fd92291ea450"
+      "sha256": "72e28722082aec50ba8919c257d9e171c3fd884470511898d7e903f44e52b087"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -156,9 +166,9 @@
       "sha256": "4393c58fe00fd877606487d461bf3e74235df396e7ba8441d3b09508c9c49d9c"
     },
     "universal-coding-basis.wai": {
-      "blake3": "4b4ebcc961661280a8c9a2cd56e5d2eea6205dd739506903808b97d5e19ab92d",
-      "bytes": 388881,
-      "sha256": "6f128821889358bc9f003634bf4c48589ae8131b2bca1e66da651470076998fd"
+      "blake3": "377d48680e464c0171e89d9533f297e5a2c83041216851a8b7db8f49279c1070",
+      "bytes": 393540,
+      "sha256": "1627cc2595d53129df5a6257de72ff3afc84098832740ec451f87d41dae0043e"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
@@ -184,7 +194,7 @@
     "cleanroom_soc2_controls_verified": 8,
     "constellation_catalogued_languages": 12117,
     "constellation_measured_grammars": 270,
-    "crates_total": 20,
+    "crates_total": 21,
     "dark_campaign_steps": 1000,
     "flight_day30_incidents_auto_healed": 4,
     "flight_systems_audited": 18,
@@ -199,6 +209,7 @@
     "legacy_translation_mutants_killed": 64,
     "liquid_silicon_targets_total": 9,
     "liquid_silicon_zero_bit_targets": 9,
+    "measured_grammars_v1_6_total": 302,
     "molecules_spanned_bits": 64,
     "mutants_generated": 512,
     "mutants_killed": 512,
@@ -246,6 +257,7 @@
   "live_hourglass_hub": "https://scholar.askdavidc.ai/hourglass",
   "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
   "live_omni_hub": "https://scholar.askdavidc.ai/omni",
+  "live_quantum_hub": "https://scholar.askdavidc.ai/quantum",
   "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
   "live_silicon_hub": "https://scholar.askdavidc.ai/silicon",
   "live_standards_hub": "https://scholar.askdavidc.ai/standards",
@@ -253,6 +265,6 @@
   "live_surface_hub": "https://scholar.askdavidc.ai/surface",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v15",
-  "version": "1.5.0"
+  "schema": "openie.ucb.manifest.v16",
+  "version": "1.6.0"
 }

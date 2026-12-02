@@ -135,17 +135,26 @@
       "sha256": "67f56fb600280c43f9e4063de69f9943ebd0f31aa11429930f1cd89994f41ef3"
     },
     {
+      "@id": "quantum-qec-spice-16-grammars.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "3832",
+      "contentUrl": "https://scholar.askdavidc.ai/api/quantum/grammars-16.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "quantum-qec-spice-16-grammars.jsonl",
+      "sha256": "37a37a2988a42a16642c6ea11e451b08094d73e8ec10ad5731986b53c8751061"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "388881",
+      "contentSize": "393540",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "6f128821889358bc9f003634bf4c48589ae8131b2bca1e66da651470076998fd"
+      "sha256": "1627cc2595d53129df5a6257de72ff3afc84098832740ec451f87d41dae0043e"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "1.5.0"
+  "version": "1.6.0"
 }

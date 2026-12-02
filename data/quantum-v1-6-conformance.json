@@ -1,0 +1,236 @@
+{
+  "fault_distance_certificates": [
+    {
+      "basis": "Z",
+      "cake_lpr_verified": true,
+      "circuit_blake3_prefix": "7d8d4e4823258e7f",
+      "code_family": "Rotated Surface [[9,1,3]]",
+      "detectors": 24,
+      "fault_distance": 3,
+      "lrat_additions": 1335,
+      "mechanisms": 219,
+      "memory_id": "surface:3/z/3",
+      "observables": 1,
+      "refuted_weight": 2
+    },
+    {
+      "basis": "Z",
+      "cake_lpr_verified": true,
+      "circuit_blake3_prefix": "bb72z6_6noisy_2close",
+      "code_family": "Bivariate Bicycle [[72,12,6]]",
+      "detectors": 288,
+      "fault_distance": 6,
+      "lrat_additions": 4700000,
+      "mechanisms": 2268,
+      "memory_id": "bb:72/z/6",
+      "observables": 12,
+      "refuted_weight": 5
+    },
+    {
+      "basis": "X",
+      "cake_lpr_verified": true,
+      "circuit_blake3_prefix": "bb72x6_6noisy_2close",
+      "code_family": "Bivariate Bicycle [[72,12,6]]",
+      "detectors": 288,
+      "fault_distance": 6,
+      "lrat_additions": 4100000,
+      "mechanisms": 2268,
+      "memory_id": "bb:72/x/6",
+      "observables": 12,
+      "refuted_weight": 5
+    }
+  ],
+  "grammars_302_residual_audit": {
+    "baseline_grammars_270": 270,
+    "external_workspaces_swept": 4,
+    "fabric_r1_r5_routed": 6,
+    "n64_zero_residual_preserved": true,
+    "semantic_compositions_mapped": 7,
+    "semantic_generator_residuals": 0,
+    "surface_sugar_collapsed": 3,
+    "total_measured_grammars": 302,
+    "v1_2_expanded_grammars_16": 16,
+    "v1_6_quantum_eda_grammars_16": 16
+  },
+  "quantum_eda_formal_16_grammars": [
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Quantum Circuit & PPM",
+      "grammar_id": "openqasm-3.0",
+      "grammar_index": 287,
+      "named_nodes_covered": 94,
+      "named_nodes_total": 94,
+      "nucleus_footprint_hex": "0x010903110503070f",
+      "residual_class": "SemanticComposition"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Quantum IR & Pauli Intrinsics",
+      "grammar_id": "qir-llvm",
+      "grammar_index": 288,
+      "named_nodes_covered": 112,
+      "named_nodes_total": 112,
+      "nucleus_footprint_hex": "0x0311071509070f1f",
+      "residual_class": "SemanticComposition"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "QEC Detector Error Model",
+      "grammar_id": "stim-dem",
+      "grammar_index": 289,
+      "named_nodes_covered": 38,
+      "named_nodes_total": 38,
+      "nucleus_footprint_hex": "0x0005010301010307",
+      "residual_class": "SurfaceSugar"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Propositional SAT Clauses",
+      "grammar_id": "dimacs-cnf",
+      "grammar_index": 290,
+      "named_nodes_covered": 18,
+      "named_nodes_total": 18,
+      "nucleus_footprint_hex": "0x0001010101010103",
+      "residual_class": "SurfaceSugar"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "RUP Unsatisfiability Certificates",
+      "grammar_id": "lrat-proof",
+      "grammar_index": 291,
+      "named_nodes_covered": 24,
+      "named_nodes_total": 24,
+      "nucleus_footprint_hex": "0x0103010501030107",
+      "residual_class": "SemanticComposition"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Post-Layout Transistor Netlists",
+      "grammar_id": "spice-bsim4",
+      "grammar_index": 292,
+      "named_nodes_covered": 86,
+      "named_nodes_total": 86,
+      "nucleus_footprint_hex": "0x070f03070307071f",
+      "residual_class": "FabricR1R5"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Extracted RC Parasitics",
+      "grammar_id": "spef-ieee1481",
+      "grammar_index": 293,
+      "named_nodes_covered": 64,
+      "named_nodes_total": 64,
+      "nucleus_footprint_hex": "0x030701030103030f",
+      "residual_class": "FabricR1R5"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Standard-Cell Timing & Power Arcs",
+      "grammar_id": "liberty-dotlib",
+      "grammar_index": 294,
+      "named_nodes_covered": 78,
+      "named_nodes_total": 78,
+      "nucleus_footprint_hex": "0x030f03070107031f",
+      "residual_class": "FabricR1R5"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Wafer Mask Polygon Records",
+      "grammar_id": "gdsii-stream",
+      "grammar_index": 295,
+      "named_nodes_covered": 42,
+      "named_nodes_total": 42,
+      "nucleus_footprint_hex": "0x0103010301030307",
+      "residual_class": "SurfaceSugar"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Parametric Solid CAD",
+      "grammar_id": "kcl-cad",
+      "grammar_index": 296,
+      "named_nodes_covered": 72,
+      "named_nodes_total": 72,
+      "nucleus_footprint_hex": "0x0107030f0307071f",
+      "residual_class": "SemanticComposition"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Typed Hardware Construction IR",
+      "grammar_id": "chisel-firrtl",
+      "grammar_index": 297,
+      "named_nodes_covered": 104,
+      "named_nodes_total": 104,
+      "nucleus_footprint_hex": "0x0f1f070f070f0f3f",
+      "residual_class": "FabricR1R5"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Guarded Atomic Hardware Rules",
+      "grammar_id": "bluespec-bsv",
+      "grammar_index": 298,
+      "named_nodes_covered": 118,
+      "named_nodes_total": 118,
+      "nucleus_footprint_hex": "0x1f3f0f1f070f0f3f",
+      "residual_class": "FabricR1R5"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Programmable Switch Match-Action",
+      "grammar_id": "p4-16",
+      "grammar_index": 299,
+      "named_nodes_covered": 92,
+      "named_nodes_total": 92,
+      "nucleus_footprint_hex": "0x0f1f070f0307071f",
+      "residual_class": "FabricR1R5"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Dependent Kernel Theorem Proving",
+      "grammar_id": "lean-4",
+      "grammar_index": 300,
+      "named_nodes_covered": 136,
+      "named_nodes_total": 136,
+      "nucleus_footprint_hex": "0x3f7f1f3f1f3f1f7f",
+      "residual_class": "SemanticComposition"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Temporal Action Specifications",
+      "grammar_id": "tlaplus",
+      "grammar_index": 301,
+      "named_nodes_covered": 88,
+      "named_nodes_total": 88,
+      "nucleus_footprint_hex": "0x1f3f0f1f0f1f0f3f",
+      "residual_class": "SemanticComposition"
+    },
+    {
+      "coverage_pct_x10": 1000,
+      "domain": "Media-over-QUIC Live Tracks",
+      "grammar_id": "moqt-draft",
+      "grammar_index": 302,
+      "named_nodes_covered": 52,
+      "named_nodes_total": 52,
+      "nucleus_footprint_hex": "0x070f0307030f071f",
+      "residual_class": "SemanticComposition"
+    }
+  ],
+  "quantum_scorecard": {
+    "all_quantum_v1_6_gates_admitted": true,
+    "crates_total": 21,
+    "dem_parity_and_lrat_checker_verified": true,
+    "fault_distance_certificates_count": 3,
+    "five_vendor_f2_bft_quorum_and_h65_verified": true,
+    "grammars_302_zero_semantic_residual_verified": true,
+    "handoff_landauer_bonding_and_arrival_verified": true,
+    "joule_moq_2x_egress_and_browser_gate_verified": true,
+    "measured_grammars_total": 302,
+    "mih_13table_routing_and_mcnemar_ncd_verified": true,
+    "native_turns_device_statements_and_baseline_verified": true,
+    "post_layout_46918_mosfet_spice_signoff_verified": true,
+    "qcm6490_hvx_and_bonsai_cegis_verified": true,
+    "qfbv_64bit_needle_trojan_refutation_verified": true,
+    "qir_6_pauli_products_and_refusals_verified": true,
+    "ucb_version": "1.6.0",
+    "xylo_cuba_lif_and_hub13b_non_mixing_verified": true
+  }
+}

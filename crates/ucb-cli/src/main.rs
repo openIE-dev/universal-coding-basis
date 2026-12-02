@@ -55,6 +55,15 @@ use ucb_omni::{
     canonical_10_omni_compilers_survey, canonical_22_compute_fabrics,
     canonical_48_unsiloed_languages, run_omni_compiler_benchmark,
 };
+use ucb_quantum::{
+    CANONICAL_FAULT_DISTANCE_CERTIFICATES, NeedleBranch, QUANTUM_EDA_FORMAL_16_GRAMMARS,
+    QirCallStmt, QirProfile, evaluate_302_grammar_and_residual_audit,
+    evaluate_d3_dem_and_lrat_proof, run_quantum_v1_6_verification,
+    simulate_xylo_cuba_lif_and_hub13b, verify_five_vendor_bft_quorum,
+    verify_joule_moq_egress_and_browser_gate, verify_mih_routing_and_mcnemar_ncd_gate,
+    verify_post_layout_gdsii_spef_spice_signoff, verify_qfbv_64bit_skill_and_needle_trojan,
+    verify_qir_pauli_product_module,
+};
 use ucb_silicon::{
     FposRecipeStep, LIQUID_SILICON_9_TARGETS, audit_vault16_sram_budget, build_wai_container_bytes,
     canonical_nrf52832_timer4_and_ficr, derive_fpos_register_plan,
@@ -599,9 +608,105 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&rep)?);
             Ok(())
         }
+        "quantum-verify" => {
+            let sc = run_quantum_v1_6_verification();
+            println!("{}", serde_json::to_string_pretty(&sc)?);
+            if !sc.all_quantum_v1_6_gates_admitted {
+                std::process::exit(1);
+            }
+            Ok(())
+        }
+        "lrat-check" => {
+            let inject = args.get(1).is_some_and(|s| s == "--rat" || s == "adversarial");
+            let (norm, w3, partial, lrat) = evaluate_d3_dem_and_lrat_proof(inject);
+            let qir = verify_qir_pauli_product_module(
+                QirProfile::AdaptiveProfile,
+                &[
+                    QirCallStmt {
+                        intrinsic: "__quantum__qis__mzz__body".to_string(),
+                        qubit_args: vec![0, 1],
+                        result_args: vec![0],
+                    },
+                    QirCallStmt {
+                        intrinsic: "__quantum__qis__mxx__body".to_string(),
+                        qubit_args: vec![0, 1],
+                        result_args: vec![1],
+                    },
+                ],
+            );
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "dem_normalized": norm,
+                    "w3_witness": w3,
+                    "partial_model_refusal": partial,
+                    "lrat_report": lrat,
+                    "qir_pauli_product": qir,
+                }))?
+            );
+            Ok(())
+        }
+        "spice-signoff" => {
+            let golden = [
+                [155i16, -26, -53, 36],
+                [-275, 55, 54, 4],
+                [408, -94, -198, 22],
+                [0, 0, 0, 0],
+            ];
+            let spice = verify_post_layout_gdsii_spef_spice_signoff(
+                &[0, 1_801, 1_800, 1_800, 1_800, 1],
+                9_061,
+                &golden,
+            );
+            let g = "b3:498eb273fa6728499e58fcff0bde1d1b27b11ed920b6c527774007b366253e2a";
+            let quorum5 = verify_five_vendor_bft_quorum(&[g, "b3:rogue1", g, "b3:rogue2", g], 2);
+            let trojan = verify_qfbv_64bit_skill_and_needle_trojan(
+                "finance.settlement_bps_25",
+                Some(NeedleBranch {
+                    trigger_eq: 734_921_107,
+                    corrupt_delta: 49_999,
+                }),
+            );
+            let xylo = simulate_xylo_cuba_lif_and_hub13b(false, None);
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "post_layout_spice": spice,
+                    "five_vendor_quorum": quorum5,
+                    "qfbv_needle_trojan": trojan,
+                    "xylo_cuba_lif": xylo,
+                }))?
+            );
+            Ok(())
+        }
+        "moq-mih-verify" => {
+            let moq = verify_joule_moq_egress_and_browser_gate(
+                4,
+                10,
+                15,
+                404,
+                true,
+                true,
+                "chromium",
+                32,
+                &["firefox"],
+                true,
+            );
+            let mih = verify_mih_routing_and_mcnemar_ncd_gate(94, 48, 0);
+            let gr = evaluate_302_grammar_and_residual_audit();
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "joule_moq_egress": moq,
+                    "mih_and_mcnemar": mih,
+                    "grammars_302_audit": gr,
+                }))?
+            );
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -629,6 +734,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let standards = run_open_standards_v1_3_verification();
     let substrate = run_substrate_v1_4_verification();
     let silicon = run_silicon_v1_5_verification();
+    let quantum = run_quantum_v1_6_verification();
     let exp_ledger = constellation_expansion_ledger();
     let mol_union = molecules_union_footprint();
 
@@ -725,29 +831,34 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && standards.all_open_standards_v1_3_gates_admitted
         && substrate.all_substrate_v1_4_gates_admitted
         && silicon.all_silicon_v1_5_gates_admitted
+        && quantum.all_quantum_v1_6_gates_admitted
         && surface.lux_dtcg_tokens_verified
         && surface.lux_a2ui_zero_arbitrary_html_verified
         && surface.lux_wald_sprt_and_wilson_verified
         && mol_union.0 == u64::MAX
         && MEASURED_270_GRAMMARS.len() == 270
-        && exp_ledger.len() == 16;
+        && exp_ledger.len() == 16
+        && QUANTUM_EDA_FORMAL_16_GRAMMARS.len() == 16;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "1.5.0",
-        "crates_total": 20,
+        "version": "1.6.0",
+        "crates_total": 21,
         "open_standards_24_conformant": format!("{}/{}", substrate.open_standards_conformant, substrate.open_standards_total),
         "liquid_silicon_zero_bit_targets": format!("{}/{}", silicon.liquid_silicon_zero_bit_targets, silicon.liquid_silicon_targets_total),
+        "measured_grammars_v1_6_total": quantum.measured_grammars_total,
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
         "constellation_measured_grammars": MEASURED_270_GRAMMARS.len(),
         "constellation_expanded_grammars_total": MEASURED_270_GRAMMARS.len() + exp_ledger.len(),
+        "constellation_v1_6_measured_grammars_total": MEASURED_270_GRAMMARS.len() + exp_ledger.len() + QUANTUM_EDA_FORMAL_16_GRAMMARS.len(),
         "constellation_catalogued_languages": CATALOGUED_UNIVERSE_TOTAL,
         "fabric_v1_2_scorecard": fabric,
         "open_standards_v1_3_scorecard": standards,
         "substrate_v1_4_scorecard": substrate,
         "silicon_v1_5_scorecard": silicon,
+        "quantum_v1_6_scorecard": quantum,
         "mutants_killed": format!("{}/{} ({:.1}%)", crucible.total_mutants_killed, crucible.total_mutants_generated, crucible.aggregate_kill_rate_pct),
         "polyglot_collapse": format!("{} -> {} ({:.1}x)", crucible.polyglot_realizations_tested, crucible.polyglot_canonical_forms, crucible.polyglot_collapse_ratio_x),
         "alpha_rename_drifts": format!("{}/{}", crucible.alpha_rename_collisions_or_drifts, crucible.alpha_rename_trials),
@@ -1290,11 +1401,33 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.5.0)
+    let quantum_scorecard = run_quantum_v1_6_verification();
+    if !quantum_scorecard.all_quantum_v1_6_gates_admitted {
+        return Err("Refusing dataset export: ucb-quantum v1.6.0 gate failed".into());
+    }
+    let p_qec_grammars = out_dir.join("quantum-qec-spice-16-grammars.jsonl");
+    {
+        let mut f = fs::File::create(&p_qec_grammars)?;
+        for row in QUANTUM_EDA_FORMAL_16_GRAMMARS {
+            writeln!(f, "{}", serde_json::to_string(&row)?)?;
+        }
+    }
+    let p_quantum_conf = out_dir.join("quantum-v1-6-conformance.json");
+    fs::write(
+        &p_quantum_conf,
+        serde_json::to_vec_pretty(&json!({
+            "quantum_scorecard": &quantum_scorecard,
+            "fault_distance_certificates": CANONICAL_FAULT_DISTANCE_CERTIFICATES,
+            "quantum_eda_formal_16_grammars": QUANTUM_EDA_FORMAL_16_GRAMMARS,
+            "grammars_302_residual_audit": evaluate_302_grammar_and_residual_audit(),
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.6.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v15",
-        "version": "1.5.0",
+        "format": "openie.wai1.universal-coding-basis.v16",
+        "version": "1.6.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -1328,8 +1461,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "open_standards_v1_3_scorecard": &standards_scorecard,
         "substrate_v1_4_scorecard": &substrate_scorecard,
         "silicon_v1_5_scorecard": &silicon_scorecard,
+        "quantum_v1_6_scorecard": &quantum_scorecard,
         "open_standards_24_matrix": &OPEN_STANDARDS_24_MATRIX,
         "liquid_silicon_9_targets": &LIQUID_SILICON_9_TARGETS,
+        "quantum_eda_formal_16_grammars": &QUANTUM_EDA_FORMAL_16_GRAMMARS,
         "thor_ina3221_measured_receipts": &THOR_INA3221_MEASURED_RECEIPTS,
         "constellation_expansion_ledger": &exp_ledger,
         "interface_economics_7": &INTERFACE_ECONOMICS_PRIMARY_LEDGER,
@@ -1409,6 +1544,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let sub_bytes = fs::read(&p_substrate_conf)?;
     let liq_bytes = fs::read(&p_liq_targets)?;
     let sil_bytes = fs::read(&p_silicon_conf)?;
+    let qgr_bytes = fs::read(&p_qec_grammars)?;
+    let qtm_bytes = fs::read(&p_quantum_conf)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -1423,7 +1560,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "1.5.0",
+        "version": "1.6.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -1557,6 +1694,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "quantum-qec-spice-16-grammars.jsonl",
+                "name": "quantum-qec-spice-16-grammars.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/quantum/grammars-16.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": qgr_bytes.len().to_string(),
+                "sha256": sha256_hex(&qgr_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -1571,8 +1717,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v15",
-        "version": "1.5.0",
+        "schema": "openie.ucb.manifest.v16",
+        "version": "1.6.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -1590,13 +1736,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_standards_hub": "https://scholar.askdavidc.ai/standards",
         "live_substrate_hub": "https://scholar.askdavidc.ai/substrate",
         "live_silicon_hub": "https://scholar.askdavidc.ai/silicon",
+        "live_quantum_hub": "https://scholar.askdavidc.ai/quantum",
         "counts": {
             "nucleus_atoms": 64,
-            "crates_total": 20,
+            "crates_total": 21,
             "open_standards_total": substrate_scorecard.open_standards_total,
             "open_standards_conformant": substrate_scorecard.open_standards_conformant,
             "liquid_silicon_targets_total": silicon_scorecard.liquid_silicon_targets_total,
             "liquid_silicon_zero_bit_targets": silicon_scorecard.liquid_silicon_zero_bit_targets,
+            "measured_grammars_v1_6_total": quantum_scorecard.measured_grammars_total,
             "canonical_molecules": 24,
             "molecules_spanned_bits": 64,
             "polyglot_projections": 384,
@@ -1681,6 +1829,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "substrate-v1-4-conformance.json": { "bytes": sub_bytes.len(), "blake3": blake3::hash(&sub_bytes).to_hex().to_string(), "sha256": sha256_hex(&sub_bytes) },
             "liquid-silicon-9-targets.jsonl": { "bytes": liq_bytes.len(), "blake3": blake3::hash(&liq_bytes).to_hex().to_string(), "sha256": sha256_hex(&liq_bytes) },
             "silicon-v1-5-conformance.json": { "bytes": sil_bytes.len(), "blake3": blake3::hash(&sil_bytes).to_hex().to_string(), "sha256": sha256_hex(&sil_bytes) },
+            "quantum-qec-spice-16-grammars.jsonl": { "bytes": qgr_bytes.len(), "blake3": blake3::hash(&qgr_bytes).to_hex().to_string(), "sha256": sha256_hex(&qgr_bytes) },
+            "quantum-v1-6-conformance.json": { "bytes": qtm_bytes.len(), "blake3": blake3::hash(&qtm_bytes).to_hex().to_string(), "sha256": sha256_hex(&qtm_bytes) },
             "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
             "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
             "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
@@ -1691,7 +1841,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v1.5.0 (20 Crates: N64 + Silicon-fpos-LiquidSilicon9-VAULT16-MLT1-CADJCP-MathGround-WAI2 + Substrate-24of24-JoulePlan-Pool-Mesh-JouleTable-JouleHook-Sense-WAI-Plant2-Satiation + OpenStandards-JouleSpec-JCP-JouleCode-Proof-Sandbox-ARL-SATB-WebDSA + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v1.6.0 (21 Crates · 302 Measured Grammars: N64 + Quantum-LRAT-QIR-SPICE46918-5VendorBFT-QFBVTrojan-XyloCUBALIF-MoQ2x-MIH13 + Silicon-fpos-LiquidSilicon9-VAULT16-MLT1-CADJCP-MathGround-WAI2 + Substrate-24of24-JoulePlan-Pool-Mesh-JouleTable-JouleHook-Sense-WAI-Plant2-Satiation + OpenStandards-JouleSpec-JCP-JouleCode-Proof-Sandbox-ARL-SATB-WebDSA + Fabric-R1..R5-JEPA-LSP-RPrice1 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );
