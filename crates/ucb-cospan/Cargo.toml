@@ -1,0 +1,15 @@
+[package]
+name = "ucb-cospan"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Compositional interface & commit substrate (#![no_std]): SI/envelope handoff cospans (interface-economics IE1-IE3), Vest non-malleable bidirectional wire codecs, WIT linear resource cospans, JouleContract v0.8 5-clause validator (22 demoted states, zero intra-batch netting), and WCA wca.commit.v1 + AP2 SD-JWT / x402 v2 guards."
+
+[dependencies]
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+sha2 = { workspace = true, default-features = false }
+ucb-core = { workspace = true }
+
+[dev-dependencies]
+serde_json.workspace = true

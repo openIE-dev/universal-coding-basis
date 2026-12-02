@@ -81,17 +81,26 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     {
+      "@id": "interface-economics-7.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "2291",
+      "contentUrl": "https://scholar.askdavidc.ai/api/cospan/interface-economics.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "interface-economics-7.jsonl",
+      "sha256": "be01c36e1ca3aa7f0f8b400cd635c34a2da0032c6d4f0943a22345c481e6d48e"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "361741",
+      "contentSize": "365030",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "54cc0cb8c84d4efc73e4a88983c372e1235453740e3d3ebcf710a6e36e93acc8"
+      "sha256": "a890a6db2e20e1101d0d7a4c6469c7aace8efc86b416a15963960b4702558053"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

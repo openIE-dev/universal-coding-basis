@@ -23,6 +23,11 @@ use ucb_cleanroom::{
     evaluate_r_gate_matrix, run_anti_reward_hacking_agentrun_demo, run_base_pinned_pr_review_demo,
     run_cleanroom_benchmark,
 };
+use ucb_cospan::{
+    INTERFACE_ECONOMICS_PRIMARY_LEDGER, constellation_expansion_ledger, mine_corpus_residuals,
+    prove_n64_mdl_minimal_spanning, run_cospan_v1_1_verification,
+    verify_high_ratio_surface_sugar_collapse,
+};
 use ucb_crucible::run_full_crucible;
 use ucb_factory::{
     evaluate_sap_falsifiers_f1_to_f8, execute_8_station_factory, repair_workspace_unprompted,
@@ -196,6 +201,35 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&run_hourglass_v1_verification())?);
             Ok(())
         }
+        "cospan" | "cospan-verify" => {
+            println!("{}", serde_json::to_string_pretty(&run_cospan_v1_1_verification())?);
+            Ok(())
+        }
+        "residual-mine" | "maximal-basis" => {
+            let target = args.get(1).map(String::as_str).unwrap_or("./crates");
+            let mut repo_files = Vec::new();
+            collect_source_files(Path::new(target), Path::new(target), &mut repo_files)?;
+            let pairs: Vec<(String, String)> = repo_files
+                .into_iter()
+                .map(|f| (f.path, f.content))
+                .collect();
+            let repo_id = Path::new(target)
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or(target);
+            let out = json!({
+                "residual_sweep": mine_corpus_residuals(repo_id, &pairs),
+                "mdl_spanning_optimality": prove_n64_mdl_minimal_spanning(),
+                "high_ratio_surface_sugar_4langs": verify_high_ratio_surface_sugar_collapse(),
+                "constellation_expansion_ledger": constellation_expansion_ledger(),
+            });
+            println!("{}", serde_json::to_string_pretty(&out)?);
+            Ok(())
+        }
+        "lux" | "lux-a2ui-verify" => {
+            println!("{}", serde_json::to_string_pretty(&run_surface_benchmark())?);
+            Ok(())
+        }
         "cleanroom-review" => {
             let target = args.get(1).map(String::as_str);
             let out = json!({
@@ -219,7 +253,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | sweep [DIR] | residual-mine [DIR] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -242,6 +276,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let surface = run_surface_benchmark();
     let form = run_form_benchmark();
     let hourglass = run_hourglass_v1_verification();
+    let cospan = run_cospan_v1_1_verification();
     let mol_union = molecules_union_footprint();
 
     let ok = crucible.certified_atoms == 64
@@ -332,12 +367,16 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && hourglass.numeric_reconciliation.kulisch_distinct_outputs == 1
         && hourglass.abi_and_ffi.canonical_11isa_divergences == 0
         && hourglass.partition_and_sls.torn_commits_observed == 0
+        && cospan.all_5_cospan_pillars_admitted
+        && surface.lux_dtcg_tokens_verified
+        && surface.lux_a2ui_zero_arbitrary_html_verified
+        && surface.lux_wald_sprt_and_wilson_verified
         && mol_union.0 == u64::MAX
         && MEASURED_270_GRAMMARS.len() == 270;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "1.0.0",
+        "version": "1.1.0",
         "nucleus_atoms": crucible.certified_atoms,
         "molecules_union_footprint_hex": mol_union.to_hex16(),
         "molecules_span_all_64_bits": mol_union.0 == u64::MAX,
@@ -474,6 +513,20 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
             "r_gate_182_rows_verified": cleanroom.r_gate_182_rows_verified,
             "review_v1_base_pinned_gate_verified": cleanroom.review_v1_base_pinned_gate_verified,
             "agentrun_v1_anti_reward_hacking_verified": cleanroom.agentrun_v1_anti_reward_hacking_verified
+        },
+        "cospan_v1_1_compositional_interfaces_and_lux": {
+            "all_5_cospan_pillars_admitted": cospan.all_5_cospan_pillars_admitted,
+            "mars_orbiter_lbfs_mismatch_caught": cospan.mars_orbiter_lbfs_mismatch_caught,
+            "ariane5_envelope_overflow_caught": cospan.ariane5_envelope_overflow_caught,
+            "vest_adversarial_mutations_blocked": cospan.vest_adversarial_mutations_blocked,
+            "wit_linear_handle_bugs_caught": cospan.wit_linear_handle_bugs_caught,
+            "joule_contract_demoted_states_vocabulary_count": cospan.joule_contract_demoted_states_vocabulary_count,
+            "joule_contract_intra_batch_netting_blocked": cospan.joule_contract_intra_batch_netting_blocked,
+            "wca_commit_gate_and_simon_kadane_verified": cospan.wca_commit_gate_and_simon_kadane_verified,
+            "ap2_sd_jwt_and_x402_v2_verified": cospan.ap2_sd_jwt_and_x402_v2_verified,
+            "lux_dtcg_tokens_verified": surface.lux_dtcg_tokens_verified,
+            "lux_a2ui_zero_arbitrary_html_verified": surface.lux_a2ui_zero_arbitrary_html_verified,
+            "lux_wald_sprt_and_wilson_verified": surface.lux_wald_sprt_and_wilson_verified
         }
     });
     println!("{}", serde_json::to_string_pretty(&out)?);
@@ -754,12 +807,25 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         &p_hourglass_bench,
         serde_json::to_vec_pretty(&hourglass_scorecard)?,
     )?;
+    let cospan_scorecard = run_cospan_v1_1_verification();
+    let p_cospan_bench = out_dir.join("cospan-v1-1-benchmarks.json");
+    fs::write(
+        &p_cospan_bench,
+        serde_json::to_vec_pretty(&cospan_scorecard)?,
+    )?;
+    let p_ie_ledger = out_dir.join("interface-economics-7.jsonl");
+    {
+        let mut f = fs::File::create(&p_ie_ledger)?;
+        for row in INTERFACE_ECONOMICS_PRIMARY_LEDGER {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.0.0)
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v1.1.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v10",
-        "version": "1.0.0",
+        "format": "openie.wai1.universal-coding-basis.v11",
+        "version": "1.1.0",
         "license": "Apache-2.0 OR MIT",
         "crucible": crucible,
         "swe_sweep_scorecard": sweep_scorecard,
@@ -788,6 +854,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "surface_sync_supply_18": &surface_systems,
         "form_scorecard": &form_scorecard,
         "hourglass_v1_scorecard": &hourglass_scorecard,
+        "cospan_v1_1_scorecard": &cospan_scorecard,
+        "interface_economics_7": &INTERFACE_ECONOMICS_PRIMARY_LEDGER,
         "langpredict_6_fabrics": &LANGPREDICT_6_FABRIC_SPECS,
         "nucleus_64": certified_records,
         "molecules_24": molecules,
@@ -853,6 +921,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let frm_bytes = fs::read(&p_form_bench)?;
     let lpr_bytes = fs::read(&p_langpredict)?;
     let hgb_bytes = fs::read(&p_hourglass_bench)?;
+    let csb_bytes = fs::read(&p_cospan_bench)?;
+    let iel_bytes = fs::read(&p_ie_ledger)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -867,7 +937,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -947,6 +1017,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "interface-economics-7.jsonl",
+                "name": "interface-economics-7.jsonl",
+                "contentUrl": "https://scholar.askdavidc.ai/api/cospan/interface-economics.jsonl",
+                "encodingFormat": "application/jsonl",
+                "contentSize": iel_bytes.len().to_string(),
+                "sha256": sha256_hex(&iel_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -961,8 +1040,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v10",
-        "version": "1.0.0",
+        "schema": "openie.ucb.manifest.v11",
+        "version": "1.1.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -975,6 +1054,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_surface_hub": "https://scholar.askdavidc.ai/surface",
         "live_form_hub": "https://scholar.askdavidc.ai/form",
         "live_hourglass_hub": "https://scholar.askdavidc.ai/hourglass",
+        "live_cospan_hub": "https://scholar.askdavidc.ai/cospan",
         "counts": {
             "nucleus_atoms": 64,
             "canonical_molecules": 24,
@@ -1053,6 +1133,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "surface-benchmarks.json": { "bytes": sfb_bytes.len(), "blake3": blake3::hash(&sfb_bytes).to_hex().to_string(), "sha256": sha256_hex(&sfb_bytes) },
             "form-cleanroom-benchmarks.json": { "bytes": frm_bytes.len(), "blake3": blake3::hash(&frm_bytes).to_hex().to_string(), "sha256": sha256_hex(&frm_bytes) },
             "hourglass-v1-benchmarks.json": { "bytes": hgb_bytes.len(), "blake3": blake3::hash(&hgb_bytes).to_hex().to_string(), "sha256": sha256_hex(&hgb_bytes) },
+            "cospan-v1-1-benchmarks.json": { "bytes": csb_bytes.len(), "blake3": blake3::hash(&csb_bytes).to_hex().to_string(), "sha256": sha256_hex(&csb_bytes) },
+            "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
             "langpredict-6-fabrics.jsonl": { "bytes": lpr_bytes.len(), "blake3": blake3::hash(&lpr_bytes).to_hex().to_string(), "sha256": sha256_hex(&lpr_bytes) },
             "universal-coding-basis.wai": { "bytes": wai_bytes.len(), "blake3": blake3::hash(&wai_bytes).to_hex().to_string(), "sha256": sha256_hex(&wai_bytes) }
         }
@@ -1060,7 +1142,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v1.0.0 (N64 + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v1.1.0 (16 Crates: N64 + Cospan-JouleContract-Vest-WIT-WCA + Hourglass-Lean4-Kulisch-WGSL-Cinder + Form-Coalgebraic-Q32-Capsule + Legacy-16 + AutoRepair-20 + Factory-1000 + PostGitVCS-22/RCE-VC + Kepler-4KB-MCU + Omni-5Target-22Fabrics-48Langs + Cleanroom-SpecV1-RGate182 + Blueprint-24 + Flight-18 + Surface-18/Lux-A2UI) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

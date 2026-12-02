@@ -18,6 +18,7 @@ sha2.workspace = true
 ucb-blueprint.workspace = true
 ucb-core.workspace = true
 ucb-cleanroom.workspace = true
+ucb-cospan.workspace = true
 ucb-crucible.workspace = true
 ucb-factory.workspace = true
 ucb-flight.workspace = true

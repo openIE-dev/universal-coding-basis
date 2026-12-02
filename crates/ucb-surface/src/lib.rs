@@ -1321,7 +1321,343 @@ pub struct SurfaceBenchmarkScorecard {
     pub adversarial_surface_bugs_total: usize,
     pub adversarial_surface_bugs_blocked: usize,
     pub g0_repeat_cache_hit_verified: bool,
+    #[serde(default)]
+    pub lux_dtcg_tokens_verified: bool,
+    #[serde(default)]
+    pub lux_a2ui_zero_arbitrary_html_verified: bool,
+    #[serde(default)]
+    pub lux_wald_sprt_and_wilson_verified: bool,
     pub llm_tokens_burned: u64,
+}
+
+// ---------------------------------------------------------------------------
+// 7. Lux Design Control Plane (`v1.1.0`): W3C DTCG Tokens, Google A2UI 1.0 & Wald SPRT
+// ---------------------------------------------------------------------------
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DtcgTokenEntry {
+    pub path: String,
+    pub token_type: String,
+    pub raw_value: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LuxDtcgCompileReport {
+    pub tokens_resolved: usize,
+    pub unresolved_aliases: Vec<String>,
+    pub off_grid_spacing_tokens: Vec<String>,
+    pub compiled_css_vars: String,
+    pub admitted: bool,
+}
+
+/// Compile and verify W3C Design Tokens (`DTCG` `$type` / `$value`) entries:
+/// - Resolves `{group.token}` references (detecting missing or cyclic references),
+/// - Enforces `4px` spacing grid on `spacing.*` dimension tokens (`px % 4 == 0`),
+/// - Emits deterministic `:root { --lux-...: ...; }` CSS custom properties.
+#[must_use]
+pub fn compile_and_verify_dtcg_tokens(entries: &[DtcgTokenEntry]) -> LuxDtcgCompileReport {
+    let mut map: BTreeMap<&str, &DtcgTokenEntry> = BTreeMap::new();
+    for e in entries {
+        map.insert(e.path.as_str(), e);
+    }
+
+    let mut resolved: BTreeMap<String, (String, String)> = BTreeMap::new();
+    let mut unresolved = Vec::new();
+    let mut off_grid = Vec::new();
+
+    for e in entries {
+        let mut cur_val = e.raw_value.trim().to_string();
+        let mut hops = 0usize;
+        let mut ok = true;
+        while let Some(alias) = cur_val.strip_prefix('{').and_then(|s| s.strip_suffix('}')) {
+            hops += 1;
+            if hops > 16 {
+                unresolved.push(format!("cyclic_alias:{}", e.path));
+                ok = false;
+                break;
+            }
+            if let Some(target) = map.get(alias.trim()) {
+                cur_val = target.raw_value.trim().to_string();
+            } else {
+                unresolved.push(format!("missing_alias:{}->{}", e.path, alias.trim()));
+                ok = false;
+                break;
+            }
+        }
+        if !ok {
+            continue;
+        }
+        if e.token_type == "dimension"
+            && e.path.starts_with("spacing.")
+            && let Some(px_str) = cur_val.strip_suffix("px")
+        {
+            if let Ok(px) = px_str.trim().parse::<u32>() {
+                if px % 4 != 0 {
+                    off_grid.push(format!("{}={cur_val}", e.path));
+                }
+            } else {
+                off_grid.push(format!("{}={cur_val}", e.path));
+            }
+        }
+        resolved.insert(e.path.clone(), (e.token_type.clone(), cur_val));
+    }
+
+    let mut css = String::from(":root {\n");
+    for (path, (_, val)) in &resolved {
+        let var_name = path.replace('.', "-");
+        css.push_str(&format!("  --lux-{var_name}: {val};\n"));
+    }
+    css.push('}');
+
+    let admitted = !resolved.is_empty() && unresolved.is_empty() && off_grid.is_empty();
+    LuxDtcgCompileReport {
+        tokens_resolved: resolved.len(),
+        unresolved_aliases: unresolved,
+        off_grid_spacing_tokens: off_grid,
+        compiled_css_vars: css,
+        admitted,
+    }
+}
+
+pub const DEFAULT_LUX_A2UI_CATALOG: [&str; 5] = [
+    "SearchCard",
+    "EvidenceRow",
+    "MetricStrip",
+    "DisclosureDrawer",
+    "ActionButton",
+];
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct A2UiNodeSpec {
+    pub node_id: String,
+    pub component_type: String,
+    pub aria_label: Option<String>,
+    pub inline_style_or_raw_html: Option<String>,
+    pub metric_items_count: usize,
+    pub nesting_depth: u8,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LuxA2UiAuditReport {
+    pub zero_arbitrary_html: bool,
+    pub nodes_checked: usize,
+    pub violations: Vec<String>,
+    pub admitted: bool,
+}
+
+/// Enforce Google `A2UI 1.0` (`zeroArbitraryHtml: true`) generative-UI catalog rules (`lux-control-plane`).
+#[must_use]
+pub fn verify_google_a2ui_v1_catalog(
+    nodes: &[A2UiNodeSpec],
+    allowed_catalog: &[&str],
+) -> LuxA2UiAuditReport {
+    let mut violations = Vec::new();
+    let mut zero_raw = true;
+
+    for n in nodes {
+        if !allowed_catalog.contains(&n.component_type.as_str()) {
+            violations.push(format!(
+                "R-A2UI-UNKNOWN-COMPONENT: `{}` not in bound catalog",
+                n.component_type
+            ));
+        }
+        if let Some(raw) = &n.inline_style_or_raw_html
+            && !raw.trim().is_empty()
+        {
+            zero_raw = false;
+            violations.push(format!(
+                "R-A2UI-ARBITRARY-HTML-OR-STYLE: node `{}` carries raw HTML/inline style",
+                n.node_id
+            ));
+        }
+        if matches!(n.component_type.as_str(), "ActionButton" | "DisclosureDrawer")
+            && n.aria_label.as_deref().unwrap_or("").trim().is_empty()
+        {
+            violations.push(format!(
+                "R-A2UI-UNLABELED-INTERACTIVE: `{}` (`{}`) missing accessible label",
+                n.node_id, n.component_type
+            ));
+        }
+        if n.component_type == "MetricStrip" && n.metric_items_count > 4 {
+            violations.push(format!(
+                "R-A2UI-KPI-BLOAT: MetricStrip `{}` has {} > 4 KPIs",
+                n.node_id, n.metric_items_count
+            ));
+        }
+        if n.nesting_depth > 2 {
+            violations.push(format!(
+                "R-A2UI-CARD-NESTING: node `{}` depth {} > 2",
+                n.node_id, n.nesting_depth
+            ));
+        }
+    }
+
+    let admitted = !nodes.is_empty() && zero_raw && violations.is_empty();
+    LuxA2UiAuditReport {
+        zero_arbitrary_html: zero_raw,
+        nodes_checked: nodes.len(),
+        violations,
+        admitted,
+    }
+}
+
+/// Pure `#![no_std]` fixed-point natural logarithm `ln(num / den)` scaled by `1_000_000` (micro-nats).
+/// Uses binary range reduction `x = 2^k * m` with `m in [1, 2)` and 5-term odd `atanh` series
+/// `ln(m) = 2 * sum_{j=0..4} y^(2j+1)/(2j+1)` where `y = (m - 1)/(m + 1) in [0, 1/3]`.
+#[must_use]
+pub fn ln_ratio_micro_nats(num: u64, den: u64) -> Option<i64> {
+    if num == 0 || den == 0 {
+        return None;
+    }
+    const SCALE: i128 = 1_000_000_000; // 1e9 internal precision
+    const LN2_E9: i128 = 693_147_181; // ln(2) * 1e9
+    let mut n = u128::from(num) * (SCALE as u128);
+    let d = u128::from(den);
+    let mut ratio_e9 = n / d;
+    if ratio_e9 == 0 {
+        n = u128::from(num) * (SCALE as u128) * 1_024;
+        ratio_e9 = (n / d).max(1);
+        // subtract 10 * ln(2)
+        let mut k: i128 = -10;
+        while ratio_e9 < (SCALE as u128) {
+            ratio_e9 <<= 1;
+            k -= 1;
+        }
+        while ratio_e9 >= 2 * (SCALE as u128) {
+            ratio_e9 >>= 1;
+            k += 1;
+        }
+        return Some(finish_atanh_ln_micro(ratio_e9 as i128, k, SCALE, LN2_E9));
+    }
+    let mut k: i128 = 0;
+    while ratio_e9 < (SCALE as u128) {
+        ratio_e9 <<= 1;
+        k -= 1;
+    }
+    while ratio_e9 >= 2 * (SCALE as u128) {
+        ratio_e9 >>= 1;
+        k += 1;
+    }
+    Some(finish_atanh_ln_micro(ratio_e9 as i128, k, SCALE, LN2_E9))
+}
+
+fn finish_atanh_ln_micro(m_e9: i128, k: i128, scale: i128, ln2_e9: i128) -> i64 {
+    let y_e9 = ((m_e9 - scale) * scale) / (m_e9 + scale);
+    let y2_e9 = (y_e9 * y_e9) / scale;
+    let y3_e9 = (y2_e9 * y_e9) / scale;
+    let y5_e9 = (y3_e9 * y2_e9) / scale;
+    let y7_e9 = (y5_e9 * y2_e9) / scale;
+    let y9_e9 = (y7_e9 * y2_e9) / scale;
+    let series_e9 = 2 * (y_e9 + y3_e9 / 3 + y5_e9 / 5 + y7_e9 / 7 + y9_e9 / 9);
+    let total_e9 = k * ln2_e9 + series_e9;
+    (total_e9 / 1_000) as i64
+}
+
+/// Compute `#![no_std]` Wilson 95% score confidence interval (`z = 1.96`) in basis points (`0..=10_000`).
+#[must_use]
+pub fn wilson_95_ci_bps(successes: u64, trials: u64) -> (u32, u32) {
+    if trials == 0 || successes > trials {
+        return (0, 0);
+    }
+    // Scale by S = 10_000. z = 1.96 -> z^2 = 3.8416.
+    // Let z_s = 19_600 (z * 10_000), z2_s2 = 384_160_000 (z^2 * 10^8).
+    let n = u128::from(trials);
+    let k = u128::from(successes);
+    let s: u128 = 10_000;
+    let z2_e4: u128 = 38_416; // z^2 * 10_000
+
+    // Center numerator in 10_000-scaled units: k * 10_000 + z^2 * 10_000 / 2
+    let center_num_e4 = k * s + (z2_e4 / 2);
+    // Denominator in 10_000-scaled units: n * 10_000 + z^2 * 10_000
+    let denom_e4 = n * s + z2_e4;
+
+    // Radical under sqrt: z^2 * [ k*(n - k)/n + z^2 / 4 ]
+    // Multiply inside sqrt by (4 * n * 10^8) so integer isqrt has exact precision:
+    // rad_scaled = z2_e4 * (4 * k * (n - k) * s + n * z2_e4) / n
+    let inner_num = z2_e4 * (4 * k * (n - k) * s + n * z2_e4);
+    let rad_e4 = (inner_num / n).isqrt() / 2;
+
+    let lo_bps = ((center_num_e4.saturating_sub(rad_e4)) * s) / denom_e4;
+    let hi_bps = (((center_num_e4 + rad_e4) * s) / denom_e4).min(s);
+    (lo_bps as u32, hi_bps as u32)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum WaldSprtDecision {
+    PromoteVariantH1,
+    RejectVariantH0,
+    ContinueSampling,
+    BlockedByGuardrail,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LuxOutcomeExperiment {
+    pub baseline_rate_bps: u32,
+    pub target_rate_bps: u32,
+    pub alpha_milli: u32,
+    pub beta_milli: u32,
+    pub trials: u64,
+    pub successes: u64,
+    pub wcag_22_aa_clean: bool,
+    pub cls_milli: u32,
+    pub variant_joules_uj: u64,
+    pub baseline_joules_uj: u64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LuxOutcomeGateVerdict {
+    pub decision: WaldSprtDecision,
+    pub wilson_95_low_bps: u32,
+    pub wilson_95_high_bps: u32,
+    pub llr_micro_nats: i64,
+    pub upper_bound_a_micro_nats: i64,
+    pub lower_bound_b_micro_nats: i64,
+    pub guardrails_clean: bool,
+}
+
+/// Evaluate `lux-gate outcomes`: Wilson 95% confidence interval + Wald Sequential Probability Ratio Test (`SPRT`)
+/// gated behind WCAG 2.2 AA, `CLS <= 0.05` (`50` milli), and non-regressing joules per interaction.
+#[must_use]
+pub fn evaluate_lux_outcome_variant_gate(exp: &LuxOutcomeExperiment) -> LuxOutcomeGateVerdict {
+    let (w_lo, w_hi) = wilson_95_ci_bps(exp.successes, exp.trials);
+    let guardrails_ok = exp.wcag_22_aa_clean
+        && exp.cls_milli <= 50
+        && exp.variant_joules_uj <= exp.baseline_joules_uj;
+
+    let p0 = u64::from(exp.baseline_rate_bps.clamp(1, 9_999));
+    let p1 = u64::from(exp.target_rate_bps.clamp(1, 9_999));
+    let alpha = u64::from(exp.alpha_milli.clamp(1, 499));
+    let beta = u64::from(exp.beta_milli.clamp(1, 499));
+
+    let upper_a = ln_ratio_micro_nats(1_000 - beta, alpha).unwrap_or(2_944_439);
+    let lower_b = ln_ratio_micro_nats(beta, 1_000 - alpha).unwrap_or(-2_251_292);
+
+    let ln_hit = ln_ratio_micro_nats(p1, p0).unwrap_or(0);
+    let ln_miss = ln_ratio_micro_nats(10_000 - p1, 10_000 - p0).unwrap_or(0);
+    let misses = exp.trials.saturating_sub(exp.successes);
+    let llr = (exp.successes as i64)
+        .saturating_mul(ln_hit)
+        .saturating_add((misses as i64).saturating_mul(ln_miss));
+
+    let decision = if !guardrails_ok {
+        WaldSprtDecision::BlockedByGuardrail
+    } else if llr >= upper_a {
+        WaldSprtDecision::PromoteVariantH1
+    } else if llr <= lower_b {
+        WaldSprtDecision::RejectVariantH0
+    } else {
+        WaldSprtDecision::ContinueSampling
+    };
+
+    LuxOutcomeGateVerdict {
+        decision,
+        wilson_95_low_bps: w_lo,
+        wilson_95_high_bps: w_hi,
+        llr_micro_nats: llr,
+        upper_bound_a_micro_nats: upper_a,
+        lower_bound_b_micro_nats: lower_b,
+        guardrails_clean: guardrails_ok,
+    }
 }
 
 #[must_use]
@@ -1395,6 +1731,87 @@ pub fn run_surface_benchmark() -> SurfaceBenchmarkScorecard {
         }
     }
 
+    let dtcg_clean = compile_and_verify_dtcg_tokens(&[
+        DtcgTokenEntry {
+            path: "color.bg.canvas".into(),
+            token_type: "color".into(),
+            raw_value: "#0a0c10".into(),
+        },
+        DtcgTokenEntry {
+            path: "color.surface.panel".into(),
+            token_type: "color".into(),
+            raw_value: "{color.bg.canvas}".into(),
+        },
+        DtcgTokenEntry {
+            path: "spacing.section".into(),
+            token_type: "dimension".into(),
+            raw_value: "48px".into(),
+        },
+    ]);
+    let dtcg_bad = compile_and_verify_dtcg_tokens(&[DtcgTokenEntry {
+        path: "spacing.cramped".into(),
+        token_type: "dimension".into(),
+        raw_value: "13px".into(),
+    }]);
+
+    let a2ui_clean = verify_google_a2ui_v1_catalog(
+        &[
+            A2UiNodeSpec {
+                node_id: "metrics-top".into(),
+                component_type: "MetricStrip".into(),
+                aria_label: Some("Key metrics".into()),
+                inline_style_or_raw_html: None,
+                metric_items_count: 4,
+                nesting_depth: 1,
+            },
+            A2UiNodeSpec {
+                node_id: "verify-cta".into(),
+                component_type: "ActionButton".into(),
+                aria_label: Some("Verify interface cospan".into()),
+                inline_style_or_raw_html: None,
+                metric_items_count: 0,
+                nesting_depth: 1,
+            },
+        ],
+        &DEFAULT_LUX_A2UI_CATALOG,
+    );
+    let a2ui_bad = verify_google_a2ui_v1_catalog(
+        &[A2UiNodeSpec {
+            node_id: "raw-slop".into(),
+            component_type: "ActionButton".into(),
+            aria_label: None,
+            inline_style_or_raw_html: Some("<script>alert(1)</script>".into()),
+            metric_items_count: 0,
+            nesting_depth: 1,
+        }],
+        &DEFAULT_LUX_A2UI_CATALOG,
+    );
+
+    let sprt_promote = evaluate_lux_outcome_variant_gate(&LuxOutcomeExperiment {
+        baseline_rate_bps: 1_000,
+        target_rate_bps: 1_500,
+        alpha_milli: 50,
+        beta_milli: 100,
+        trials: 400,
+        successes: 76,
+        wcag_22_aa_clean: true,
+        cls_milli: 18,
+        variant_joules_uj: 420,
+        baseline_joules_uj: 480,
+    });
+    let sprt_guardrail_block = evaluate_lux_outcome_variant_gate(&LuxOutcomeExperiment {
+        baseline_rate_bps: 1_000,
+        target_rate_bps: 1_500,
+        alpha_milli: 50,
+        beta_milli: 100,
+        trials: 400,
+        successes: 90,
+        wcag_22_aa_clean: false,
+        cls_milli: 120,
+        variant_joules_uj: 900,
+        baseline_joules_uj: 480,
+    });
+
     SurfaceBenchmarkScorecard {
         no_std_and_forbid_unsafe: true,
         platforms_audited: systems.len(),
@@ -1408,6 +1825,10 @@ pub fn run_surface_benchmark() -> SurfaceBenchmarkScorecard {
         adversarial_surface_bugs_total: 4,
         adversarial_surface_bugs_blocked: blocked,
         g0_repeat_cache_hit_verified: g0_hit,
+        lux_dtcg_tokens_verified: dtcg_clean.admitted && !dtcg_bad.admitted,
+        lux_a2ui_zero_arbitrary_html_verified: a2ui_clean.admitted && !a2ui_bad.admitted,
+        lux_wald_sprt_and_wilson_verified: sprt_promote.decision == WaldSprtDecision::PromoteVariantH1
+            && sprt_guardrail_block.decision == WaldSprtDecision::BlockedByGuardrail,
         llm_tokens_burned: 0,
     }
 }
@@ -1442,6 +1863,9 @@ mod tests {
         assert!(sc.transitive_micro_deps_eliminated >= 200);
         assert_eq!(sc.adversarial_surface_bugs_blocked, 4);
         assert!(sc.g0_repeat_cache_hit_verified);
+        assert!(sc.lux_dtcg_tokens_verified);
+        assert!(sc.lux_a2ui_zero_arbitrary_html_verified);
+        assert!(sc.lux_wald_sprt_and_wilson_verified);
         assert_eq!(sc.llm_tokens_burned, 0);
 
         // BUG-09 regression tests:

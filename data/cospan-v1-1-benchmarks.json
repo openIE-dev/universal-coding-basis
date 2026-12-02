@@ -1,0 +1,22 @@
+{
+  "schema": "ucb.cospan.scorecard.v1",
+  "ucb_version": "1.1.0",
+  "mars_orbiter_lbfs_mismatch_caught": true,
+  "mars_orbiter_synthesized_adapter_verified": true,
+  "ariane5_envelope_overflow_caught": true,
+  "ie2_payoff_verified": true,
+  "economics_mixed_kind_addition_refused": true,
+  "vest_roundtrip_and_non_malleability_verified": true,
+  "vest_adversarial_mutations_blocked": 4,
+  "wit_cospan_worlds_linked": true,
+  "wit_linear_handle_bugs_caught": 4,
+  "joule_contract_demoted_states_vocabulary_count": 22,
+  "joule_contract_jr4_clean_verified": true,
+  "joule_contract_intra_batch_netting_blocked": true,
+  "wca_commit_gate_and_simon_kadane_verified": true,
+  "ap2_sd_jwt_and_x402_v2_verified": true,
+  "maximal_basis_n64_mdl_minimal_verified": true,
+  "high_ratio_surface_sugar_4langs_zero_residual": true,
+  "expanded_grammars_100pct_projected_count": 2,
+  "all_5_cospan_pillars_admitted": true
+}

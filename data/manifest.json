@@ -15,6 +15,11 @@
       "bytes": 113420,
       "sha256": "0c0621372f4a240abd4d961ff062ec6b295e4b99fbff363898eff54f0ad03db9"
     },
+    "cospan-v1-1-benchmarks.json": {
+      "blake3": "62134b5c9c574fde30ef4f6642568b92a05a6702893db1fb949eb2cdc417a0ab",
+      "bytes": 910,
+      "sha256": "1506df7005e799f41812e4912ca5bb0bc9cdfd61da66ffc7fe4a3e0f400d5dd5"
+    },
     "factory-1000step-campaign.json": {
       "blake3": "06b3c247af7781888e3096b01cb0a585b13e560c506ec72e1cba6f4c0e660842",
       "bytes": 7459,
@@ -39,6 +44,11 @@
       "blake3": "62e4c462ab3f7b0cd95eace84ec59aa2a0be5bb917db7c24eb16ed4736ce5f55",
       "bytes": 6660,
       "sha256": "7bef97113c4140c87f6e8e5ede06657d517094aad74c1cdd75cd1a1247632e43"
+    },
+    "interface-economics-7.jsonl": {
+      "blake3": "96b2b423d06d1012d5db80b61431897431b0ae0355688705eb113d5249495595",
+      "bytes": 2291,
+      "sha256": "be01c36e1ca3aa7f0f8b400cd635c34a2da0032c6d4f0943a22345c481e6d48e"
     },
     "kepler-non-llm-12.jsonl": {
       "blake3": "76475bf6691f221001f5bf44e575da5088d04d92191277d8bd9e0565abb07b64",
@@ -81,9 +91,9 @@
       "sha256": "9140240262f753ab3e52824dfdcfe1ee35a68b442d49c1826f1ddc597cd532a6"
     },
     "surface-benchmarks.json": {
-      "blake3": "4aad3ef1ab3039dd32f01397eec33d6abc1ab99c9c53842ea443e4bde3d6ae95",
-      "bytes": 9277,
-      "sha256": "f9b3c78575fabff2ed70c53f843eeac62c1d2987624b2152da3f525dd76a3e2d"
+      "blake3": "2978b040c137d4ee848aecd2ef4029bff379bb2abcd1fa62ef8820b7b41bfbbd",
+      "bytes": 9413,
+      "sha256": "e9f10ca9249fe9e2670bd8ba4ac94ffa8443f0fa4acb56fad8ae04f9f989385a"
     },
     "surface-sync-supply-18.jsonl": {
       "blake3": "1b4dd2b847f9e827674cbc52adb206df006fde993af4dfd93fc0148d670483dd",
@@ -91,9 +101,9 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "5ae0d41dd3dd9d95ae81fd98dcb8654164db6e359d0e2c86850051eaa02e06ea",
+      "blake3": "b1dce1ce2e9e563f382e282ed1b0988fcb445f76f216abf6b87831e19ad2d79c",
       "bytes": 10919,
-      "sha256": "a1cadefd27ca76a1a753e7c0ba43a662da800ef102f7556b446fb2a98bb0aac2"
+      "sha256": "35d66099df60fba6586d8bc69af0057382f19af9831631e9c558288a7b51df3f"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -101,9 +111,9 @@
       "sha256": "2d0a29b1e390a7a8ebd37a4f45feb518ea78648ee810cd101b8072cbf4535532"
     },
     "universal-coding-basis.wai": {
-      "blake3": "1c9a331401b2ed6f792d40d73ee7bf0a77dbab8db2230e0c803b2f787392da88",
-      "bytes": 361741,
-      "sha256": "54cc0cb8c84d4efc73e4a88983c372e1235453740e3d3ebcf710a6e36e93acc8"
+      "blake3": "d00230157641441ee4125fe175d4fc7c4c4c22fb56fe7d8ef2f315f3ca7370f0",
+      "bytes": 365030,
+      "sha256": "a890a6db2e20e1101d0d7a4c6469c7aace8efc86b416a15963960b4702558053"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
@@ -178,6 +188,7 @@
   },
   "license": "Apache-2.0 OR MIT",
   "live_blueprint_hub": "https://scholar.askdavidc.ai/blueprint",
+  "live_cospan_hub": "https://scholar.askdavidc.ai/cospan",
   "live_factory_hub": "https://scholar.askdavidc.ai/factory",
   "live_flight_hub": "https://scholar.askdavidc.ai/flight",
   "live_form_hub": "https://scholar.askdavidc.ai/form",
@@ -188,6 +199,6 @@
   "live_surface_hub": "https://scholar.askdavidc.ai/surface",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v10",
-  "version": "1.0.0"
+  "schema": "openie.ucb.manifest.v11",
+  "version": "1.1.0"
 }
