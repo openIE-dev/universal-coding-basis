@@ -17,11 +17,12 @@ members = [
     "crates/ucb-hourglass",
     "crates/ucb-cospan",
     "crates/ucb-fabric",
+    "crates/ucb-standards",
     "crates/ucb-cli",
 ]
 
 [workspace.package]
-version = "1.2.0"
+version = "1.3.0"
 edition = "2024"
 license = "Apache-2.0 OR MIT"
 repository = "https://github.com/openIE-dev/universal-coding-basis"
@@ -47,3 +48,4 @@ ucb-surface = { path = "crates/ucb-surface" }
 ucb-hourglass = { path = "crates/ucb-hourglass" }
 ucb-cospan = { path = "crates/ucb-cospan" }
 ucb-fabric = { path = "crates/ucb-fabric" }
+ucb-standards = { path = "crates/ucb-standards" }

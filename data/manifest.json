@@ -60,6 +60,11 @@
       "bytes": 2291,
       "sha256": "be01c36e1ca3aa7f0f8b400cd635c34a2da0032c6d4f0943a22345c481e6d48e"
     },
+    "jcr1-det-cbor-vectors.jsonl": {
+      "blake3": "3b047c9c6be098ee9106323ba9346244917ef76c1517f940257a8f5bf848d811",
+      "bytes": 1878,
+      "sha256": "c81fd436534be4171a939bf8620ea0cda096c6f743addb80aba9072a6b3630d5"
+    },
     "kepler-non-llm-12.jsonl": {
       "blake3": "76475bf6691f221001f5bf44e575da5088d04d92191277d8bd9e0565abb07b64",
       "bytes": 6503,
@@ -95,6 +100,11 @@
       "bytes": 5740,
       "sha256": "3039b535bfc4bdcd5c0368ed14b4239655d6422c8da52e18f0e6a2ee9e0e9a7f"
     },
+    "open-standards-v1-3-conformance.json": {
+      "blake3": "1a9bd0c9b5e268dba49e30e749c9d93302bfde2693f59e9f9b9982384cafbf5a",
+      "bytes": 4056,
+      "sha256": "b7e801661ad9f0f29d979d349fbdc6260150ad3c4e481fc36d048cb74de37373"
+    },
     "software-ecosystems-24.jsonl": {
       "blake3": "b231e4b010afe608f70ce23fb6fd7f476eaa84e321909861c13f9754728b0a8f",
       "bytes": 17674,
@@ -111,9 +121,9 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "9d6da5340388ee441d6d92d939356a0bed345a45e99adbb16ddf962e8a75bb3f",
+      "blake3": "7796f039976d191632ad1ffea29eb9b255f6138003ffeb9f597f64ff424f8f72",
       "bytes": 10919,
-      "sha256": "cf0f5c80076912b4f00361e4503830df7a2a1d664d5ca1237a66e3aaa22f6b29"
+      "sha256": "44210b29e146c3e9d64a66a20c2e476c2692095ef2085bc1019d27d41bae1bd0"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -126,9 +136,9 @@
       "sha256": "4393c58fe00fd877606487d461bf3e74235df396e7ba8441d3b09508c9c49d9c"
     },
     "universal-coding-basis.wai": {
-      "blake3": "4c9890dee6535be4ff18d7a8e8faa2633c290f653caffb2b1eba17025760502f",
-      "bytes": 373679,
-      "sha256": "79072259e6e476644146d7e51f08d7df61615659d57f9c7760356592fe85679f"
+      "blake3": "d19a5287e2a05a6183325b8b0e1f51491e2c44e65f4d474a6eadf2c5f3df86a8",
+      "bytes": 374330,
+      "sha256": "6cd1491d2c3dc1861d45a09ab1da516e552fcf58b65a378c40f223feb7deccf0"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
@@ -212,9 +222,10 @@
   "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
   "live_omni_hub": "https://scholar.askdavidc.ai/omni",
   "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
+  "live_standards_hub": "https://scholar.askdavidc.ai/standards",
   "live_surface_hub": "https://scholar.askdavidc.ai/surface",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v12",
-  "version": "1.2.0"
+  "schema": "openie.ucb.manifest.v13",
+  "version": "1.3.0"
 }

@@ -1,0 +1,106 @@
+{
+  "impedance_tax_table": [
+    {
+      "format_id": "fixed_binary_struct",
+      "impedance_tax_multiple_x100": 100,
+      "label": "Fixed Binary Struct (Zero-Copy Machine Wire)",
+      "m5_max_l3_reported_pj_per_record": 280400
+    },
+    {
+      "format_id": "stdlib_json_loads",
+      "impedance_tax_multiple_x100": 789,
+      "label": "Stdlib UTF-8 JSON Parse",
+      "m5_max_l3_reported_pj_per_record": 2212100
+    },
+    {
+      "format_id": "cl100k_bpe_json_tokenize",
+      "impedance_tax_multiple_x100": 9871,
+      "label": "cl100k_base BPE Tokenization over JSON",
+      "m5_max_l3_reported_pj_per_record": 27678700
+    },
+    {
+      "format_id": "c_libyaml_parse",
+      "impedance_tax_multiple_x100": 24937,
+      "label": "C libyaml Human Config Parse",
+      "m5_max_l3_reported_pj_per_record": 69922100
+    },
+    {
+      "format_id": "pure_python_yaml",
+      "impedance_tax_multiple_x100": 205349,
+      "label": "Pure-Python YAML Parse",
+      "m5_max_l3_reported_pj_per_record": 575799300
+    }
+  ],
+  "jcr1_cbor_vectors": [
+    {
+      "cbor_hex": "a362756a096474696572624c306a70726f76656e616e63656748775368756e74",
+      "content_id_blake3": "64e77a1b1b0c76930036e6b4ff40fc92a26f7fafebbef6d2a806e5bc5867ada6",
+      "description": "Canonical JCR-1 map sorted length-first ('uj' 2B, 'tier' 4B, 'provenance' 10B) with shortest uint",
+      "expected_valid": true,
+      "refusal_code": null,
+      "vector_id": "jcr1-pos-01-sorted-length-first"
+    },
+    {
+      "cbor_hex": "fb3ff0000000000000",
+      "content_id_blake3": null,
+      "description": "Refuse IEEE-754 binary64 float (0xfb) inside JCR-1 signed receipt core",
+      "expected_valid": false,
+      "refusal_code": "ForbiddenMajorType7FloatBoolNull(251)",
+      "vector_id": "jcr1-neg-01-ieee754-float64"
+    },
+    {
+      "cbor_hex": "f6",
+      "content_id_blake3": null,
+      "description": "Refuse CBOR null (0xf6) inside JCR-1 signed receipt core",
+      "expected_valid": false,
+      "refusal_code": "ForbiddenMajorType7FloatBoolNull(246)",
+      "vector_id": "jcr1-neg-02-cbor-null"
+    },
+    {
+      "cbor_hex": "f5",
+      "content_id_blake3": null,
+      "description": "Refuse CBOR boolean true (0xf5) inside JCR-1 signed receipt core",
+      "expected_valid": false,
+      "refusal_code": "ForbiddenMajorType7FloatBoolNull(245)",
+      "vector_id": "jcr1-neg-03-cbor-bool-true"
+    },
+    {
+      "cbor_hex": "1805",
+      "content_id_blake3": null,
+      "description": "Refuse non-shortest integer encoding [0x18, 0x05] for value 5",
+      "expected_valid": false,
+      "refusal_code": "OverlongIntegerEncoding { additional: 24, value: 5 }",
+      "vector_id": "jcr1-neg-04-overlong-uint"
+    },
+    {
+      "cbor_hex": "a264746965720162756a09",
+      "content_id_blake3": null,
+      "description": "Refuse map where 4-byte key 'tier' precedes 2-byte key 'uj'",
+      "expected_valid": false,
+      "refusal_code": "UnsortedMapKeys { prev_hex: \"6474696572\", curr_hex: \"62756a\" }",
+      "vector_id": "jcr1-neg-05-unsorted-map-keys"
+    },
+    {
+      "cbor_hex": "9f01ff",
+      "content_id_blake3": null,
+      "description": "Refuse indefinite-length CBOR array (0x9f ... 0xff)",
+      "expected_valid": false,
+      "refusal_code": "IndefiniteLengthForbidden",
+      "vector_id": "jcr1-neg-06-indefinite-array"
+    }
+  ],
+  "standards_scorecard": {
+    "all_open_standards_v1_3_gates_admitted": true,
+    "arl_v14_fisher_holm_and_lexicon_verified": true,
+    "jcp_v03_outside_model_grant_and_keyevent_rotation_verified": true,
+    "jcr1_det_cbor_vectors_verified": 7,
+    "jcr1_float_bool_null_refused": true,
+    "joulecode_v02_l0_l4_zero_token_capture_verified": true,
+    "joulespec_v03_rename_invariant_and_e3_e4_falsifiable": true,
+    "proof_v01_escalation_disclosed_and_liveness_verified": true,
+    "sandbox_v01_c16_9channel_planted_control_verified": true,
+    "satb_c1_c12_impedance_tax_and_sealed_holdout_verified": true,
+    "ucb_version": "1.3.0",
+    "webdsa_v01_program_search_and_16_archetype_855_closure_verified": true
+  }
+}
