@@ -39,4 +39,5 @@ ucb-substrate.workspace = true
 ucb-surface.workspace = true
 ucb-sweep.workspace = true
 ucb-threebody.workspace = true
+ucb-treesitter.workspace = true
 ucb-vcs.workspace = true

@@ -128,11 +128,11 @@
     {
       "@id": "liquid-silicon-9-targets.jsonl",
       "@type": "cr:FileObject",
-      "contentSize": "3082",
+      "contentSize": "4178",
       "contentUrl": "https://scholar.askdavidc.ai/api/silicon/targets-9.jsonl",
       "encodingFormat": "application/jsonl",
       "name": "liquid-silicon-9-targets.jsonl",
-      "sha256": "67f56fb600280c43f9e4063de69f9943ebd0f31aa11429930f1cd89994f41ef3"
+      "sha256": "f49c19b480048a406e0ee080202527d0715b9f34834c90ddc3c4e79a3066d98e"
     },
     {
       "@id": "quantum-qec-spice-16-grammars.jsonl",
@@ -249,7 +249,7 @@
       "contentUrl": "https://research.openie.dev/data/liquid-language/causal-channel-index-benchmark.json",
       "encodingFormat": "application/json",
       "name": "causal-channel-index-benchmark.json",
-      "sha256": "d0f73ec2911c732d83b459279501dc32b7dc1cf4027b08a39b7e5debdfdd4aac"
+      "sha256": "d08e589409c06215d7993a52e4a7426545c6afe078e08d1ec1eb5d36a2a64f85"
     },
     {
       "@id": "liqb1-ncl-fluid-alu.sv",
@@ -260,13 +260,40 @@
       "sha256": "aecf34c53d5f0eadfaa459ff7ca53f1a12b4019b304eac5c515ff2417a846bc4"
     },
     {
+      "@id": "liquid-sensory-channels-conformance.json",
+      "@type": "cr:FileObject",
+      "contentSize": "1972",
+      "contentUrl": "https://research.openie.dev/data/liquid-language/liquid-sensory-channels-conformance.json",
+      "encodingFormat": "application/json",
+      "name": "liquid-sensory-channels-conformance.json",
+      "sha256": "d83ef8a7d1ab8c10ec82a65a851c29b133afdf3786e8dd35d8601259f43fef2e"
+    },
+    {
+      "@id": "computational-raid-conformance.json",
+      "@type": "cr:FileObject",
+      "contentSize": "6203",
+      "contentUrl": "https://scholar.askdavidc.ai/api/silicon/computational-raid-conformance.json",
+      "encodingFormat": "application/json",
+      "name": "computational-raid-conformance.json",
+      "sha256": "766253fe742e0370ef8f2707400478c8012defd10b7e20c1ae32cbdcdcf0c36c"
+    },
+    {
+      "@id": "treesitter-cst-conformance.json",
+      "@type": "cr:FileObject",
+      "contentSize": "32900",
+      "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/treesitter-cst-conformance.json",
+      "encodingFormat": "application/json",
+      "name": "treesitter-cst-conformance.json",
+      "sha256": "dfb2c2aac0de66317ae88e0e5cca14a044f79169d81715d9a79100bd504bb47e"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "542107",
+      "contentSize": "574545",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "37b8af2e15bd70491401e11477e24abb2eac01282b547228eb7d14cf136cb741"
+      "sha256": "03bfc43431bc93f5f367a0925507faf213d8fb8826769f70905a4dd83105f29f"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",

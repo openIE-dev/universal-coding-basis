@@ -227,4 +227,173 @@ theorem L8_one_d_projection_non_injective :
   refine ⟨⟨42, 0, (false, false), 10, 0⟩, ⟨42, 99, (true, true), 50, 3⟩, ?_, rfl⟩
   decide
 
+-- ============================================================================
+-- L9 & L10 (Liquid v2.3): Optional `@joule` Metadata Bijection + `@sense`
+-- Core Intent Injectivity & Referent-Triangle Superiority over 1D Word Labels
+-- ============================================================================
+
+/-- Meter-free 5-tuple intent state `(@sense, @root, @flux, @epist, @tempo)`.
+    Reconciles `L3e`: while dropping `@joule` on metered thermodynamic envelopes collides two
+    distinct power budgets (`L3e_drop_joule_not_injective`), semantic/pragmatic intent lives on
+    `CoreIntent5` with `@joule : Option JouleMeta` carried as optional orthogonal metadata. -/
+structure CoreIntent5 where
+  sense : BitVec 64
+  root  : BitVec 64
+  flux  : BitVec 64
+  epist : Bool × Bool
+  tempo : UInt32
+  deriving DecidableEq, Repr
+
+/-- Optional thermodynamic authority/envelope metadata (`@joule`). -/
+structure JouleMeta where
+  capMask   : UInt8
+  ceilingUj : UInt16
+  viscosity : UInt8
+  deriving DecidableEq, Repr
+
+/-- Full `.liq` v2 score separating `CoreIntent5` from optional `Option JouleMeta`. -/
+structure OptionalJouleScore where
+  intent : CoreIntent5
+  joule  : Option JouleMeta
+  deriving DecidableEq, Repr
+
+/-- `LIQB1` wire representation with explicit `joulePresent` header flag bit. -/
+structure LiqbOptJouleWire where
+  intent       : CoreIntent5
+  joulePresent : Bool
+  wireJoule    : JouleMeta
+  wireMeter    : MeterClass
+  deriving DecidableEq, Repr
+
+def defaultUnmeteredJoule : JouleMeta :=
+  { capMask := 0, ceilingUj := 0, viscosity := 0 }
+
+def encodeLiqbWithOptJoule (s : OptionalJouleScore) : LiqbOptJouleWire :=
+  match s.joule with
+  | none =>
+    { intent       := s.intent
+      joulePresent := false
+      wireJoule    := defaultUnmeteredJoule
+      wireMeter    := .unmetered }
+  | some j =>
+    { intent       := s.intent
+      joulePresent := true
+      wireJoule    := j
+      wireMeter    := .measured_j }
+
+def decodeLiqbWithOptJoule (w : LiqbOptJouleWire) : OptionalJouleScore :=
+  if w.joulePresent then
+    { intent := w.intent, joule := some w.wireJoule }
+  else
+    { intent := w.intent, joule := none }
+
+/-- Theorem L9: Core 5-Tuple Intent Injectivity Without `@joule` & Bijective Optional-`@joule` Wire Framing.
+    1. On platforms without power counters (`joule = none`), `encodeLiqbWithOptJoule` is strictly injective
+       on the core 5-tuple `(@sense, @root, @flux, @epist, @tempo)` and defaults cleanly to `MeterClass.unmetered`.
+    2. Across all `OptionalJouleScore` states (`none` vs `some j`), `decodeLiqbWithOptJoule` is a strict
+       left-inverse of `encodeLiqbWithOptJoule` via the explicit `joulePresent` header bit. -/
+theorem L9_core_intent_injective_without_joule :
+    (∀ c1 c2 : CoreIntent5,
+      encodeLiqbWithOptJoule { intent := c1, joule := none } =
+      encodeLiqbWithOptJoule { intent := c2, joule := none } → c1 = c2) ∧
+    (∀ c : CoreIntent5,
+      (encodeLiqbWithOptJoule { intent := c, joule := none }).wireMeter = .unmetered) ∧
+    (∀ s : OptionalJouleScore,
+      decodeLiqbWithOptJoule (encodeLiqbWithOptJoule s) = s) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro c1 c2 h
+    simp [encodeLiqbWithOptJoule] at h
+    exact h
+  · intro _
+    rfl
+  · intro s
+    cases s with
+    | mk c j =>
+      cases j <;> rfl
+
+/-- Nonverbal 3D pointing/gaze ray in the Referent Triangle. -/
+inductive SensoryRay where
+  | rayTwinCupLeft
+  | rayTwinCupRight
+  | rayClosedCupboard
+  deriving DecidableEq, Repr
+
+/-- Scene configuration holding two identical `"cup"` objects plus a closed `"cupboard"` holding an occluded `"cup"`. -/
+inductive SceneLayout where
+  | kitchenWithTwinsAndClosedCupboard
+  deriving DecidableEq, Repr
+
+/-- Situated shared context need (`G_t`). -/
+inductive SharedContext where
+  | hydration
+  | storageInspection
+  deriving DecidableEq, Repr
+
+/-- Flat 1D single-word lexical vocabulary (`"cup"` vs `"cupboard"`). -/
+inductive LexicalWord1D where
+  | wordCup
+  | wordCupboard
+  deriving DecidableEq, Repr
+
+/-- Reconstructed physical action intent. -/
+inductive ReferentIntent where
+  | acquireCupLeft
+  | acquireCupRight
+  | openCupboardRetrieveCup
+  | inspectClosedCupboard
+  deriving DecidableEq, Repr
+
+/-- Projecting a 3D situated act onto the 1D lexical label of its visible surface target. -/
+def projectTo1DWord (inp : SensoryRay × SceneLayout × SharedContext) : LexicalWord1D :=
+  match inp.1 with
+  | .rayTwinCupLeft    => .wordCup
+  | .rayTwinCupRight   => .wordCup
+  | .rayClosedCupboard => .wordCupboard
+
+/-- Deterministic Referent-Triangle reconstruction `(SensoryRay × SceneLayout × SharedContext) -> ReferentIntent`. -/
+def reconstructIntent (inp : SensoryRay × SceneLayout × SharedContext) : ReferentIntent :=
+  match inp.1, inp.2.1, inp.2.2 with
+  | .rayTwinCupLeft,    .kitchenWithTwinsAndClosedCupboard, _                  => .acquireCupLeft
+  | .rayTwinCupRight,   .kitchenWithTwinsAndClosedCupboard, _                  => .acquireCupRight
+  | .rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .hydration         => .openCupboardRetrieveCup
+  | .rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .storageInspection => .inspectClosedCupboard
+
+/-- Theorem L10: Referent Triangle Strictly Beats 1D Lexical Word Collapse.
+    1. Twin-referent spatial disambiguation: two identical `"cup"` targets collapse to `.wordCup` in 1D,
+       whereas `reconstructIntent` separates `.acquireCupLeft` vs `.acquireCupRight` in 0 words.
+    2. Container deixis: pointing at the closed `"cupboard"` under `.hydration` reconstructs
+       `.openCupboardRetrieveCup`, separating occluded retrieval from `.inspectClosedCupboard`.
+    3. Universal 1D single-word impossibility: NO encoder/decoder pair factoring through the 2-word
+       1D vocabulary `{wordCup, wordCupboard}` can recover all hydration intents of `reconstructIntent`. -/
+theorem L10_referent_triangle_beats_1d_word_collapse :
+    (projectTo1DWord (.rayTwinCupLeft, .kitchenWithTwinsAndClosedCupboard, .hydration) =
+     projectTo1DWord (.rayTwinCupRight, .kitchenWithTwinsAndClosedCupboard, .hydration) ∧
+     reconstructIntent (.rayTwinCupLeft, .kitchenWithTwinsAndClosedCupboard, .hydration) ≠
+     reconstructIntent (.rayTwinCupRight, .kitchenWithTwinsAndClosedCupboard, .hydration)) ∧
+    (projectTo1DWord (.rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .hydration) =
+     projectTo1DWord (.rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .storageInspection) ∧
+     reconstructIntent (.rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .hydration) = .openCupboardRetrieveCup ∧
+     reconstructIntent (.rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .hydration) ≠
+     reconstructIntent (.rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .storageInspection)) ∧
+    (∀ (enc : (SensoryRay × SceneLayout × SharedContext) → LexicalWord1D)
+       (dec : LexicalWord1D → ReferentIntent),
+      ¬ (∀ x, dec (enc x) = reconstructIntent x)) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro enc dec hAll
+  have h1 := hAll (.rayTwinCupLeft, .kitchenWithTwinsAndClosedCupboard, .hydration)
+  have h2 := hAll (.rayTwinCupRight, .kitchenWithTwinsAndClosedCupboard, .hydration)
+  have h3 := hAll (.rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .hydration)
+  simp only [reconstructIntent] at h1 h2 h3
+  cases h_e1 : enc (.rayTwinCupLeft, .kitchenWithTwinsAndClosedCupboard, .hydration) <;>
+  cases h_e2 : enc (.rayTwinCupRight, .kitchenWithTwinsAndClosedCupboard, .hydration) <;>
+  cases h_e3 : enc (.rayClosedCupboard, .kitchenWithTwinsAndClosedCupboard, .hydration)
+  all_goals
+    rw [h_e1] at h1
+    rw [h_e2] at h2
+    rw [h_e3] at h3
+    first
+    | (rw [h1] at h2; cases h2)
+    | (rw [h1] at h3; cases h3)
+    | (rw [h2] at h3; cases h3)
+
 end UCB.Liquid

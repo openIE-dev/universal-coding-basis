@@ -26,6 +26,7 @@ members = [
     "crates/ucb-threebody",
     "crates/ucb-lstar",
     "crates/ucb-liquid",
+    "crates/ucb-treesitter",
     "crates/ucb-cli",
 ]
 
@@ -40,6 +41,13 @@ blake3 = "1.8"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sha2 = "0.11"
+tree-sitter = "0.26"
+tree-sitter-bash = "0.25"
+tree-sitter-c = "0.24"
+tree-sitter-go = "0.25"
+tree-sitter-javascript = "0.25"
+tree-sitter-python = "0.25"
+tree-sitter-rust = "0.24"
 ucb-core = { path = "crates/ucb-core" }
 ucb-form = { path = "crates/ucb-form" }
 ucb-crucible = { path = "crates/ucb-crucible" }
@@ -65,3 +73,4 @@ ucb-arrive = { path = "crates/ucb-arrive" }
 ucb-threebody = { path = "crates/ucb-threebody" }
 ucb-lstar = { path = "crates/ucb-lstar" }
 ucb-liquid = { path = "crates/ucb-liquid" }
+ucb-treesitter = { path = "crates/ucb-treesitter" }

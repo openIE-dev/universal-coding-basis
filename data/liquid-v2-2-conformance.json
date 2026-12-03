@@ -5,17 +5,17 @@
       "epist_intent_phase": "Affirmed",
       "flux_envelope_tag": "int:65536/front:81920/bits:64",
       "joule_evidence_class": "MeasuredShunt",
-      "liqb1_frame_hex": "4c495142010000003126000000000000ddbb77efddbb77efffffffffffffffff00000000000000004030fa0000207800ef5ef41164320d616db3bec0c3297ec8",
+      "liqb1_frame_hex": "4c4951420101400f3126000000000000ddbb77efddbb77efffffffffffffffff00000000000000004030fa0000207800ef5ef41164320d616db3bec0c3297ec8",
       "primary_doi_url": "https://doi.org/10.1147/rd.53.0183",
       "record_id": "causal-idx-liq-01",
-      "solid_g0_digest_hex": "939c97ea90745e0e8dbf5532f4d6f0c80c7a185ec1370406868701be87e3ff7e"
+      "solid_g0_digest_hex": "26bce46f70a129c4bacb226c66c150f894501ece29ed57a3dfd5adf3d121b6ea"
     },
     {
       "causal_root_key_hex": "a68f058b679352aa825c1849dc48462808d9706055ccbf5e736b6cda21b2ce0c",
       "epist_intent_phase": "CrossChannelTension",
       "flux_envelope_tag": "int:65536/front:90000/bits:64",
       "joule_evidence_class": "ReportedCounter",
-      "liqb1_frame_hex": "4c4951420100000033260000000000005555555555555555ffffffff00000000ffff0000000000004020fa000040f000a68f058b679352aa825c1849dc484628",
+      "liqb1_frame_hex": "4c4951420101200f33260000000000005555555555555555ffffffff00000000ffff0000000000004020fa000040f000a68f058b679352aa825c1849dc484628",
       "primary_doi_url": "https://doi.org/10.1007/978-3-319-17912-4",
       "record_id": "causal-idx-liq-02",
       "solid_g0_digest_hex": null
@@ -25,13 +25,71 @@
       "epist_intent_phase": "Affirmed",
       "flux_envelope_tag": "int:32768/front:49152/bits:128",
       "joule_evidence_class": "MeasuredShunt",
-      "liqb1_frame_hex": "4c495142010000001701840800000000fd7ebfdfeff7fbfdffffffffffffff0000000000000000008030780000105000c3af76f149f8fec3a704208c1835c7d3",
+      "liqb1_frame_hex": "4c4951420105001f1701840800000000fd7ebfdfeff7fbfdffffffffffffff0000000000000000008030780000105000c3af76f149f8fec3a704208c1835c7d3",
       "primary_doi_url": "https://doi.org/10.1109/ASAP.1996.542821",
       "record_id": "causal-idx-liq-03",
-      "solid_g0_digest_hex": "b2f301c045e9228fe64a644d4ba0f59f5eccacb9fae729addd9eb6e0cb37081d"
+      "solid_g0_digest_hex": "b3c52e0b90c8b701e98ca1061c27aa646cef6814bb83f35a87c25fcae36fbd1d"
     }
   ],
   "global_witness_works_count": 37,
+  "liquid_sensory_channels_conformance": {
+    "all_sensory_gates_admitted": true,
+    "baseline_1d_word_exact_passes": 0,
+    "biological_ern_veto_blocked_solid": 8,
+    "biological_ern_veto_trials": 8,
+    "container_deixis_passed": 8,
+    "container_deixis_trials": 8,
+    "distinct_carriers_exercised": 7,
+    "examples_verified": [
+      {
+        "crystallization_admitted": true,
+        "example_file": "examples/01_cupboard_cup_deictic.liq",
+        "has_joule_tier": false,
+        "has_sense_tier": true,
+        "liqb1_64b_roundtrip_bijective": true,
+        "render_parse_roundtrip_exact": true,
+        "score_name": "cupboard_cup_deictic",
+        "sense_carrier": "MechanicalDeictic"
+      },
+      {
+        "crystallization_admitted": false,
+        "example_file": "examples/02_bci_ern_error_veto.liq",
+        "has_joule_tier": false,
+        "has_sense_tier": true,
+        "liqb1_64b_roundtrip_bijective": true,
+        "render_parse_roundtrip_exact": true,
+        "score_name": "bci_ern_error_veto",
+        "sense_carrier": "ElectrophysiologicalNeural"
+      },
+      {
+        "crystallization_admitted": true,
+        "example_file": "examples/03_semg_continuous_grip.liq",
+        "has_joule_tier": false,
+        "has_sense_tier": true,
+        "liqb1_64b_roundtrip_bijective": true,
+        "render_parse_roundtrip_exact": true,
+        "score_name": "semg_continuous_grip",
+        "sense_carrier": "BioelectricSomatic"
+      },
+      {
+        "crystallization_admitted": true,
+        "example_file": "examples/04_raid_verify_first_gemm.liq",
+        "has_joule_tier": true,
+        "has_sense_tier": true,
+        "liqb1_64b_roundtrip_bijective": true,
+        "render_parse_roundtrip_exact": true,
+        "score_name": "raid_verify_first_gemm",
+        "sense_carrier": "SharedSceneContext"
+      }
+    ],
+    "meter_optional_bit_exact_replays": 8,
+    "multimodal_and_meter_optional_trials": 8,
+    "referent_triangle_exact_passes": 32,
+    "schema": "openie.ucb.liquid.sensory-channels.v2.3",
+    "total_trials": 32,
+    "twin_spatial_trials": 8,
+    "twin_spatial_zero_word_passed": 8
+  },
   "liquid_v2_2_scorecard": {
     "all_liquid_gates_admitted": true,
     "all_witness_dois_present": true,
@@ -110,7 +168,7 @@
     "drop_axis_collisions_verified": 5,
     "extension_mask_hex": "0x00",
     "formula_id": "Lambda_star(T, eps, O) = min sum_a (w_a * I_erased_a * k_B T ln 2) s.t. d_eff >= ceil(log2(1/eps)) and H(S_ext) preserved",
-    "lean4_theorems_count": 8,
+    "lean4_theorems_count": 10,
     "lean4_theorems_file": "lean/UCB/Liquid.lean",
     "partition_counts_tested": [
       1,

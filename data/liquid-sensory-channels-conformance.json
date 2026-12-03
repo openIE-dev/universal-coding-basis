@@ -1,0 +1,58 @@
+{
+  "schema": "openie.ucb.liquid.sensory-channels.v2.3",
+  "total_trials": 32,
+  "referent_triangle_exact_passes": 32,
+  "baseline_1d_word_exact_passes": 0,
+  "container_deixis_trials": 8,
+  "container_deixis_passed": 8,
+  "twin_spatial_trials": 8,
+  "twin_spatial_zero_word_passed": 8,
+  "biological_ern_veto_trials": 8,
+  "biological_ern_veto_blocked_solid": 8,
+  "multimodal_and_meter_optional_trials": 8,
+  "meter_optional_bit_exact_replays": 8,
+  "distinct_carriers_exercised": 7,
+  "examples_verified": [
+    {
+      "example_file": "examples/01_cupboard_cup_deictic.liq",
+      "score_name": "cupboard_cup_deictic",
+      "has_sense_tier": true,
+      "sense_carrier": "MechanicalDeictic",
+      "has_joule_tier": false,
+      "liqb1_64b_roundtrip_bijective": true,
+      "render_parse_roundtrip_exact": true,
+      "crystallization_admitted": true
+    },
+    {
+      "example_file": "examples/02_bci_ern_error_veto.liq",
+      "score_name": "bci_ern_error_veto",
+      "has_sense_tier": true,
+      "sense_carrier": "ElectrophysiologicalNeural",
+      "has_joule_tier": false,
+      "liqb1_64b_roundtrip_bijective": true,
+      "render_parse_roundtrip_exact": true,
+      "crystallization_admitted": false
+    },
+    {
+      "example_file": "examples/03_semg_continuous_grip.liq",
+      "score_name": "semg_continuous_grip",
+      "has_sense_tier": true,
+      "sense_carrier": "BioelectricSomatic",
+      "has_joule_tier": false,
+      "liqb1_64b_roundtrip_bijective": true,
+      "render_parse_roundtrip_exact": true,
+      "crystallization_admitted": true
+    },
+    {
+      "example_file": "examples/04_raid_verify_first_gemm.liq",
+      "score_name": "raid_verify_first_gemm",
+      "has_sense_tier": true,
+      "sense_carrier": "SharedSceneContext",
+      "has_joule_tier": true,
+      "liqb1_64b_roundtrip_bijective": true,
+      "render_parse_roundtrip_exact": true,
+      "crystallization_admitted": true
+    }
+  ],
+  "all_sensory_gates_admitted": true
+}

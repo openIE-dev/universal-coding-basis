@@ -1,0 +1,150 @@
+{
+  "computational_raid_conformance": {
+    "abft_fixed_passes_on_adversarial_delta": true,
+    "all_raid_gates_admitted": true,
+    "bft_quorum_5_heals_two_faults": true,
+    "branchy_kernel_routed_to_escalating_mirror": true,
+    "cryo_carnot_ambient_priced_pj": 750,
+    "freivalds_fp61_catches_abft_bypass": true,
+    "illegal_capability_refused_at_step1": true,
+    "landauer_300k_valid_lambda_milli": 58505739679,
+    "landauer_sub_unity_broken_meter_refused": true,
+    "lcc_k4_n8_all_28_two_fault_pairs_healed": true,
+    "linear_kernel_routed_to_verify_first_lcc": true,
+    "lp_beats_slowest_worker_bottleneck": true,
+    "lp_stripe_makespan_ms": 10,
+    "naive_equal_bottleneck_ms": 102,
+    "proof_provenance": {
+      "external_waios_liquid_kani_harnesses": 6,
+      "external_waios_liquid_lean_theorems": 20,
+      "ucb_kani_harnesses_exported": 4,
+      "ucb_lean_liquid_theorems": 20,
+      "ucb_lean_theorems": 59
+    },
+    "receipt_scope": "HostSoftwareContract",
+    "schema": "openie.ucb.computational-raid.v2.3",
+    "untrusted_branchy_requires_zkp_gate": true
+  },
+  "liquid_silicon_10_targets": [
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "energy_class": "ReportedCounter",
+      "execution_surface": "Apple M3 Ultra WGSL/Metal persistent Givens-butterfly megakernel",
+      "primary_anchor": "XNU AMU / IOReport (305.2 us/tok K=4 collapse; BLAKE3 75c803d6)",
+      "receipt_scope": "HostSoftwareContract",
+      "substrate_family": "GPU_SRAM_MEGAKERNEL",
+      "target_id": "apple-m3-ultra-metal",
+      "target_index": 1,
+      "telemetry_regime": "reported_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "energy_class": "ReportedCounter",
+      "execution_surface": "AMD Zen 5 Radeon 8060S RADV Vulkan SPIR-V Givens-butterfly megakernel",
+      "primary_anchor": "Linux RAPL + amdgpu hwmon (5,910 tok/s WLIQKV01 decode)",
+      "receipt_scope": "HostSoftwareContract",
+      "substrate_family": "GPU_SRAM_MEGAKERNEL",
+      "target_id": "amd-zen5-radeon-8060s-vulkan",
+      "target_index": 2,
+      "telemetry_regime": "reported_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": true,
+      "energy_class": "MeasuredShunt",
+      "execution_surface": "NVIDIA Jetson AGX Thor Blackwell Vulkan + TI INA238 physical shunt",
+      "primary_anchor": "TI INA238 VIN shunt (740.4 us/tok, 2.160 J measured_j)",
+      "receipt_scope": "LiveBoardTelemetry",
+      "substrate_family": "GPU_SRAM_SHUNT_METERED",
+      "target_id": "nvidia-thor-blackwell-vulkan",
+      "target_index": 3,
+      "telemetry_regime": "measured_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": true,
+      "energy_class": "MeasuredShunt",
+      "execution_surface": "Qualcomm QCM6490 Adreno 643 Vulkan + qcom-battmgr PMIC rail",
+      "primary_anchor": "qcom_pmic 22.4 mJ WLIQKV01 decode (31.74x lower decode joules)",
+      "receipt_scope": "LiveBoardTelemetry",
+      "substrate_family": "EDGE_SOC_PMIC_METERED",
+      "target_id": "qualcomm-qcm6490-adreno643-vulkan",
+      "target_index": 4,
+      "telemetry_regime": "measured_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "energy_class": "Unmetered",
+      "execution_surface": "Cold-booted bare-metal seL4 Microkit 2.1.0 + Arm Cortex-M55",
+      "primary_anchor": "CapDL isolation + O(1) Cinder rollback (BLAKE3 c8a89b2d)",
+      "receipt_scope": "HostSoftwareContract",
+      "substrate_family": "CAPABILITY_MICROKERNEL_MCU",
+      "target_id": "sel4-microkit-2-1-cortex-m55",
+      "target_index": 5,
+      "telemetry_regime": "unmetered"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "energy_class": "Unmetered",
+      "execution_surface": "wasm32-wasip1 + cross-endian s390x/ppc64/rv64gc/rv32imac capsules",
+      "primary_anchor": "MSB/LSB wire canonicalization (0-bit cross-endian divergence)",
+      "receipt_scope": "HostSoftwareContract",
+      "substrate_family": "PORTABLE_CAPSULE_S390X",
+      "target_id": "wasm32-wasip1-cross-endian",
+      "target_index": 6,
+      "telemetry_regime": "unmetered"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "energy_class": "Unmetered",
+      "execution_surface": "Multiplier-free Verilog-2005 liquid_silicon_pe (II=1, 5-cycle)",
+      "primary_anchor": "Yosys 81,431 CMOS cells + 2,011 DFFs (Icarus 512/512 b46fa3c1)",
+      "receipt_scope": "HostSoftwareContract",
+      "substrate_family": "GATE_LEVEL_RTL_CMOS",
+      "target_id": "verilog2005-cmos-81431-cells",
+      "target_index": 7,
+      "telemetry_regime": "unmetered"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "energy_class": "Unmetered",
+      "execution_surface": "Xilinx Artix-7 (177.71 MHz) & Lattice iCE40HX8K (133.51 MHz) 0-DSP",
+      "primary_anchor": "2^32 exhaustive QF_BV SMT BMC (Bitwuzla + Z3 + Boolector)",
+      "receipt_scope": "HostSoftwareContract",
+      "substrate_family": "DUAL_VENDOR_FPGA_BITSTREAM",
+      "target_id": "artix7-ice40-zero-dsp-fpga",
+      "target_index": 8,
+      "telemetry_regime": "unmetered"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "energy_class": "AnalyticalEst",
+      "execution_surface": "SkyWater 130 nm sky130_fd_sc_hd 80-step GDSII (67,600 um^2)",
+      "primary_anchor": "100.00 MHz 9-corner PVT WNS +0.000 ns, DRC=0, LVS=0, 226.75 pJ/vec",
+      "receipt_scope": "HostSoftwareContract",
+      "substrate_family": "FOUNDRY_WAFER_GDSII",
+      "target_id": "skywater-130nm-gdsii-photomask",
+      "target_index": 9,
+      "telemetry_regime": "est_j"
+    },
+    {
+      "bit_drift_bits": 0,
+      "board_metered": false,
+      "energy_class": "Unmetered",
+      "execution_surface": "Intel Xeon W-2150B AVX-512 + AMD Radeon Pro Vega 64 HBM2 Metal 3 (macOS x86_64)",
+      "primary_anchor": "2.998 us speculative commit (35.76x local / 15,010x WAN); 5-vendor resolve_bft_quorum_5 2b27c5fb",
+      "receipt_scope": "HostSoftwareContract",
+      "substrate_family": "FIFTH_VENDOR_XEON_AVX512_METAL3",
+      "target_id": "intel-xeon-w2150b-avx512-vega64-metal3",
+      "target_index": 10,
+      "telemetry_regime": "unmetered"
+    }
+  ]
+}

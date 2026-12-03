@@ -1,0 +1,3833 @@
+{
+ "ada": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/briot/tree-sitter-ada",
+  "rev": "b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "b1d2035a83c43c0c66bf249ef8188ddfd12b9ca0",
+  "grammar_json": true
+ },
+ "agda": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-agda",
+  "rev": "e8d47a6987effe34d5595baf321d82d3519a8527",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e8d47a6987effe34d5595baf321d82d3519a8527",
+  "grammar_json": true
+ },
+ "angular": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/dlvandenberg/tree-sitter-angular",
+  "rev": "38a8014ed5452cd6b7cf1399c00177a1f5374256",
+  "loc": "",
+  "ok": true,
+  "rev_used": "38a8014ed5452cd6b7cf1399c00177a1f5374256",
+  "grammar_json": true
+ },
+ "apex": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/aheber/tree-sitter-sfapex",
+  "rev": "06b8d2dc9258066df4139592c876bf5c37ce9fe5",
+  "loc": "apex",
+  "ok": true,
+  "rev_used": "06b8d2dc9258066df4139592c876bf5c37ce9fe5",
+  "grammar_json": true
+ },
+ "arduino": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-arduino",
+  "rev": "11dd46c9ae25135c473c0003a133bb06a484af0c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "11dd46c9ae25135c473c0003a133bb06a484af0c",
+  "grammar_json": true
+ },
+ "asm": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/RubixDev/tree-sitter-asm",
+  "rev": "839741fef4dab5128952334624905c82b40c7133",
+  "loc": "",
+  "ok": true,
+  "rev_used": "839741fef4dab5128952334624905c82b40c7133",
+  "grammar_json": true
+ },
+ "astro": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/virchau13/tree-sitter-astro",
+  "rev": "213f6e6973d9b456c6e50e86f19f66877e7ef0ee",
+  "loc": "",
+  "ok": true,
+  "rev_used": "213f6e6973d9b456c6e50e86f19f66877e7ef0ee",
+  "grammar_json": true
+ },
+ "authzed": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/mleonidas/tree-sitter-authzed",
+  "rev": "83e5c26a8687eb4688fe91d690c735cc3d21ad81",
+  "loc": "",
+  "ok": true,
+  "rev_used": "83e5c26a8687eb4688fe91d690c735cc3d21ad81",
+  "grammar_json": true
+ },
+ "awk": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Beaglefoot/tree-sitter-awk",
+  "rev": "34bbdc7cce8e803096f47b625979e34c1be38127",
+  "loc": "",
+  "ok": true,
+  "rev_used": "34bbdc7cce8e803096f47b625979e34c1be38127",
+  "grammar_json": true
+ },
+ "bash": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-bash",
+  "rev": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+  "grammar_json": true
+ },
+ "bass": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/vito/tree-sitter-bass",
+  "rev": "28dc7059722be090d04cd751aed915b2fee2f89a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "28dc7059722be090d04cd751aed915b2fee2f89a",
+  "grammar_json": true
+ },
+ "beancount": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/polarmutex/tree-sitter-beancount",
+  "rev": "97e38a1f9a20ec3d34ea9381bb45f2ba988c0de0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "97e38a1f9a20ec3d34ea9381bb45f2ba988c0de0",
+  "grammar_json": true
+ },
+ "bibtex": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/latex-lsp/tree-sitter-bibtex",
+  "rev": "8d04ed27b3bc7929f14b7df9236797dab9f3fa66",
+  "loc": "",
+  "ok": true,
+  "rev_used": "8d04ed27b3bc7929f14b7df9236797dab9f3fa66",
+  "grammar_json": true
+ },
+ "bicep": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-bicep",
+  "rev": "bff59884307c0ab009bd5e81afd9324b46a6c0f9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "bff59884307c0ab009bd5e81afd9324b46a6c0f9",
+  "grammar_json": true
+ },
+ "bitbake": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-bitbake",
+  "rev": "a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a5d04fdb5a69a02b8fa8eb5525a60dfb5309b73b",
+  "grammar_json": true
+ },
+ "blade": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/EmranMR/tree-sitter-blade",
+  "rev": "b5291d1ba207a8ebb8383b2ecb8a8a6535210a50",
+  "loc": "",
+  "ok": true,
+  "rev_used": "b5291d1ba207a8ebb8383b2ecb8a8a6535210a50",
+  "grammar_json": true
+ },
+ "bp": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ambroisie/tree-sitter-bp",
+  "rev": "7fcdf705e70651ac4e767a88a6977f639ecad73a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "7fcdf705e70651ac4e767a88a6977f639ecad73a",
+  "grammar_json": true
+ },
+ "bpftrace": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/sgruszka/tree-sitter-bpftrace",
+  "rev": "fbfd2612d3a8f56973672d978fe9facd7c33dbb4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "fbfd2612d3a8f56973672d978fe9facd7c33dbb4",
+  "grammar_json": true
+ },
+ "brightscript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ajdelcimmuto/tree-sitter-brightscript",
+  "rev": "0c534d56bb04778d0a3510bed5e720d1fe15cb76",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0c534d56bb04778d0a3510bed5e720d1fe15cb76",
+  "grammar_json": true
+ },
+ "c": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-c",
+  "rev": "f3202ac4f1041e0b0a2b908147d5dd0e951da7b1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f3202ac4f1041e0b0a2b908147d5dd0e951da7b1",
+  "grammar_json": true
+ },
+ "c3": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/c3lang/tree-sitter-c3",
+  "rev": "3d673a303116418866490ca2cb74551bd13f53d6",
+  "loc": "",
+  "ok": true,
+  "rev_used": "3d673a303116418866490ca2cb74551bd13f53d6",
+  "grammar_json": true
+ },
+ "c_sharp": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-c-sharp",
+  "rev": "v0.24.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v0.24.0",
+  "grammar_json": true
+ },
+ "caddy": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/opa-oz/tree-sitter-caddy",
+  "rev": "2686186edb61be47960431c93a204fb249681360",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2686186edb61be47960431c93a204fb249681360",
+  "grammar_json": true
+ },
+ "cairo": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-cairo",
+  "rev": "6238f609bea233040fe927858156dee5515a0745",
+  "loc": "",
+  "ok": true,
+  "rev_used": "6238f609bea233040fe927858156dee5515a0745",
+  "grammar_json": true
+ },
+ "capnp": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-capnp",
+  "rev": "7b0883c03e5edd34ef7bcf703194204299d7099f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "7b0883c03e5edd34ef7bcf703194204299d7099f",
+  "grammar_json": true
+ },
+ "chatito": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-chatito",
+  "rev": "c0ed82c665b732395073f635c74c300f09530a7f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c0ed82c665b732395073f635c74c300f09530a7f",
+  "grammar_json": true
+ },
+ "circom": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Decurity/tree-sitter-circom",
+  "rev": "2b08e767722ba5474f5ae1d10158f78956602e2a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2b08e767722ba5474f5ae1d10158f78956602e2a",
+  "grammar_json": true
+ },
+ "clojure": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/sogaiu/tree-sitter-clojure",
+  "rev": "56a4c9de7940d18bad086cce0815544e0ac2b7f6",
+  "loc": "",
+  "ok": true,
+  "rev_used": "56a4c9de7940d18bad086cce0815544e0ac2b7f6",
+  "grammar_json": true
+ },
+ "cmake": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/uyha/tree-sitter-cmake",
+  "rev": "a3ec2b2144daf7132e7ee824d8cab9610523d10f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a3ec2b2144daf7132e7ee824d8cab9610523d10f",
+  "grammar_json": true
+ },
+ "comment": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/stsewd/tree-sitter-comment",
+  "rev": "66272d2b6c73fb61157541b69dd0a7ce7b42a5ad",
+  "loc": "",
+  "ok": true,
+  "rev_used": "66272d2b6c73fb61157541b69dd0a7ce7b42a5ad",
+  "grammar_json": true
+ },
+ "commonlisp": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-commonlisp",
+  "rev": "32323509b3d9fe96607d151c2da2c9009eb13a2f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "32323509b3d9fe96607d151c2da2c9009eb13a2f",
+  "grammar_json": true
+ },
+ "cooklang": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/addcninblue/tree-sitter-cooklang",
+  "rev": "4ebe237c1cf64cf3826fc249e9ec0988fe07e58e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "4ebe237c1cf64cf3826fc249e9ec0988fe07e58e",
+  "grammar_json": true
+ },
+ "corn": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/jakestanger/tree-sitter-corn",
+  "rev": "464654742cbfd3a3de560aba120998f1d5dfa844",
+  "loc": "",
+  "ok": true,
+  "rev_used": "464654742cbfd3a3de560aba120998f1d5dfa844",
+  "grammar_json": true
+ },
+ "cpon": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-cpon",
+  "rev": "594289eadfec719198e560f9d7fd243c4db678d5",
+  "loc": "",
+  "ok": true,
+  "rev_used": "594289eadfec719198e560f9d7fd243c4db678d5",
+  "grammar_json": true
+ },
+ "cpp": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-cpp",
+  "rev": "c009222808634c1014f82438d4883753516a2c24",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c009222808634c1014f82438d4883753516a2c24",
+  "grammar_json": true
+ },
+ "css": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-css",
+  "rev": "dda5cfc5722c429eaba1c910ca32c2c0c5bb1a3f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "dda5cfc5722c429eaba1c910ca32c2c0c5bb1a3f",
+  "grammar_json": true
+ },
+ "csv": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-csv",
+  "rev": "f6bf6e35eb0b95fbadea4bb39cb9709507fcb181",
+  "loc": "csv",
+  "ok": true,
+  "rev_used": "f6bf6e35eb0b95fbadea4bb39cb9709507fcb181",
+  "grammar_json": true
+ },
+ "cuda": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-cuda",
+  "rev": "d58080a327756e4d1d16ec329ba7cb2048f6c6cd",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d58080a327756e4d1d16ec329ba7cb2048f6c6cd",
+  "grammar_json": true
+ },
+ "cue": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/eonpatapon/tree-sitter-cue",
+  "rev": "eefee1c1ee76ccf0d7880814155b67c1738d5f89",
+  "loc": "",
+  "ok": true,
+  "rev_used": "eefee1c1ee76ccf0d7880814155b67c1738d5f89",
+  "grammar_json": true
+ },
+ "d": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/gdamore/tree-sitter-d",
+  "rev": "64f27931b4e6fdd75af1102c79bacbca68a8dacc",
+  "loc": "",
+  "ok": true,
+  "rev_used": "64f27931b4e6fdd75af1102c79bacbca68a8dacc",
+  "grammar_json": true
+ },
+ "dart": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/UserNobody14/tree-sitter-dart",
+  "rev": "0038280b774b65c1b89ba7fec50624d8baed9fe1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0038280b774b65c1b89ba7fec50624d8baed9fe1",
+  "grammar_json": true
+ },
+ "desktop": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ValdezFOmar/tree-sitter-desktop",
+  "rev": "v1.1.1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v1.1.1",
+  "grammar_json": true
+ },
+ "devicetree": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/joelspadin/tree-sitter-devicetree",
+  "rev": "e78bf56f206cb47bee28a217423acb651e076848",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e78bf56f206cb47bee28a217423acb651e076848",
+  "grammar_json": true
+ },
+ "dhall": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/jbellerb/tree-sitter-dhall",
+  "rev": "62013259b26ac210d5de1abf64cf1b047ef88000",
+  "loc": "",
+  "ok": true,
+  "rev_used": "62013259b26ac210d5de1abf64cf1b047ef88000",
+  "grammar_json": true
+ },
+ "diff": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-diff",
+  "rev": "ada384ac7bfc1307f32de474620120add29998fb",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ada384ac7bfc1307f32de474620120add29998fb",
+  "grammar_json": true
+ },
+ "disassembly": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ColinKennedy/tree-sitter-disassembly",
+  "rev": "0229c0211dba909c5d45129ac784a3f4d49c243a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0229c0211dba909c5d45129ac784a3f4d49c243a",
+  "grammar_json": true
+ },
+ "djot": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/treeman/tree-sitter-djot",
+  "rev": "759a61896ccb2200a4becec4443e768638a21d58",
+  "loc": "",
+  "ok": true,
+  "rev_used": "759a61896ccb2200a4becec4443e768638a21d58",
+  "grammar_json": true
+ },
+ "dockerfile": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/camdencheek/tree-sitter-dockerfile",
+  "rev": "971acdd908568b4531b0ba28a445bf0bb720aba5",
+  "loc": "",
+  "ok": true,
+  "rev_used": "971acdd908568b4531b0ba28a445bf0bb720aba5",
+  "grammar_json": true
+ },
+ "dot": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/rydesun/tree-sitter-dot",
+  "rev": "80327abbba6f47530edeb0df9f11bd5d5c93c14d",
+  "loc": "",
+  "ok": true,
+  "rev_used": "80327abbba6f47530edeb0df9f11bd5d5c93c14d",
+  "grammar_json": true
+ },
+ "doxygen": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-doxygen",
+  "rev": "6069b1815b139080d6c562b5ff9ae2296cbc6602",
+  "loc": "",
+  "ok": true,
+  "rev_used": "6069b1815b139080d6c562b5ff9ae2296cbc6602",
+  "grammar_json": true
+ },
+ "dtd": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-xml",
+  "rev": "5000ae8f22d11fbe93939b05c1e37cf21117162d",
+  "loc": "dtd",
+  "ok": true,
+  "rev_used": "5000ae8f22d11fbe93939b05c1e37cf21117162d",
+  "grammar_json": true
+ },
+ "earthfile": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/glehmann/tree-sitter-earthfile",
+  "rev": "5baef88717ad0156fd29a8b12d0d8245bb1096a8",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5baef88717ad0156fd29a8b12d0d8245bb1096a8",
+  "grammar_json": true
+ },
+ "ebnf": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/RubixDev/ebnf",
+  "rev": "8e635b0b723c620774dfb8abf382a7f531894b40",
+  "loc": "crates/tree-sitter-ebnf",
+  "ok": true,
+  "rev_used": "8e635b0b723c620774dfb8abf382a7f531894b40",
+  "grammar_json": true
+ },
+ "editorconfig": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ValdezFOmar/tree-sitter-editorconfig",
+  "rev": "v2.0.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v2.0.0",
+  "grammar_json": true
+ },
+ "eds": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/uyha/tree-sitter-eds",
+  "rev": "26d529e6cfecde391a03c21d1474eb51e0285805",
+  "loc": "",
+  "ok": true,
+  "rev_used": "26d529e6cfecde391a03c21d1474eb51e0285805",
+  "grammar_json": true
+ },
+ "eex": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/connorlay/tree-sitter-eex",
+  "rev": "f742f2fe327463335e8671a87c0b9b396905d1d1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f742f2fe327463335e8671a87c0b9b396905d1d1",
+  "grammar_json": true
+ },
+ "elixir": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/elixir-lang/tree-sitter-elixir",
+  "rev": "549a016863d32733e3ec0e6d47a05d8f8076d2d6",
+  "loc": "",
+  "ok": true,
+  "rev_used": "549a016863d32733e3ec0e6d47a05d8f8076d2d6",
+  "grammar_json": true
+ },
+ "elm": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/elm-tooling/tree-sitter-elm",
+  "rev": "e1e8fea161a1e66f3997855d316be2a43e4e956f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e1e8fea161a1e66f3997855d316be2a43e4e956f",
+  "grammar_json": true
+ },
+ "elsa": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/glapa-grossklag/tree-sitter-elsa",
+  "rev": "0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7",
+  "grammar_json": true
+ },
+ "elvish": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/elves/tree-sitter-elvish",
+  "rev": "5e7210d945425b77f82cbaebc5af4dd3e1ad40f5",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5e7210d945425b77f82cbaebc5af4dd3e1ad40f5",
+  "grammar_json": true
+ },
+ "embedded_template": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-embedded-template",
+  "rev": "3499d85f0a0d937c507a4a65368f2f63772786e1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "3499d85f0a0d937c507a4a65368f2f63772786e1",
+  "grammar_json": true
+ },
+ "enforce": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/simonvic/tree-sitter-enforce",
+  "rev": "f6daeccf744141c13b4a94c39d7de22307173735",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f6daeccf744141c13b4a94c39d7de22307173735",
+  "grammar_json": true
+ },
+ "erlang": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/WhatsApp/tree-sitter-erlang",
+  "rev": "d40106aa0d6077beea08c5e14b901d98ab79d224",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d40106aa0d6077beea08c5e14b901d98ab79d224",
+  "grammar_json": true
+ },
+ "facility": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/FacilityApi/tree-sitter-facility",
+  "rev": "e4bfd3e960de9f4b4648acb1c92e9b95b47d8cfb",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e4bfd3e960de9f4b4648acb1c92e9b95b47d8cfb",
+  "grammar_json": true
+ },
+ "faust": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/khiner/tree-sitter-faust",
+  "rev": "v2.0.1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v2.0.1",
+  "grammar_json": true
+ },
+ "fennel": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/alexmozaidze/tree-sitter-fennel",
+  "rev": "8c0d338cdb95285eb5d59a70b513ddaae374786c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "8c0d338cdb95285eb5d59a70b513ddaae374786c",
+  "grammar_json": true
+ },
+ "fidl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/google/tree-sitter-fidl",
+  "rev": "bd81f6429a1539b05f52a4344bc9f6ac11d73d1f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "bd81f6429a1539b05f52a4344bc9f6ac11d73d1f",
+  "grammar_json": true
+ },
+ "firrtl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-firrtl",
+  "rev": "8503d3a0fe0f9e427863cb0055699ff2d29ae5f5",
+  "loc": "",
+  "ok": true,
+  "rev_used": "8503d3a0fe0f9e427863cb0055699ff2d29ae5f5",
+  "grammar_json": true
+ },
+ "fish": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ram02z/tree-sitter-fish",
+  "rev": "b7f1d682941e0c62dfcd6bf9ef481638351bab16",
+  "loc": "",
+  "ok": true,
+  "rev_used": "b7f1d682941e0c62dfcd6bf9ef481638351bab16",
+  "grammar_json": true
+ },
+ "foam": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/FoamScience/tree-sitter-foam",
+  "rev": "f72e493dadcca6a334c113b4cbaf864460541de4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f72e493dadcca6a334c113b4cbaf864460541de4",
+  "grammar_json": true
+ },
+ "forth": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/AlexanderBrevig/tree-sitter-forth",
+  "rev": "7190f2173060d19a2174c96bfb5b7c6f9745512b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "7190f2173060d19a2174c96bfb5b7c6f9745512b",
+  "grammar_json": true
+ },
+ "fortran": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/stadelmanma/tree-sitter-fortran",
+  "rev": "d05165a6f0bd044ba1f89865927a752dd5168e66",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d05165a6f0bd044ba1f89865927a752dd5168e66",
+  "grammar_json": true
+ },
+ "fsh": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/mgramigna/tree-sitter-fsh",
+  "rev": "fad2e175099a45efbc98f000cc196d3674cc45e0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "fad2e175099a45efbc98f000cc196d3674cc45e0",
+  "grammar_json": true
+ },
+ "fsharp": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ionide/tree-sitter-fsharp",
+  "rev": "2e040feeae1044d9b763b592d83f829de5b4ec82",
+  "loc": "fsharp",
+  "ok": true,
+  "rev_used": "2e040feeae1044d9b763b592d83f829de5b4ec82",
+  "grammar_json": true
+ },
+ "func": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-func",
+  "rev": "f780ca55e65e7d7360d0229331763e16c452fc98",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f780ca55e65e7d7360d0229331763e16c452fc98",
+  "grammar_json": true
+ },
+ "gap": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/gap-system/tree-sitter-gap",
+  "rev": "96fe2e49745ecd62b80cd19dca01fb52b83f93a1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "96fe2e49745ecd62b80cd19dca01fb52b83f93a1",
+  "grammar_json": true
+ },
+ "gaptst": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/gap-system/tree-sitter-gaptst",
+  "rev": "69086d7627c03e1f4baf766bcef14c60d9e92331",
+  "loc": "",
+  "ok": true,
+  "rev_used": "69086d7627c03e1f4baf766bcef14c60d9e92331",
+  "grammar_json": true
+ },
+ "gdscript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/PrestonKnopp/tree-sitter-gdscript",
+  "rev": "9686853b696db07118ad110e440d6de0ca6498b4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "9686853b696db07118ad110e440d6de0ca6498b4",
+  "grammar_json": true
+ },
+ "gdshader": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/airblast-dev/tree-sitter-gdshader",
+  "rev": "68268631c8b6dc093985f1246b099f81b30ea7d1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "68268631c8b6dc093985f1246b099f81b30ea7d1",
+  "grammar_json": true
+ },
+ "git_config": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/the-mikedavis/tree-sitter-git-config",
+  "rev": "3a61756a81a86291a0f48e3eeeaa0692b9981aa9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "3a61756a81a86291a0f48e3eeeaa0692b9981aa9",
+  "grammar_json": true
+ },
+ "git_rebase": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/the-mikedavis/tree-sitter-git-rebase",
+  "rev": "32686d6b72980b36f876ae2d07719c9c3ed154e2",
+  "loc": "",
+  "ok": true,
+  "rev_used": "32686d6b72980b36f876ae2d07719c9c3ed154e2",
+  "grammar_json": true
+ },
+ "gitattributes": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-gitattributes",
+  "rev": "1b7af09d45b579f9f288453b95ad555f1f431645",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1b7af09d45b579f9f288453b95ad555f1f431645",
+  "grammar_json": true
+ },
+ "gitcommit": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/gbprod/tree-sitter-gitcommit",
+  "rev": "55a265cf763ec15d6e2d96bb206e3f5e30d82bae",
+  "loc": "",
+  "ok": true,
+  "rev_used": "55a265cf763ec15d6e2d96bb206e3f5e30d82bae",
+  "grammar_json": true
+ },
+ "gitignore": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/shunsambongi/tree-sitter-gitignore",
+  "rev": "f4685bf11ac466dd278449bcfe5fd014e94aa504",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f4685bf11ac466dd278449bcfe5fd014e94aa504",
+  "grammar_json": true
+ },
+ "gleam": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/gleam-lang/tree-sitter-gleam",
+  "rev": "fa6d0d94804f1b342e175865a3dbeb316ee5115e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "fa6d0d94804f1b342e175865a3dbeb316ee5115e",
+  "grammar_json": true
+ },
+ "glimmer": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ember-tooling/tree-sitter-glimmer",
+  "rev": "c67a73679db2945a686ca45d3e5318d86138e72a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c67a73679db2945a686ca45d3e5318d86138e72a",
+  "grammar_json": true
+ },
+ "glimmer_javascript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/NullVoxPopuli/tree-sitter-glimmer-javascript",
+  "rev": "d9cf7a2f1dad3c6b660148eaf77e955d418fdb8b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d9cf7a2f1dad3c6b660148eaf77e955d418fdb8b",
+  "grammar_json": true
+ },
+ "glimmer_typescript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/NullVoxPopuli/tree-sitter-glimmer-typescript",
+  "rev": "12d98944c1d5077b957cbdb90d663a7c4d50118c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "12d98944c1d5077b957cbdb90d663a7c4d50118c",
+  "grammar_json": true
+ },
+ "glsl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-glsl",
+  "rev": "24a6c8ef698e4480fecf8340d771fbcb5de8fbb4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "24a6c8ef698e4480fecf8340d771fbcb5de8fbb4",
+  "grammar_json": true
+ },
+ "gn": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-gn",
+  "rev": "bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05",
+  "loc": "",
+  "ok": true,
+  "rev_used": "bc06955bc1e3c9ff8e9b2b2a55b38b94da923c05",
+  "grammar_json": true
+ },
+ "gnuplot": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/dpezto/tree-sitter-gnuplot",
+  "rev": "v5.0.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v5.0.0",
+  "grammar_json": true
+ },
+ "go": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-go",
+  "rev": "2346a3ab1bb3857b48b29d779a1ef9799a248cd7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2346a3ab1bb3857b48b29d779a1ef9799a248cd7",
+  "grammar_json": true
+ },
+ "goctl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/chaozwn/tree-sitter-goctl",
+  "rev": "49c43532689fe1f53e8b9e009d0521cab02c432b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "49c43532689fe1f53e8b9e009d0521cab02c432b",
+  "grammar_json": true
+ },
+ "godot_resource": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/PrestonKnopp/tree-sitter-godot-resource",
+  "rev": "302c1895f54bf74d53a08572f7b26a6614209adc",
+  "loc": "",
+  "ok": true,
+  "rev_used": "302c1895f54bf74d53a08572f7b26a6614209adc",
+  "grammar_json": true
+ },
+ "gomod": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/camdencheek/tree-sitter-go-mod",
+  "rev": "2e886870578eeba1927a2dc4bd2e2b3f598c5f9a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2e886870578eeba1927a2dc4bd2e2b3f598c5f9a",
+  "grammar_json": true
+ },
+ "gosum": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-go-sum",
+  "rev": "27816eb6b7315746ae9fcf711e4e1396dc1cf237",
+  "loc": "",
+  "ok": true,
+  "rev_used": "27816eb6b7315746ae9fcf711e4e1396dc1cf237",
+  "grammar_json": true
+ },
+ "gotmpl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ngalaiko/tree-sitter-go-template",
+  "rev": "06b2fd2ac32a7be71cdcf925eeeb868a68e2acde",
+  "loc": "",
+  "ok": true,
+  "rev_used": "06b2fd2ac32a7be71cdcf925eeeb868a68e2acde",
+  "grammar_json": true
+ },
+ "gowork": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/omertuc/tree-sitter-go-work",
+  "rev": "949a8a470559543857a62102c84700d291fc984c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "949a8a470559543857a62102c84700d291fc984c",
+  "grammar_json": true
+ },
+ "gpg": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-gpg-config",
+  "rev": "4024eb268c59204280f8ac71ef146b8ff5e737f6",
+  "loc": "",
+  "ok": true,
+  "rev_used": "4024eb268c59204280f8ac71ef146b8ff5e737f6",
+  "grammar_json": true
+ },
+ "graphql": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/bkegley/tree-sitter-graphql",
+  "rev": "5e66e961eee421786bdda8495ed1db045e06b5fe",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5e66e961eee421786bdda8495ed1db045e06b5fe",
+  "grammar_json": true
+ },
+ "gren": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/MaeBrooks/tree-sitter-gren",
+  "rev": "cecd8ce9b18f1803d37682f33b6224978fd04d31",
+  "loc": "",
+  "ok": true,
+  "rev_used": "cecd8ce9b18f1803d37682f33b6224978fd04d31",
+  "grammar_json": true
+ },
+ "groovy": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/murtaza64/tree-sitter-groovy",
+  "rev": "2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2a6ddd558b6aa39c5b77d8db9fe9baf817486b2c",
+  "grammar_json": true
+ },
+ "groq": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ajrussellaudio/tree-sitter-groq",
+  "rev": "1fa1ab0eb391a270957e8ad8c731b492e3645649",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1fa1ab0eb391a270957e8ad8c731b492e3645649",
+  "grammar_json": true
+ },
+ "gstlaunch": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-gstlaunch",
+  "rev": "549aef253fd38a53995cda1bf55c501174372bf7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "549aef253fd38a53995cda1bf55c501174372bf7",
+  "grammar_json": true
+ },
+ "hack": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/slackhq/tree-sitter-hack",
+  "rev": "1a7ded90288189746c54861ac144ede97df95081",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1a7ded90288189746c54861ac144ede97df95081",
+  "grammar_json": true
+ },
+ "hare": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-hare",
+  "rev": "eed7ddf6a66b596906aa8ca3d40521b8278adc6f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "eed7ddf6a66b596906aa8ca3d40521b8278adc6f",
+  "grammar_json": true
+ },
+ "haskell": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-haskell",
+  "rev": "98aedbd2d6947a168ba3ba3755d70b0cb6b78395",
+  "loc": "",
+  "ok": true,
+  "rev_used": "98aedbd2d6947a168ba3ba3755d70b0cb6b78395",
+  "grammar_json": true
+ },
+ "haskell_persistent": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/MercuryTechnologies/tree-sitter-haskell-persistent",
+  "rev": "577259b4068b2c281c9ebf94c109bd50a74d5857",
+  "loc": "",
+  "ok": true,
+  "rev_used": "577259b4068b2c281c9ebf94c109bd50a74d5857",
+  "grammar_json": true
+ },
+ "hcl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-hcl",
+  "rev": "64ad62785d442eb4d45df3a1764962dafd5bc98b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "64ad62785d442eb4d45df3a1764962dafd5bc98b",
+  "grammar_json": true
+ },
+ "heex": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/connorlay/tree-sitter-heex",
+  "rev": "5842537f734d7c12685bf27d6005313e3e5a47a0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5842537f734d7c12685bf27d6005313e3e5a47a0",
+  "grammar_json": true
+ },
+ "helm": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ngalaiko/tree-sitter-go-template",
+  "rev": "06b2fd2ac32a7be71cdcf925eeeb868a68e2acde",
+  "loc": "dialects/helm",
+  "ok": true,
+  "rev_used": "06b2fd2ac32a7be71cdcf925eeeb868a68e2acde",
+  "grammar_json": true
+ },
+ "hjson": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/winston0410/tree-sitter-hjson",
+  "rev": "02fa3b79b3ff9a296066da6277adfc3f26cbc9e0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "02fa3b79b3ff9a296066da6277adfc3f26cbc9e0",
+  "grammar_json": true
+ },
+ "hlsl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-hlsl",
+  "rev": "bab9111922d53d43668fabb61869bec51bbcb915",
+  "loc": "",
+  "ok": true,
+  "rev_used": "bab9111922d53d43668fabb61869bec51bbcb915",
+  "grammar_json": true
+ },
+ "hocon": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/antosha417/tree-sitter-hocon",
+  "rev": "c390f10519ae69fdb03b3e5764f5592fb6924bcc",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c390f10519ae69fdb03b3e5764f5592fb6924bcc",
+  "grammar_json": true
+ },
+ "hoon": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/urbit-pilled/tree-sitter-hoon",
+  "rev": "1545137aadcc63660c47db9ad98d02fa602655d0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1545137aadcc63660c47db9ad98d02fa602655d0",
+  "grammar_json": true
+ },
+ "html": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-html",
+  "rev": "73a3947324f6efddf9e17c0ea58d454843590cc0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "73a3947324f6efddf9e17c0ea58d454843590cc0",
+  "grammar_json": true
+ },
+ "htmldjango": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/interdependence/tree-sitter-htmldjango",
+  "rev": "a10318892603d9a0b925df7cc7771a840304b997",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a10318892603d9a0b925df7cc7771a840304b997",
+  "grammar_json": true
+ },
+ "http": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/rest-nvim/tree-sitter-http",
+  "rev": "db8b4398de90b6d0b6c780aba96aaa2cd8e9202c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "db8b4398de90b6d0b6c780aba96aaa2cd8e9202c",
+  "grammar_json": true
+ },
+ "hurl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/pfeiferj/tree-sitter-hurl",
+  "rev": "83defb6c6577442ffdf313f0e464e1524094ea01",
+  "loc": "",
+  "ok": true,
+  "rev_used": "83defb6c6577442ffdf313f0e464e1524094ea01",
+  "grammar_json": true
+ },
+ "hyprlang": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-hyprlang",
+  "rev": "cecd6b748107d9da1f7b4ca03ef95f1f71d93b8f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "cecd6b748107d9da1f7b4ca03ef95f1f71d93b8f",
+  "grammar_json": true
+ },
+ "idl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/cathaysia/tree-sitter-idl",
+  "rev": "bba2a7b82ee5a6619463da9871adf4bdc7ff08c6",
+  "loc": "",
+  "ok": true,
+  "rev_used": "bba2a7b82ee5a6619463da9871adf4bdc7ff08c6",
+  "grammar_json": true
+ },
+ "idris": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/kayhide/tree-sitter-idris",
+  "rev": "5104c80fda9cb767f8d8000452c38ddf09ecb382",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5104c80fda9cb767f8d8000452c38ddf09ecb382",
+  "grammar_json": true
+ },
+ "ini": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/justinmk/tree-sitter-ini",
+  "rev": "e4018b5176132b4f3c5d6e61cea383f42288d0f5",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e4018b5176132b4f3c5d6e61cea383f42288d0f5",
+  "grammar_json": true
+ },
+ "inko": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/inko-lang/tree-sitter-inko",
+  "rev": "v0.9.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v0.9.0",
+  "grammar_json": true
+ },
+ "ispc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-ispc",
+  "rev": "ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447",
+  "grammar_json": true
+ },
+ "janet_simple": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/sogaiu/tree-sitter-janet-simple",
+  "rev": "3c1bdcfff374138da03a1db25c75efce623910fe",
+  "loc": "",
+  "ok": true,
+  "rev_used": "3c1bdcfff374138da03a1db25c75efce623910fe",
+  "grammar_json": true
+ },
+ "java": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-java",
+  "rev": "e10607b45ff745f5f876bfa3e94fbcc6b44bdc11",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e10607b45ff745f5f876bfa3e94fbcc6b44bdc11",
+  "grammar_json": true
+ },
+ "javadoc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/rmuir/tree-sitter-javadoc",
+  "rev": "d2b4d375f354aa70cd61fad28c62e80dd84e3ad2",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d2b4d375f354aa70cd61fad28c62e80dd84e3ad2",
+  "grammar_json": true
+ },
+ "javascript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-javascript",
+  "rev": "58404d8cf191d69f2674a8fd507bd5776f46cb11",
+  "loc": "",
+  "ok": true,
+  "rev_used": "58404d8cf191d69f2674a8fd507bd5776f46cb11",
+  "grammar_json": true
+ },
+ "jinja": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/cathaysia/tree-sitter-jinja",
+  "rev": "v0.13.1",
+  "loc": "tree-sitter-jinja",
+  "ok": true,
+  "rev_used": "v0.13.1",
+  "grammar_json": true
+ },
+ "jinja_inline": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/cathaysia/tree-sitter-jinja",
+  "rev": "v0.13.1",
+  "loc": "tree-sitter-jinja_inline",
+  "ok": true,
+  "rev_used": "v0.13.1",
+  "grammar_json": true
+ },
+ "jjdescription": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ribru17/tree-sitter-jjdescription",
+  "rev": "v1.0.3",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v1.0.3",
+  "grammar_json": true
+ },
+ "jq": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/flurie/tree-sitter-jq",
+  "rev": "c204e36d2c3c6fce1f57950b12cabcc24e5cc4d9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c204e36d2c3c6fce1f57950b12cabcc24e5cc4d9",
+  "grammar_json": true
+ },
+ "jsdoc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-jsdoc",
+  "rev": "658d18dcdddb75c760363faa4963427a7c6b52db",
+  "loc": "",
+  "ok": true,
+  "rev_used": "658d18dcdddb75c760363faa4963427a7c6b52db",
+  "grammar_json": true
+ },
+ "json": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-json",
+  "rev": "254c42a6476413b776221e03982ac8ae159eeb72",
+  "loc": "",
+  "ok": true,
+  "rev_used": "254c42a6476413b776221e03982ac8ae159eeb72",
+  "grammar_json": true
+ },
+ "json5": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Joakker/tree-sitter-json5",
+  "rev": "248b8564567087d7866be76569b182f6dd7e14e9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "248b8564567087d7866be76569b182f6dd7e14e9",
+  "grammar_json": true
+ },
+ "jsonnet": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/sourcegraph/tree-sitter-jsonnet",
+  "rev": "ddd075f1939aed8147b7aa67f042eda3fce22790",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ddd075f1939aed8147b7aa67f042eda3fce22790",
+  "grammar_json": true
+ },
+ "julia": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-julia",
+  "rev": "9b92fddcedb55003b32601238653b121bc46f544",
+  "loc": "",
+  "ok": true,
+  "rev_used": "9b92fddcedb55003b32601238653b121bc46f544",
+  "grammar_json": true
+ },
+ "just": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/IndianBoy42/tree-sitter-just",
+  "rev": "5685543a6e64f66335e25518c9ae8ffa1dae3d01",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5685543a6e64f66335e25518c9ae8ffa1dae3d01",
+  "grammar_json": true
+ },
+ "kcl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/kcl-lang/tree-sitter-kcl",
+  "rev": "9d104d10d98fe8be2c7a04e8bd91008d59641cdf",
+  "loc": "",
+  "ok": true,
+  "rev_used": "9d104d10d98fe8be2c7a04e8bd91008d59641cdf",
+  "grammar_json": true
+ },
+ "kconfig": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-kconfig",
+  "rev": "9ac99fe4c0c27a35dc6f757cef534c646e944881",
+  "loc": "",
+  "ok": true,
+  "rev_used": "9ac99fe4c0c27a35dc6f757cef534c646e944881",
+  "grammar_json": true
+ },
+ "kdl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-kdl",
+  "rev": "v2.0.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v2.0.0",
+  "grammar_json": true
+ },
+ "kitty": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/OXY2DEV/tree-sitter-kitty",
+  "rev": "0e3eca6e786356bd37b1633f5e8b5a1c864333c1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0e3eca6e786356bd37b1633f5e8b5a1c864333c1",
+  "grammar_json": true
+ },
+ "kos": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/kos-lang/tree-sitter-kos",
+  "rev": "a7338629da17c5246dc2129cd2a493a6ee59e922",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a7338629da17c5246dc2129cd2a493a6ee59e922",
+  "grammar_json": true
+ },
+ "kotlin": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/fwcd/tree-sitter-kotlin",
+  "rev": "d6af96d2e23ef0a8ff5ab512864378cf08fba311",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d6af96d2e23ef0a8ff5ab512864378cf08fba311",
+  "grammar_json": true
+ },
+ "koto": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/koto-lang/tree-sitter-koto",
+  "rev": "e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e8d41cbaca867aa1b0213e1fc1caeaf593da7bf7",
+  "grammar_json": true
+ },
+ "kusto": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Willem-J-an/tree-sitter-kusto",
+  "rev": "8353a1296607d6ba33db7c7e312226e5fc83e8ce",
+  "loc": "",
+  "ok": true,
+  "rev_used": "8353a1296607d6ba33db7c7e312226e5fc83e8ce",
+  "grammar_json": true
+ },
+ "lalrpop": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/traxys/tree-sitter-lalrpop",
+  "rev": "27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192",
+  "loc": "",
+  "ok": true,
+  "rev_used": "27b0f7bb55b4cabd8f01a933d9ee6a49dbfc2192",
+  "grammar_json": true
+ },
+ "latex": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/latex-lsp/tree-sitter-latex",
+  "rev": "fa8df448fc2c0192a8c2f8cfc97de53cb2b4ecb9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "fa8df448fc2c0192a8c2f8cfc97de53cb2b4ecb9",
+  "grammar_json": true
+ },
+ "ledger": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/cbarrete/tree-sitter-ledger",
+  "rev": "d5f3973cfe2d42f98819336ce6334ada75b7696f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d5f3973cfe2d42f98819336ce6334ada75b7696f",
+  "grammar_json": true
+ },
+ "leo": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/r001/tree-sitter-leo",
+  "rev": "6bc5564917edacd070afc4d33cf5e2e677831ea9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "6bc5564917edacd070afc4d33cf5e2e677831ea9",
+  "grammar_json": true
+ },
+ "linkerscript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-linkerscript",
+  "rev": "f99011a3554213b654985a4b0a65b3b032ec4621",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f99011a3554213b654985a4b0a65b3b032ec4621",
+  "grammar_json": true
+ },
+ "liquid": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/hankthetank27/tree-sitter-liquid",
+  "rev": "e45dbac8c5fa95b1f0e00e7e0c04bc8855823391",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e45dbac8c5fa95b1f0e00e7e0c04bc8855823391",
+  "grammar_json": true
+ },
+ "liquidsoap": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/savonet/tree-sitter-liquidsoap",
+  "rev": "91ac373040bf680ece3e2eea69735b3c38a3766c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "91ac373040bf680ece3e2eea69735b3c38a3766c",
+  "grammar_json": true
+ },
+ "llvm": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/benwilliamgraham/tree-sitter-llvm",
+  "rev": "2914786ae6774d4c4e25a230f4afe16aa68fe1c1",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2914786ae6774d4c4e25a230f4afe16aa68fe1c1",
+  "grammar_json": true
+ },
+ "lua": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-lua",
+  "rev": "10fe0054734eec83049514ea2e718b2a56acd0c9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "10fe0054734eec83049514ea2e718b2a56acd0c9",
+  "grammar_json": true
+ },
+ "luadoc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-luadoc",
+  "rev": "4d04632a3a398b78af52e83be074883e722f40be",
+  "loc": "",
+  "ok": true,
+  "rev_used": "4d04632a3a398b78af52e83be074883e722f40be",
+  "grammar_json": true
+ },
+ "luap": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-luap",
+  "rev": "c134aaec6acf4fa95fe4aa0dc9aba3eacdbbe55a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c134aaec6acf4fa95fe4aa0dc9aba3eacdbbe55a",
+  "grammar_json": true
+ },
+ "luau": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-luau",
+  "rev": "a8914d6c1fc5131f8e1c13f769fa704c9f5eb02f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a8914d6c1fc5131f8e1c13f769fa704c9f5eb02f",
+  "grammar_json": true
+ },
+ "m68k": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/grahambates/tree-sitter-m68k",
+  "rev": "ab9f2ad96db56619d05a6474a52e3dbdd705a637",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ab9f2ad96db56619d05a6474a52e3dbdd705a637",
+  "grammar_json": true
+ },
+ "make": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-make",
+  "rev": "70613f3d812cbabbd7f38d104d60a409c4008b43",
+  "loc": "",
+  "ok": true,
+  "rev_used": "70613f3d812cbabbd7f38d104d60a409c4008b43",
+  "grammar_json": true
+ },
+ "markdown": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-markdown",
+  "rev": "41ff24a6c775492c543b09228aeb98d1cd2b3a0f",
+  "loc": "tree-sitter-markdown",
+  "ok": true,
+  "rev_used": "41ff24a6c775492c543b09228aeb98d1cd2b3a0f",
+  "grammar_json": true
+ },
+ "markdown_inline": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-markdown",
+  "rev": "41ff24a6c775492c543b09228aeb98d1cd2b3a0f",
+  "loc": "tree-sitter-markdown-inline",
+  "ok": true,
+  "rev_used": "41ff24a6c775492c543b09228aeb98d1cd2b3a0f",
+  "grammar_json": true
+ },
+ "matlab": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/acristoffers/tree-sitter-matlab",
+  "rev": "1bdb8cf5e73620892a199f659ceb9c06d02e4b2f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1bdb8cf5e73620892a199f659ceb9c06d02e4b2f",
+  "grammar_json": true
+ },
+ "menhir": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tmcgilchrist/tree-sitter-menhir",
+  "rev": "c627248d76a61be0bd8114f0b11e6320eb83666e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c627248d76a61be0bd8114f0b11e6320eb83666e",
+  "grammar_json": true
+ },
+ "mermaid": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/monaqa/tree-sitter-mermaid",
+  "rev": "90ae195b31933ceb9d079abfa8a3ad0a36fee4cc",
+  "loc": "",
+  "ok": true,
+  "rev_used": "90ae195b31933ceb9d079abfa8a3ad0a36fee4cc",
+  "grammar_json": true
+ },
+ "meson": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-meson",
+  "rev": "aa8d472034956f94f51f2ef2cbfec4cc07efbfde",
+  "loc": "",
+  "ok": true,
+  "rev_used": "aa8d472034956f94f51f2ef2cbfec4cc07efbfde",
+  "grammar_json": true
+ },
+ "mlir": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/artagnon/tree-sitter-mlir",
+  "rev": "a07be11d7689880d6ad867c0dbe1d68e34ddc626",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a07be11d7689880d6ad867c0dbe1d68e34ddc626",
+  "grammar_json": true
+ },
+ "nasm": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/naclsn/tree-sitter-nasm",
+  "rev": "d1b3638d017f2a8585e26dcfc66fe1df94185e30",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d1b3638d017f2a8585e26dcfc66fe1df94185e30",
+  "grammar_json": true
+ },
+ "nginx": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/opa-oz/tree-sitter-nginx",
+  "rev": "7cdf006ed1addef698fc680ae31721950f85e5e9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "7cdf006ed1addef698fc680ae31721950f85e5e9",
+  "grammar_json": true
+ },
+ "nickel": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/nickel-lang/tree-sitter-nickel",
+  "rev": "fd65591d3c7812b0e3e733506f3f08a354a38ea6",
+  "loc": "",
+  "ok": true,
+  "rev_used": "fd65591d3c7812b0e3e733506f3f08a354a38ea6",
+  "grammar_json": true
+ },
+ "nim": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/alaviss/tree-sitter-nim",
+  "rev": "ac72ba30d16edf0be021588a9301ede4accd6cf4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ac72ba30d16edf0be021588a9301ede4accd6cf4",
+  "grammar_json": true
+ },
+ "nim_format_string": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/aMOPel/tree-sitter-nim-format-string",
+  "rev": "d45f75022d147cda056e98bfba68222c9c8eca3a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d45f75022d147cda056e98bfba68222c9c8eca3a",
+  "grammar_json": true
+ },
+ "ninja": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/alemuller/tree-sitter-ninja",
+  "rev": "0a95cfdc0745b6ae82f60d3a339b37f19b7b9267",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0a95cfdc0745b6ae82f60d3a339b37f19b7b9267",
+  "grammar_json": true
+ },
+ "nix": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/nix-community/tree-sitter-nix",
+  "rev": "1633dacf24b23a966b5d136120360cf0c74bf895",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1633dacf24b23a966b5d136120360cf0c74bf895",
+  "grammar_json": true
+ },
+ "nqc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-nqc",
+  "rev": "14e6da1627aaef21d2b2aa0c37d04269766dcc1d",
+  "loc": "",
+  "ok": true,
+  "rev_used": "14e6da1627aaef21d2b2aa0c37d04269766dcc1d",
+  "grammar_json": true
+ },
+ "nu": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/nushell/tree-sitter-nu",
+  "rev": "5a5f9c25f9c356f703a637bb3658248a29713684",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5a5f9c25f9c356f703a637bb3658248a29713684",
+  "grammar_json": true
+ },
+ "objc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-objc",
+  "rev": "181a81b8f23a2d593e7ab4259981f50122909fda",
+  "loc": "",
+  "ok": true,
+  "rev_used": "181a81b8f23a2d593e7ab4259981f50122909fda",
+  "grammar_json": true
+ },
+ "objdump": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ColinKennedy/tree-sitter-objdump",
+  "rev": "28d3b2e25a0b1881d1b47ed1924ca276c7003d45",
+  "loc": "",
+  "ok": true,
+  "rev_used": "28d3b2e25a0b1881d1b47ed1924ca276c7003d45",
+  "grammar_json": true
+ },
+ "ocaml": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-ocaml",
+  "rev": "a1c562e73ab787dcc69fdc2e5510c53bbce5364f",
+  "loc": "grammars/ocaml",
+  "ok": true,
+  "rev_used": "a1c562e73ab787dcc69fdc2e5510c53bbce5364f",
+  "grammar_json": true
+ },
+ "ocaml_interface": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-ocaml",
+  "rev": "a1c562e73ab787dcc69fdc2e5510c53bbce5364f",
+  "loc": "grammars/interface",
+  "ok": true,
+  "rev_used": "a1c562e73ab787dcc69fdc2e5510c53bbce5364f",
+  "grammar_json": true
+ },
+ "ocamllex": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/atom-ocaml/tree-sitter-ocamllex",
+  "rev": "64d543e98b4092e2efe5d0c93d78ff4db9cbff39",
+  "loc": "",
+  "ok": true,
+  "rev_used": "64d543e98b4092e2efe5d0c93d78ff4db9cbff39",
+  "grammar_json": true
+ },
+ "odin": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-odin",
+  "rev": "d2ca8efb4487e156a60d5bd6db2598b872629403",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d2ca8efb4487e156a60d5bd6db2598b872629403",
+  "grammar_json": true
+ },
+ "pascal": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Isopod/tree-sitter-pascal",
+  "rev": "3a274dce7346b7d5e3238ff7450e0a45c0701d78",
+  "loc": "",
+  "ok": true,
+  "rev_used": "3a274dce7346b7d5e3238ff7450e0a45c0701d78",
+  "grammar_json": true
+ },
+ "passwd": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ath3/tree-sitter-passwd",
+  "rev": "20239395eacdc2e0923a7e5683ad3605aee7b716",
+  "loc": "",
+  "ok": true,
+  "rev_used": "20239395eacdc2e0923a7e5683ad3605aee7b716",
+  "grammar_json": true
+ },
+ "pem": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-pem",
+  "rev": "e525b177a229b1154fd81bc0691f943028d9e685",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e525b177a229b1154fd81bc0691f943028d9e685",
+  "grammar_json": true
+ },
+ "perl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-perl/tree-sitter-perl",
+  "rev": "b5093852a9403eefd1ff87ea932bae141737d57c",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "b5093852a9403eefd1ff87ea932bae141737d57c",
+  "grammar_json": true,
+  "built": true
+ },
+ "php": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-php",
+  "rev": "c1e13490bd656b8869cd47e6f74997ed46750a08",
+  "loc": "php",
+  "ok": true,
+  "rev_used": "c1e13490bd656b8869cd47e6f74997ed46750a08",
+  "grammar_json": true
+ },
+ "php_only": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-php",
+  "rev": "c1e13490bd656b8869cd47e6f74997ed46750a08",
+  "loc": "php_only",
+  "ok": true,
+  "rev_used": "c1e13490bd656b8869cd47e6f74997ed46750a08",
+  "grammar_json": true
+ },
+ "phpdoc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/claytonrcarter/tree-sitter-phpdoc",
+  "rev": "12d50307e6c02e5f4f876fa6cf2edea1f7808c0d",
+  "loc": "",
+  "ok": true,
+  "rev_used": "12d50307e6c02e5f4f876fa6cf2edea1f7808c0d",
+  "grammar_json": true
+ },
+ "pioasm": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/leo60228/tree-sitter-pioasm",
+  "rev": "afece58efdb30440bddd151ef1347fa8d6f744a9",
+  "loc": "",
+  "ok": true,
+  "rev_used": "afece58efdb30440bddd151ef1347fa8d6f744a9",
+  "grammar_json": true
+ },
+ "pkl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/apple/tree-sitter-pkl",
+  "rev": "438dc0ddd3785ffa4d173a91fa956e193957d022",
+  "loc": "",
+  "ok": true,
+  "rev_used": "438dc0ddd3785ffa4d173a91fa956e193957d022",
+  "grammar_json": true
+ },
+ "po": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-po",
+  "rev": "bd860a0f57f697162bf28e576674be9c1500db5e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "bd860a0f57f697162bf28e576674be9c1500db5e",
+  "grammar_json": true
+ },
+ "pod": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-perl/tree-sitter-pod",
+  "rev": "ffbd7f3b7b68edaaa0532898953c627355cb1a1a",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "ffbd7f3b7b68edaaa0532898953c627355cb1a1a",
+  "grammar_json": true,
+  "built": true
+ },
+ "poe_filter": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-poe-filter",
+  "rev": "205a7d576984feb38a9fc2d8cfe729617f9e0548",
+  "loc": "",
+  "ok": true,
+  "rev_used": "205a7d576984feb38a9fc2d8cfe729617f9e0548",
+  "grammar_json": true
+ },
+ "pony": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-pony",
+  "rev": "73ff874ae4c9e9b45462673cbc0a1e350e2522a7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "73ff874ae4c9e9b45462673cbc0a1e350e2522a7",
+  "grammar_json": true
+ },
+ "powershell": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/airbus-cert/tree-sitter-powershell",
+  "rev": "65ea6919e816a7ac142acec7ee72757f89db8439",
+  "loc": "",
+  "ok": true,
+  "rev_used": "65ea6919e816a7ac142acec7ee72757f89db8439",
+  "grammar_json": true
+ },
+ "printf": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-printf",
+  "rev": "ec4e5674573d5554fccb87a887c97d4aec489da7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ec4e5674573d5554fccb87a887c97d4aec489da7",
+  "grammar_json": true
+ },
+ "prisma": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/victorhqc/tree-sitter-prisma",
+  "rev": "3556b2c1f20ec9ac91e92d32c43d9d2a0ca3cc49",
+  "loc": "",
+  "ok": true,
+  "rev_used": "3556b2c1f20ec9ac91e92d32c43d9d2a0ca3cc49",
+  "grammar_json": true
+ },
+ "promql": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/MichaHoffmann/tree-sitter-promql",
+  "rev": "77625d78eebc3ffc44d114a07b2f348dff3061b0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "77625d78eebc3ffc44d114a07b2f348dff3061b0",
+  "grammar_json": true
+ },
+ "properties": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-properties",
+  "rev": "6310671b24d4e04b803577b1c675d765cbd5773b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "6310671b24d4e04b803577b1c675d765cbd5773b",
+  "grammar_json": true
+ },
+ "proto": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/coder3101/tree-sitter-proto",
+  "rev": "68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c",
+  "grammar_json": true
+ },
+ "prql": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/PRQL/tree-sitter-prql",
+  "rev": "09e158cd3650581c0af4c49c2e5b10c4834c8646",
+  "loc": "",
+  "ok": true,
+  "rev_used": "09e158cd3650581c0af4c49c2e5b10c4834c8646",
+  "grammar_json": true
+ },
+ "psv": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-csv",
+  "rev": "f6bf6e35eb0b95fbadea4bb39cb9709507fcb181",
+  "loc": "psv",
+  "ok": true,
+  "rev_used": "f6bf6e35eb0b95fbadea4bb39cb9709507fcb181",
+  "grammar_json": true
+ },
+ "pug": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/zealot128/tree-sitter-pug",
+  "rev": "13e9195370172c86a8b88184cc358b23b677cc46",
+  "loc": "",
+  "ok": true,
+  "rev_used": "13e9195370172c86a8b88184cc358b23b677cc46",
+  "grammar_json": true
+ },
+ "puppet": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-puppet",
+  "rev": "15f192929b7d317f5914de2b4accd37b349182a6",
+  "loc": "",
+  "ok": true,
+  "rev_used": "15f192929b7d317f5914de2b4accd37b349182a6",
+  "grammar_json": true
+ },
+ "purescript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/postsolar/tree-sitter-purescript",
+  "rev": "f541f95ffd6852fbbe88636317c613285bc105af",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f541f95ffd6852fbbe88636317c613285bc105af",
+  "grammar_json": true
+ },
+ "pymanifest": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-pymanifest",
+  "rev": "debbdb83fe6356adc7261c41c69b45ba49c97294",
+  "loc": "",
+  "ok": true,
+  "rev_used": "debbdb83fe6356adc7261c41c69b45ba49c97294",
+  "grammar_json": true
+ },
+ "python": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-python",
+  "rev": "v0.25.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v0.25.0",
+  "grammar_json": true
+ },
+ "ql": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-ql",
+  "rev": "d9d6c853caf0f882e6371e4d4da5817c48c8a8d8",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d9d6c853caf0f882e6371e4d4da5817c48c8a8d8",
+  "grammar_json": true
+ },
+ "qmldir": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-qmldir",
+  "rev": "c57e00865a1a6f1cca83340d6dad91f13df55479",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c57e00865a1a6f1cca83340d6dad91f13df55479",
+  "grammar_json": true
+ },
+ "qmljs": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/yuja/tree-sitter-qmljs",
+  "rev": "de96ed62abded51fcdfcbeaaa120e0dd0d20c697",
+  "loc": "",
+  "ok": true,
+  "rev_used": "de96ed62abded51fcdfcbeaaa120e0dd0d20c697",
+  "grammar_json": true
+ },
+ "query": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-query",
+  "rev": "8e9e223812ff30854fbc912adbec696ba5f0e023",
+  "loc": "",
+  "ok": true,
+  "rev_used": "8e9e223812ff30854fbc912adbec696ba5f0e023",
+  "grammar_json": true
+ },
+ "r": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/r-lib/tree-sitter-r",
+  "rev": "58a22794466c0fc15b0d3b40531db751593721e8",
+  "loc": "",
+  "ok": true,
+  "rev_used": "58a22794466c0fc15b0d3b40531db751593721e8",
+  "grammar_json": true
+ },
+ "racket": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/6cdh/tree-sitter-racket",
+  "rev": "b3cbbde75ce2de3079e33c7fe90bd41b1d45be48",
+  "loc": "",
+  "ok": true,
+  "rev_used": "b3cbbde75ce2de3079e33c7fe90bd41b1d45be48",
+  "grammar_json": true
+ },
+ "ralph": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/alephium/tree-sitter-ralph",
+  "rev": "f6d81bf7a4599c77388035439cf5801cd461ff77",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f6d81bf7a4599c77388035439cf5801cd461ff77",
+  "grammar_json": true
+ },
+ "rasi": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Fymyte/tree-sitter-rasi",
+  "rev": "e735c6881d8b475aaa4ef8f0a2bdfd825b438143",
+  "loc": "",
+  "ok": true,
+  "rev_used": "e735c6881d8b475aaa4ef8f0a2bdfd825b438143",
+  "grammar_json": true
+ },
+ "razor": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tris203/tree-sitter-razor",
+  "rev": "d4664e409caaea12f73c9525484e3cf88b1cf718",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d4664e409caaea12f73c9525484e3cf88b1cf718",
+  "grammar_json": true
+ },
+ "rbs": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/joker1007/tree-sitter-rbs",
+  "rev": "ff2d91789c0edec421b5c51bad79f59a2abfa81e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ff2d91789c0edec421b5c51bad79f59a2abfa81e",
+  "grammar_json": true
+ },
+ "re2c": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-re2c",
+  "rev": "c18a3c2f4b6665e35b7e50d6048ea3cff770c572",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c18a3c2f4b6665e35b7e50d6048ea3cff770c572",
+  "grammar_json": true
+ },
+ "readline": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-readline",
+  "rev": "6b744c527aebd12e46a5ecb3aebdb8d621a8e83e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "6b744c527aebd12e46a5ecb3aebdb8d621a8e83e",
+  "grammar_json": true
+ },
+ "regex": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-regex",
+  "rev": "b2ac15e27fce703d2f37a79ccd94a5c0cbe9720b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "b2ac15e27fce703d2f37a79ccd94a5c0cbe9720b",
+  "grammar_json": true
+ },
+ "rego": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/FallenAngel97/tree-sitter-rego",
+  "rev": "da2a1f63cd877efb05d56de61fe516e90012b9a7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "da2a1f63cd877efb05d56de61fe516e90012b9a7",
+  "grammar_json": true
+ },
+ "requirements": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-requirements",
+  "rev": "2c3bb291f497258ba417d052faa14a2dfee6d401",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2c3bb291f497258ba417d052faa14a2dfee6d401",
+  "grammar_json": true
+ },
+ "rescript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/rescript-lang/tree-sitter-rescript",
+  "rev": "d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7",
+  "grammar_json": true
+ },
+ "rifleconf": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/purarue/tree-sitter-rifleconf",
+  "rev": "6389ef0fc0d48f0397ec233109c074a0cb685e36",
+  "loc": "",
+  "ok": true,
+  "rev_used": "6389ef0fc0d48f0397ec233109c074a0cb685e36",
+  "grammar_json": true
+ },
+ "rnoweb": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/bamonroe/tree-sitter-rnoweb",
+  "rev": "1a74dc0ed731ad07db39f063e2c5a6fe528cae7f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1a74dc0ed731ad07db39f063e2c5a6fe528cae7f",
+  "grammar_json": true
+ },
+ "robot": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Hubro/tree-sitter-robot",
+  "rev": "v1.3.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v1.3.0",
+  "grammar_json": true
+ },
+ "robots_txt": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/opa-oz/tree-sitter-robots-txt",
+  "rev": "0c066107e3548de79316a6a4ec771e2f7cf7c468",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0c066107e3548de79316a6a4ec771e2f7cf7c468",
+  "grammar_json": true
+ },
+ "roc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/faldor20/tree-sitter-roc",
+  "rev": "40e52f343f1b1f270d6ecb2ca898ca9b8cba6936",
+  "loc": "",
+  "ok": true,
+  "rev_used": "40e52f343f1b1f270d6ecb2ca898ca9b8cba6936",
+  "grammar_json": true
+ },
+ "ron": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-ron",
+  "rev": "78938553b93075e638035f624973083451b29055",
+  "loc": "",
+  "ok": true,
+  "rev_used": "78938553b93075e638035f624973083451b29055",
+  "grammar_json": true
+ },
+ "rst": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/stsewd/tree-sitter-rst",
+  "rev": "a60f1070b824cb8bb8409b4b6d7da0d07997c30e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a60f1070b824cb8bb8409b4b6d7da0d07997c30e",
+  "grammar_json": true
+ },
+ "ruby": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-ruby",
+  "rev": "ad907a69da0c8a4f7a943a7fe012712208da6dee",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ad907a69da0c8a4f7a943a7fe012712208da6dee",
+  "grammar_json": true
+ },
+ "runescript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/2004Scape/tree-sitter-runescript",
+  "rev": "cf85bbd5da0c5ad243301d889c7f84d790a4cae4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "cf85bbd5da0c5ad243301d889c7f84d790a4cae4",
+  "grammar_json": true
+ },
+ "rust": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-rust",
+  "rev": "77a3747266f4d621d0757825e6b11edcbf991ca5",
+  "loc": "",
+  "ok": true,
+  "rev_used": "77a3747266f4d621d0757825e6b11edcbf991ca5",
+  "grammar_json": true
+ },
+ "scala": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-scala",
+  "rev": "5bcbc364dd22214a2b7266da7fb9f8150846845a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5bcbc364dd22214a2b7266da7fb9f8150846845a",
+  "grammar_json": true
+ },
+ "scfg": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/rockorager/tree-sitter-scfg",
+  "rev": "d850fd470445d73de318a21d734d1e09e29b773c",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d850fd470445d73de318a21d734d1e09e29b773c",
+  "grammar_json": true
+ },
+ "scheme": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/6cdh/tree-sitter-scheme",
+  "rev": "45c72463ac4260ef6e07d1c0642ed43d4e9957b4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "45c72463ac4260ef6e07d1c0642ed43d4e9957b4",
+  "grammar_json": true
+ },
+ "scss": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/serenadeai/tree-sitter-scss",
+  "rev": "c478c6868648eff49eb04a4df90d703dc45b312a",
+  "loc": "",
+  "ok": true,
+  "rev_used": "c478c6868648eff49eb04a4df90d703dc45b312a",
+  "grammar_json": true
+ },
+ "sflog": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/aheber/tree-sitter-sfapex",
+  "rev": "06b8d2dc9258066df4139592c876bf5c37ce9fe5",
+  "loc": "sflog",
+  "ok": true,
+  "rev_used": "06b8d2dc9258066df4139592c876bf5c37ce9fe5",
+  "grammar_json": true
+ },
+ "slang": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-slang",
+  "rev": "1dbcc4abc7b3cdd663eb03d93031167d6ed19f56",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1dbcc4abc7b3cdd663eb03d93031167d6ed19f56",
+  "grammar_json": true
+ },
+ "slim": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/theoo/tree-sitter-slim",
+  "rev": "d4ff7e388eb271c04662f2176c08548c9c51078f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d4ff7e388eb271c04662f2176c08548c9c51078f",
+  "grammar_json": true
+ },
+ "slint": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/slint-ui/tree-sitter-slint",
+  "rev": "68b25244cec6eb9d7f8f790ef781c29c822d8f84",
+  "loc": "",
+  "ok": true,
+  "rev_used": "68b25244cec6eb9d7f8f790ef781c29c822d8f84",
+  "grammar_json": true
+ },
+ "smali": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-smali",
+  "rev": "fdfa6a1febc43c7467aa7e937b87b607956f2346",
+  "loc": "",
+  "ok": true,
+  "rev_used": "fdfa6a1febc43c7467aa7e937b87b607956f2346",
+  "grammar_json": true
+ },
+ "smithy": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/indoorvivants/tree-sitter-smithy",
+  "rev": "ec4fe14586f2b0a1bc65d6db17f8d8acd8a90433",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ec4fe14586f2b0a1bc65d6db17f8d8acd8a90433",
+  "grammar_json": true
+ },
+ "snakemake": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/osthomas/tree-sitter-snakemake",
+  "rev": "68010430c3e51c0e84c1ce21c6551df0e2469f51",
+  "loc": "",
+  "ok": true,
+  "rev_used": "68010430c3e51c0e84c1ce21c6551df0e2469f51",
+  "grammar_json": true
+ },
+ "snl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/minijackson/tree-sitter-snl",
+  "rev": "846e2d6809ac5863a15b5494f20fd267c21221c8",
+  "loc": "",
+  "ok": true,
+  "rev_used": "846e2d6809ac5863a15b5494f20fd267c21221c8",
+  "grammar_json": true
+ },
+ "solidity": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/JoranHonig/tree-sitter-solidity",
+  "rev": "048fe686cb1fde267243739b8bdbec8fc3a55272",
+  "loc": "",
+  "ok": true,
+  "rev_used": "048fe686cb1fde267243739b8bdbec8fc3a55272",
+  "grammar_json": true
+ },
+ "soql": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/aheber/tree-sitter-sfapex",
+  "rev": "06b8d2dc9258066df4139592c876bf5c37ce9fe5",
+  "loc": "soql",
+  "ok": true,
+  "rev_used": "06b8d2dc9258066df4139592c876bf5c37ce9fe5",
+  "grammar_json": true
+ },
+ "sosl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/aheber/tree-sitter-sfapex",
+  "rev": "06b8d2dc9258066df4139592c876bf5c37ce9fe5",
+  "loc": "sosl",
+  "ok": true,
+  "rev_used": "06b8d2dc9258066df4139592c876bf5c37ce9fe5",
+  "grammar_json": true
+ },
+ "sourcepawn": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/nilshelmig/tree-sitter-sourcepawn",
+  "rev": "2ef2d389c29b952f8b23909783f7d3c7972046f5",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2ef2d389c29b952f8b23909783f7d3c7972046f5",
+  "grammar_json": true
+ },
+ "sparql": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/GordianDziwis/tree-sitter-sparql",
+  "rev": "1ef52d35a73a2a5f2e433ecfd1c751c1360a923b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1ef52d35a73a2a5f2e433ecfd1c751c1360a923b",
+  "grammar_json": true
+ },
+ "sproto": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/hanxi/tree-sitter-sproto",
+  "rev": "d554c1456e35e7b2690552d52921c987d0cf6799",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d554c1456e35e7b2690552d52921c987d0cf6799",
+  "grammar_json": true
+ },
+ "sql": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/derekstride/tree-sitter-sql",
+  "rev": "2d088525f3f986108d969dab526a0d7129281e24",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2d088525f3f986108d969dab526a0d7129281e24",
+  "grammar_json": true
+ },
+ "squirrel": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-squirrel",
+  "rev": "072c969749e66f000dba35a33c387650e203e96e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "072c969749e66f000dba35a33c387650e203e96e",
+  "grammar_json": true
+ },
+ "ssh_config": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-ssh-config",
+  "rev": "0c35b243392268f48fd096607da192d76c843398",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0c35b243392268f48fd096607da192d76c843398",
+  "grammar_json": true
+ },
+ "starlark": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-starlark",
+  "rev": "a453dbf3ba433db0e5ec621a38a7e59d72e4dc69",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a453dbf3ba433db0e5ec621a38a7e59d72e4dc69",
+  "grammar_json": true
+ },
+ "strace": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/sigmaSd/tree-sitter-strace",
+  "rev": "ac874ddfcc08d689fee1f4533789e06d88388f29",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ac874ddfcc08d689fee1f4533789e06d88388f29",
+  "grammar_json": true
+ },
+ "styled": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/mskelton/tree-sitter-styled",
+  "rev": "319cdcaa0346ba6db668a222d938e5c3569e2a51",
+  "loc": "",
+  "ok": true,
+  "rev_used": "319cdcaa0346ba6db668a222d938e5c3569e2a51",
+  "grammar_json": true
+ },
+ "supercollider": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/madskjeldgaard/tree-sitter-supercollider",
+  "rev": "2b03ff49dd19b046add072d0861c4d1ca8a384c8",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2b03ff49dd19b046add072d0861c4d1ca8a384c8",
+  "grammar_json": true
+ },
+ "superhtml": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/kristoff-it/superhtml",
+  "rev": "b00f3d25e7e8103d18c08961ca39be7c282923ed",
+  "loc": "tree-sitter-superhtml",
+  "ok": true,
+  "rev_used": "b00f3d25e7e8103d18c08961ca39be7c282923ed",
+  "grammar_json": true
+ },
+ "surface": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/connorlay/tree-sitter-surface",
+  "rev": "f4586b35ac8548667a9aaa4eae44456c1f43d032",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f4586b35ac8548667a9aaa4eae44456c1f43d032",
+  "grammar_json": true
+ },
+ "svelte": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-svelte",
+  "rev": "ae5199db47757f785e43a14b332118a5474de1a2",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ae5199db47757f785e43a14b332118a5474de1a2",
+  "grammar_json": true
+ },
+ "sway": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/FuelLabs/tree-sitter-sway",
+  "rev": "9b7845ce06ecb38b040c3940970b4fd0adc331d1",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "9b7845ce06ecb38b040c3940970b4fd0adc331d1",
+  "grammar_json": true,
+  "built": false
+ },
+ "swift": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/alex-pinkus/tree-sitter-swift",
+  "rev": "a8bf5cf40bf3ff4588ebbfe40b71c7df5754681f",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a8bf5cf40bf3ff4588ebbfe40b71c7df5754681f",
+  "grammar_json": true
+ },
+ "sxhkdrc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/RaafatTurki/tree-sitter-sxhkdrc",
+  "rev": "440d5f913d9465c9c776a1bd92334d32febcf065",
+  "loc": "",
+  "ok": true,
+  "rev_used": "440d5f913d9465c9c776a1bd92334d32febcf065",
+  "grammar_json": true
+ },
+ "systemtap": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ok-ryoko/tree-sitter-systemtap",
+  "rev": "f2b378a9af0b7e1192cff67a5fb45508c927205d",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f2b378a9af0b7e1192cff67a5fb45508c927205d",
+  "grammar_json": true
+ },
+ "systemverilog": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/gmlarumbe/tree-sitter-systemverilog",
+  "rev": "ad3921ba232ba50cf95935bf07554b63b39a1e39",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ad3921ba232ba50cf95935bf07554b63b39a1e39",
+  "grammar_json": true
+ },
+ "t32": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/xasc/tree-sitter-t32",
+  "rev": "45b3830dfd4684e4764c1486bb966ab37ab869fe",
+  "loc": "",
+  "ok": true,
+  "rev_used": "45b3830dfd4684e4764c1486bb966ab37ab869fe",
+  "grammar_json": true
+ },
+ "tablegen": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-tablegen",
+  "rev": "b1170880c61355aaf38fc06f4af7d3c55abdabc4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "b1170880c61355aaf38fc06f4af7d3c55abdabc4",
+  "grammar_json": true
+ },
+ "tact": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tact-lang/tree-sitter-tact",
+  "rev": "1c689f0a8bbe5910db628a62bfc26d37f54bf9be",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1c689f0a8bbe5910db628a62bfc26d37f54bf9be",
+  "grammar_json": true
+ },
+ "tcl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-tcl",
+  "rev": "90e87ed495a04fd0bf18db4be12b7033cd7402f6",
+  "loc": "",
+  "ok": true,
+  "rev_used": "90e87ed495a04fd0bf18db4be12b7033cd7402f6",
+  "grammar_json": true
+ },
+ "teal": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/euclidianAce/tree-sitter-teal",
+  "rev": "ac6b42ffb23d5d52b582c02508dd3524ac0ba3df",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ac6b42ffb23d5d52b582c02508dd3524ac0ba3df",
+  "grammar_json": true
+ },
+ "templ": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/vrischmann/tree-sitter-templ",
+  "rev": "a9f01903f715432c289065fd608806f53523ec3e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a9f01903f715432c289065fd608806f53523ec3e",
+  "grammar_json": true
+ },
+ "tera": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/uncenter/tree-sitter-tera",
+  "rev": "5fff1363a3e474765ee8dfd546630c2a8a7c6cc4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "5fff1363a3e474765ee8dfd546630c2a8a7c6cc4",
+  "grammar_json": true
+ },
+ "terraform": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/MichaHoffmann/tree-sitter-hcl",
+  "rev": "64ad62785d442eb4d45df3a1764962dafd5bc98b",
+  "loc": "dialects/terraform",
+  "ok": true,
+  "rev_used": "64ad62785d442eb4d45df3a1764962dafd5bc98b",
+  "grammar_json": true
+ },
+ "textproto": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/PorterAtGoogle/tree-sitter-textproto",
+  "rev": "568471b80fd8793d37ed01865d8c2208a9fefd1b",
+  "loc": "",
+  "ok": true,
+  "rev_used": "568471b80fd8793d37ed01865d8c2208a9fefd1b",
+  "grammar_json": true
+ },
+ "thrift": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-thrift",
+  "rev": "68fd0d80943a828d9e6f49c58a74be1e9ca142cf",
+  "loc": "",
+  "ok": true,
+  "rev_used": "68fd0d80943a828d9e6f49c58a74be1e9ca142cf",
+  "grammar_json": true
+ },
+ "tiger": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ambroisie/tree-sitter-tiger",
+  "rev": "4a77b2d7a004587646bddc4e854779044b6db459",
+  "loc": "",
+  "ok": true,
+  "rev_used": "4a77b2d7a004587646bddc4e854779044b6db459",
+  "grammar_json": true
+ },
+ "tlaplus": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tlaplus-community/tree-sitter-tlaplus",
+  "rev": "add40814fda369f6efd989977b2c498aaddde984",
+  "loc": "",
+  "ok": true,
+  "rev_used": "add40814fda369f6efd989977b2c498aaddde984",
+  "grammar_json": true
+ },
+ "todotxt": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/arnarg/tree-sitter-todotxt",
+  "rev": "3937c5cd105ec4127448651a21aef45f52d19609",
+  "loc": "",
+  "ok": true,
+  "rev_used": "3937c5cd105ec4127448651a21aef45f52d19609",
+  "grammar_json": true
+ },
+ "toml": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-toml",
+  "rev": "64b56832c2cffe41758f28e05c756a3a98d16f41",
+  "loc": "",
+  "ok": true,
+  "rev_used": "64b56832c2cffe41758f28e05c756a3a98d16f41",
+  "grammar_json": true
+ },
+ "tsv": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-csv",
+  "rev": "f6bf6e35eb0b95fbadea4bb39cb9709507fcb181",
+  "loc": "tsv",
+  "ok": true,
+  "rev_used": "f6bf6e35eb0b95fbadea4bb39cb9709507fcb181",
+  "grammar_json": true
+ },
+ "tsx": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-typescript",
+  "rev": "75b3874edb2dc714fb1fd77a32013d0f8699989f",
+  "loc": "tsx",
+  "ok": true,
+  "rev_used": "75b3874edb2dc714fb1fd77a32013d0f8699989f",
+  "grammar_json": true
+ },
+ "turtle": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/GordianDziwis/tree-sitter-turtle",
+  "rev": "7f789ea7ef765080f71a298fc96b7c957fa24422",
+  "loc": "",
+  "ok": true,
+  "rev_used": "7f789ea7ef765080f71a298fc96b7c957fa24422",
+  "grammar_json": true
+ },
+ "twig": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/gbprod/tree-sitter-twig",
+  "rev": "2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc",
+  "grammar_json": true
+ },
+ "typescript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter/tree-sitter-typescript",
+  "rev": "75b3874edb2dc714fb1fd77a32013d0f8699989f",
+  "loc": "typescript",
+  "ok": true,
+  "rev_used": "75b3874edb2dc714fb1fd77a32013d0f8699989f",
+  "grammar_json": true
+ },
+ "typespec": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/happenslol/tree-sitter-typespec",
+  "rev": "395bef1e1eb4dd18365401642beb534e8a244056",
+  "loc": "",
+  "ok": true,
+  "rev_used": "395bef1e1eb4dd18365401642beb534e8a244056",
+  "grammar_json": true
+ },
+ "typoscript": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Teddytrombone/tree-sitter-typoscript",
+  "rev": "b5d0162b328ec52cf300054a8a23d47f84f55cb4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "b5d0162b328ec52cf300054a8a23d47f84f55cb4",
+  "grammar_json": true
+ },
+ "typst": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/uben0/tree-sitter-typst",
+  "rev": "46cf4ded12ee974a70bf8457263b67ad7ee0379d",
+  "loc": "",
+  "ok": true,
+  "rev_used": "46cf4ded12ee974a70bf8457263b67ad7ee0379d",
+  "grammar_json": true
+ },
+ "udev": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-udev",
+  "rev": "2fcb563a4d56a6b8e8c129252325fc6335e4acbf",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2fcb563a4d56a6b8e8c129252325fc6335e4acbf",
+  "grammar_json": true
+ },
+ "ungrammar": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-ungrammar",
+  "rev": "debd26fed283d80456ebafa33a06957b0c52e451",
+  "loc": "",
+  "ok": true,
+  "rev_used": "debd26fed283d80456ebafa33a06957b0c52e451",
+  "grammar_json": true
+ },
+ "unison": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/kylegoetz/tree-sitter-unison",
+  "rev": "f3360279ea9e788e52a725b7dec8509bc44cae45",
+  "loc": "",
+  "ok": true,
+  "rev_used": "f3360279ea9e788e52a725b7dec8509bc44cae45",
+  "grammar_json": true
+ },
+ "usd": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ColinKennedy/tree-sitter-usd",
+  "rev": "7bbe1e8dc991bd488e6a96f7931316f55a401589",
+  "loc": "",
+  "ok": true,
+  "rev_used": "7bbe1e8dc991bd488e6a96f7931316f55a401589",
+  "grammar_json": true
+ },
+ "uxntal": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-uxntal",
+  "rev": "ad9b638b914095320de85d59c49ab271603af048",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ad9b638b914095320de85d59c49ab271603af048",
+  "grammar_json": true
+ },
+ "v": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/vlang/v-analyzer",
+  "rev": "7801a67d0583371265c2b50258ee3641c14dfdaf",
+  "loc": "tree_sitter_v",
+  "ok": true,
+  "rev_used": "7801a67d0583371265c2b50258ee3641c14dfdaf",
+  "grammar_json": true
+ },
+ "vala": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/vala-lang/tree-sitter-vala",
+  "rev": "dff1b1cf0c80ce625902b90359dbd50be6bfdbde",
+  "loc": "",
+  "ok": true,
+  "rev_used": "dff1b1cf0c80ce625902b90359dbd50be6bfdbde",
+  "grammar_json": true
+ },
+ "vento": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ventojs/tree-sitter-vento",
+  "rev": "edd6596d4b0f392b87fc345dc26d84a6c32f7059",
+  "loc": "",
+  "ok": true,
+  "rev_used": "edd6596d4b0f392b87fc345dc26d84a6c32f7059",
+  "grammar_json": true
+ },
+ "vhdl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/jpt13653903/tree-sitter-vhdl",
+  "rev": "9227191efb27264fd10544936126a26cb21522da",
+  "loc": "",
+  "ok": true,
+  "rev_used": "9227191efb27264fd10544936126a26cb21522da",
+  "grammar_json": true
+ },
+ "vhs": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/charmbracelet/tree-sitter-vhs",
+  "rev": "0c6fae9d2cfc5b217bfd1fe84a7678f5917116db",
+  "loc": "",
+  "ok": true,
+  "rev_used": "0c6fae9d2cfc5b217bfd1fe84a7678f5917116db",
+  "grammar_json": true
+ },
+ "vim": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-vim",
+  "rev": "039c8d0aa1deae00ddeb0374dd70bcc0ec56938d",
+  "loc": "",
+  "ok": true,
+  "rev_used": "039c8d0aa1deae00ddeb0374dd70bcc0ec56938d",
+  "grammar_json": true
+ },
+ "vimdoc": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/neovim/tree-sitter-vimdoc",
+  "rev": "cf5f03718e699c0e37e4f26a4417fb744c714ba2",
+  "loc": "",
+  "ok": true,
+  "rev_used": "cf5f03718e699c0e37e4f26a4417fb744c714ba2",
+  "grammar_json": true
+ },
+ "vrl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/belltoy/tree-sitter-vrl",
+  "rev": "8cf3be35891e366087c01bef55d3fe96750997a5",
+  "loc": "",
+  "ok": true,
+  "rev_used": "8cf3be35891e366087c01bef55d3fe96750997a5",
+  "grammar_json": true
+ },
+ "vue": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-vue",
+  "rev": "ce8011a414fdf8091f4e4071752efc376f4afb08",
+  "loc": "",
+  "ok": true,
+  "rev_used": "ce8011a414fdf8091f4e4071752efc376f4afb08",
+  "grammar_json": true
+ },
+ "wgsl": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/szebniok/tree-sitter-wgsl",
+  "rev": "40259f3c77ea856841a4e0c4c807705f3e4a2b65",
+  "loc": "",
+  "ok": true,
+  "rev_used": "40259f3c77ea856841a4e0c4c807705f3e4a2b65",
+  "grammar_json": true
+ },
+ "wgsl_bevy": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-wgsl-bevy",
+  "rev": "d9306a798ede627001a8e5752f775858c8edd7e4",
+  "loc": "",
+  "ok": true,
+  "rev_used": "d9306a798ede627001a8e5752f775858c8edd7e4",
+  "grammar_json": true
+ },
+ "wing": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/winglang/tree-sitter-wing",
+  "rev": "76e0c25844a66ebc6e866d690fcc5f4e90698947",
+  "loc": "",
+  "ok": true,
+  "rev_used": "76e0c25844a66ebc6e866d690fcc5f4e90698947",
+  "grammar_json": true
+ },
+ "wit": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/bytecodealliance/tree-sitter-wit",
+  "rev": "v1.4.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v1.4.0",
+  "grammar_json": true
+ },
+ "wxml": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/BlockLune/tree-sitter-wxml",
+  "rev": "1cc1761c8c11cacab5516dbe64e20ee689aa4428",
+  "loc": "",
+  "ok": true,
+  "rev_used": "1cc1761c8c11cacab5516dbe64e20ee689aa4428",
+  "grammar_json": true
+ },
+ "xcompose": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-xcompose",
+  "rev": "a51d6366f041dbefec4da39a7eb3168a9b1cbc0e",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a51d6366f041dbefec4da39a7eb3168a9b1cbc0e",
+  "grammar_json": true
+ },
+ "xml": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-xml",
+  "rev": "5000ae8f22d11fbe93939b05c1e37cf21117162d",
+  "loc": "xml",
+  "ok": true,
+  "rev_used": "5000ae8f22d11fbe93939b05c1e37cf21117162d",
+  "grammar_json": true
+ },
+ "xresources": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/ValdezFOmar/tree-sitter-xresources",
+  "rev": "v1.0.0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "v1.0.0",
+  "grammar_json": true
+ },
+ "yaml": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-yaml",
+  "rev": "a1c4812a73ec5e089de8e441fdea3a921e8d5079",
+  "loc": "",
+  "ok": true,
+  "rev_used": "a1c4812a73ec5e089de8e441fdea3a921e8d5079",
+  "grammar_json": true
+ },
+ "yang": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/Hubro/tree-sitter-yang",
+  "rev": "2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502",
+  "loc": "",
+  "ok": true,
+  "rev_used": "2c0e6be8dd4dcb961c345fa35c309ad4f5bd3502",
+  "grammar_json": true
+ },
+ "yuck": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-yuck",
+  "rev": "6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318",
+  "loc": "",
+  "ok": true,
+  "rev_used": "6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318",
+  "grammar_json": true
+ },
+ "zig": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/tree-sitter-grammars/tree-sitter-zig",
+  "rev": "6479aa13f32f701c383083d8b28360ebd682fb7d",
+  "loc": "",
+  "ok": true,
+  "rev_used": "6479aa13f32f701c383083d8b28360ebd682fb7d",
+  "grammar_json": true
+ },
+ "ziggy": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/kristoff-it/ziggy",
+  "rev": "4353b20ef2ac750e35c6d68e4eb2a07c2d7cf901",
+  "loc": "tree-sitter-ziggy",
+  "ok": true,
+  "rev_used": "4353b20ef2ac750e35c6d68e4eb2a07c2d7cf901",
+  "grammar_json": true
+ },
+ "ziggy_schema": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/kristoff-it/ziggy",
+  "rev": "4353b20ef2ac750e35c6d68e4eb2a07c2d7cf901",
+  "loc": "tree-sitter-ziggy-schema",
+  "ok": true,
+  "rev_used": "4353b20ef2ac750e35c6d68e4eb2a07c2d7cf901",
+  "grammar_json": true
+ },
+ "zsh": {
+  "src": "nvim-treesitter",
+  "url": "https://github.com/georgeharker/tree-sitter-zsh",
+  "rev": "77eee01fa3226133e7ae49c2297de558ebb75df0",
+  "loc": "",
+  "ok": true,
+  "rev_used": "77eee01fa3226133e7ae49c2297de558ebb75df0",
+  "grammar_json": true
+ },
+ "openie_al": {
+  "src": "openie-constellation",
+  "url": "https://github.com/SShadowS/tree-sitter-al",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_alloy": {
+  "src": "openie-constellation",
+  "url": "https://github.com/mattsre/tree-sitter-alloy",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_ante": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/lichtblau/tree-sitter-ante",
+  "rev": "561a50e88646d76844acfbecb20e86163d18c200",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "561a50e88646d76844acfbecb20e86163d18c200",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_apex": {
+  "src": "openie-constellation",
+  "url": "https://github.com/usagi-coffee/tree-sitter-abl",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_asciidoc": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/cathaysia/tree-sitter-asciidoc",
+  "rev": "882e43173427b831cd0d98ab3525501bed6ea214",
+  "loc": "tree-sitter-asciidoc",
+  "ok": true,
+  "rev_used": "882e43173427b831cd0d98ab3525501bed6ea214",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_basic": {
+  "src": "openie-constellation",
+  "url": "https://github.com/Ra77a3l3-jar/tree-sitter-basic",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_batch": {
+  "src": "openie-constellation",
+  "url": "https://github.com/wharflab/tree-sitter-batch",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_boogie": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/katrinafyi/tree-sitter-boogie",
+  "rev": "2582a673e14f82b94f7dfd069e67048f04b55fed",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "2582a673e14f82b94f7dfd069e67048f04b55fed",
+  "grammar_json": true,
+  "built": true
+ },
+ "openie_bqn": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/shnarazk/tree-sitter-bqn",
+  "rev": "b4c339b771b1ecd3b6006cc99242f2e270b14abb",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "b4c339b771b1ecd3b6006cc99242f2e270b14abb",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_caddyfile": {
+  "src": "openie-constellation",
+  "url": "https://github.com/caddyserver/tree-sitter-caddyfile",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_carbon": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/Aaron-212/tree-sitter-carbon",
+  "rev": "b6ebc72c89991baf5c8dc0fac938c3a607879250",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "b6ebc72c89991baf5c8dc0fac938c3a607879250",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_cfengine": {
+  "src": "openie-constellation",
+  "url": "https://github.com/olehermanse/tree-sitter-cfengine",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_cfml": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/cfmleditor/tree-sitter-cfml",
+  "rev": "9d6502f83972dbc0f005c45be70c7f9d06d5b900",
+  "loc": "cfml",
+  "ok": true,
+  "rev_used": "9d6502f83972dbc0f005c45be70c7f9d06d5b900",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_cfscript": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/cfmleditor/tree-sitter-cfml",
+  "rev": "9d6502f83972dbc0f005c45be70c7f9d06d5b900",
+  "loc": "cfscript",
+  "ok": true,
+  "rev_used": "9d6502f83972dbc0f005c45be70c7f9d06d5b900",
+  "built": false,
+  "grammar_json": true
+ },
+ "openie_chuck": {
+  "src": "openie-constellation",
+  "url": "https://github.com/tymbalodeon/tree-sitter-chuck",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_clarity": {
+  "src": "openie-constellation",
+  "url": "https://github.com/xlittlerag/tree-sitter-clarity",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_clean": {
+  "src": "openie-constellation",
+  "url": "https://github.com/ishaq2321/tree-sitter-clean",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_cobol": {
+  "src": "openie-constellation",
+  "url": "https://github.com/yutaro-sakamoto/tree-sitter-cobol",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_crystal": {
+  "src": "openie-constellation",
+  "url": "https://github.com/crystal-lang-tools/tree-sitter-crystal",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_cython": {
+  "src": "openie-constellation",
+  "url": "https://github.com/b0o/tree-sitter-cython",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_dafny": {
+  "src": "openie-constellation",
+  "url": "https://github.com/hath995/tree-sitter-dafny",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_dash": {
+  "src": "openie-constellation",
+  "url": "https://github.com/konomanoasa/tree-sitter-dash",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_dbml": {
+  "src": "openie-constellation",
+  "url": "https://github.com/dynamotn/tree-sitter-dbml",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_emacs_lisp": {
+  "src": "openie-constellation",
+  "url": "https://github.com/Wilfred/tree-sitter-elisp",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_erlang": {
+  "src": "openie-constellation",
+  "url": "https://github.com/the-mikedavis/tree-sitter-erlang",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_git_commit": {
+  "src": "openie-constellation",
+  "url": "https://github.com/the-mikedavis/tree-sitter-git-commit",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_goose": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/bgourlie/zed-goose",
+  "rev": "84588d365f0dbb1c616ac9fc1654b1387f1233db",
+  "loc": "grammar",
+  "ok": true,
+  "rev_used": "84588d365f0dbb1c616ac9fc1654b1387f1233db",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_graphql": {
+  "src": "openie-constellation",
+  "url": "https://github.com/11bit/tree-sitter-graphql",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_haskell": {
+  "src": "openie-constellation",
+  "url": "https://github.com/tree-sitter/tree-sitter-haskell",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_haxe": {
+  "src": "openie-constellation",
+  "url": "https://github.com/vantreeseba/tree-sitter-haxe",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_html_eex": {
+  "src": "openie-constellation",
+  "url": "https://github.com/phoenixframework/tree-sitter-heex",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_ink": {
+  "src": "openie-constellation",
+  "url": "https://github.com/wldmr/tree-sitter-ink",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_jai": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/constantitus/tree-sitter-jai",
+  "rev": "3f8ee754d6531a1672d9e36cd54e81580fcec02c",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "3f8ee754d6531a1672d9e36cd54e81580fcec02c",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_jinja": {
+  "src": "openie-constellation",
+  "url": "https://github.com/dbt-labs/tree-sitter-jinja2",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_koka": {
+  "src": "openie-constellation",
+  "url": "https://github.com/koka-community/tree-sitter-koka",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_latex": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/latex-lsp/tree-sitter-latex",
+  "rev": "fa8df448fc2c0192a8c2f8cfc97de53cb2b4ecb9",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "fa8df448fc2c0192a8c2f8cfc97de53cb2b4ecb9",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_lean": {
+  "src": "openie-constellation",
+  "url": "https://github.com/Julian/tree-sitter-lean",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_lilypond": {
+  "src": "openie-constellation",
+  "url": "https://github.com/tristanperalta/tree-sitter-lilypond",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_lua": {
+  "src": "openie-constellation",
+  "url": "https://github.com/Azganoth/tree-sitter-lua",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_luau": {
+  "src": "openie-constellation",
+  "url": "https://github.com/polychromatist/tree-sitter-luau",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_m3u": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/Freed-Wu/tree-sitter-hlsplaylist",
+  "rev": "138d60bb9930f25188fbce4ff4d8c962414ff664",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "138d60bb9930f25188fbce4ff4d8c962414ff664",
+  "grammar_json": true,
+  "built": true
+ },
+ "openie_macaulay2": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/AlexanderGolys/tree-sitter-macaulay2",
+  "rev": "6ac34b98ea633581838bcd667352278c2863020a",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "6ac34b98ea633581838bcd667352278c2863020a",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_magik": {
+  "src": "openie-constellation",
+  "url": "https://github.com/krn-robin/tree-sitter-magik",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_magma": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/edgarcosta/tree-sitter-magma",
+  "rev": "1c8b0a04bf45b47f0422271f8d1bd580fb0b69de",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "1c8b0a04bf45b47f0422271f8d1bd580fb0b69de",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_maple": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/surak-p/tree-sitter-maple",
+  "rev": "98a036cdd51bc0d9c20d410e1702a74405e9586d",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "98a036cdd51bc0d9c20d410e1702a74405e9586d",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_maxima": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/stewsat/tree-sitter-maxima",
+  "rev": "0d9b026dc53d733a0fc881b69aed6ea3c4a6d198",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "0d9b026dc53d733a0fc881b69aed6ea3c4a6d198",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_mcfunction": {
+  "src": "openie-constellation",
+  "url": "https://github.com/bbfh-dev/tree-sitter-mcfunction",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_mercury": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/NadiaYvette/tree-sitter-mercury",
+  "rev": "0000c7c7b5c2b4a54ca58014123daa9668666ed0",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "0000c7c7b5c2b4a54ca58014123daa9668666ed0",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_mojo": {
+  "src": "openie-constellation",
+  "url": "https://github.com/lsh/tree-sitter-mojo",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_moonbit": {
+  "src": "openie-constellation",
+  "url": "https://github.com/moonbitlang/tree-sitter-moonbit",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_nix": {
+  "src": "openie-constellation",
+  "url": "https://github.com/numtide/tree-sitter-nix",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_noir": {
+  "src": "openie-constellation",
+  "url": "https://github.com/hhamud/tree-sitter-noir",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_octave": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/pr0m1th3as/tree-sitter-octave",
+  "rev": "fa61a3f9ac4549a5b8c3a0ed63bdb17aa6f13418",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "fa61a3f9ac4549a5b8c3a0ed63bdb17aa6f13418",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_odin": {
+  "src": "openie-constellation",
+  "url": "https://github.com/MineBill/tree-sitter-odin",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_ohm": {
+  "src": "openie-constellation",
+  "url": "https://github.com/novusnota/tree-sitter-ohm",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_openscad": {
+  "src": "openie-constellation",
+  "url": "https://github.com/openscad/tree-sitter-openscad",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_p": {
+  "src": "openie-constellation",
+  "url": "https://github.com/battesonb/tree-sitter-p",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_penrose": {
+  "src": "openie-constellation",
+  "url": "https://github.com/klukaszek/tree-sitter-penrose",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_picat": {
+  "src": "openie-constellation",
+  "url": "https://github.com/dlr-ft/tree-sitter-picat",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_pony": {
+  "src": "openie-constellation",
+  "url": "https://github.com/mfelsche/tree-sitter-ponylang",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_powershell": {
+  "src": "openie-constellation",
+  "url": "https://github.com/wharflab/tree-sitter-powershell",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_prolog": {
+  "src": "openie-constellation",
+  "url": "https://github.com/Rukiza/tree-sitter-prolog",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_ros_interface": {
+  "src": "openie-constellation",
+  "url": "https://github.com/SuperJappie08/tree-sitter-ros-interface",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_rpgle": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/YoungVoid/tree-sitter-rpgle",
+  "rev": "2c40c4ac3c9fefea311652764bf8108a3a4b42af",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "2c40c4ac3c9fefea311652764bf8108a3a4b42af",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_rpm_spec": {
+  "src": "openie-constellation-v2",
+  "url": "https://gitlab.com/cryptomilk/tree-sitter-rpmspec",
+  "rev": "ea82a3995d079055fa08133319a1f22aa68c5b4d",
+  "loc": "rpmspec",
+  "ok": true,
+  "rev_used": "ea82a3995d079055fa08133319a1f22aa68c5b4d",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_sage": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/havarddj/tree-sitter-sage",
+  "rev": "de002c5abf9e14bf92a643b4af9057d0ceb612a5",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "de002c5abf9e14bf92a643b4af9057d0ceb612a5",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_sas": {
+  "src": "openie-constellation",
+  "url": "https://github.com/ix-infrastructure/tree-sitter-sas",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_scilab": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/nicolas-graves/tree-sitter-scilab",
+  "rev": "0a3e26418cbf7f850b35426a4fd29ce0fa0c8f51",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "0a3e26418cbf7f850b35426a4fd29ce0fa0c8f51",
+  "grammar_json": true,
+  "built": true
+ },
+ "openie_sed": {
+  "src": "openie-constellation",
+  "url": "https://github.com/konomanoasa/tree-sitter-sed",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_sh": {
+  "src": "openie-constellation",
+  "url": "https://github.com/konomanoasa/tree-sitter-sh",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_slint": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/slint-ui/slint",
+  "rev": "22ebcb3e861007362f012ff4a38292da6a8a8890",
+  "loc": "editors/tree-sitter-slint",
+  "ok": true,
+  "rev_used": "22ebcb3e861007362f012ff4a38292da6a8a8890",
+  "grammar_json": true,
+  "built": true
+ },
+ "openie_smalltalk": {
+  "src": "openie-constellation",
+  "url": "https://github.com/tom95/tree-sitter-smalltalk",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_sqf": {
+  "src": "openie-constellation",
+  "url": "https://github.com/Tuupertunut/tree-sitter-sqf",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_ssh_config": {
+  "src": "openie-constellation",
+  "url": "https://github.com/metio/tree-sitter-ssh-client-config",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_stan": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/WardBrian/tree-sitter-stan",
+  "rev": "5cb0af258b56a422da16eb372b1bbe422f136e52",
+  "loc": "grammars/stan",
+  "ok": true,
+  "rev_used": "5cb0af258b56a422da16eb372b1bbe422f136e52",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_svelte": {
+  "src": "openie-constellation",
+  "url": "https://github.com/Himujjal/tree-sitter-svelte",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_tptp": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/jcschuster/lang-tptp",
+  "rev": "64cb2ab7f241670e6e78a008fa8b5708d74c4c5b",
+  "loc": "packages/tree-sitter-tptp",
+  "ok": true,
+  "rev_used": "64cb2ab7f241670e6e78a008fa8b5708d74c4c5b",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_tql": {
+  "src": "openie-constellation",
+  "url": "https://github.com/tenzir/tree-sitter-tql",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_twig": {
+  "src": "openie-constellation",
+  "url": "https://github.com/kaermorchen/tree-sitter-twig",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_uiua": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/shnarazk/tree-sitter-uiua",
+  "rev": "0da15357bc1179b187018131dc20c2395e77ce71",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "0da15357bc1179b187018131dc20c2395e77ce71",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_unified_diff": {
+  "src": "openie-constellation",
+  "url": "https://github.com/monaqa/tree-sitter-unifieddiff",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_vale": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/gurpreetsingh-exe/tree-sitter-vale",
+  "rev": "8dc6b98f4a11e2049597d2c4677d70bca47228cb",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "8dc6b98f4a11e2049597d2c4677d70bca47228cb",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_vba": {
+  "src": "openie-constellation",
+  "url": "https://github.com/arrmee-wt/tree-sitter-vba",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_vcl": {
+  "src": "openie-constellation",
+  "url": "https://github.com/ntsk/tree-sitter-vcl",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_verilog": {
+  "src": "openie-constellation",
+  "url": "https://github.com/tree-sitter/tree-sitter-verilog",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_webassembly": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/wasm-lsp/tree-sitter-wasm",
+  "rev": "2ca28a9f9d709847bf7a3de0942a84e912f59088",
+  "loc": "wat",
+  "ok": true,
+  "rev_used": "2ca28a9f9d709847bf7a3de0942a84e912f59088",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_wikitext": {
+  "src": "openie-constellation",
+  "url": "https://github.com/santhoshtr/tree-sitter-wikitext",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_wing": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/winglang/wing",
+  "rev": "bedcb175ec26bff18ce80ce3f11221bd6f6da43f",
+  "loc": "packages/@winglang/tree-sitter-wing",
+  "ok": true,
+  "rev_used": "bedcb175ec26bff18ce80ce3f11221bd6f6da43f",
+  "grammar_json": true,
+  "built": true
+ },
+ "openie_wolfram": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/LumaKernel/tree-sitter-wolfram",
+  "rev": "ab3506a5b49b7d76a8ed06958d0b2b7be91a5d34",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "ab3506a5b49b7d76a8ed06958d0b2b7be91a5d34",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_zeek": {
+  "src": "openie-constellation",
+  "url": "https://github.com/zeek/tree-sitter-zeek",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_zig": {
+  "src": "openie-constellation",
+  "url": "https://github.com/maxxnino/tree-sitter-zig",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_pl_i": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/Simon-Peleska/tree-sitter-pli",
+  "rev": "2b0c5e2b8e925779f31df7ba3ab093009b46f533",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "2b0c5e2b8e925779f31df7ba3ab093009b46f533",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_plumlang": {
+  "src": "openie-constellation",
+  "url": "https://github.com/plumlang/tree-sitter-plum",
+  "rev": "HEAD",
+  "loc": "",
+  "ok": true,
+  "rev_used": "HEAD",
+  "grammar_json": true
+ },
+ "openie_cangjie": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/cangjielanguage-sig/tree-sitter-cangjie",
+  "rev": "2fac636da4191550463a456396cb2680121acf6b",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "2fac636da4191550463a456396cb2680121acf6b",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_coq": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/aruzdh/tree-sitter-rocq",
+  "rev": "cd77242808b07ca09eb035573a4670e832cf1b97",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "cd77242808b07ca09eb035573a4670e832cf1b97",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_grain": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/marceline-cramer/tree-sitter-grain",
+  "rev": "28d5fad602d7a583b2519e6996ad0dcfbe56239a",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "28d5fad602d7a583b2519e6996ad0dcfbe56239a",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_reason": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/reasonml-editor/tree-sitter-reason",
+  "rev": "0226cfecaa2257d56d7c3f364f789cba042e403f",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "0226cfecaa2257d56d7c3f364f789cba042e403f",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_topaz": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/studiohaze/tree-sitter-topaz",
+  "rev": "975e80000138fc36530871632fd282c0f6d2a212",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "975e80000138fc36530871632fd282c0f6d2a212",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_wenyan": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/duskmoon314/tree-sitter-wenyan",
+  "rev": "ea93d8bb9c605bebf832bb175254c0310dd526e9",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "ea93d8bb9c605bebf832bb175254c0310dd526e9",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_elisp": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/Wilfred/tree-sitter-elisp",
+  "rev": "0cbf0906d9ee707c8c109422fba9cdd17ae13dcf",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "0cbf0906d9ee707c8c109422fba9cdd17ae13dcf",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_fstar": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/FStarLang/tree-sitter-fstar",
+  "rev": "f5aca8ce0122f0ac10eaeb6f3081382d59d294f2",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "f5aca8ce0122f0ac10eaeb6f3081382d59d294f2",
+  "grammar_json": true,
+  "built": false
+ },
+ "openie_sml": {
+  "src": "openie-constellation-v2",
+  "url": "https://github.com/MatthewFluet/tree-sitter-sml",
+  "rev": "fd4b4955bb998262840ab8119885b3edf20ea75a",
+  "loc": ".",
+  "ok": true,
+  "rev_used": "fd4b4955bb998262840ab8119885b3edf20ea75a",
+  "grammar_json": true,
+  "built": false
+ }
+}

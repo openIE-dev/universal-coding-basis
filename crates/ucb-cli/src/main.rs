@@ -79,9 +79,9 @@ use ucb_kepler::{
 use ucb_legacy::{lift_legacy_source, run_legacy_modernization_benchmark};
 use ucb_liquid::{
     GLOBAL_LIQUID_WITNESS_WORKS, RigidSurfaceLang, crystallize_to_solid,
-    derive_universal_liquid_basis, emit_liqb1_ncl_systemverilog, encode_liqb1, lower_to_liqb1,
-    parse_liq_score, project_to_rigid_1d, verify_causal_non_histogram_index,
-    verify_liquid_v2_2_suite,
+    derive_universal_liquid_basis, emit_liqb1_ncl_systemverilog, encode_liqb1,
+    evaluate_point_and_context_suite, lower_to_liqb1, parse_liq_score, project_to_rigid_1d,
+    verify_causal_non_histogram_index, verify_liquid_v2_2_suite,
 };
 use ucb_omni::{
     canonical_10_omni_compilers_survey, canonical_22_compute_fabrics,
@@ -90,7 +90,7 @@ use ucb_omni::{
 use ucb_quantum::{
     CANONICAL_FAULT_DISTANCE_CERTIFICATES, NeedleBranch, QUANTUM_EDA_FORMAL_16_GRAMMARS,
     QirCallStmt, QirProfile, evaluate_302_grammar_and_residual_audit,
-    evaluate_d3_dem_and_lrat_proof, run_quantum_v1_6_verification,
+    evaluate_d3_dem_and_lrat_proof, resolve_bft_quorum_5, run_quantum_v1_6_verification,
     simulate_xylo_cuba_lif_and_hub13b, verify_five_vendor_bft_quorum,
     verify_joule_moq_egress_and_browser_gate, verify_mih_routing_and_mcnemar_ncd_gate,
     verify_post_layout_gdsii_spef_spice_signoff, verify_qfbv_64bit_skill_and_needle_trojan,
@@ -107,12 +107,13 @@ use ucb_dreaming::{
     verify_roaring32_and_bilinear_dbsp_join,
 };
 use ucb_silicon::{
-    FposRecipeStep, LIQUID_SILICON_9_TARGETS, audit_vault16_sram_budget, build_wai_container_bytes,
-    canonical_nrf52832_timer4_and_ficr, derive_fpos_register_plan,
-    encode_and_verify_mlt1_5mode_roundtrip, evaluate_k4_cinder_causal_speculation,
-    evaluate_mill_core_titans_plasticity_and_bft, inspect_wai_container_deep,
-    run_silicon_v1_5_verification, verify_9_target_pythagorean_confluence,
-    verify_cad_physics_kani_invariants, verify_mathground_silicon_and_rabitq,
+    FposRecipeStep, LIQUID_SILICON_9_TARGETS, LIQUID_SILICON_10_TARGETS, audit_vault16_sram_budget,
+    build_wai_container_bytes, canonical_nrf52832_timer4_and_ficr, derive_fpos_register_plan,
+    encode_and_verify_mlt1_5mode_roundtrip, evaluate_computational_raid_conformance,
+    evaluate_k4_cinder_causal_speculation, evaluate_mill_core_titans_plasticity_and_bft,
+    inspect_wai_container_deep, run_silicon_v1_5_verification,
+    verify_9_target_pythagorean_confluence, verify_cad_physics_kani_invariants,
+    verify_mathground_silicon_and_rabitq,
 };
 use ucb_standards::{
     AI_READS_HUMAN_IMPEDANCE_TABLE, ArlCategoryArmCounts, ClauseKind, JouleSpecClause,
@@ -136,6 +137,9 @@ use ucb_sweep::{
 use ucb_vcs::{
     canonical_22_vcs_systems_matrix, compute_prolly_merkle_root, deconstruct_workspace_to_ofpn,
     run_post_git_vcs_benchmark,
+};
+use ucb_treesitter::{
+    SupportedLang, analyze_node_types_json, parse_and_lower_cst, verify_node_types_corpus,
 };
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -568,11 +572,35 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "{}",
                 serde_json::to_string_pretty(&json!({
                     "scorecard": sc,
+                    "liquid_silicon_10_targets": LIQUID_SILICON_10_TARGETS,
                     "liquid_silicon_9_targets": LIQUID_SILICON_9_TARGETS,
                     "vault16_14bank_watch_sram": audit_vault16_sram_budget(14, 4_096, 4_096, 65_536),
                     "mathground_silicon_safety": verify_mathground_silicon_and_rabitq(55_340, 1_848, 2_399, 256, 1, 320),
                 }))?
             );
+            Ok(())
+        }
+        "raid-verify" => {
+            let rep = evaluate_computational_raid_conformance();
+            let q5 = resolve_bft_quorum_5(&["b3:2b27c5fb", "b3:r1", "b3:2b27c5fb", "b3:r2", "b3:2b27c5fb"]);
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "computational_raid_conformance": rep,
+                    "resolve_bft_quorum_5": q5,
+                }))?
+            );
+            if !rep.all_raid_gates_admitted {
+                std::process::exit(1);
+            }
+            Ok(())
+        }
+        "sensory-verify" => {
+            let rep = evaluate_point_and_context_suite();
+            println!("{}", serde_json::to_string_pretty(&rep)?);
+            if !rep.all_sensory_gates_admitted {
+                std::process::exit(1);
+            }
             Ok(())
         }
         "fpos-derive" => {
@@ -1096,9 +1124,44 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
             Ok(())
         }
+        "treesitter-audit" => {
+            match args.get(1).map(String::as_str) {
+                None => {
+                    let rep = verify_node_types_corpus()?;
+                    println!("{}", serde_json::to_string_pretty(&rep)?);
+                }
+                Some("--node-types") => {
+                    let gid = args.get(2).map(String::as_str).unwrap_or("custom");
+                    let path = args
+                        .get(3)
+                        .ok_or("treesitter-audit --node-types requires <GRAMMAR_ID> <PATH>")?;
+                    let raw = fs::read_to_string(path)?;
+                    let cov = analyze_node_types_json(gid, &raw)?;
+                    println!("{}", serde_json::to_string_pretty(&cov)?);
+                }
+                Some(lang_str) => {
+                    let lang = SupportedLang::from_id(lang_str).ok_or_else(|| {
+                        format!(
+                            "unsupported language `{lang_str}` (expected rust|python|c|javascript|go|bash)"
+                        )
+                    })?;
+                    let input = args
+                        .get(2)
+                        .ok_or("treesitter-audit <LANG> requires <FILE_OR_SOURCE>")?;
+                    let code = if Path::new(input).is_file() {
+                        fs::read_to_string(input)?
+                    } else {
+                        input.clone()
+                    };
+                    let rep = parse_and_lower_cst(lang, &code)?;
+                    println!("{}", serde_json::to_string_pretty(&rep)?);
+                }
+            }
+            Ok(())
+        }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | export-all [--out DIR] | lstar-verify | lstar-eval [EXPR|--all] | lstar-floors [FLOOR_OR_PRIM] | ruler-12117 | threebody-verify | landauer-v3 | felleisen [CALLEE] | bonding | bond-check [--corpus|DAG] | landauer-40 | accept-verify [MOL_IDX LANG] | derive [THETA_MILLI] [GAMMA] | d411-qec-verify | lean-ucb | handoff-channel | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | export-all [--out DIR] | treesitter-audit [LANG FILE|--node-types ID PATH] | lstar-verify | lstar-eval [EXPR|--all] | lstar-floors [FLOOR_OR_PRIM] | ruler-12117 | threebody-verify | landauer-v3 | felleisen [CALLEE] | bonding | bond-check [--corpus|DAG] | landauer-40 | accept-verify [MOL_IDX LANG] | derive [THETA_MILLI] [GAMMA] | d411-qec-verify | lean-ucb | handoff-channel | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -1132,6 +1195,9 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let threebody_v2 = run_threebody_v2_0_verification();
     let lstar_v2_1 = run_lstar_v2_1_verification();
     let liquid_v2_2 = verify_liquid_v2_2_suite(false);
+    let liquid_sensory = evaluate_point_and_context_suite();
+    let raid_conf = evaluate_computational_raid_conformance();
+    let treesitter_cst = verify_node_types_corpus()?;
     let landauer_ranking = build_landauer_efficacy_ranking();
     let molecules_bonding_ok = verify_canonical_molecules_bonding_closure();
     let lean_proof_bundle = export_n64_lean4_and_kani_proofs();
@@ -1237,6 +1303,9 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && threebody_v2.all_threebody_v2_0_gates_admitted
         && lstar_v2_1.all_lstar_v2_1_gates_admitted
         && liquid_v2_2.all_liquid_gates_admitted
+        && liquid_sensory.all_sensory_gates_admitted
+        && raid_conf.all_raid_gates_admitted
+        && treesitter_cst.all_treesitter_gates_passed
         && ARRIVAL_BONDING_16_GRAMMARS.len() == 16
         && THREEBODY_V2_16_GRAMMARS.len() == 16
         && LSTAR_V2_1_16_GRAMMARS.len() == 16
@@ -1261,7 +1330,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
         "version": "2.2.0",
-        "crates_total": 26,
+        "crates_total": 27,
         "handoff_v1_8_realizability": {
             "landauer_limit_300k_yj_per_bit": LANDAUER_300K_YOCTOJOULES_PER_BIT,
             "selected_languages_e05_f025": landauer_ranking.selected_count,
@@ -1299,6 +1368,19 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         "threebody_v2_0_scorecard": threebody_v2,
         "lstar_v2_1_scorecard": lstar_v2_1,
         "liquid_v2_2_scorecard": liquid_v2_2,
+        "liquid_sensory_channels_conformance": liquid_sensory,
+        "computational_raid_conformance": raid_conf,
+        "treesitter_cst_conformance": {
+            "linked_c_grammars_count": treesitter_cst.linked_c_grammars_count,
+            "linked_node_types_total_entries": treesitter_cst.linked_node_types_total_entries,
+            "linked_concrete_named_productions_total": treesitter_cst.linked_concrete_named_productions_total,
+            "exact_5lang_footprint_converged": treesitter_cst.cross_language_convergence.exact_5lang_footprint_converged,
+            "converged_footprint_hex": treesitter_cst.cross_language_convergence.converged_footprint_hex,
+            "converged_lstar_primitives_hex": treesitter_cst.cross_language_convergence.converged_lstar_primitives_hex,
+            "deduplicated_411_grammars": treesitter_cst.census_411.deduplicated_unique_grammars,
+            "openie_270_resolved_names": treesitter_cst.census_411.openie_270_resolved_names,
+            "all_treesitter_gates_passed": treesitter_cst.all_treesitter_gates_passed,
+        },
         "mutants_killed": format!("{}/{} ({:.1}%)", crucible.total_mutants_killed, crucible.total_mutants_generated, crucible.aggregate_kill_rate_pct),
         "polyglot_collapse": format!("{} -> {} ({:.1}x)", crucible.polyglot_realizations_tested, crucible.polyglot_canonical_forms, crucible.polyglot_collapse_ratio_x),
         "alpha_rename_drifts": format!("{}/{}", crucible.alpha_rename_collisions_or_drifts, crucible.alpha_rename_trials),
@@ -1825,10 +1907,22 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     if !silicon_scorecard.all_silicon_v1_5_gates_admitted {
         return Err("Refusing dataset export: ucb-silicon v1.5.0 gate failed".into());
     }
+    let raid_conformance = evaluate_computational_raid_conformance();
+    if !raid_conformance.all_raid_gates_admitted {
+        return Err("Refusing dataset export: computational RAID gate failed".into());
+    }
+    let p_raid_conf = out_dir.join("computational-raid-conformance.json");
+    fs::write(
+        &p_raid_conf,
+        serde_json::to_vec_pretty(&json!({
+            "computational_raid_conformance": &raid_conformance,
+            "liquid_silicon_10_targets": LIQUID_SILICON_10_TARGETS,
+        }))?,
+    )?;
     let p_liq_targets = out_dir.join("liquid-silicon-9-targets.jsonl");
     {
         let mut f = fs::File::create(&p_liq_targets)?;
-        for row in LIQUID_SILICON_9_TARGETS {
+        for row in LIQUID_SILICON_10_TARGETS {
             writeln!(f, "{}", serde_json::to_string(&row)?)?;
         }
     }
@@ -1837,7 +1931,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         &p_silicon_conf,
         serde_json::to_vec_pretty(&json!({
             "silicon_scorecard": &silicon_scorecard,
+            "liquid_silicon_10_targets": LIQUID_SILICON_10_TARGETS,
             "liquid_silicon_9_targets": LIQUID_SILICON_9_TARGETS,
+            "computational_raid_conformance": &raid_conformance,
             "vault16_14bank_watch_sram": audit_vault16_sram_budget(14, 4_096, 4_096, 65_536),
             "mathground_silicon_safety": verify_mathground_silicon_and_rabitq(55_340, 1_848, 2_399, 256, 1, 320),
         }))?,
@@ -2016,6 +2112,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     if !liquid_scorecard.all_liquid_gates_admitted {
         return Err("Refusing dataset export: ucb-liquid v2.2.0 gate failed".into());
     }
+    let liquid_sensory_report = evaluate_point_and_context_suite();
+    if !liquid_sensory_report.all_sensory_gates_admitted {
+        return Err("Refusing dataset export: ucb-liquid @sense Referent-Triangle gate failed".into());
+    }
+    let p_liq_sensory = out_dir.join("liquid-sensory-channels-conformance.json");
+    fs::write(
+        &p_liq_sensory,
+        serde_json::to_vec_pretty(&liquid_sensory_report)?,
+    )?;
     let liquid_formula = derive_universal_liquid_basis(GLOBAL_LIQUID_WITNESS_WORKS, 0);
     let liquid_causal_idx = verify_causal_non_histogram_index();
     let liquid_ncl_sv = emit_liqb1_ncl_systemverilog("liqb1_ref");
@@ -2035,11 +2140,19 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         &p_liq_conf,
         serde_json::to_vec_pretty(&json!({
             "liquid_v2_2_scorecard": &liquid_scorecard,
+            "liquid_sensory_channels_conformance": &liquid_sensory_report,
             "universal_channel_formula": &liquid_formula,
             "global_witness_works_count": GLOBAL_LIQUID_WITNESS_WORKS.len(),
             "causal_channel_index_records": &liquid_causal_idx,
         }))?,
     )?;
+
+    let treesitter_report = verify_node_types_corpus()?;
+    if !treesitter_report.all_treesitter_gates_passed {
+        return Err("Refusing dataset export: ucb-treesitter CST conformance gate failed".into());
+    }
+    let p_ts_conf = out_dir.join("treesitter-cst-conformance.json");
+    fs::write(&p_ts_conf, serde_json::to_vec_pretty(&treesitter_report)?)?;
 
     // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v2.2.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
@@ -2052,6 +2165,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "threebody_v2_0_scorecard": &threebody_scorecard,
         "lstar_v2_1_scorecard": &lstar_scorecard,
         "liquid_v2_2_scorecard": &liquid_scorecard,
+        "liquid_sensory_channels_conformance": &liquid_sensory_report,
+        "computational_raid_conformance": &raid_conformance,
+        "treesitter_cst_conformance": &treesitter_report,
         "liquid_universal_formula": &liquid_formula,
         "liquid_global_witness_works": GLOBAL_LIQUID_WITNESS_WORKS,
         "causal_channel_index_records": &liquid_causal_idx,
@@ -2098,6 +2214,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "quantum_v1_6_scorecard": &quantum_scorecard,
         "dreaming_v1_7_scorecard": &dreaming_scorecard,
         "open_standards_24_matrix": &OPEN_STANDARDS_24_MATRIX,
+        "liquid_silicon_10_targets": &LIQUID_SILICON_10_TARGETS,
         "liquid_silicon_9_targets": &LIQUID_SILICON_9_TARGETS,
         "quantum_eda_formal_16_grammars": &QUANTUM_EDA_FORMAL_16_GRAMMARS,
         "dreaming_radhard_dma_16_grammars": &DREAMING_RADHARD_DMA_16_GRAMMARS,
@@ -2201,6 +2318,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let lqc_idx_bytes = fs::read(&p_liq_cidx)?;
     let lq_sv_bytes = fs::read(&p_liq_sv)?;
     let lqf_bytes = fs::read(&p_liq_conf)?;
+    let lqs_bytes = fs::read(&p_liq_sensory)?;
+    let rad_bytes = fs::read(&p_raid_conf)?;
+    let tsc_bytes = fs::read(&p_ts_conf)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -2474,6 +2594,33 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "liquid-sensory-channels-conformance.json",
+                "name": "liquid-sensory-channels-conformance.json",
+                "contentUrl": "https://research.openie.dev/data/liquid-language/liquid-sensory-channels-conformance.json",
+                "encodingFormat": "application/json",
+                "contentSize": lqs_bytes.len().to_string(),
+                "sha256": sha256_hex(&lqs_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "computational-raid-conformance.json",
+                "name": "computational-raid-conformance.json",
+                "contentUrl": "https://scholar.askdavidc.ai/api/silicon/computational-raid-conformance.json",
+                "encodingFormat": "application/json",
+                "contentSize": rad_bytes.len().to_string(),
+                "sha256": sha256_hex(&rad_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "treesitter-cst-conformance.json",
+                "name": "treesitter-cst-conformance.json",
+                "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/treesitter-cst-conformance.json",
+                "encodingFormat": "application/json",
+                "contentSize": tsc_bytes.len().to_string(),
+                "sha256": sha256_hex(&tsc_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -2514,7 +2661,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_lstar_hub": "https://scholar.askdavidc.ai/lstar",
         "counts": {
             "nucleus_atoms": 64,
-            "crates_total": 26,
+            "crates_total": 27,
+            "treesitter_linked_c_grammars": treesitter_report.linked_c_grammars_count,
+            "treesitter_linked_concrete_named_productions": treesitter_report.linked_concrete_named_productions_total,
+            "treesitter_deduplicated_census_grammars": treesitter_report.census_411.deduplicated_unique_grammars,
             "open_standards_total": substrate_scorecard.open_standards_total,
             "open_standards_conformant": substrate_scorecard.open_standards_conformant,
             "liquid_silicon_targets_total": silicon_scorecard.liquid_silicon_targets_total,
@@ -2631,6 +2781,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "causal-channel-index-benchmark.json": { "bytes": lqc_idx_bytes.len(), "blake3": blake3::hash(&lqc_idx_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqc_idx_bytes) },
             "liqb1-ncl-fluid-alu.sv": { "bytes": lq_sv_bytes.len(), "blake3": blake3::hash(&lq_sv_bytes).to_hex().to_string(), "sha256": sha256_hex(&lq_sv_bytes) },
             "liquid-v2-2-conformance.json": { "bytes": lqf_bytes.len(), "blake3": blake3::hash(&lqf_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqf_bytes) },
+            "liquid-sensory-channels-conformance.json": { "bytes": lqs_bytes.len(), "blake3": blake3::hash(&lqs_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqs_bytes) },
+            "computational-raid-conformance.json": { "bytes": rad_bytes.len(), "blake3": blake3::hash(&rad_bytes).to_hex().to_string(), "sha256": sha256_hex(&rad_bytes) },
+            "treesitter-cst-conformance.json": { "bytes": tsc_bytes.len(), "blake3": blake3::hash(&tsc_bytes).to_hex().to_string(), "sha256": sha256_hex(&tsc_bytes) },
             "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
             "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
             "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
@@ -2641,7 +2794,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v2.2.0 (26 Crates · 366 Measured Grammars + ucb-liquid Lambda* Universal Channel Formula, LIQB1 Fluid Binary & Clockless NCL Silicon) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v2.2.0 (27 Crates · 366 Measured Grammars + 411-Grammar Tree-Sitter CST Census + ucb-liquid Lambda* Universal Channel Formula, LIQB1 Fluid Binary & Clockless NCL Silicon) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );
@@ -2886,5 +3039,30 @@ mod tests {
         assert!(std_sc.all_open_standards_v1_3_gates_admitted);
         let q_sc = run_quantum_v1_6_verification();
         assert!(q_sc.all_quantum_v1_6_gates_admitted);
+    }
+
+    #[test]
+    fn treesitter_cst_conformance_and_411_census_cli_gate_passes() {
+        let rep = verify_node_types_corpus().expect("treesitter corpus audit");
+        assert!(rep.all_treesitter_gates_passed);
+        assert_eq!(rep.linked_c_grammars_count, 6);
+        assert_eq!(rep.census_411.deduplicated_unique_grammars, 411);
+        assert_eq!(rep.census_411.openie_270_resolved_names, 263);
+        assert_eq!(rep.census_411.openie_270_absent_upstream_count, 7);
+    }
+
+    #[test]
+    fn sensory_channels_and_computational_raid_conformance_gates_pass() {
+        let sensory = evaluate_point_and_context_suite();
+        assert!(sensory.all_sensory_gates_admitted);
+        assert_eq!(sensory.total_trials, 32);
+        assert_eq!(sensory.referent_triangle_exact_passes, 32);
+        assert_eq!(sensory.examples_verified.len(), 4);
+
+        let raid = evaluate_computational_raid_conformance();
+        assert!(raid.all_raid_gates_admitted);
+        assert!(raid.abft_fixed_passes_on_adversarial_delta);
+        assert!(raid.freivalds_fp61_catches_abft_bypass);
+        assert!(raid.lcc_k4_n8_all_28_two_fault_pairs_healed);
     }
 }

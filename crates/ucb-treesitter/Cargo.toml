@@ -1,0 +1,22 @@
+[package]
+name = "ucb-treesitter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "27th-Crate Real Tree-Sitter CST Ingestion, Homomorphic N64 BondWord & L*_phi Lowering, 6-Language Upstream C Grammar Verifier, and 411-Grammar node-types.json Census Engine (#![forbid(unsafe_code)])."
+
+[dependencies]
+blake3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tree-sitter.workspace = true
+tree-sitter-bash.workspace = true
+tree-sitter-c.workspace = true
+tree-sitter-go.workspace = true
+tree-sitter-javascript.workspace = true
+tree-sitter-python.workspace = true
+tree-sitter-rust.workspace = true
+ucb-core.workspace = true
+ucb-lstar.workspace = true

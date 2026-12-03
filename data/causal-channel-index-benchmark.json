@@ -2,17 +2,17 @@
   {
     "record_id": "causal-idx-liq-01",
     "primary_doi_url": "https://doi.org/10.1147/rd.53.0183",
-    "liqb1_frame_hex": "4c495142010000003126000000000000ddbb77efddbb77efffffffffffffffff00000000000000004030fa0000207800ef5ef41164320d616db3bec0c3297ec8",
+    "liqb1_frame_hex": "4c4951420101400f3126000000000000ddbb77efddbb77efffffffffffffffff00000000000000004030fa0000207800ef5ef41164320d616db3bec0c3297ec8",
     "causal_root_key_hex": "ef5ef41164320d616db3bec0c3297ec83fd05de66e7a95b5b8e084ccd0d279f8",
     "flux_envelope_tag": "int:65536/front:81920/bits:64",
     "epist_intent_phase": "Affirmed",
     "joule_evidence_class": "MeasuredShunt",
-    "solid_g0_digest_hex": "939c97ea90745e0e8dbf5532f4d6f0c80c7a185ec1370406868701be87e3ff7e"
+    "solid_g0_digest_hex": "26bce46f70a129c4bacb226c66c150f894501ece29ed57a3dfd5adf3d121b6ea"
   },
   {
     "record_id": "causal-idx-liq-02",
     "primary_doi_url": "https://doi.org/10.1007/978-3-319-17912-4",
-    "liqb1_frame_hex": "4c4951420100000033260000000000005555555555555555ffffffff00000000ffff0000000000004020fa000040f000a68f058b679352aa825c1849dc484628",
+    "liqb1_frame_hex": "4c4951420101200f33260000000000005555555555555555ffffffff00000000ffff0000000000004020fa000040f000a68f058b679352aa825c1849dc484628",
     "causal_root_key_hex": "a68f058b679352aa825c1849dc48462808d9706055ccbf5e736b6cda21b2ce0c",
     "flux_envelope_tag": "int:65536/front:90000/bits:64",
     "epist_intent_phase": "CrossChannelTension",
@@ -22,11 +22,11 @@
   {
     "record_id": "causal-idx-liq-03",
     "primary_doi_url": "https://doi.org/10.1109/ASAP.1996.542821",
-    "liqb1_frame_hex": "4c495142010000001701840800000000fd7ebfdfeff7fbfdffffffffffffff0000000000000000008030780000105000c3af76f149f8fec3a704208c1835c7d3",
+    "liqb1_frame_hex": "4c4951420105001f1701840800000000fd7ebfdfeff7fbfdffffffffffffff0000000000000000008030780000105000c3af76f149f8fec3a704208c1835c7d3",
     "causal_root_key_hex": "c3af76f149f8fec3a704208c1835c7d324d03fb99dccb1ef2ab99acc117abc99",
     "flux_envelope_tag": "int:32768/front:49152/bits:128",
     "epist_intent_phase": "Affirmed",
     "joule_evidence_class": "MeasuredShunt",
-    "solid_g0_digest_hex": "b2f301c045e9228fe64a644d4ba0f59f5eccacb9fae729addd9eb6e0cb37081d"
+    "solid_g0_digest_hex": "b3c52e0b90c8b701e98ca1061c27aa646cef6814bb83f35a87c25fcae36fbd1d"
   }
 ]

@@ -31,14 +31,19 @@
       "sha256": "3be90631f8009a56fec92b53958af019018f2b332cf780bdd97017dd625aa30e"
     },
     "causal-channel-index-benchmark.json": {
-      "blake3": "1bf7fe6e64d9685f644036ba434e6001e1388af104a65581ba441b094922501c",
+      "blake3": "a040a53436531d94c882e6db8394017b084f4410bf63bdf46c8bd0563c678542",
       "bytes": 1746,
-      "sha256": "d0f73ec2911c732d83b459279501dc32b7dc1cf4027b08a39b7e5debdfdd4aac"
+      "sha256": "d08e589409c06215d7993a52e4a7426545c6afe078e08d1ec1eb5d36a2a64f85"
     },
     "cleanroom-soc2-benchmarks.json": {
       "blake3": "eddc191da297816f8f16500f1c6d53ec87f01f3226e6b91c5d711631ffd748d1",
       "bytes": 29409,
       "sha256": "3432ad956fb6d958bed7af762934506c6d56d01cd6630259d80c3bcb8c41408b"
+    },
+    "computational-raid-conformance.json": {
+      "blake3": "b8664825982fc6eba11ffb59c0b349fda45a8cc332962f896c2dc14be324b07a",
+      "bytes": 6203,
+      "sha256": "766253fe742e0370ef8f2707400478c8012defd10b7e20c1ae32cbdcdcf0c36c"
     },
     "constellation-270.json": {
       "blake3": "44f90b85eee54479361923ef4b8f36107a7ab09f71b5b85b3e3e08f473720f23",
@@ -145,15 +150,20 @@
       "bytes": 15582,
       "sha256": "ae77e6b8297c0628ce5c53a75b517b33fa08151238b1758e0bfca5c1eb66b6ce"
     },
+    "liquid-sensory-channels-conformance.json": {
+      "blake3": "e46be8a103939e2f92a5975f3b0fcd8ce54902a20290eb7d05193f8a9ad4ca69",
+      "bytes": 1972,
+      "sha256": "d83ef8a7d1ab8c10ec82a65a851c29b133afdf3786e8dd35d8601259f43fef2e"
+    },
     "liquid-silicon-9-targets.jsonl": {
-      "blake3": "95ba75dfdad53780a02cc389d96657419c033b1ab0269074f6e11533c82da76a",
-      "bytes": 3082,
-      "sha256": "67f56fb600280c43f9e4063de69f9943ebd0f31aa11429930f1cd89994f41ef3"
+      "blake3": "6f67cb2f627089d2c7d12b29e220e826d7f9aa71f113649b9c1cdbcc4550e805",
+      "bytes": 4178,
+      "sha256": "f49c19b480048a406e0ee080202527d0715b9f34834c90ddc3c4e79a3066d98e"
     },
     "liquid-v2-2-conformance.json": {
-      "blake3": "46185fba1451967b056582bafdfff6f215ada05e653279ddacd87b39d987c7b7",
-      "bytes": 5525,
-      "sha256": "84f2c6e1acf074571b68dbd957ce043baf50ff9dd43d2e6482209843c7427160"
+      "blake3": "0aee026191af5202d35ba9fbd749701f2471a8b65a5c7e487948bbb4a240415e",
+      "bytes": 7655,
+      "sha256": "0603e9a7b01a247eebdf69fecdccb2e19104db87ffc879135349b384d4c7deda"
     },
     "lstar-executable-molecules.json": {
       "blake3": "3e83e2faf3ec80fab43ed27ef611045d2ec6a40081f5103d0298e2ca5390e8cd",
@@ -211,9 +221,9 @@
       "sha256": "eb79c2e05494c581b5c17d5ece345b856514508d9cdf25af5548a1138be40722"
     },
     "silicon-v1-5-conformance.json": {
-      "blake3": "2393a7395a28f892d1ff21cd0dfa8300d885e6cd1606f9f37f38c1ebdbd46306",
-      "bytes": 5249,
-      "sha256": "0ea0fa73c8b6cf1199c83c3c282b3f9b6f0dbd4238045d8f3130df0f4a2e5487"
+      "blake3": "3dae61349501a92205f62cfa774d25727be109a29a536d4b43fad27a726d7299",
+      "bytes": 12641,
+      "sha256": "be8d3431e544eeeddec572ba801666e5f518b1a84b2276ce9dab8bec6f587c3a"
     },
     "software-ecosystems-24.jsonl": {
       "blake3": "b231e4b010afe608f70ce23fb6fd7f476eaa84e321909861c13f9754728b0a8f",
@@ -236,9 +246,9 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "6809c643da14c11e6b31a68cd839a3cc254b83c572696e6ed40276e2969a1baa",
+      "blake3": "54623bbafb4a0a146b0d289096b0b64b705f9742f2c21f8002c219c8290cd789",
       "bytes": 10919,
-      "sha256": "1c86e51236577e5340a3337b785e3d31582d8c382f575e113e769a28885533aa"
+      "sha256": "e6b8f05c1c891a468b61da39683125df281b7eb4b6cb87b8075846baca061b8f"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -260,10 +270,15 @@
       "bytes": 15072,
       "sha256": "27dd1db4a45c9f97faebe6bc5a8c8a23ac5cba9c8470a2e73206164097fa547f"
     },
+    "treesitter-cst-conformance.json": {
+      "blake3": "8c90936aed6ecdbf803c856eae93ddb81e6b3fde48b1da31252f661f874d73f8",
+      "bytes": 32900,
+      "sha256": "dfb2c2aac0de66317ae88e0e5cca14a044f79169d81715d9a79100bd504bb47e"
+    },
     "universal-coding-basis.wai": {
-      "blake3": "8aa0e99b6d7254d4baa8a124b00deed5aedf4a6468e154b277c6d98188d99d0a",
-      "bytes": 542107,
-      "sha256": "37b8af2e15bd70491401e11477e24abb2eac01282b547228eb7d14cf136cb741"
+      "blake3": "515c956af66626ffaf3dc9c6f5f5ebd8111256cd33fdf09b4e2630cb878c6712",
+      "bytes": 574545,
+      "sha256": "03bfc43431bc93f5f367a0925507faf213d8fb8826769f70905a4dd83105f29f"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
@@ -289,7 +304,7 @@
     "cleanroom_soc2_controls_verified": 8,
     "constellation_catalogued_languages": 12117,
     "constellation_measured_grammars": 270,
-    "crates_total": 26,
+    "crates_total": 27,
     "dark_campaign_steps": 1000,
     "flight_day30_incidents_auto_healed": 4,
     "flight_systems_audited": 18,
@@ -302,8 +317,8 @@
     "legacy_modules_certified": 16,
     "legacy_replay_events": 128,
     "legacy_translation_mutants_killed": 64,
-    "liquid_silicon_targets_total": 9,
-    "liquid_silicon_zero_bit_targets": 9,
+    "liquid_silicon_targets_total": 10,
+    "liquid_silicon_zero_bit_targets": 10,
     "lstar_executable_mean_nodes_x100": 1688,
     "lstar_executable_molecules_verified": 24,
     "measured_grammars_v1_6_total": 302,
@@ -338,6 +353,9 @@
     "swe_sweep_recall_pct": 100.0,
     "swe_sweep_repaired_to_zero": 12,
     "swe_sweep_workspaces": 20,
+    "treesitter_deduplicated_census_grammars": 411,
+    "treesitter_linked_c_grammars": 6,
+    "treesitter_linked_concrete_named_productions": 690,
     "vc5_name_free_conflict_g0_reuses": 4
   },
   "energy_non_mixing_policy": "measured_j != reported_j != est_j != unmetered (never summed across regimes)",

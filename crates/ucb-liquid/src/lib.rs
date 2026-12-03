@@ -35,6 +35,9 @@ use sha2::{Digest, Sha256};
 use ucb_core::LANDAUER_300K_YOCTOJOULES_PER_BIT;
 use ucb_lstar::IDEAL_7_STRATA;
 
+pub mod sensory;
+pub use sensory::*;
+
 pub const LIQUID_BACKBONE_STRATA: [&str; 7] = IDEAL_7_STRATA;
 
 // ── 1. Multi-Tier Liquid Language (`.liq`) Data Model & Featural Encoding ──
@@ -158,6 +161,8 @@ pub enum EnergyEvidenceClass {
     Unmetered,
 }
 
+pub type EnergyClass = EnergyEvidenceClass;
+
 impl EnergyEvidenceClass {
     pub fn as_str(self) -> &'static str {
         match self {
@@ -184,6 +189,15 @@ impl EnergyEvidenceClass {
             Self::ReportedCounter => 2,
             Self::ModelledPrior => 1,
             Self::Unmetered => 0,
+        }
+    }
+
+    pub fn from_code(code: u8) -> Self {
+        match code & 0x03 {
+            3 => Self::MeasuredShunt,
+            2 => Self::ReportedCounter,
+            1 => Self::ModelledPrior,
+            _ => Self::Unmetered,
         }
     }
 }
@@ -269,14 +283,62 @@ pub struct ThermodynamicAuthorityTier {
     pub viscosity: ViscosityPolicy,
 }
 
+pub type ThermodynamicEnvelopeTier = ThermodynamicAuthorityTier;
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LiquidScore {
     pub name: String,
+    pub sense: Option<SensoryChannelTier>,
     pub root: SkeletonTier,
     pub flux: DeformationContinuumTier,
     pub epist: ParaconsistentPolarityTier,
     pub tempo: TemporalProsodyTier,
-    pub joule: ThermodynamicAuthorityTier,
+    pub joule: Option<ThermodynamicEnvelopeTier>,
+}
+
+impl LiquidScore {
+    pub fn default_unmetered_joule() -> ThermodynamicEnvelopeTier {
+        ThermodynamicEnvelopeTier {
+            capability_mask: 0,
+            cinder_ceiling_uj: 0,
+            viscosity: ViscosityPolicy::AdaptivePrefix(64),
+        }
+    }
+
+    pub fn joule_present(&self) -> bool {
+        self.joule.is_some()
+    }
+
+    pub fn joule_or_unmetered(&self) -> ThermodynamicEnvelopeTier {
+        self.joule
+            .clone()
+            .unwrap_or_else(Self::default_unmetered_joule)
+    }
+
+    pub fn effective_energy_class(&self) -> EnergyClass {
+        if self.joule.is_none() {
+            EnergyClass::Unmetered
+        } else {
+            self.epist.evidence_class
+        }
+    }
+
+    /// Computes effective paraconsistent polarity after coupling any active `@sense` biological
+    /// `ERN` (`80-150 ms`) error-veto into the `lambda` refutation/conflict rail.
+    pub fn effective_epistemic_polarity(&self) -> ParaconsistentPolarityTier {
+        let mut pol = self.epist.clone();
+        if self.sense.as_ref().is_some_and(|s| s.is_active_ern_veto()) {
+            if pol.mu_plane != 0 {
+                pol.lambda_plane |= pol.mu_plane;
+            } else {
+                pol.lambda_plane |= 1;
+            }
+        }
+        if self.joule.is_none() {
+            pol.evidence_class = EnergyClass::Unmetered;
+        }
+        pol
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -284,10 +346,31 @@ pub struct LiqParseError {
     pub message: String,
 }
 
+fn strip_liq_line_comments(input: &str) -> String {
+    let mut cleaned = String::with_capacity(input.len());
+    for line in input.lines() {
+        let t = line.trim_start();
+        if t.starts_with("//") || t.starts_with("# ") {
+            continue;
+        }
+        let code_part = match line.find("//") {
+            Some(idx) => &line[..idx],
+            None => line,
+        };
+        cleaned.push_str(code_part);
+        cleaned.push('\n');
+    }
+    cleaned
+}
+
 /// Parses a multi-tier `.liq` score block:
-/// `score <name> { @root ...; @flux ...; @epist ...; @tempo ...; @joule ...; }`
+/// `score <name> { [@sense ...;] @root ...; @flux ...; @epist ...; @tempo ...; [@joule ...;] }`
+///
+/// `@joule` is optional metadata (`None` on platforms without power counters); `@sense` is an
+/// optional first-class biophysical sensory channel tier across all 7 carrier classes.
 pub fn parse_liq_score(input: &str) -> Result<LiquidScore, LiqParseError> {
-    let trimmed = input.trim();
+    let uncommented = strip_liq_line_comments(input);
+    let trimmed = uncommented.trim();
     let rest = trimmed
         .strip_prefix("score ")
         .ok_or_else(|| LiqParseError {
@@ -312,6 +395,7 @@ pub fn parse_liq_score(input: &str) -> Result<LiquidScore, LiqParseError> {
     }
     let body = &rest[brace_open + 1..brace_close];
 
+    let mut sense_tier: Option<SensoryChannelTier> = None;
     let mut root_ops: Option<Vec<RootCombinator>> = None;
     let mut unit_tag = "dimensionless".to_string();
     let mut interior_q16 = 65_536u32;
@@ -337,7 +421,10 @@ pub fn parse_liq_score(input: &str) -> Result<LiquidScore, LiqParseError> {
         if clause.is_empty() {
             continue;
         }
-        if let Some(after) = clause.strip_prefix("@root") {
+        if let Some(after) = clause.strip_prefix("@sense") {
+            seen_tiers.insert("sense");
+            sense_tier = Some(parse_sense_clause(after)?);
+        } else if let Some(after) = clause.strip_prefix("@root") {
             seen_tiers.insert("root");
             let mut ops = Vec::new();
             for tok in after.split_whitespace() {
@@ -498,17 +585,27 @@ pub fn parse_liq_score(input: &str) -> Result<LiquidScore, LiqParseError> {
         }
     }
 
-    if seen_tiers.len() < 5 {
-        return Err(LiqParseError {
-            message: format!(
-                "liquid score requires all 5 tiers (@root, @flux, @epist, @tempo, @joule), got {}",
-                seen_tiers.len()
-            ),
-        });
+    for req in ["root", "flux", "epist", "tempo"] {
+        if !seen_tiers.contains(req) {
+            return Err(LiqParseError {
+                message: format!(
+                    "liquid score requires core tiers (@root, @flux, @epist, @tempo); missing @{req}"
+                ),
+            });
+        }
     }
+
+    let joule_opt = seen_tiers
+        .contains("joule")
+        .then_some(ThermodynamicAuthorityTier {
+            capability_mask: cap_mask,
+            cinder_ceiling_uj: cinder_uj,
+            viscosity,
+        });
 
     Ok(LiquidScore {
         name,
+        sense: sense_tier,
         root: SkeletonTier {
             ops: root_ops.ok_or_else(|| LiqParseError {
                 message: "missing @root".to_string(),
@@ -533,11 +630,7 @@ pub fn parse_liq_score(input: &str) -> Result<LiquidScore, LiqParseError> {
             deadline_ns,
             coupling_q16,
         },
-        joule: ThermodynamicAuthorityTier {
-            capability_mask: cap_mask,
-            cinder_ceiling_uj: cinder_uj,
-            viscosity,
-        },
+        joule: joule_opt,
     })
 }
 
@@ -584,9 +677,24 @@ pub fn render_liq_score(score: &LiquidScore) -> String {
     }
     root_parts.push(format!("unit={}", score.root.external_unit_tag));
 
+    let sense_line = match &score.sense {
+        Some(s) => format!("  {}\n", render_sense_clause(s)),
+        None => String::new(),
+    };
+    let joule_line = match &score.joule {
+        Some(j) => format!(
+            "  @joule cap=0x{:016x} ceiling_uj={} viscosity={};\n",
+            j.capability_mask,
+            j.cinder_ceiling_uj,
+            j.viscosity.as_str()
+        ),
+        None => String::new(),
+    };
+
     format!(
-        "score {} {{\n  @root {};\n  @flux interior={} frontier={} exterior={} bits={} mux={};\n  @epist mu=0x{:016x} lambda=0x{:016x} class={} shunt={};\n  @tempo phase_ps={} deadline_ns={} coupling={};\n  @joule cap=0x{:016x} ceiling_uj={} viscosity={};\n}}",
+        "score {} {{\n{}  @root {};\n  @flux interior={} frontier={} exterior={} bits={} mux={};\n  @epist mu=0x{:016x} lambda=0x{:016x} class={} shunt={};\n  @tempo phase_ps={} deadline_ns={} coupling={};\n{}}}",
         score.name,
+        sense_line,
         root_parts.join(" "),
         score.flux.interior_q16,
         score.flux.frontier_q16,
@@ -600,15 +708,16 @@ pub fn render_liq_score(score: &LiquidScore) -> String {
         score.tempo.phase_offset_ps,
         score.tempo.deadline_ns,
         score.tempo.coupling_q16,
-        score.joule.capability_mask,
-        score.joule.cinder_ceiling_uj,
-        score.joule.viscosity.as_str()
+        joule_line
     )
 }
 
 // ── 2. `LIQB1` 64-Byte Fluid Binary Frame & Gate-Level Operators ──
 
+pub const LIQB1_MAGIC_PREFIX: [u8; 5] = *b"LIQB\x01";
 pub const LIQB1_MAGIC: [u8; 8] = *b"LIQB\x01\x00\x00\x00";
+pub const LIQB1_FLAG_JOULE_PRESENT: u8 = 0x01;
+pub const LIQB1_FLAG_SENSE_PRESENT: u8 = 0x02;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Liqb1Frame {
@@ -619,6 +728,57 @@ pub struct Liqb1Frame {
     pub lambda_bitplane: u64,
     pub tempo_joule_word: u64,
     pub causal_blake3_prefix: [u8; 16],
+}
+
+impl Liqb1Frame {
+    #[inline]
+    pub fn joule_present(&self) -> bool {
+        (self.magic[5] & LIQB1_FLAG_JOULE_PRESENT) != 0
+    }
+
+    #[inline]
+    pub fn sense_present(&self) -> bool {
+        (self.magic[5] & LIQB1_FLAG_SENSE_PRESENT) != 0
+    }
+
+    #[inline]
+    pub fn sense_carrier(&self) -> Option<SensoryCarrierClass> {
+        if self.sense_present() {
+            SensoryCarrierClass::from_code((self.magic[5] >> 4) & 0x0F)
+        } else {
+            None
+        }
+    }
+
+    #[inline]
+    pub fn wire_energy_class(&self) -> EnergyClass {
+        if !self.joule_present() {
+            EnergyClass::Unmetered
+        } else {
+            EnergyClass::from_code(((self.tempo_joule_word >> 12) & 0x0F) as u8)
+        }
+    }
+
+    /// Bijectively recovers `Option<ThermodynamicEnvelopeTier>` from the 64-byte `LIQB1` wire frame
+    /// via the explicit `joule_present` header flag bit (`LIQB1_FLAG_JOULE_PRESENT`).
+    pub fn recover_joule_tier(&self) -> Option<ThermodynamicEnvelopeTier> {
+        if !self.joule_present() {
+            return None;
+        }
+        let visc_tag = (self.magic[5] >> 2) & 0x03;
+        let viscosity = match visc_tag {
+            1 => ViscosityPolicy::FullDepth,
+            2 => ViscosityPolicy::ImmediateFreeze,
+            _ => ViscosityPolicy::AdaptivePrefix(self.magic[6]),
+        };
+        let cap_mask = u64::from(self.magic[7]);
+        let ceiling_uj = (self.tempo_joule_word >> 16) & 0xFFFF;
+        Some(ThermodynamicEnvelopeTier {
+            capability_mask: cap_mask,
+            cinder_ceiling_uj: ceiling_uj,
+            viscosity,
+        })
+    }
 }
 
 pub fn causal_root_key(score: &LiquidScore) -> [u8; 32] {
@@ -674,11 +834,34 @@ pub fn lower_to_liqb1(score: &LiquidScore) -> Liqb1Frame {
         w
     };
 
+    let mut magic = LIQB1_MAGIC;
+    let (ceiling_uj, wire_ev_code) = match &score.joule {
+        Some(j) => {
+            magic[5] |= LIQB1_FLAG_JOULE_PRESENT;
+            let (v_tag, v_arg) = match j.viscosity {
+                ViscosityPolicy::AdaptivePrefix(p) => (0u8, p),
+                ViscosityPolicy::FullDepth => (1u8, 0u8),
+                ViscosityPolicy::ImmediateFreeze => (2u8, 0u8),
+            };
+            magic[5] |= (v_tag & 0x03) << 2;
+            magic[6] = v_arg;
+            magic[7] = (j.capability_mask & 0xFF) as u8;
+            (j.cinder_ceiling_uj & 0xFFFF, u64::from(score.epist.evidence_class.code()) & 0x0F)
+        }
+        None => (0u64, u64::from(EnergyClass::Unmetered.code())),
+    };
+    if let Some(s) = &score.sense {
+        magic[5] |= LIQB1_FLAG_SENSE_PRESENT;
+        magic[5] |= (s.carrier.code() & 0x0F) << 4;
+    }
+
+    let eff_epist = score.effective_epistemic_polarity();
+
     let mut tj = 0u64;
     tj |= ((score.tempo.phase_offset_ps as u64) & 0xFFFF) << 48;
     tj |= ((score.tempo.coupling_q16 as u64) & 0xFFFF) << 32;
-    tj |= (score.joule.cinder_ceiling_uj & 0xFFFF) << 16;
-    tj |= ((score.epist.evidence_class.code() as u64) & 0x0F) << 12;
+    tj |= ceiling_uj << 16;
+    tj |= wire_ev_code << 12;
     tj |= (score.flux.stream_bits as u64) & 0x0FFF;
 
     let root_digest = causal_root_key(score);
@@ -686,11 +869,11 @@ pub fn lower_to_liqb1(score: &LiquidScore) -> Liqb1Frame {
     prefix.copy_from_slice(&root_digest[..16]);
 
     Liqb1Frame {
-        magic: LIQB1_MAGIC,
+        magic,
         featural_root_word: featural_word,
         flux_bitplane: flux_plane,
-        mu_bitplane: score.epist.mu_plane,
-        lambda_bitplane: score.epist.lambda_plane,
+        mu_bitplane: eff_epist.mu_plane,
+        lambda_bitplane: eff_epist.lambda_plane,
         tempo_joule_word: tj,
         causal_blake3_prefix: prefix,
     }
@@ -709,11 +892,13 @@ pub fn encode_liqb1(frame: &Liqb1Frame) -> [u8; 64] {
 }
 
 pub fn decode_liqb1(bytes: &[u8; 64]) -> Result<Liqb1Frame, LiqParseError> {
-    if bytes[0..8] != LIQB1_MAGIC {
+    if bytes[0..5] != LIQB1_MAGIC_PREFIX {
         return Err(LiqParseError {
             message: "invalid LIQB1 magic header".to_string(),
         });
     }
+    let mut magic = [0u8; 8];
+    magic.copy_from_slice(&bytes[0..8]);
     let read_u64 = |off: usize| -> u64 {
         let mut arr = [0u8; 8];
         arr.copy_from_slice(&bytes[off..off + 8]);
@@ -722,7 +907,7 @@ pub fn decode_liqb1(bytes: &[u8; 64]) -> Result<Liqb1Frame, LiqParseError> {
     let mut prefix = [0u8; 16];
     prefix.copy_from_slice(&bytes[48..64]);
     Ok(Liqb1Frame {
-        magic: LIQB1_MAGIC,
+        magic,
         featural_root_word: read_u64(8),
         flux_bitplane: read_u64(16),
         mu_bitplane: read_u64(24),
@@ -804,7 +989,8 @@ pub fn crystallize_to_solid(
     score: &LiquidScore,
     spec_isolated_mutant_kill_bps: u16,
 ) -> CrystallizationVerdict {
-    let phase = score.epist.intent_phase();
+    let eff_epist = score.effective_epistemic_polarity();
+    let phase = eff_epist.intent_phase();
     match phase {
         IntentPhase::FluidUnsettled => {
             return CrystallizationVerdict::StayLiquid {
@@ -916,10 +1102,14 @@ pub fn project_to_rigid_1d(
         })
         .unwrap_or_else(|| "v0 >= 0".to_string());
 
+    let ceiling_comment = match &score.joule {
+        Some(j) => format!("{}", j.cinder_ceiling_uj),
+        None => "unmetered".to_string(),
+    };
     let rendered_1d_code = match target {
         RigidSurfaceLang::Rust => format!(
-            "pub fn {}(v0: i64) -> bool {{ {op_str} }} // 1D shadow: unit={} ceiling_uj={}",
-            score.name, score.root.external_unit_tag, score.joule.cinder_ceiling_uj
+            "pub fn {}(v0: i64) -> bool {{ {op_str} }} // 1D shadow: unit={} ceiling_uj={ceiling_comment}",
+            score.name, score.root.external_unit_tag
         ),
         RigidSurfaceLang::Python => format!(
             "def {}(v0: int) -> bool:\n    return {op_str}  # 1D shadow: unit={}",
@@ -1454,7 +1644,7 @@ pub fn derive_universal_liquid_basis(
         partition_counts_tested: counts.to_vec(),
         partition_invariant_all_counts: invariant,
         lean4_theorems_file: "lean/UCB/Liquid.lean",
-        lean4_theorems_count: 8,
+        lean4_theorems_count: 10,
     }
 }
 
@@ -1859,5 +2049,78 @@ mod tests {
         let sel_half = 0xAAAA_AAAA_AAAA_AAAAu64;
         let blended = fluid_mux_blend(a, b, sel_half);
         assert_eq!(blended.count_ones(), 32);
+    }
+
+    #[test]
+    fn optional_joule_parses_and_bijectively_roundtrips_through_64b_liqb1() {
+        let no_joule_src = "score meter_free { @sense carrier=deictic_ray ray=(0,120,850) target=obj#cupboard context=hydration; @root case chan #0 unit=mm; @flux interior=65536 frontier=81920 exterior=131072 bits=64 mux=180; @epist mu=0xffffffffffffffff lambda=0x0 class=unmetered shunt=none; @tempo phase_ps=100 deadline_ns=5000000 coupling=8192; }";
+        let sc_none = parse_liq_score(no_joule_src).expect("score without @joule must parse");
+        assert_eq!(sc_none.joule, None);
+        assert_eq!(sc_none.effective_energy_class(), EnergyClass::Unmetered);
+        let rendered = render_liq_score(&sc_none);
+        assert!(!rendered.contains("@joule"));
+        assert_eq!(parse_liq_score(&rendered).expect("re-parse"), sc_none);
+
+        let f_none = lower_to_liqb1(&sc_none);
+        let bytes_none = encode_liqb1(&f_none);
+        let dec_none = decode_liqb1(&bytes_none).expect("decode 64B LIQB1 without joule");
+        assert!(!dec_none.joule_present());
+        assert_eq!(dec_none.wire_energy_class(), EnergyClass::Unmetered);
+        assert_eq!(dec_none.recover_joule_tier(), None);
+        assert!(dec_none.sense_present());
+        assert_eq!(dec_none.sense_carrier(), Some(SensoryCarrierClass::MechanicalDeictic));
+
+        let mut sc_some = sc_none.clone();
+        sc_some.joule = Some(ThermodynamicEnvelopeTier {
+            capability_mask: 0x3F,
+            cinder_ceiling_uj: 850,
+            viscosity: ViscosityPolicy::FullDepth,
+        });
+        let f_some = lower_to_liqb1(&sc_some);
+        let dec_some = decode_liqb1(&encode_liqb1(&f_some)).expect("decode 64B LIQB1 with joule");
+        assert!(dec_some.joule_present());
+        assert_eq!(dec_some.recover_joule_tier(), sc_some.joule);
+    }
+
+    #[test]
+    fn all_four_liq_examples_parse_roundtrip_and_verify() {
+        let rows = verify_four_liq_examples();
+        assert_eq!(rows.len(), 4);
+        // 01 omits @joule and crystallizes cleanly
+        assert_eq!(rows[0].score_name, "cupboard_cup_deictic");
+        assert!(!rows[0].has_joule_tier);
+        assert!(rows[0].has_sense_tier);
+        assert!(rows[0].liqb1_64b_roundtrip_bijective);
+        assert!(rows[0].render_parse_roundtrip_exact);
+        assert!(rows[0].crystallization_admitted);
+
+        // 02 carries biological ERN error-veto (110 ms) -> blocks solid crystallization!
+        assert_eq!(rows[1].score_name, "bci_ern_error_veto");
+        assert!(!rows[1].crystallization_admitted);
+        assert!(rows[1].liqb1_64b_roundtrip_bijective);
+
+        // 03 continuous wrist sEMG proportional grip
+        assert_eq!(rows[2].score_name, "semg_continuous_grip");
+        assert_eq!(rows[2].sense_carrier, Some(SensoryCarrierClass::BioelectricSomatic));
+        assert!(rows[2].crystallization_admitted);
+
+        // 04 verify-first RAID GEMM includes @joule envelope
+        assert_eq!(rows[3].score_name, "raid_verify_first_gemm");
+        assert!(rows[3].has_joule_tier);
+        assert!(rows[3].crystallization_admitted);
+    }
+
+    #[test]
+    fn point_and_context_32_trial_referent_triangle_suite_passes_100pct() {
+        let rep = evaluate_point_and_context_suite();
+        assert!(rep.all_sensory_gates_admitted, "{rep:?}");
+        assert_eq!(rep.total_trials, 32);
+        assert_eq!(rep.referent_triangle_exact_passes, 32);
+        assert_eq!(rep.baseline_1d_word_exact_passes, 0);
+        assert_eq!(rep.container_deixis_passed, 8);
+        assert_eq!(rep.twin_spatial_zero_word_passed, 8);
+        assert_eq!(rep.biological_ern_veto_blocked_solid, 8);
+        assert_eq!(rep.meter_optional_bit_exact_replays, 8);
+        assert_eq!(rep.distinct_carriers_exercised, 7);
     }
 }
