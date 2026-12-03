@@ -234,31 +234,39 @@
       "sha256": "be7f5ad253f151591a74c6d4c8409c0462cd969c5f030c440e9906f0ffa468f2"
     },
     {
-      "@id": "liquid-global-traditions-8.jsonl",
+      "@id": "liquid-global-witness-works.jsonl",
       "@type": "cr:FileObject",
-      "contentSize": "3538",
-      "contentUrl": "https://research.openie.dev/data/liquid-language/global-8-traditions-matrix.json",
+      "contentSize": "15582",
+      "contentUrl": "https://research.openie.dev/data/liquid-language/global-witness-corpus.json",
       "encodingFormat": "application/jsonl",
-      "name": "liquid-global-traditions-8.jsonl",
-      "sha256": "6e60fcdbaad7976786fc05549a31084516c772aa0494af1f413ab6d17f4fc59c"
+      "name": "liquid-global-witness-works.jsonl",
+      "sha256": "ae77e6b8297c0628ce5c53a75b517b33fa08151238b1758e0bfca5c1eb66b6ce"
     },
     {
-      "@id": "scholar-liquid-warehouse-clutch.jsonl",
+      "@id": "causal-channel-index-benchmark.json",
       "@type": "cr:FileObject",
-      "contentSize": "2014",
-      "contentUrl": "https://research.openie.dev/data/liquid-language/scholar-clutch-warehouse.json",
-      "encodingFormat": "application/jsonl",
-      "name": "scholar-liquid-warehouse-clutch.jsonl",
-      "sha256": "ba762ab28c8f3b2270501ffb59df95ef219a74d35c05eba1d29cf98a15f4676d"
+      "contentSize": "1746",
+      "contentUrl": "https://research.openie.dev/data/liquid-language/causal-channel-index-benchmark.json",
+      "encodingFormat": "application/json",
+      "name": "causal-channel-index-benchmark.json",
+      "sha256": "d0f73ec2911c732d83b459279501dc32b7dc1cf4027b08a39b7e5debdfdd4aac"
+    },
+    {
+      "@id": "liqb1-ncl-fluid-alu.sv",
+      "@type": "cr:FileObject",
+      "contentSize": "1284",
+      "encodingFormat": "text/plain",
+      "name": "liqb1-ncl-fluid-alu.sv",
+      "sha256": "aecf34c53d5f0eadfaa459ff7ca53f1a12b4019b304eac5c515ff2417a846bc4"
     },
     {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "529513",
+      "contentSize": "542107",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "6b890c637ae8dab425c51ea94fab914ac7e187e9d25e5b8b6b421e1f102ab8e3"
+      "sha256": "37b8af2e15bd70491401e11477e24abb2eac01282b547228eb7d14cf136cb741"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
