@@ -1,0 +1,176 @@
+{
+  "global_traditions_8": [
+    {
+      "primary_scholars": "Zhong Yixin (Comprehensive Information Theory); Li Deyi (Cloud Model)",
+      "region": "China",
+      "solved_insight": "Separates syntactic, semantic, and pragmatic information; Cloud Model (Ex, En, He) couples qualitative language values with uncertainty.",
+      "stopping_wall": "Never compiled down to binary bit-planes or non-mixing physical joule ledgers.",
+      "tradition_id": "CN_ZHONG_LI"
+    },
+    {
+      "primary_scholars": "Vasily Nalimov (Probabilistic Model of Language); A. N. Kolmogorov",
+      "region": "Russia",
+      "solved_insight": "Pairs discrete outer signs with continuous semantic fields p(mu|y); rejects frequency-histogram ensembles for individual structure.",
+      "stopping_wall": "Remained a descriptive linguistic/statistical philosophy without a hardware-lowering language.",
+      "tradition_id": "RU_NALIMOV_KOLMOGOROV"
+    },
+    {
+      "primary_scholars": "C. F. von Weizsacker (Pragmatische Information); Marian Mazur (Qualitative Cybernetics)",
+      "region": "Germany & Poland",
+      "solved_insight": "Information is defined by causal control impact inside an autonomous agent rather than Shannon bit frequency.",
+      "stopping_wall": "Lacked an explicit multi-tier formal syntax and content-addressed verification gate.",
+      "tradition_id": "DE_PL_WEIZSACKER_MAZUR"
+    },
+    {
+      "primary_scholars": "Antoine Culioli (TOE Deformable Domains); Rene Thom & Jean Petitot",
+      "region": "France",
+      "solved_insight": "Notions are topological manifolds (interior, plastic frontier, exterior) rather than brittle set predicates.",
+      "stopping_wall": "Topological linguistics stayed outside silicon instruction sets and compiler IRs.",
+      "tradition_id": "FR_CULIOLI_THOM_PETITOT"
+    },
+    {
+      "primary_scholars": "Motoki Tokieda (Gengo Kateisetsu); Hiroshi Shimizu & Ichiro Tsuda (Ba / Chaotic Semantic Information)",
+      "region": "Japan",
+      "solved_insight": "Utterances wrap objective content (Shi) inside fluid speaker-context stance (Ji) coupled to a live semantic field (Ba).",
+      "stopping_wall": "Continuous field models lacked a deterministic phase-transition gate into solid software.",
+      "tradition_id": "JP_TOKIEDA_SHIMIZU_TSUDA"
+    },
+    {
+      "primary_scholars": "Bhartrhari (Vakyapadiya Sphota Theory)",
+      "region": "India",
+      "solved_insight": "Meaning arrives as an indivisible holistic gestalt (Sphota), whereas isolated words (apoddhara) are lossy analytical slices.",
+      "stopping_wall": "No executable binary encoding uniting holistic superposition with sequential hardware execution.",
+      "tradition_id": "IN_BHARTRHARI_SPHOTA"
+    },
+    {
+      "primary_scholars": "Hunminjeongeum (Featural Script); McCarthy & Kiraz (Arabic Root-Pattern); Yoruba Dundun vs Quijada Ithkuil",
+      "region": "Korea, Semitic World & West Africa",
+      "solved_insight": "Featural geometry encodes physics directly; multi-tier parallel skeletons avoid the 5-8x redundancy trap of truncated channels and the d_H=1 fragility of packed 1D strings.",
+      "stopping_wall": "Applied to human orthography and morphology, never as a unified programming-to-silicon fluid binary.",
+      "tradition_id": "KR_AR_NG_FEATURAL_MULTITIER"
+    },
+    {
+      "primary_scholars": "Ivan Guzman de Rojas (Aymara Atamiri); Newton da Costa & Jair Minoro Abe (MAP CMOS); Pentti Kanerva (HDC); Brian Gaines; Martin Escardo; Wolfgang Maass",
+      "region": "Bolivia, Brazil & Europe",
+      "solved_insight": "Dual-rail paraconsistent (mu, lambda) CMOS circuits, 1-gate AND/MUX stochastic bitstreams, XOR binary spatter binding, and 2^N exact real streams operate directly in binary.",
+      "stopping_wall": "Existed as isolated controllers, associative memories, or Haskell libraries without a unified 5-tier language and Cleanroom crystallization.",
+      "tradition_id": "LATAM_EU_PARACONSISTENT_HDC"
+    }
+  ],
+  "liquid_v2_2_scorecard": {
+    "all_liquid_gates_admitted": true,
+    "crates_total": 26,
+    "critical_pairs_tested": 16,
+    "falsifiers": [
+      {
+        "detail": "liq_collisions=0, bpe_cosine_collisions=9",
+        "falsifier_id": "LIQL-F1",
+        "hypothesis": "Anti-histogram causal key separates < vs <= and SI unit pairs where BPE/cosine collides",
+        "passed": true
+      },
+      {
+        "detail": "5-tier score round-trip verified; 1D shadow bloat 5.40x recorded",
+        "falsifier_id": "LIQL-F2",
+        "hypothesis": "Multi-tier score syntax eliminates 1D compensatory redundancy without d_H=1 collapse",
+        "passed": true
+      },
+      {
+        "detail": "64B LIQB1 roundtrip_exact=true",
+        "falsifier_id": "LIQL-F3",
+        "hypothesis": "LIQB1 lowers all 5 tiers into an exact 64-byte binary frame without ASCII text ABI",
+        "passed": true
+      },
+      {
+        "detail": "bijective_unbind_exact=true",
+        "falsifier_id": "LIQL-F4",
+        "hypothesis": "XOR+rotate role-filler binding preserves 0-bit logical erasure (0 k_B T ln 2)",
+        "passed": true
+      },
+      {
+        "detail": "v8=5000, v16=5000, v32=5000, v64=5000",
+        "falsifier_id": "LIQL-F5",
+        "hypothesis": "Elastic prefix viscosity scales 8..64 bits monotonically with graceful 1/N noise degradation",
+        "passed": true
+      },
+      {
+        "detail": "tension_refused=true, solid_admitted=true",
+        "falsifier_id": "LIQL-F6",
+        "hypothesis": "Paraconsistent (1,1) cross-channel tension blocks premature solid hallucination",
+        "passed": true
+      },
+      {
+        "detail": "lost_tiers=4",
+        "falsifier_id": "LIQL-F7",
+        "hypothesis": "1D projection explicitly accounts lost fluid channels and non-mixing energy class",
+        "passed": true
+      },
+      {
+        "detail": "clutch_records=3",
+        "falsifier_id": "LIQL-F8",
+        "hypothesis": "Three-body Scholar Warehouse Clutch indexes Research + Cleanroom without histogram loss",
+        "passed": true
+      }
+    ],
+    "histogram_false_collisions": 9,
+    "liq_false_collisions": 0,
+    "liqb1_roundtrip_exact": true,
+    "premature_crystallization_refused": true,
+    "rigid_1d_shadow_loss_captured": true,
+    "schema": "openie.ucb.liquid.v2.2",
+    "settled_crystallization_admitted": true,
+    "traditions_count": 8,
+    "version": "2.2.0",
+    "viscosity_monotone_verified": true,
+    "xor_zero_erasure_reversible": true
+  },
+  "scholar_warehouse_clutch": [
+    {
+      "causal_root_key_hex": "ef5ef41164320d616db3bec0c3297ec83fd05de66e7a95b5b8e084ccd0d279f8",
+      "cleanroom_forcing_target": "Cleanroom-3Gate-G0-SI-Units",
+      "clutch_id": "scholar-clutch-liq-01",
+      "epist_intent_phase": "Affirmed",
+      "flux_envelope_tag": "int:65536/front:81920/bits:64",
+      "joule_evidence_class": "MeasuredShunt",
+      "liqb1_frame_hex": "4c495142010000003126000000000000ddbb77efddbb77efffffffffffffffff00000000000000004030fa0000207800ef5ef41164320d616db3bec0c3297ec8",
+      "research_falsifiers": [
+        "LIQL-F1",
+        "LIQL-F4",
+        "LIQL-F8"
+      ],
+      "research_origin_study": "https://research.openie.dev/papers/liquid-language/",
+      "solid_g0_digest_hex": "261cf9a087a307a10a1a35f83fed66a53758a4e590fb4399d60d7b0bf507be42"
+    },
+    {
+      "causal_root_key_hex": "a68f058b679352aa825c1849dc48462808d9706055ccbf5e736b6cda21b2ce0c",
+      "cleanroom_forcing_target": "Cleanroom-Paraconsistent-Airlock-Hold",
+      "clutch_id": "scholar-clutch-liq-02",
+      "epist_intent_phase": "CrossChannelTension",
+      "flux_envelope_tag": "int:65536/front:90000/bits:64",
+      "joule_evidence_class": "ReportedCounter",
+      "liqb1_frame_hex": "4c4951420100000033260000000000005555555555555555ffffffff00000000ffff0000000000004020fa000040f000a68f058b679352aa825c1849dc484628",
+      "research_falsifiers": [
+        "LIQL-F1",
+        "LIQL-F4",
+        "LIQL-F8"
+      ],
+      "research_origin_study": "https://research.openie.dev/papers/three-body-solution/",
+      "solid_g0_digest_hex": null
+    },
+    {
+      "causal_root_key_hex": "c3af76f149f8fec3a704208c1835c7d324d03fb99dccb1ef2ab99acc117abc99",
+      "cleanroom_forcing_target": "Cleanroom-EU-2023-1230-Robot-Mind",
+      "clutch_id": "scholar-clutch-liq-03",
+      "epist_intent_phase": "Affirmed",
+      "flux_envelope_tag": "int:32768/front:49152/bits:128",
+      "joule_evidence_class": "MeasuredShunt",
+      "liqb1_frame_hex": "4c495142010000001701840800000000fd7ebfdfeff7fbfdffffffffffffff0000000000000000008030780000105000c3af76f149f8fec3a704208c1835c7d3",
+      "research_falsifiers": [
+        "LIQL-F1",
+        "LIQL-F4",
+        "LIQL-F8"
+      ],
+      "research_origin_study": "https://research.openie.dev/papers/formulaic-mastery-dreaming/",
+      "solid_g0_digest_hex": "6ddb22574188555cb3cb7c7a970063cb839f3f1af815ce8e7de2d42363a84448"
+    }
+  ]
+}

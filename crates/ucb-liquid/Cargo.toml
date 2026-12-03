@@ -1,0 +1,17 @@
+[package]
+name = "ucb-liquid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "26th-Crate Liquid Language & Fluid Binary Kernel (UCB v2.2.0): Multi-Tier Non-Concatenative Score (.liq) Parser, Anti-Histogram Causal Bisimilarity Checker, LIQB1 64-Byte Fluid Binary Frame & Gate Operators (XOR 0-Erasure, 2-Rail MAP Paraconsistent CMOS, Elastic Prefix Viscosity), Liquid->Solid Cleanroom Crystallizer, 8-Tradition Global Audit (LIQL-F1..LIQL-F8), and Commons Scholar Warehouse Clutch (#![no_std], #![forbid(unsafe_code)])."
+
+[dependencies]
+blake3 = { workspace = true, default-features = false }
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+sha2 = { workspace = true, default-features = false }
+ucb-core = { workspace = true }
+ucb-lstar = { workspace = true }
+
+[dev-dependencies]
+serde_json.workspace = true

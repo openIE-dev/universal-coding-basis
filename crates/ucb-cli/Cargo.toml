@@ -29,6 +29,7 @@ ucb-form.workspace = true
 ucb-hourglass.workspace = true
 ucb-kepler.workspace = true
 ucb-legacy.workspace = true
+ucb-liquid.workspace = true
 ucb-lstar.workspace = true
 ucb-omni.workspace = true
 ucb-quantum.workspace = true

@@ -225,17 +225,35 @@
       "sha256": "f02d2918d5dddc4a42c396b64628f78cb0bd5c3901c3a94d1284d76226cf79d0"
     },
     {
+      "@id": "liquid-global-traditions-8.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "3538",
+      "contentUrl": "https://research.openie.dev/data/liquid-language/global-8-traditions-matrix.json",
+      "encodingFormat": "application/jsonl",
+      "name": "liquid-global-traditions-8.jsonl",
+      "sha256": "6e60fcdbaad7976786fc05549a31084516c772aa0494af1f413ab6d17f4fc59c"
+    },
+    {
+      "@id": "scholar-liquid-warehouse-clutch.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "2014",
+      "contentUrl": "https://research.openie.dev/data/liquid-language/scholar-clutch-warehouse.json",
+      "encodingFormat": "application/jsonl",
+      "name": "scholar-liquid-warehouse-clutch.jsonl",
+      "sha256": "ba762ab28c8f3b2270501ffb59df95ef219a74d35c05eba1d29cf98a15f4676d"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "502798",
+      "contentSize": "510371",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "eb4037ee4ec17b8163de85ed7fab8646e30408ab2242d07c3fc6430abdf2a7e0"
+      "sha256": "db96560c101c582e471457608e5814adbdd316fc2227d4bf2862ea47627f50de"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "2.1.0"
+  "version": "2.2.0"
 }

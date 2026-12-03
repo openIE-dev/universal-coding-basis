@@ -76,6 +76,11 @@ use ucb_kepler::{
     synthesize_zero_llm_show_work,
 };
 use ucb_legacy::{lift_legacy_source, run_legacy_modernization_benchmark};
+use ucb_liquid::{
+    GLOBAL_LIQUID_TRADITIONS, RigidSurfaceLang, build_sample_warehouse_clutch,
+    crystallize_to_solid, encode_liqb1, lower_to_liqb1, parse_liq_score, project_to_rigid_1d,
+    verify_liquid_v2_2_suite,
+};
 use ucb_omni::{
     canonical_10_omni_compilers_survey, canonical_22_compute_fabrics,
     canonical_48_unsiloed_languages, run_omni_compiler_benchmark,
@@ -982,6 +987,72 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
             Ok(())
         }
+        "liquid-verify" => {
+            let adv = args.get(1).is_some_and(|s| s == "adversarial" || s == "--adversarial");
+            let rep = verify_liquid_v2_2_suite(adv);
+            println!("{}", serde_json::to_string_pretty(&rep)?);
+            if !adv && !rep.all_liquid_gates_admitted {
+                std::process::exit(1);
+            }
+            Ok(())
+        }
+        "liquid-parse" => {
+            let input = args.get(1).map(String::as_str).unwrap_or(
+                "score default_liq { @root guard(<,#0,100) seal unit=N_s; @flux interior=65536 frontier=81920 exterior=131072 bits=64 mux=192; @epist mu=0xffffffffffffffff lambda=0x0 class=measured_j shunt=ti-ina3221; @tempo phase_ps=100 deadline_ns=2000000 coupling=8192; @joule cap=0x0f ceiling_uj=250 viscosity=adaptive_prefix(64); }",
+            );
+            let src = if Path::new(input).is_file() {
+                fs::read_to_string(input)?
+            } else {
+                input.to_string()
+            };
+            let sc = parse_liq_score(&src).map_err(|e| e.message)?;
+            let frame = lower_to_liqb1(&sc);
+            let raw = encode_liqb1(&frame);
+            let frame_hex: String = raw.iter().map(|b| format!("{b:02x}")).collect();
+            let verdict = crystallize_to_solid(&sc, 10_000);
+            let rust_shadow = project_to_rigid_1d(&sc, RigidSurfaceLang::Rust);
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "score": sc,
+                    "liqb1_64b_hex": frame_hex,
+                    "crystallization_verdict": verdict,
+                    "rust_1d_shadow": rust_shadow,
+                }))?
+            );
+            Ok(())
+        }
+        "liquid-export" => {
+            let out_dir = args
+                .get(1)
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("data"));
+            fs::create_dir_all(&out_dir)?;
+            let rep = verify_liquid_v2_2_suite(false);
+            let clutch = build_sample_warehouse_clutch();
+            fs::write(
+                out_dir.join("liquid-v2-2-conformance.json"),
+                serde_json::to_vec_pretty(&rep)?,
+            )?;
+            let mut tf = fs::File::create(out_dir.join("liquid-global-traditions-8.jsonl"))?;
+            for t in GLOBAL_LIQUID_TRADITIONS {
+                writeln!(tf, "{}", serde_json::to_string(t)?)?;
+            }
+            let mut cf = fs::File::create(out_dir.join("scholar-liquid-warehouse-clutch.jsonl"))?;
+            for c in &clutch {
+                writeln!(cf, "{}", serde_json::to_string(c)?)?;
+            }
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "exported_dir": out_dir.display().to_string(),
+                    "traditions": GLOBAL_LIQUID_TRADITIONS.len(),
+                    "warehouse_clutch_records": clutch.len(),
+                    "all_liquid_gates_admitted": rep.all_liquid_gates_admitted,
+                }))?
+            );
+            Ok(())
+        }
         _ => {
             eprintln!(
                 "Usage: ucb <verify | export [--out DIR] | lstar-verify | lstar-floors [FLOOR_OR_PRIM] | ruler-12117 | threebody-verify | landauer-v3 | felleisen [CALLEE] | bonding | bond-check [--corpus|DAG] | landauer-40 | accept-verify [MOL_IDX LANG] | derive [THETA_MILLI] [GAMMA] | d411-qec-verify | lean-ucb | handoff-channel | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
@@ -1017,6 +1088,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
     let bonding_arrive = run_bonding_arrive_v1_9_verification();
     let threebody_v2 = run_threebody_v2_0_verification();
     let lstar_v2_1 = run_lstar_v2_1_verification();
+    let liquid_v2_2 = verify_liquid_v2_2_suite(false);
     let landauer_ranking = build_landauer_efficacy_ranking();
     let molecules_bonding_ok = verify_canonical_molecules_bonding_closure();
     let lean_proof_bundle = export_n64_lean4_and_kani_proofs();
@@ -1121,6 +1193,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && bonding_arrive.all_bonding_arrive_v1_9_gates_admitted
         && threebody_v2.all_threebody_v2_0_gates_admitted
         && lstar_v2_1.all_lstar_v2_1_gates_admitted
+        && liquid_v2_2.all_liquid_gates_admitted
         && ARRIVAL_BONDING_16_GRAMMARS.len() == 16
         && THREEBODY_V2_16_GRAMMARS.len() == 16
         && LSTAR_V2_1_16_GRAMMARS.len() == 16
@@ -1141,8 +1214,8 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "2.1.0",
-        "crates_total": 25,
+        "version": "2.2.0",
+        "crates_total": 26,
         "handoff_v1_8_realizability": {
             "landauer_limit_300k_yj_per_bit": LANDAUER_300K_YOCTOJOULES_PER_BIT,
             "selected_languages_e05_f025": landauer_ranking.selected_count,
@@ -1179,6 +1252,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         "bonding_arrive_v1_9_scorecard": bonding_arrive,
         "threebody_v2_0_scorecard": threebody_v2,
         "lstar_v2_1_scorecard": lstar_v2_1,
+        "liquid_v2_2_scorecard": liquid_v2_2,
         "mutants_killed": format!("{}/{} ({:.1}%)", crucible.total_mutants_killed, crucible.total_mutants_generated, crucible.aggregate_kill_rate_pct),
         "polyglot_collapse": format!("{} -> {} ({:.1}x)", crucible.polyglot_realizations_tested, crucible.polyglot_canonical_forms, crucible.polyglot_collapse_ratio_x),
         "alpha_rename_drifts": format!("{}/{}", crucible.alpha_rename_collisions_or_drifts, crucible.alpha_rename_trials),
@@ -1880,16 +1954,48 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         }))?,
     )?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v2.1.0)
+    let liquid_scorecard = verify_liquid_v2_2_suite(false);
+    if !liquid_scorecard.all_liquid_gates_admitted {
+        return Err("Refusing dataset export: ucb-liquid v2.2.0 gate failed".into());
+    }
+    let liquid_clutch = build_sample_warehouse_clutch();
+    let p_liq_trad = out_dir.join("liquid-global-traditions-8.jsonl");
+    {
+        let mut f = fs::File::create(&p_liq_trad)?;
+        for row in GLOBAL_LIQUID_TRADITIONS {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let p_liq_clutch = out_dir.join("scholar-liquid-warehouse-clutch.jsonl");
+    {
+        let mut f = fs::File::create(&p_liq_clutch)?;
+        for row in &liquid_clutch {
+            writeln!(f, "{}", serde_json::to_string(row)?)?;
+        }
+    }
+    let p_liq_conf = out_dir.join("liquid-v2-2-conformance.json");
+    fs::write(
+        &p_liq_conf,
+        serde_json::to_vec_pretty(&json!({
+            "liquid_v2_2_scorecard": &liquid_scorecard,
+            "global_traditions_8": GLOBAL_LIQUID_TRADITIONS,
+            "scholar_warehouse_clutch": &liquid_clutch,
+        }))?,
+    )?;
+
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v2.2.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v21",
-        "version": "2.1.0",
+        "format": "openie.wai1.universal-coding-basis.v22",
+        "version": "2.2.0",
         "license": "Apache-2.0 OR MIT",
         "handoff_v1_8_realizability": &handoff_v1_8_payload,
         "bonding_arrive_v1_9_scorecard": &bonding_scorecard,
         "threebody_v2_0_scorecard": &threebody_scorecard,
         "lstar_v2_1_scorecard": &lstar_scorecard,
+        "liquid_v2_2_scorecard": &liquid_scorecard,
+        "liquid_global_traditions_8": GLOBAL_LIQUID_TRADITIONS,
+        "scholar_liquid_warehouse_clutch": &liquid_clutch,
         "lstar_floors_and_falsifiers": &lstar_ledger_rows,
         "lstar_v2_1_16_grammars": &LSTAR_V2_1_16_GRAMMARS,
         "landauer_v3_40_cohort": &LANDAUER_V3_40_COHORT,
@@ -2030,6 +2136,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let lsl_bytes = fs::read(&p_lstar_ledger)?;
     let lsg_bytes = fs::read(&p_ls_grammars)?;
     let lsc_bytes = fs::read(&p_lstar_conf)?;
+    let lqt_bytes = fs::read(&p_liq_trad)?;
+    let lqc_bytes = fs::read(&p_liq_clutch)?;
+    let lqf_bytes = fs::read(&p_liq_conf)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
         h.update(b);
@@ -2044,7 +2153,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "2.1.0",
+        "version": "2.2.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -2268,6 +2377,24 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "liquid-global-traditions-8.jsonl",
+                "name": "liquid-global-traditions-8.jsonl",
+                "contentUrl": "https://research.openie.dev/data/liquid-language/global-8-traditions-matrix.json",
+                "encodingFormat": "application/jsonl",
+                "contentSize": lqt_bytes.len().to_string(),
+                "sha256": sha256_hex(&lqt_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "scholar-liquid-warehouse-clutch.jsonl",
+                "name": "scholar-liquid-warehouse-clutch.jsonl",
+                "contentUrl": "https://research.openie.dev/data/liquid-language/scholar-clutch-warehouse.json",
+                "encodingFormat": "application/jsonl",
+                "contentSize": lqc_bytes.len().to_string(),
+                "sha256": sha256_hex(&lqc_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "universal-coding-basis.wai",
                 "name": "universal-coding-basis.wai",
                 "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
@@ -2282,8 +2409,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v21",
-        "version": "2.1.0",
+        "schema": "openie.ucb.manifest.v22",
+        "version": "2.2.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -2308,7 +2435,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_lstar_hub": "https://scholar.askdavidc.ai/lstar",
         "counts": {
             "nucleus_atoms": 64,
-            "crates_total": 25,
+            "crates_total": 26,
             "open_standards_total": substrate_scorecard.open_standards_total,
             "open_standards_conformant": substrate_scorecard.open_standards_conformant,
             "liquid_silicon_targets_total": silicon_scorecard.liquid_silicon_targets_total,
@@ -2418,6 +2545,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "lstar-floors-and-falsifiers.jsonl": { "bytes": lsl_bytes.len(), "blake3": blake3::hash(&lsl_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsl_bytes) },
             "lstar-grammars-16.jsonl": { "bytes": lsg_bytes.len(), "blake3": blake3::hash(&lsg_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsg_bytes) },
             "lstar-v2-1-conformance.json": { "bytes": lsc_bytes.len(), "blake3": blake3::hash(&lsc_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsc_bytes) },
+            "liquid-global-traditions-8.jsonl": { "bytes": lqt_bytes.len(), "blake3": blake3::hash(&lqt_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqt_bytes) },
+            "scholar-liquid-warehouse-clutch.jsonl": { "bytes": lqc_bytes.len(), "blake3": blake3::hash(&lqc_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqc_bytes) },
+            "liquid-v2-2-conformance.json": { "bytes": lqf_bytes.len(), "blake3": blake3::hash(&lqf_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqf_bytes) },
             "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
             "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
             "interface-economics-7.jsonl": { "bytes": iel_bytes.len(), "blake3": blake3::hash(&iel_bytes).to_hex().to_string(), "sha256": sha256_hex(&iel_bytes) },
@@ -2428,7 +2558,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v2.1.0 (25 Crates · 366 Measured Grammars + Formulaic Language Ideal candidate L*_phi across 8 Floors + Wave-1 21-Track IDL-F1..F12 & 5-IR Convergence + 12,117-Language Differential Ruler + Post-D426 qldpc::reseed & MCP Root Confinement + JouleDB v0.40 FastLanes-1024 & PLZ23+SEEK) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v2.2.0 (26 Crates · 366 Measured Grammars + ucb-liquid 5-Tier Liquid Language & LIQB1 Fluid Binary + Scholar Warehouse Clutch) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );
