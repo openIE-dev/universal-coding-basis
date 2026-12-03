@@ -97,10 +97,10 @@ def canonicalMolecules24 : List UInt64 := [
 ]
 
 def wordSatisfiesI2 (w : UInt32) : Bool :=
-let sigma := w &&& 0x7
-let wr := (w >>> 21) &&& 0xFF
-let allowed := (1 : UInt32) <<< sigma
-(wr &&& (0xFF ^^^ allowed)) == 0
+  let sigma := w &&& 0x7
+  let wr := (w >>> 21) &&& 0xFF
+  let allowed := (1 : UInt32) <<< sigma
+  (wr &&& (0xFF ^^^ allowed)) == 0
 
 theorem bond_table_len_64 : bondWords64.length = 64 := rfl
 

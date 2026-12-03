@@ -127,7 +127,7 @@
     "custom_axioms_count": 0,
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "sorry_or_admit_count": 0,
-    "theorems_count": 10,
+    "theorems_count": 13,
     "zero_axiom_purity_admitted": true
   },
   "landauer_efficacy_ranking": {

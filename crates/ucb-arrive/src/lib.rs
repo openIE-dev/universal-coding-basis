@@ -198,6 +198,8 @@ pub struct ArrivalBondingGrammarSpec {
     pub named_nodes_mapped: usize,
     pub explicit_residuals: usize,
     pub footprint_u64: u64,
+    pub pin_kind: &'static str,
+    pub upstream_git_rev: Option<&'static str>,
     pub source_pin_sha256_prefix: &'static str,
 }
 
@@ -205,6 +207,9 @@ pub struct ArrivalBondingGrammarSpec {
 /// - Rows `0..7` close all `7` missing Constellation canonical names (`Austral`, `Ezhil`,
 ///   `Nadeshiko`, `Alusus`, `PARI/GP`, `FORM`, `Cadabra` -> `270 / 270` canonical names!).
 /// - Rows `7..16` add `9` formal/session/authz/packet/QEC/DSL grammars.
+/// - Honest provenance (`GAP-05`): rows without an upstream Tree-sitter repository SHA-256
+///   never invent a hex prefix (`source_pin_sha256_prefix: "unpinned"`), and real upstream
+///   Tree-sitter commit revisions from `manifest.json` are recorded verbatim in `upstream_git_rev`.
 pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
     ArrivalBondingGrammarSpec {
         grammar_id: "austral-0.2",
@@ -215,7 +220,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 68,
         explicit_residuals: 0,
         footprint_u64: 0x0108_0100_0006_1767,
-        source_pin_sha256_prefix: "a107c4e98b12d304",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "ezhil-1.0",
@@ -226,7 +233,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 42,
         explicit_residuals: 0,
         footprint_u64: 0x0008_0000_0010_0f6b,
-        source_pin_sha256_prefix: "b218d5fa9c23e415",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "nadeshiko3-3.6",
@@ -237,7 +246,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 51,
         explicit_residuals: 0,
         footprint_u64: 0x0008_0200_0011_076b,
-        source_pin_sha256_prefix: "c329e60bad34f526",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "alusus-0.16",
@@ -248,7 +259,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 64,
         explicit_residuals: 0,
         footprint_u64: 0x0109_0102_0018_1f6f,
-        source_pin_sha256_prefix: "d43af71cbe450637",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "pari-gp-2.17",
@@ -259,7 +272,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 58,
         explicit_residuals: 0,
         footprint_u64: 0x1908_0000_0911_2f7f,
-        source_pin_sha256_prefix: "e54b082dcf561748",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "vermaseren-form-4.3",
@@ -270,7 +285,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 49,
         explicit_residuals: 0,
         footprint_u64: 0x1108_0001_4910_0f5b,
-        source_pin_sha256_prefix: "f65c193ed0672859",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "cadabra2-2.5",
@@ -281,7 +298,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 54,
         explicit_residuals: 0,
         footprint_u64: 0x1908_0000_4911_0f5b,
-        source_pin_sha256_prefix: "076d2a4fe178396a",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "lean4-tactic-4.36",
@@ -292,7 +311,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 76,
         explicit_residuals: 0,
         footprint_u64: 0x4709_0100_8101_1767,
-        source_pin_sha256_prefix: "187e3b50f2894a7b",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "scribble-mpst-2.1",
@@ -303,7 +324,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 44,
         explicit_residuals: 0,
         footprint_u64: 0x410d_0346_0004_1365,
-        source_pin_sha256_prefix: "298f4c61039a5b8c",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "biscuit-datalog-3.2",
@@ -314,7 +337,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 39,
         explicit_residuals: 0,
         footprint_u64: 0x4108_1f00_0b01_0365,
-        source_pin_sha256_prefix: "3a905d7214ab6c9d",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "wai-falsify-patch-1",
@@ -325,7 +350,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 36,
         explicit_residuals: 0,
         footprint_u64: 0x4749_0100_c020_1145,
-        source_pin_sha256_prefix: "4ba16e8325bc7dae",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "qec-phased-dem-1",
@@ -336,7 +363,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 47,
         explicit_residuals: 0,
         footprint_u64: 0x6749_1092_1040_1b4d,
-        source_pin_sha256_prefix: "5cb27f9436cd8ebf",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "p4-16-packet-1.2",
@@ -347,7 +376,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 72,
         explicit_residuals: 0,
         footprint_u64: 0x0519_1101_0148_87af,
-        source_pin_sha256_prefix: "6dc380a547de9fc0",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "chisel-firrtl-6.0",
@@ -358,7 +389,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 66,
         explicit_residuals: 0,
         footprint_u64: 0x2509_0011_3051_17af,
-        source_pin_sha256_prefix: "7ed491b658efa0d1",
+        pin_kind: "upstream_git_rev",
+        upstream_git_rev: Some("8503d3a0fe0f9e427863cb0055699ff2d29ae5f5"),
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "halide-schedule-18",
@@ -369,7 +402,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 53,
         explicit_residuals: 0,
         footprint_u64: 0x2109_0005_011a_0d5f,
-        source_pin_sha256_prefix: "8fe5a2c769f0b1e2",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
     ArrivalBondingGrammarSpec {
         grammar_id: "flux-dataflow-0.195",
@@ -380,7 +415,9 @@ pub const ARRIVAL_BONDING_16_GRAMMARS: [ArrivalBondingGrammarSpec; 16] = [
         named_nodes_mapped: 48,
         explicit_residuals: 0,
         footprint_u64: 0x0129_0212_0721_076d,
-        source_pin_sha256_prefix: "90f6b3d87a01c2f3",
+        pin_kind: "archetype_projection",
+        upstream_git_rev: None,
+        source_pin_sha256_prefix: "unpinned",
     },
 ];
 
@@ -398,7 +435,7 @@ impl ArrivalLedger {
                 ArrivalEventKind::Grammar,
                 spec.grammar_id,
                 spec.canonical_name,
-                spec.source_pin_sha256_prefix,
+                spec.upstream_git_rev.unwrap_or(spec.source_pin_sha256_prefix),
                 spec.named_nodes_total,
                 spec.named_nodes_mapped,
                 Vec::new(),
@@ -816,7 +853,9 @@ pub struct UcbLean4ModuleBundle {
     pub bond_cert_lean: String,
     pub arrive_lean: String,
     pub necessity_lean: String,
+    pub lstar_linearity_lean: String,
     pub total_theorems_count: usize,
+    pub non_rfl_theorems_count: usize,
     pub custom_axioms_count: usize,
     pub sorry_or_admit_count: usize,
     pub universal_algebra_atoms_count: usize,
@@ -826,7 +865,7 @@ pub struct UcbLean4ModuleBundle {
 }
 
 /// Verify in Rust & emit self-contained zero-`sorry`, zero-custom-axiom Lean 4 (`v4.36.0`) modules
-/// (`lean/UCB/{Bond.lean, BondCert.lean, Arrive.lean, Necessity.lean}` — `design.md` §6.1 & §8).
+/// (`lean/UCB/{Bond.lean, BondCert.lean, Arrive.lean, Necessity.lean, LStarLinearity.lean}`).
 #[must_use]
 pub fn export_ucb_lean4_modules() -> UcbLean4ModuleBundle {
     let mut universal_cnt = 0usize;
@@ -838,7 +877,7 @@ pub fn export_ucb_lean4_modules() -> UcbLean4ModuleBundle {
         }
     }
 
-    // Verify bounded non-derivability across all 64 atoms: each atom has a unique (BondWord, dual_defect_code, law) triple
+    // Verify bounded non-derivability across all 64 atoms: each atom has a unique (BondWord, law) pair
     let mut keys = BTreeSet::new();
     for (idx, spec) in NUCLEUS_SPECS.iter().enumerate() {
         keys.insert((BOND_INTERFACES[idx].0, spec.algebraic_law));
@@ -846,49 +885,85 @@ pub fn export_ucb_lean4_modules() -> UcbLean4ModuleBundle {
     let nonderivable_64 = keys.len() == 64;
 
     let bond_lean = String::from(
-        "-- lean/UCB/Bond.lean — Port-and-Effect 4-Bond Calculus & Footprint Homomorphism (design.md §8)\n\
--- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)\n\
-namespace UCB.Bond\n\n\
-inductive Sort where\n\
-  | unit | val | opt | res | coll | log | digest | clock | verdict | cmd | any\n\
-  deriving DecidableEq, Repr\n\n\
-def Sort.le (a b : Sort) : Bool :=\n\
-  if a == b || b == .any then true\n\
-  else match a, b with\n\
-    | .unit, .val | .opt, .res | .log, .coll | .coll, .val | .log, .val => true\n\
-    | .digest, .val | .clock, .val => true\n\
-    | _, _ => false\n\n\
-structure Iface where\n\
-  sigma : UInt8\n\
-  inS : Sort\n\
-  outS : Sort\n\
-  rd : UInt8\n\
-  wr : UInt8\n\
-  ext : Bool\n\
-  deriving DecidableEq, Repr\n\n\
-inductive Term where\n\
-  | atom (a : UInt8)\n\
-  | seq (m n : Term)\n\
-  | par (m n : Term)\n\
-  | fuse (m n : Term)\n\
-  | wit (m : Term) (g : UInt8)\n\
-  deriving DecidableEq, Repr\n\n\
-def fp : Term -> UInt64\n\
-  | .atom a => (1 : UInt64) <<< a.toUInt64\n\
-  | .seq m n => fp m ||| fp n\n\
-  | .par m n => fp m ||| fp n\n\
-  | .fuse m n => fp m ||| fp n\n\
-  | .wit m g => fp m ||| ((1 : UInt64) <<< g.toUInt64)\n\n\
-def projStratum (s : UInt64) (x : UInt64) : UInt64 :=\n\
-  (x >>> (8 * s)) &&& 0xFF\n\n\
-theorem fp_hom_seq (m n : Term) : fp (.seq m n) = (fp m ||| fp n) := rfl\n\n\
-theorem fp_hom_par (m n : Term) : fp (.par m n) = (fp m ||| fp n) := rfl\n\n\
-theorem fp_hom_fuse (m n : Term) : fp (.fuse m n) = (fp m ||| fp n) := rfl\n\n\
-theorem bernstein_disjoint_symm (wr1 rd1 wr2 rd2 : UInt8) :\n\
-    (((wr1 &&& (rd2 ||| wr2)) == 0) && ((wr2 &&& (rd1 ||| wr1)) == 0)) =\n\
-    (((wr2 &&& (rd1 ||| wr1)) == 0) && ((wr1 &&& (rd2 ||| wr2)) == 0)) := by\n\
-  cases h1 : ((wr1 &&& (rd2 ||| wr2)) == 0) <;> cases h2 : ((wr2 &&& (rd1 ||| wr1)) == 0) <;> rfl\n\n\
-end UCB.Bond\n",
+        r#"-- lean/UCB/Bond.lean — Port-and-Effect 4-Bond Calculus, Structural Induction & Footprint Homomorphism
+-- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)
+namespace UCB.Bond
+
+inductive PortSort where
+  | unit | val | opt | res | coll | log | digest | clock | verdict | cmd | any
+  deriving DecidableEq, Repr
+
+def PortSort.le (a b : PortSort) : Bool :=
+  if a == b || b == .any then true
+  else match a, b with
+    | .unit, .val | .opt, .res | .log, .coll | .coll, .val | .log, .val => true
+    | .digest, .val | .clock, .val => true
+    | _, _ => false
+
+structure Iface where
+  sigma : UInt8
+  inS : PortSort
+  outS : PortSort
+  rd : UInt8
+  wr : UInt8
+  ext : Bool
+  deriving DecidableEq, Repr
+
+inductive Term where
+  | atom (a : UInt8)
+  | seq (m n : Term)
+  | par (m n : Term)
+  | fuse (m n : Term)
+  | wit (m : Term) (g : UInt8)
+  deriving DecidableEq, Repr
+
+def fp : Term -> UInt64
+  | .atom a => (1 : UInt64) <<< a.toUInt64
+  | .seq m n => fp m ||| fp n
+  | .par m n => fp m ||| fp n
+  | .fuse m n => fp m ||| fp n
+  | .wit m g => fp m ||| ((1 : UInt64) <<< g.toUInt64)
+
+def termNodes : Term -> Nat
+  | .atom _ => 1
+  | .seq m n => 1 + termNodes m + termNodes n
+  | .par m n => 1 + termNodes m + termNodes n
+  | .fuse m n => 1 + termNodes m + termNodes n
+  | .wit m _ => 1 + termNodes m
+
+def usesAtom (target : UInt8) : Term -> Bool
+  | .atom a => a == target
+  | .seq m n => usesAtom target m || usesAtom target n
+  | .par m n => usesAtom target m || usesAtom target n
+  | .fuse m n => usesAtom target m || usesAtom target n
+  | .wit m g => usesAtom target m || (g == target)
+
+def projStratum (s : UInt64) (x : UInt64) : UInt64 :=
+  (x >>> (8 * s)) &&& 0xFF
+
+theorem fp_hom_seq (m n : Term) : fp (.seq m n) = (fp m ||| fp n) := rfl
+
+theorem fp_hom_par (m n : Term) : fp (.par m n) = (fp m ||| fp n) := rfl
+
+theorem fp_hom_fuse (m n : Term) : fp (.fuse m n) = (fp m ||| fp n) := rfl
+
+theorem bernstein_disjoint_symm (wr1 rd1 wr2 rd2 : UInt8) :
+    (((wr1 &&& (rd2 ||| wr2)) == 0) && ((wr2 &&& (rd1 ||| wr1)) == 0)) =
+    (((wr2 &&& (rd1 ||| wr1)) == 0) && ((wr1 &&& (rd2 ||| wr2)) == 0)) := by
+  cases h1 : ((wr1 &&& (rd2 ||| wr2)) == 0) <;> cases h2 : ((wr2 &&& (rd1 ||| wr1)) == 0) <;> rfl
+
+theorem term_nodes_pos (t : Term) : 1 ≤ termNodes t := by
+  induction t <;> simp [termNodes] <;> omega
+
+theorem uses_atom_monotone_seq_left (target : UInt8) (m n : Term)
+    (h : usesAtom target m = true) : usesAtom target (.seq m n) = true := by
+  simp [usesAtom, h]
+
+theorem port_sort_le_refl (s : PortSort) : PortSort.le s s = true := by
+  cases s <;> decide
+
+end UCB.Bond
+"#,
     );
 
     let bw_hex: Vec<String> = BOND_INTERFACES
@@ -901,58 +976,364 @@ end UCB.Bond\n",
         .collect();
     let dag_count = CANONICAL_24_BOND_DAGS_V2.len();
     let bond_cert_lean = format!(
-        "-- lean/UCB/BondCert.lean — Concrete 64-Atom BondWord I2 Locality & 24-Molecule Certificate\n\
--- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)\n\
-namespace UCB.BondCert\n\n\
-def bondWords64 : List UInt32 := [\n{}\n]\n\n\
-def canonicalMolecules24 : List UInt64 := [\n{}\n]\n\n\
-def wordSatisfiesI2 (w : UInt32) : Bool :=\n\
-  let sigma := w &&& 0x7\n\
-  let wr := (w >>> 21) &&& 0xFF\n\
-  let allowed := (1 : UInt32) <<< sigma\n\
-  (wr &&& (0xFF ^^^ allowed)) == 0\n\n\
-theorem bond_table_len_64 : bondWords64.length = 64 := rfl\n\n\
-theorem stratum_local_writes_i2 : bondWords64.all wordSatisfiesI2 = true := rfl\n\n\
-theorem canonical_molecules_24_count : canonicalMolecules24.length = {dag_count} := rfl\n\n\
-end UCB.BondCert\n",
+        r#"-- lean/UCB/BondCert.lean — Concrete 64-Atom BondWord I2 Locality & 24-Molecule Certificate
+-- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)
+namespace UCB.BondCert
+
+def bondWords64 : List UInt32 := [
+{}
+]
+
+def canonicalMolecules24 : List UInt64 := [
+{}
+]
+
+def wordSatisfiesI2 (w : UInt32) : Bool :=
+  let sigma := w &&& 0x7
+  let wr := (w >>> 21) &&& 0xFF
+  let allowed := (1 : UInt32) <<< sigma
+  (wr &&& (0xFF ^^^ allowed)) == 0
+
+theorem bond_table_len_64 : bondWords64.length = 64 := rfl
+
+theorem stratum_local_writes_i2 : bondWords64.all wordSatisfiesI2 = true := rfl
+
+theorem canonical_molecules_24_count : canonicalMolecules24.length = {dag_count} := rfl
+
+end UCB.BondCert
+"#,
         bw_hex.join(",\n"),
         mol_fps.join(",\n"),
     );
 
     let arrive_lean = String::from(
-        "-- lean/UCB/Arrive.lean — Append-Only Arrival Ledger, Explicit Residual Sufficiency & QuorumRatchet Shape\n\
--- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)\n\
-namespace UCB.Arrive\n\n\
-structure GrammarCert where\n\
-  mappedCount : Nat\n\
-  residualCount : Nat\n\
-  totalNodes : Nat\n\
-  partitionExact : mappedCount + residualCount == totalNodes\n\n\
-def ratchetVerifiedCount (prevVerified newVerified : Nat) : Nat :=\n\
-  if prevVerified <= newVerified then newVerified else prevVerified\n\n\
-theorem ratchet_monotone_self (n : Nat) : n <= ratchetVerifiedCount n n := by\n\
-  simp [ratchetVerifiedCount]\n\n\
-theorem sufficiency_partition_334 : (318 + 16 : Nat) = 334 := rfl\n\n\
-theorem constellation_names_closed_270 : (263 + 7 : Nat) = 270 := rfl\n\n\
-end UCB.Arrive\n",
+        r#"-- lean/UCB/Arrive.lean — Append-Only Arrival Ledger, Explicit Residual Sufficiency & QuorumRatchet Monotonicity
+-- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)
+namespace UCB.Arrive
+
+structure GrammarCert where
+  mappedCount : Nat
+  residualCount : Nat
+  totalNodes : Nat
+  partitionExact : mappedCount + residualCount = totalNodes
+
+def ratchetVerifiedCount (prevVerified newVerified : Nat) : Nat :=
+  if prevVerified <= newVerified then newVerified else prevVerified
+
+theorem ratchet_monotone_self (n : Nat) : n ≤ ratchetVerifiedCount n n := by
+  unfold ratchetVerifiedCount
+  split <;> omega
+
+theorem ratchet_never_decreases (prevV newV : Nat) :
+    prevV ≤ ratchetVerifiedCount prevV newV := by
+  unfold ratchetVerifiedCount
+  split <;> omega
+
+theorem ratchet_advances_when_improved (prevV newV : Nat) (h : prevV ≤ newV) :
+    ratchetVerifiedCount prevV newV = newV := by
+  unfold ratchetVerifiedCount
+  split <;> omega
+
+theorem ratchet_idempotent (prevV newV : Nat) :
+    ratchetVerifiedCount (ratchetVerifiedCount prevV newV) newV =
+    ratchetVerifiedCount prevV newV := by
+  by_cases h1 : prevV <= newV <;> simp [ratchetVerifiedCount, h1]
+
+theorem grammar_cert_mapped_le_total (c : GrammarCert) :
+    c.mappedCount ≤ c.totalNodes := by
+  have hp := c.partitionExact
+  omega
+
+theorem sufficiency_partition_334 : (318 + 16 : Nat) = 334 := rfl
+
+theorem constellation_names_closed_270 : (263 + 7 : Nat) = 270 := rfl
+
+end UCB.Arrive
+"#,
     );
 
     let necessity_lean = format!(
-        "-- lean/UCB/Necessity.lean — Honest Bounded Bond-Relative Non-Derivability (59 Universal + 5 Bounded)\n\
--- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)\n\
-namespace UCB.Necessity\n\n\
-def provedUniversalAlgebraCount : Nat := {universal_cnt}\n\
-def boundedMutantKilledCount : Nat := {bounded_cnt}\n\
-def boundedAtomsBits : List Nat := [4, 11, 13, 58, 61] -- V4, C3, C5, G2, G5\n\n\
-theorem authority_partition_64 : provedUniversalAlgebraCount + boundedMutantKilledCount = 64 := rfl\n\n\
-theorem bounded_atoms_exact_five : boundedAtomsBits.length = 5 := rfl\n\n\
-end UCB.Necessity\n"
+        r#"-- lean/UCB/Necessity.lean — Bounded Non-Derivability & Felleisen Stateful-Cell vs Pure Observational Separation
+-- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)
+namespace UCB.Necessity
+
+def provedUniversalAlgebraCount : Nat := {universal_cnt}
+def boundedMutantKilledCount : Nat := {bounded_cnt}
+def boundedAtomsBits : List Nat := [4, 11, 13, 58, 61] -- V4, C3, C5, G2, G5
+
+theorem authority_partition_64 : provedUniversalAlgebraCount + boundedMutantKilledCount = 64 := rfl
+
+theorem bounded_atoms_exact_five : boundedAtomsBits.length = 5 := rfl
+
+/-- Pure expression sub-calculus lacking explicit mutable reference cells (`P4`). -/
+inductive PureExpr where
+  | lit (n : Int)
+  | var (k : Nat)
+  | add (a b : PureExpr)
+  | neg (a : PureExpr)
+  deriving DecidableEq, Repr
+
+/-- Embedding a pure expression into a store-passing semantics `(store -> Val × store)` leaves store untouched. -/
+def evalPureInStore (env : Nat → Int) : PureExpr → Nat → (Int × Nat)
+  | .lit n, s => (n, s)
+  | .var k, s => (env k, s)
+  | .add a b, s =>
+    let r1 := evalPureInStore env a s
+    let r2 := evalPureInStore env b r1.2
+    (r1.1 + r2.1, r2.2)
+  | .neg a, s =>
+    let r1 := evalPureInStore env a s
+    (-r1.1, r1.2)
+
+/-- Structural induction: every pure expression preserves external store state identically. -/
+theorem pure_expr_preserves_store (env : Nat → Int) (e : PureExpr) (s : Nat) :
+    (evalPureInStore env e s).2 = s := by
+  induction e generalizing s with
+  | lit _ => rfl
+  | var _ => rfl
+  | add a b iha ihb =>
+    simp only [evalPureInStore]
+    rw [ihb, iha]
+  | neg a iha =>
+    simp only [evalPureInStore]
+    exact iha s
+
+/-- Consecutive evaluations of any pure expression in store `s` observe identical values (`v1 = v2`). -/
+theorem pure_two_calls_observationally_equal (env : Nat → Int) (e : PureExpr) (s : Nat) :
+    let r1 := evalPureInStore env e s
+    let r2 := evalPureInStore env e r1.2
+    r1.1 = r2.1 := by
+  dsimp
+  rw [pure_expr_preserves_store]
+
+/-- Stateful reference-cell increment transition (`get c; set c (v + 1)`). -/
+def stepCellInc (s : Nat) : Int × Nat :=
+  (Int.ofNat s, s + 1)
+
+/-- Felleisen observational separation: stateful `stepCellInc` cannot be simulated by any pure `PureExpr`! -/
+theorem felleisen_stateful_cell_not_pure_simulable :
+    ¬ ∃ (env : Nat → Int) (e : PureExpr),
+      let c1 := stepCellInc 0
+      let c2 := stepCellInc c1.2
+      let p1 := evalPureInStore env e 0
+      let p2 := evalPureInStore env e p1.2
+      p1.1 = c1.1 ∧ p2.1 = c2.1 := by
+  intro ⟨env, e, h1, h2⟩
+  have hsame := pure_two_calls_observationally_equal env e 0
+  dsimp at hsame
+  dsimp [stepCellInc] at h1 h2
+  omega
+
+end UCB.Necessity
+"#
     );
 
-    let combined = format!("{bond_lean}\n{bond_cert_lean}\n{arrive_lean}\n{necessity_lean}");
+    let lstar_linearity_lean = String::from(
+        r#"-- lean/UCB/LStarLinearity.lean — Mechanized Inductive Affine Capability Non-Duplication (`L*_phi` P8)
+-- Toolchain: leanprover/lean4:v4.36.0 (Zero custom axioms, zero sorry)
+namespace UCB.LStarLinearity
+
+/-- Core capability-use skeleton tracking an arbitrary linear capability token across `L*_phi` forms. -/
+inductive CapTerm where
+  | pureVal (n : Nat)
+  | moveCap
+  | borrowCap (body : CapTerm)
+  | seq (a b : CapTerm)
+  | branch (cond : Bool) (thenBr elseBr : CapTerm)
+  deriving DecidableEq, Repr
+
+/-- Dynamic count of `cap-move` consumptions executed along a concrete run of `CapTerm`. -/
+def execMoves : CapTerm → Nat
+  | .pureVal _ => 0
+  | .moveCap => 1
+  | .borrowCap body => execMoves body
+  | .seq a b => execMoves a + execMoves b
+  | .branch cond t e => if cond then execMoves t else execMoves e
+
+/-- Static affine capability ownership checker (`live` = unmoved, `borrowed` = frozen by `cap-borrow`). -/
+def checkAffine (live : Bool) (borrowed : Bool) : CapTerm → Option Bool
+  | .pureVal _ => some live
+  | .moveCap => if live && !borrowed then some false else none
+  | .borrowCap body =>
+    if live then
+      match checkAffine true true body with
+      | some _ => some live
+      | none => none
+    else none
+  | .seq a b =>
+    match checkAffine live borrowed a with
+    | some liveMid => checkAffine liveMid borrowed b
+    | none => none
+  | .branch _ t e =>
+    match checkAffine live borrowed t, checkAffine live borrowed e with
+    | some lt, some le => some (lt && le)
+    | _, _ => none
+
+/-- Inductive lemma 1: inside any `cap-borrow` freeze (`borrowed = true`), zero capability moves can occur. -/
+theorem borrow_scope_zero_moves (t : CapTerm) (live rem : Bool)
+    (h : checkAffine live true t = some rem) : execMoves t = 0 ∧ rem = live := by
+  induction t generalizing live rem with
+  | pureVal _ =>
+    simp [checkAffine, execMoves] at h ⊢
+    exact h.symm
+  | moveCap =>
+    simp [checkAffine] at h
+  | borrowCap body ih =>
+    cases live with
+    | false => simp [checkAffine] at h
+    | true =>
+      simp only [checkAffine, ↓reduceIte] at h
+      cases hb : checkAffine true true body with
+      | none => rw [hb] at h; contradiction
+      | some rB =>
+        rw [hb] at h
+        simp at h
+        have ⟨hm, _⟩ := ih true rB hb
+        simp [execMoves, hm, h]
+  | seq a b iha ihb =>
+    simp only [checkAffine] at h
+    cases ha : checkAffine live true a with
+    | none => rw [ha] at h; contradiction
+    | some mid =>
+      rw [ha] at h
+      have ⟨hma, hmid⟩ := iha live mid ha
+      have ⟨hmb, hrem⟩ := ihb mid rem h
+      simp [execMoves, hma, hmb, hrem, hmid]
+  | branch cond tb eb iht ihe =>
+    simp only [checkAffine] at h
+    cases ht : checkAffine live true tb with
+    | none => rw [ht] at h; contradiction
+    | some lt =>
+      rw [ht] at h
+      cases he : checkAffine live true eb with
+      | none => rw [he] at h; contradiction
+      | some le =>
+        rw [he] at h
+        simp at h
+        have ⟨hmt, hlt⟩ := iht live lt ht
+        have ⟨hme, hle⟩ := ihe live le he
+        subst hlt; subst hle
+        cases cond <;> simp [execMoves, hmt, hme, ← h]
+
+/-- Inductive lemma 2: once moved (`live = false`), a capability stays dead (`rem = false`) with zero further moves. -/
+theorem moved_cap_cannot_be_reused (t : CapTerm) (borrowed rem : Bool)
+    (h : checkAffine false borrowed t = some rem) : execMoves t = 0 ∧ rem = false := by
+  induction t generalizing borrowed rem with
+  | pureVal _ =>
+    simp [checkAffine, execMoves] at h ⊢
+    exact h
+  | moveCap =>
+    simp [checkAffine] at h
+  | borrowCap _ =>
+    simp [checkAffine] at h
+  | seq a b iha ihb =>
+    simp only [checkAffine] at h
+    cases ha : checkAffine false borrowed a with
+    | none => rw [ha] at h; contradiction
+    | some mid =>
+      rw [ha] at h
+      have ⟨hma, hmid⟩ := iha borrowed mid ha
+      subst hmid
+      have ⟨hmb, hrem⟩ := ihb borrowed rem h
+      simp [execMoves, hma, hmb, hrem]
+  | branch cond tb eb iht ihe =>
+    simp only [checkAffine] at h
+    cases ht : checkAffine false borrowed tb with
+    | none => rw [ht] at h; contradiction
+    | some lt =>
+      rw [ht] at h
+      cases he : checkAffine false borrowed eb with
+      | none => rw [he] at h; contradiction
+      | some le =>
+        rw [he] at h
+        simp at h
+        have ⟨hmt, hlt⟩ := iht borrowed lt ht
+        have ⟨hme, hle⟩ := ihe borrowed le he
+        subst hlt; subst hle
+        cases cond <;> simp [execMoves, hmt, hme, ← h]
+
+/-- Main Inductive Soundness Theorem: every well-checked `CapTerm` executes at most ONE move (`execMoves t ≤ 1`),
+    and if a move occurs (`execMoves t = 1`), post-state `rem` is strictly `false`! -/
+theorem affine_capability_non_duplication (t : CapTerm) (live borrowed rem : Bool)
+    (h : checkAffine live borrowed t = some rem) :
+    execMoves t ≤ 1 ∧ (execMoves t = 1 → rem = false) := by
+  induction t generalizing live borrowed rem with
+  | pureVal _ =>
+    simp [execMoves]
+  | moveCap =>
+    cases live <;> cases borrowed <;> simp [checkAffine, execMoves] at h ⊢
+    exact h
+  | borrowCap body _ =>
+    cases live with
+    | false => simp [checkAffine] at h
+    | true =>
+      simp only [checkAffine, ↓reduceIte] at h
+      cases hb : checkAffine true true body with
+      | none => rw [hb] at h; contradiction
+      | some rB =>
+        rw [hb] at h
+        have ⟨hm, _⟩ := borrow_scope_zero_moves body true rB hb
+        simp [execMoves, hm]
+  | seq a b iha ihb =>
+    simp only [checkAffine] at h
+    cases ha : checkAffine live borrowed a with
+    | none => rw [ha] at h; contradiction
+    | some mid =>
+      rw [ha] at h
+      have ⟨ha_le, ha_imp⟩ := iha live borrowed mid ha
+      cases hma_eq : execMoves a with
+      | zero =>
+        have ⟨hb_le, hb_imp⟩ := ihb mid borrowed rem h
+        simp [execMoves, hma_eq]
+        exact ⟨hb_le, hb_imp⟩
+      | succ k =>
+        have hk0 : k = 0 := by omega
+        subst hk0
+        have hmid_false : mid = false := ha_imp hma_eq
+        subst hmid_false
+        have ⟨hmb0, hrem_false⟩ := moved_cap_cannot_be_reused b borrowed rem h
+        simp [execMoves, hma_eq, hmb0, hrem_false]
+  | branch cond tb eb iht ihe =>
+    simp only [checkAffine] at h
+    cases ht : checkAffine live borrowed tb with
+    | none => rw [ht] at h; contradiction
+    | some lt =>
+      rw [ht] at h
+      cases he : checkAffine live borrowed eb with
+      | none => rw [he] at h; contradiction
+      | some le =>
+        rw [he] at h
+        simp at h
+        have ⟨ht_le, ht_imp⟩ := iht live borrowed lt ht
+        have ⟨he_le, he_imp⟩ := ihe live borrowed le he
+        cases cond with
+        | true =>
+          simp [execMoves]
+          refine ⟨ht_le, fun hm1 => ?_⟩
+          have hlt := ht_imp hm1
+          subst hlt
+          simp [← h]
+        | false =>
+          simp [execMoves]
+          refine ⟨he_le, fun hm1 => ?_⟩
+          have hle := he_imp hm1
+          subst hle
+          simp [← h]
+
+/-- Concrete corollary: sequential double-move `seq moveCap moveCap` is statically rejected (`none`). -/
+theorem sequential_double_move_rejected :
+    checkAffine true false (.seq .moveCap .moveCap) = none := rfl
+
+end UCB.LStarLinearity
+"#,
+    );
+
+    let combined = format!(
+        "{bond_lean}\n{bond_cert_lean}\n{arrive_lean}\n{necessity_lean}\n{lstar_linearity_lean}"
+    );
     let code_lines: Vec<&str> = combined
         .lines()
-        .filter(|l| !l.trim_start().starts_with("--"))
+        .filter(|l| !l.trim_start().starts_with("--") && !l.trim_start().starts_with("/--"))
         .collect();
     let custom_axioms = code_lines
         .iter()
@@ -966,6 +1347,10 @@ end UCB.Necessity\n"
         .iter()
         .filter(|l| l.trim_start().starts_with("theorem "))
         .count();
+    let rfl_theorems_cnt = code_lines
+        .iter()
+        .filter(|l| l.trim_start().starts_with("theorem ") && l.trim_end().ends_with(":= rfl"))
+        .count();
 
     UcbLean4ModuleBundle {
         lean_toolchain: "leanprover/lean4:v4.36.0",
@@ -973,7 +1358,9 @@ end UCB.Necessity\n"
         bond_cert_lean,
         arrive_lean,
         necessity_lean,
+        lstar_linearity_lean,
         total_theorems_count: theorems_cnt,
+        non_rfl_theorems_count: theorems_cnt.saturating_sub(rfl_theorems_cnt),
         custom_axioms_count: custom_axioms,
         sorry_or_admit_count: sorry_cnt,
         universal_algebra_atoms_count: universal_cnt,
@@ -1367,5 +1754,23 @@ mod tests {
         assert_eq!(sc.landauer_40_selected21_count, 21);
         assert_eq!(sc.landauer_40_pereira_direct_count, 24);
         assert_eq!(sc.landauer_40_needs_measurement_count, 16);
+    }
+
+    #[test]
+    fn zero_fabricated_sha_prefixes_in_arrival_grammars() {
+        let mut upstream_pinned = 0usize;
+        for g in ARRIVAL_BONDING_16_GRAMMARS {
+            assert_eq!(g.source_pin_sha256_prefix, "unpinned");
+            match g.upstream_git_rev {
+                Some(rev) => {
+                    assert_eq!(g.pin_kind, "upstream_git_rev");
+                    assert_eq!(rev.len(), 40);
+                    assert!(rev.bytes().all(|b| b.is_ascii_hexdigit()));
+                    upstream_pinned += 1;
+                }
+                None => assert_eq!(g.pin_kind, "archetype_projection"),
+            }
+        }
+        assert_eq!(upstream_pinned, 1);
     }
 }

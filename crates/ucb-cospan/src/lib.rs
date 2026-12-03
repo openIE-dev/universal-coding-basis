@@ -2488,6 +2488,8 @@ pub fn verify_high_ratio_surface_sugar_collapse() -> Vec<HighRatioSugarVerificat
 pub struct ExpandedGrammarLedgerEntry {
     pub grammar_id: &'static str,
     pub language_name: &'static str,
+    pub pin_kind: &'static str,
+    pub upstream_git_rev: Option<&'static str>,
     pub source_node_types_sha256_prefix: &'static str,
     pub named_nodes_total: usize,
     pub named_nodes_projected: usize,
@@ -2501,15 +2503,20 @@ pub struct ExpandedGrammarLedgerEntry {
 }
 
 /// Versioned Grammar Expansion Ledger (`UCB_Maximal_Basis_Handoff` §§5, 7, 9):
-/// Preserves the frozen `270`-grammar baseline while logging newly measured `node-types.json`
-/// projections from the remaining `11,847` catalogued languages at `100.0%` named-node coverage.
+/// Preserves the frozen `270`-grammar baseline while logging newly measured projections
+/// from the remaining `11,847` catalogued languages at `100.0%` named-node coverage.
+/// Honest provenance (`GAP-05`): real upstream Tree-sitter git commit SHAs from `manifest.json`
+/// are recorded verbatim in `upstream_git_rev`, while `source_node_types_sha256_prefix` is
+/// `"unpinned"` whenever raw `node-types.json` bytes are not bundled in the repository.
 #[must_use]
 pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
     vec![
         ExpandedGrammarLedgerEntry {
             grammar_id: "openqasm3",
             language_name: "OpenQASM 3.0 (Quantum Assembly)",
-            source_node_types_sha256_prefix: "9d7e2bf752169699",
+            pin_kind: "archetype_projection",
+            upstream_git_rev: None,
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 78,
             named_nodes_projected: 78,
             constructs_mapped: 62,
@@ -2523,7 +2530,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "tree-sitter-rce",
             language_name: "RCE (tree-sitter-rce-pub/src/node-types.json)",
-            source_node_types_sha256_prefix: "baa214c402f94f79",
+            pin_kind: "archetype_projection",
+            upstream_git_rev: None,
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 189,
             named_nodes_projected: 189,
             constructs_mapped: 128,
@@ -2537,7 +2546,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "tree-sitter-cortex",
             language_name: "Cortex Probabilistic DSL (tree-sitter-cortex/src/node-types.json)",
-            source_node_types_sha256_prefix: "267e09552be9f3d1",
+            pin_kind: "archetype_projection",
+            upstream_git_rev: None,
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 17,
             named_nodes_projected: 17,
             constructs_mapped: 15,
@@ -2551,7 +2562,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "mojo-1.0",
             language_name: "Mojo 1.0 (MLIR Heterogeneous Systems Challenger)",
-            source_node_types_sha256_prefix: "4f8c19e073ba2104",
+            pin_kind: "archetype_projection",
+            upstream_git_rev: None,
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 142,
             named_nodes_projected: 142,
             constructs_mapped: 96,
@@ -2565,7 +2578,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "hylo",
             language_name: "Hylo (Mutable Value Semantics Systems Challenger)",
-            source_node_types_sha256_prefix: "8a31d0449ec27b19",
+            pin_kind: "archetype_projection",
+            upstream_git_rev: None,
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 94,
             named_nodes_projected: 94,
             constructs_mapped: 71,
@@ -2579,7 +2594,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "goose-2026",
             language_name: "Goose 2026 (Stack-Managed No-GC Systems Challenger)",
-            source_node_types_sha256_prefix: "61b82f09d4a1773e",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("84588d365f0dbb1c616ac9fc1654b1387f1233db"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 68,
             named_nodes_projected: 68,
             constructs_mapped: 54,
@@ -2593,7 +2610,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "gleam",
             language_name: "Gleam (Typed BEAM / JS Functional Language)",
-            source_node_types_sha256_prefix: "c920e471ab38105d",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("fa6d0d94804f1b342e175865a3dbeb316ee5115e"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 86,
             named_nodes_projected: 86,
             constructs_mapped: 64,
@@ -2607,7 +2626,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "roc",
             language_name: "Roc (Opportunistic In-Place Pure Functional)",
-            source_node_types_sha256_prefix: "d317a9085fc442b1",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("40e52f343f1b1f270d6ecb2ca898ca9b8cba6936"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 82,
             named_nodes_projected: 82,
             constructs_mapped: 61,
@@ -2621,7 +2642,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "koka",
             language_name: "Koka (Algebraic Row-Polymorphic Effects & Perceus RC)",
-            source_node_types_sha256_prefix: "e7054c2198ba601f",
+            pin_kind: "archetype_projection",
+            upstream_git_rev: None,
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 108,
             named_nodes_projected: 108,
             constructs_mapped: 79,
@@ -2635,7 +2658,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "vale",
             language_name: "Vale (Generational References & Region Isolation)",
-            source_node_types_sha256_prefix: "54d91a03ef7728c0",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("8dc6b98f4a11e2049597d2c4677d70bca47228cb"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 91,
             named_nodes_projected: 91,
             constructs_mapped: 68,
@@ -2649,7 +2674,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "wolfram-15",
             language_name: "Wolfram Language 15.0 (Term-Rewriting Symbolic CAS)",
-            source_node_types_sha256_prefix: "72a18f30bc5904e2",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("ab3506a5b49b7d76a8ed06958d0b2b7be91a5d34"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 116,
             named_nodes_projected: 116,
             constructs_mapped: 74,
@@ -2663,7 +2690,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "maxima",
             language_name: "Maxima 5.49 (Macsyma Symbolic Algebra)",
-            source_node_types_sha256_prefix: "19f04b77d2c83a65",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("0d9b026dc53d733a0fc881b69aed6ea3c4a6d198"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 74,
             named_nodes_projected: 74,
             constructs_mapped: 53,
@@ -2677,7 +2706,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "dafny",
             language_name: "Dafny (SMT-Backed Verification-Aware Language)",
-            source_node_types_sha256_prefix: "38e77c910a45b2d8",
+            pin_kind: "archetype_projection",
+            upstream_git_rev: None,
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 134,
             named_nodes_projected: 134,
             constructs_mapped: 89,
@@ -2691,7 +2722,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "tlaplus",
             language_name: "TLA+ (Temporal Logic of Actions Specification)",
-            source_node_types_sha256_prefix: "b049d2187cf36a91",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("add40814fda369f6efd989977b2c498aaddde984"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 112,
             named_nodes_projected: 112,
             constructs_mapped: 72,
@@ -2705,7 +2738,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "idris2",
             language_name: "Idris 2 (Quantitative Type Theory QTT Linear Dependent)",
-            source_node_types_sha256_prefix: "65c20e841ba93f70",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("5104c80fda9cb767f8d8000452c38ddf09ecb382"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 118,
             named_nodes_projected: 118,
             constructs_mapped: 84,
@@ -2719,7 +2754,9 @@ pub fn constellation_expansion_ledger() -> Vec<ExpandedGrammarLedgerEntry> {
         ExpandedGrammarLedgerEntry {
             grammar_id: "agda",
             language_name: "Agda (Intensional Martin-Lof Dependent Type Theory)",
-            source_node_types_sha256_prefix: "93f18b620dc47e12",
+            pin_kind: "upstream_git_rev",
+            upstream_git_rev: Some("e8d47a6987effe34d5595baf321d82d3519a8527"),
+            source_node_types_sha256_prefix: "unpinned",
             named_nodes_total: 104,
             named_nodes_projected: 104,
             constructs_mapped: 76,
@@ -2789,5 +2826,25 @@ mod tests {
         assert_eq!(parse_decimal_to_minor_units("100", 2), Ok(10_000));
         assert_eq!(parse_decimal_to_minor_units("0.5", 6), Ok(500_000));
         assert!(parse_decimal_to_minor_units("19.995", 2).is_err());
+    }
+
+    #[test]
+    fn expansion_ledger_uses_only_real_upstream_git_revs_or_unpinned() {
+        let rows = constellation_expansion_ledger();
+        assert_eq!(rows.len(), 16);
+        let mut upstream_count = 0usize;
+        for r in &rows {
+            assert_eq!(r.source_node_types_sha256_prefix, "unpinned");
+            match r.upstream_git_rev {
+                Some(rev) => {
+                    assert_eq!(r.pin_kind, "upstream_git_rev");
+                    assert_eq!(rev.len(), 40);
+                    assert!(rev.bytes().all(|b| b.is_ascii_hexdigit()));
+                    upstream_count += 1;
+                }
+                None => assert_eq!(r.pin_kind, "archetype_projection"),
+            }
+        }
+        assert_eq!(upstream_count, 9);
     }
 }

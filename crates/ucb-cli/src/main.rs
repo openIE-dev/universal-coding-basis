@@ -36,9 +36,10 @@ use ucb_threebody::{
 use ucb_lstar::{
     EIGHT_CANDIDATE_FLOORS, FLAGSHIP_DIFFERENTIAL_DELTAS, LSTAR_V2_1_16_GRAMMARS,
     RECONCILIATION_7_ITEMS, THREE_BASIS_OBJECTS, WORKING_FLOOR_11_PRIMITIVES,
-    describe_floor_or_primitive, evaluate_differential_12117_ruler,
-    evaluate_lstar_formula_and_floors, evaluate_lstar_v2_1_custom,
-    export_lstar_floors_and_falsifiers_rows, run_lstar_v2_1_verification,
+    describe_floor_or_primitive, emit_c99, eval_lstar, evaluate_24_lstar_molecules,
+    evaluate_differential_12117_ruler, evaluate_lstar_formula_and_floors,
+    evaluate_lstar_v2_1_custom, export_lstar_floors_and_falsifiers_rows, parse_lstar,
+    run_lstar_v2_1_verification, typecheck_lstar,
 };
 use ucb_blueprint::{
     canonical_24_software_ecosystems_matrix, canonical_4_verified_blueprints,
@@ -142,7 +143,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     match cmd {
         "verify" => cmd_verify(),
-        "export" => {
+        "export" | "export-all" => {
             let mut out_dir = PathBuf::from("data");
             let mut i = 1;
             while i < args.len() {
@@ -631,7 +632,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let manifest_json = args.get(1).map(String::as_str).unwrap_or(
                 r#"{"wai":"1.1","width":1920,"height":1080,"level_idc":41,"fallback":"wai.video.av1"}"#,
             );
-            let pin = "28e5ae4148e9d6023731911971f52f5728e5ae4148e9d6023731911971f52f57";
+            let pin = "55f2ae9f0e6828f4ee3a944cc2cae20dd801b21f89dc8c19c6bcdc5ff0524257";
             let container = build_wai_container_bytes(true, manifest_json, b"\x01\x02\x03\x04");
             let rep = inspect_wai_container_deep(
                 &container,
@@ -698,7 +699,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 9_061,
                 &golden,
             );
-            let g = "b3:498eb273fa6728499e58fcff0bde1d1b27b11ed920b6c527774007b366253e2a";
+            let g_tag = format!("b3:{}", blake3::hash(b"ucb-quantum-golden-tile-v1.6").to_hex());
+            let g = g_tag.as_str();
             let quorum5 = verify_five_vendor_bft_quorum(&[g, "b3:rogue1", g, "b3:rogue2", g], 2);
             let trojan = verify_qfbv_64bit_skill_and_needle_trojan(
                 "finance.settlement_bps_25",
@@ -962,6 +964,41 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             Ok(())
         }
+        "lstar-eval" | "lstar-molecules" => {
+            if let Some(arg1) = args.get(1)
+                && arg1 != "--all"
+            {
+                let src = if Path::new(arg1).is_file() {
+                    fs::read_to_string(arg1)?
+                } else {
+                    arg1.to_string()
+                };
+                let ast = parse_lstar(&src).map_err(|e| format!("parse error: {e:?}"))?;
+                let checked =
+                    typecheck_lstar(&ast).map_err(|e| format!("typecheck error: {e:?}"))?;
+                let (val, metrics) =
+                    eval_lstar(&ast, 10_000).map_err(|e| format!("eval error: {e:?}"))?;
+                let c99 = emit_c99("lstar_cli_entry", &ast)
+                    .map_err(|e| format!("c99 error: {e:?}"))?;
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "source": src,
+                        "type": format!("{:?}", checked.ty),
+                        "effect_row": checked.effect_row.label(),
+                        "value": format!("{val:?}"),
+                        "metrics": metrics,
+                        "c99": c99,
+                    }))?
+                );
+            } else {
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&evaluate_24_lstar_molecules())?
+                );
+            }
+            Ok(())
+        }
         "lstar-floors" => {
             let query = args.get(1).map(String::as_str).unwrap_or("finite-interaction-landauer");
             println!(
@@ -1055,7 +1092,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         _ => {
             eprintln!(
-                "Usage: ucb <verify | export [--out DIR] | lstar-verify | lstar-floors [FLOOR_OR_PRIM] | ruler-12117 | threebody-verify | landauer-v3 | felleisen [CALLEE] | bonding | bond-check [--corpus|DAG] | landauer-40 | accept-verify [MOL_IDX LANG] | derive [THETA_MILLI] [GAMMA] | d411-qec-verify | lean-ucb | handoff-channel | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
+                "Usage: ucb <verify | export [--out DIR] | export-all [--out DIR] | lstar-verify | lstar-eval [EXPR|--all] | lstar-floors [FLOOR_OR_PRIM] | ruler-12117 | threebody-verify | landauer-v3 | felleisen [CALLEE] | bonding | bond-check [--corpus|DAG] | landauer-40 | accept-verify [MOL_IDX LANG] | derive [THETA_MILLI] [GAMMA] | d411-qec-verify | lean-ucb | handoff-channel | sweep [DIR] | dreaming-verify | dynamic-quantum-check [--j008] | radhard-dma-verify | dbsp-medium-verify | quantum-verify | lrat-check [--rat] | spice-signoff | moq-mih-verify | silicon-verify | fpos-derive [TIMER4|FICR] | liquid-morph [X] [Y] | wai-inspect [MANIFEST_JSON] | substrate-verify | jouleplan-check [ACTION] [CEILING_UJ] | pool-schedule [REQ_UJ] | sense-screen [MSG] | residual-mine [DIR] | ingest-grammar <LANG> <NODE_TYPES.JSON> | lean-mdl-proof [--lean] | fabric-verify | price-calc [WORKLOAD] [N] | repair [DIR] | legacy-lift <FILE|CODE> [DIALECT] | factory [DIR] | vcs [DIR] | kepler [benchmark|CLAUSE] | omni | cleanroom | blueprint | flight | surface | form | hourglass-verify | cospan-verify | lux-a2ui-verify | cleanroom-review [LANG] | lean-extract [KERNEL_ID] | decompose <FILE|CODE>>"
             );
             std::process::exit(2);
         }
@@ -1209,8 +1246,11 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
         && landauer_ranking.demoted_count == 5
         && landauer_ranking.hardware_invariance_verified
         && molecules_bonding_ok
-        && lean_proof_bundle.theorems_count == 10
-        && lean_proof_bundle.zero_axiom_purity_admitted;
+        && lean_proof_bundle.theorems_count == 13
+        && lean_proof_bundle.zero_axiom_purity_admitted
+        && lstar_v2_1.executable_molecules_24.molecules_verified == 24
+        && lstar_v2_1.executable_molecules_24.all_10_primitives_exercised
+        && lstar_v2_1.executable_molecules_24.affine_double_use_statically_rejected;
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
@@ -1364,7 +1404,9 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
             "cleanroom_receipt_v1_seal_verified": cleanroom.cleanroom_receipt_v1_seal_verified,
             "software_rapl_refused_for_measured": cleanroom.software_rapl_refused_for_measured,
             "active_linguist_bidirectional_languages": ACTIVE_LINGUIST_BIDIRECTIONAL_TOTAL,
-            "predicted_fabric_native_languages": LANGPREDICT_6_FABRIC_SPECS.len()
+            "predicted_fabric_native_languages": LANGPREDICT_6_FABRIC_SPECS.len(),
+            "lstar_executable_molecules_verified": lstar_v2_1.executable_molecules_24.molecules_verified,
+            "lstar_executable_mean_nodes_x100": lstar_v2_1.executable_molecules_24.mean_nodes_x100
         },
         "hourglass_v1_lower_waist_closure": {
             "four_r_gate_gaps_closed": hourglass.four_r_gate_gaps_closed,
@@ -1888,6 +1930,10 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         fs::write(lean_dir.join("BondCert.lean"), &lean_ucb.bond_cert_lean)?;
         fs::write(lean_dir.join("Arrive.lean"), &lean_ucb.arrive_lean)?;
         fs::write(lean_dir.join("Necessity.lean"), &lean_ucb.necessity_lean)?;
+        fs::write(
+            lean_dir.join("LStarLinearity.lean"),
+            &lean_ucb.lstar_linearity_lean,
+        )?;
     }
     let p_bonding_conf = out_dir.join("bonding-arrive-v1-9-conformance.json");
     fs::write(
@@ -1953,6 +1999,12 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "lstar_grammars_16": LSTAR_V2_1_16_GRAMMARS,
         }))?,
     )?;
+    let lstar_exec_mols = evaluate_24_lstar_molecules();
+    let p_lstar_exec_mols = out_dir.join("lstar-executable-molecules.json");
+    fs::write(
+        &p_lstar_exec_mols,
+        serde_json::to_vec_pretty(&lstar_exec_mols)?,
+    )?;
 
     let liquid_scorecard = verify_liquid_v2_2_suite(false);
     if !liquid_scorecard.all_liquid_gates_admitted {
@@ -1998,6 +2050,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "scholar_liquid_warehouse_clutch": &liquid_clutch,
         "lstar_floors_and_falsifiers": &lstar_ledger_rows,
         "lstar_v2_1_16_grammars": &LSTAR_V2_1_16_GRAMMARS,
+        "lstar_executable_molecules_24": &lstar_exec_mols,
         "landauer_v3_40_cohort": &LANDAUER_V3_40_COHORT,
         "threebody_v2_16_grammars": &THREEBODY_V2_16_GRAMMARS,
         "bond_interfaces_64": &bond_ifaces_64,
@@ -2136,6 +2189,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let lsl_bytes = fs::read(&p_lstar_ledger)?;
     let lsg_bytes = fs::read(&p_ls_grammars)?;
     let lsc_bytes = fs::read(&p_lstar_conf)?;
+    let lsm_bytes = fs::read(&p_lstar_exec_mols)?;
     let lqt_bytes = fs::read(&p_liq_trad)?;
     let lqc_bytes = fs::read(&p_liq_clutch)?;
     let lqf_bytes = fs::read(&p_liq_conf)?;
@@ -2377,6 +2431,15 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
+                "@id": "lstar-executable-molecules.json",
+                "name": "lstar-executable-molecules.json",
+                "contentUrl": "https://scholar.askdavidc.ai/api/lstar/executable-molecules.json",
+                "encodingFormat": "application/json",
+                "contentSize": lsm_bytes.len().to_string(),
+                "sha256": sha256_hex(&lsm_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
                 "@id": "liquid-global-traditions-8.jsonl",
                 "name": "liquid-global-traditions-8.jsonl",
                 "contentUrl": "https://research.openie.dev/data/liquid-language/global-8-traditions-matrix.json",
@@ -2488,7 +2551,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "rce_compile_4isa_translation_vectors": omni_scorecard.rce_compile_4isa_translation_vectors_verified,
             "form_hopcroft_reference_machines": form_scorecard.hopcroft_mealy_reference_machines_verified,
             "active_linguist_bidirectional_languages": ACTIVE_LINGUIST_BIDIRECTIONAL_TOTAL,
-            "predicted_fabric_native_languages": LANGPREDICT_6_FABRIC_SPECS.len()
+            "predicted_fabric_native_languages": LANGPREDICT_6_FABRIC_SPECS.len(),
+            "lstar_executable_molecules_verified": lstar_exec_mols.molecules_verified,
+            "lstar_executable_mean_nodes_x100": lstar_exec_mols.mean_nodes_x100
         },
         "energy_non_mixing_policy": "measured_j != reported_j != est_j != unmetered (never summed across regimes)",
         "energy_reference_anchors": {
@@ -2545,6 +2610,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "lstar-floors-and-falsifiers.jsonl": { "bytes": lsl_bytes.len(), "blake3": blake3::hash(&lsl_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsl_bytes) },
             "lstar-grammars-16.jsonl": { "bytes": lsg_bytes.len(), "blake3": blake3::hash(&lsg_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsg_bytes) },
             "lstar-v2-1-conformance.json": { "bytes": lsc_bytes.len(), "blake3": blake3::hash(&lsc_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsc_bytes) },
+            "lstar-executable-molecules.json": { "bytes": lsm_bytes.len(), "blake3": blake3::hash(&lsm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsm_bytes) },
             "liquid-global-traditions-8.jsonl": { "bytes": lqt_bytes.len(), "blake3": blake3::hash(&lqt_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqt_bytes) },
             "scholar-liquid-warehouse-clutch.jsonl": { "bytes": lqc_bytes.len(), "blake3": blake3::hash(&lqc_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqc_bytes) },
             "liquid-v2-2-conformance.json": { "bytes": lqf_bytes.len(), "blake3": blake3::hash(&lqf_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqf_bytes) },
@@ -2691,4 +2757,117 @@ fn collect_source_files(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn handoff_v1_8_payload_lean_and_bonding_invariants_hold() {
+        let payload = build_handoff_v1_8_payload();
+        assert_eq!(
+            payload["schema"],
+            "openie.ucb.handoff-realizability.v1.8"
+        );
+        assert_eq!(
+            payload["stratum_bonding"]["canonical_24x24_molecules_closure_lossless"],
+            true
+        );
+        assert_eq!(
+            payload["fourth_axis_lean4_verification"]["theorems_count"],
+            13
+        );
+        assert_eq!(
+            payload["fourth_axis_lean4_verification"]["custom_axioms_count"],
+            0
+        );
+        assert_eq!(
+            payload["fourth_axis_lean4_verification"]["sorry_or_admit_count"],
+            0
+        );
+        assert_eq!(
+            payload["fourth_axis_lean4_verification"]["zero_axiom_purity_admitted"],
+            true
+        );
+    }
+
+    #[test]
+    fn lstar_24_executable_molecules_report_and_c99_lowering_verified() {
+        let report = evaluate_24_lstar_molecules();
+        assert_eq!(report.molecules_total, 24);
+        assert_eq!(report.molecules_verified, 24);
+        assert!(report.all_10_primitives_exercised);
+        assert_eq!(report.union_primitives_mask_hex, "0x3ff");
+        assert!(report.affine_double_use_statically_rejected);
+        assert!(report.mean_nodes_x100 >= 1000 && report.mean_nodes_x100 <= 3000);
+
+        let src =
+            "(let (c (cap-new net)) (let (v (cap-borrow c 7)) (let (m (cap-move c)) (add v 35))))";
+        let ast = parse_lstar(src).expect("parse L*_phi");
+        let _checked = typecheck_lstar(&ast).expect("typecheck L*_phi");
+        let (val, metrics) = eval_lstar(&ast, 1_000).expect("eval L*_phi");
+        assert_eq!(val, ucb_lstar::Value::Int(42));
+        assert!(metrics.steps >= 5);
+        let c99 = emit_c99("cli_unit_probe", &ast).expect("emit C99");
+        assert!(c99.contains("int64_t v_cli_unit_probe(void)"));
+    }
+
+    #[test]
+    fn lean_ucb_5_modules_and_basis_optimality_13_theorems_verified() {
+        let lean_basis = export_n64_lean4_and_kani_proofs();
+        assert_eq!(lean_basis.theorems_count, 13);
+        assert_eq!(lean_basis.sorry_or_admit_count, 0);
+        assert!(lean_basis.zero_axiom_purity_admitted);
+        assert!(lean_basis.lean_module_source.contains("def hardwareRegisterBits"));
+        assert!(lean_basis.lean_module_source.contains("def coverage"));
+
+        let lean_ucb = export_ucb_lean4_modules();
+        assert_eq!(lean_ucb.sorry_or_admit_count, 0);
+        assert_eq!(lean_ucb.custom_axioms_count, 0);
+        assert!(lean_ucb.non_rfl_theorems_count >= 10);
+        assert!(lean_ucb.lstar_linearity_lean.contains("affine_capability_non_duplication"));
+        assert!(lean_ucb.necessity_lean.contains("felleisen_stateful_cell_not_pure_simulable"));
+    }
+
+    #[test]
+    fn zero_fabricated_sha_pins_across_exported_grammar_tables() {
+        for g in ARRIVAL_BONDING_16_GRAMMARS {
+            assert_eq!(g.source_pin_sha256_prefix, "unpinned");
+            if let Some(rev) = g.upstream_git_rev {
+                assert_eq!(rev.len(), 40);
+                assert!(rev.bytes().all(|b| b.is_ascii_hexdigit()));
+            }
+        }
+        for g in THREEBODY_V2_16_GRAMMARS {
+            assert_eq!(g.source_pin_sha256_prefix, "unpinned");
+            assert_eq!(g.pin_kind, "archetype_projection");
+        }
+        for g in LSTAR_V2_1_16_GRAMMARS {
+            assert_eq!(g.source_pin_sha256_prefix, "unpinned");
+            assert_eq!(g.pin_kind, "archetype_projection");
+        }
+        for row in constellation_expansion_ledger() {
+            assert_eq!(row.source_node_types_sha256_prefix, "unpinned");
+            if let Some(rev) = row.upstream_git_rev {
+                assert_eq!(rev.len(), 40);
+                assert!(rev.bytes().all(|b| b.is_ascii_hexdigit()));
+            }
+        }
+    }
+
+    #[test]
+    fn collect_source_files_scans_single_rust_file_and_standards_ed25519_passes() {
+        let mut out = Vec::new();
+        let manifest_rs = Path::new(env!("CARGO_MANIFEST_DIR")).join("src").join("main.rs");
+        collect_source_files(Path::new(env!("CARGO_MANIFEST_DIR")), &manifest_rs, &mut out)
+            .expect("collect main.rs");
+        assert_eq!(out.len(), 1);
+        assert!(out[0].content.contains("cmd_verify"));
+
+        let std_sc = run_open_standards_v1_3_verification();
+        assert!(std_sc.all_open_standards_v1_3_gates_admitted);
+        let q_sc = run_quantum_v1_6_verification();
+        assert!(q_sc.all_quantum_v1_6_gates_admitted);
+    }
 }

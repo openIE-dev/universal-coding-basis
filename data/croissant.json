@@ -101,11 +101,11 @@
     {
       "@id": "basis-optimality.lean",
       "@type": "cr:FileObject",
-      "contentSize": "4055",
+      "contentSize": "4977",
       "contentUrl": "https://scholar.askdavidc.ai/api/fabric/lean-mdl-proof.lean",
       "encodingFormat": "text/plain",
       "name": "basis-optimality.lean",
-      "sha256": "2784596b26dba56509fabe069206ace354d1a7b0f095f12f75988c58de52e6aa"
+      "sha256": "c013c5f940c05ab5db5a3efb3f380d299f0fa56840d716b2664d9e809c74816d"
     },
     {
       "@id": "jcr1-det-cbor-vectors.jsonl",
@@ -137,11 +137,11 @@
     {
       "@id": "quantum-qec-spice-16-grammars.jsonl",
       "@type": "cr:FileObject",
-      "contentSize": "3832",
+      "contentSize": "4828",
       "contentUrl": "https://scholar.askdavidc.ai/api/quantum/grammars-16.jsonl",
       "encodingFormat": "application/jsonl",
       "name": "quantum-qec-spice-16-grammars.jsonl",
-      "sha256": "37a37a2988a42a16642c6ea11e451b08094d73e8ec10ad5731986b53c8751061"
+      "sha256": "91b26dd5acf1ac45f74bfa78df51962f487ccb46f97a9013c23277bfef927fd7"
     },
     {
       "@id": "dreaming-radhard-dma-16-grammars.jsonl",
@@ -159,7 +159,7 @@
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/landauer-realizability-v1-8.json",
       "encodingFormat": "application/json",
       "name": "landauer-realizability-v1-8.json",
-      "sha256": "d53af13aeff93e2f0d17d17b98f125004931f2629f0a1c64aa97ec461b9df3d5"
+      "sha256": "1dd605a51adddc7b90201868e28d1e789b9391eb5fb15605406d6fbe3522e2e5"
     },
     {
       "@id": "bond-interfaces-64.jsonl",
@@ -182,11 +182,11 @@
     {
       "@id": "arrival-bonding-16-grammars.jsonl",
       "@type": "cr:FileObject",
-      "contentSize": "4475",
+      "contentSize": "5309",
       "contentUrl": "https://scholar.askdavidc.ai/api/bonding/grammars-16.jsonl",
       "encodingFormat": "application/jsonl",
       "name": "arrival-bonding-16-grammars.jsonl",
-      "sha256": "795eab9dc67731dfc692448923bfb7f3156eb731ef0cf74400e639a61f7e2095"
+      "sha256": "d827b2632583f2d98413ada62216f89d232d5e8f4237c0ef3040c9ea76108517"
     },
     {
       "@id": "landauer-v3-40.jsonl",
@@ -200,11 +200,11 @@
     {
       "@id": "threebody-grammars-16.jsonl",
       "@type": "cr:FileObject",
-      "contentSize": "4022",
+      "contentSize": "4438",
       "contentUrl": "https://scholar.askdavidc.ai/api/threebody/grammars-16.jsonl",
       "encodingFormat": "application/jsonl",
       "name": "threebody-grammars-16.jsonl",
-      "sha256": "c7655aea27a1b7c627998970d644477c45698d58fdb487d23c47ec52ff2f42eb"
+      "sha256": "6d778d259bc5e0cf3298469df86db11f688781b0aadbf3e14d94261806c0bfb1"
     },
     {
       "@id": "lstar-floors-and-falsifiers.jsonl",
@@ -218,11 +218,20 @@
     {
       "@id": "lstar-grammars-16.jsonl",
       "@type": "cr:FileObject",
-      "contentSize": "4595",
+      "contentSize": "5011",
       "contentUrl": "https://scholar.askdavidc.ai/api/lstar/grammars-16.jsonl",
       "encodingFormat": "application/jsonl",
       "name": "lstar-grammars-16.jsonl",
-      "sha256": "f02d2918d5dddc4a42c396b64628f78cb0bd5c3901c3a94d1284d76226cf79d0"
+      "sha256": "97bc4d88dfafbfb761bd222b56992a37adf80add6a3704555b2aac25a71d3fa7"
+    },
+    {
+      "@id": "lstar-executable-molecules.json",
+      "@type": "cr:FileObject",
+      "contentSize": "10453",
+      "contentUrl": "https://scholar.askdavidc.ai/api/lstar/executable-molecules.json",
+      "encodingFormat": "application/json",
+      "name": "lstar-executable-molecules.json",
+      "sha256": "be7f5ad253f151591a74c6d4c8409c0462cd969c5f030c440e9906f0ffa468f2"
     },
     {
       "@id": "liquid-global-traditions-8.jsonl",
@@ -245,11 +254,11 @@
     {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "510371",
+      "contentSize": "529513",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "db96560c101c582e471457608e5814adbdd316fc2227d4bf2862ea47627f50de"
+      "sha256": "6b890c637ae8dab425c51ea94fab914ac7e187e9d25e5b8b6b421e1f102ab8e3"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",

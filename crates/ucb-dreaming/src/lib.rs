@@ -1122,9 +1122,10 @@ pub struct DreamingV17Scorecard {
     pub scorecard_sha256: String,
 }
 
+/// Exact `SHA-256("ucb-dreaming-human-signoff-v1.7")`.
 #[must_use]
 pub fn canonical_clean_human_signoff_hex() -> &'static str {
-    "652b5b6f153188209e0b857ec768b43126d49eb94f4c2b1ed3b0e029397e2d0a"
+    "4c7a7b595cbd177088939a10b4ea0099192e37c121264db60d70a995635a459b"
 }
 
 #[must_use]
@@ -1380,5 +1381,11 @@ mod tests {
         assert!(sc.all_dreaming_v1_7_gates_admitted);
         assert_eq!(sc.crates_total, 22);
         assert_eq!(sc.measured_grammars_total, 318);
+
+        let expected_signoff: String = Sha256::digest(b"ucb-dreaming-human-signoff-v1.7")
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        assert_eq!(canonical_clean_human_signoff_hex(), expected_signoff);
     }
 }

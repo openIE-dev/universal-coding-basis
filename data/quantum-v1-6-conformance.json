@@ -3,7 +3,8 @@
     {
       "basis": "Z",
       "cake_lpr_verified": true,
-      "circuit_blake3_prefix": "7d8d4e4823258e7f",
+      "circuit_blake3_prefix": "unpinned",
+      "circuit_fixture_id": "surface3_z_d3",
       "code_family": "Rotated Surface [[9,1,3]]",
       "detectors": 24,
       "fault_distance": 3,
@@ -16,7 +17,8 @@
     {
       "basis": "Z",
       "cake_lpr_verified": true,
-      "circuit_blake3_prefix": "bb72z6_6noisy_2close",
+      "circuit_blake3_prefix": "unpinned",
+      "circuit_fixture_id": "bb72z6_6noisy_2close",
       "code_family": "Bivariate Bicycle [[72,12,6]]",
       "detectors": 288,
       "fault_distance": 6,
@@ -29,7 +31,8 @@
     {
       "basis": "X",
       "cake_lpr_verified": true,
-      "circuit_blake3_prefix": "bb72x6_6noisy_2close",
+      "circuit_blake3_prefix": "unpinned",
+      "circuit_fixture_id": "bb72x6_6noisy_2close",
       "code_family": "Bivariate Bicycle [[72,12,6]]",
       "detectors": 288,
       "fault_distance": 6,
@@ -61,7 +64,9 @@
       "named_nodes_covered": 94,
       "named_nodes_total": 94,
       "nucleus_footprint_hex": "0x010903110503070f",
-      "residual_class": "SemanticComposition"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SemanticComposition",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -71,7 +76,9 @@
       "named_nodes_covered": 112,
       "named_nodes_total": 112,
       "nucleus_footprint_hex": "0x0311071509070f1f",
-      "residual_class": "SemanticComposition"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SemanticComposition",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -81,7 +88,9 @@
       "named_nodes_covered": 38,
       "named_nodes_total": 38,
       "nucleus_footprint_hex": "0x0005010301010307",
-      "residual_class": "SurfaceSugar"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SurfaceSugar",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -91,7 +100,9 @@
       "named_nodes_covered": 18,
       "named_nodes_total": 18,
       "nucleus_footprint_hex": "0x0001010101010103",
-      "residual_class": "SurfaceSugar"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SurfaceSugar",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -101,7 +112,9 @@
       "named_nodes_covered": 24,
       "named_nodes_total": 24,
       "nucleus_footprint_hex": "0x0103010501030107",
-      "residual_class": "SemanticComposition"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SemanticComposition",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -111,7 +124,9 @@
       "named_nodes_covered": 86,
       "named_nodes_total": 86,
       "nucleus_footprint_hex": "0x070f03070307071f",
-      "residual_class": "FabricR1R5"
+      "pin_kind": "archetype_projection",
+      "residual_class": "FabricR1R5",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -121,7 +136,9 @@
       "named_nodes_covered": 64,
       "named_nodes_total": 64,
       "nucleus_footprint_hex": "0x030701030103030f",
-      "residual_class": "FabricR1R5"
+      "pin_kind": "archetype_projection",
+      "residual_class": "FabricR1R5",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -131,7 +148,9 @@
       "named_nodes_covered": 78,
       "named_nodes_total": 78,
       "nucleus_footprint_hex": "0x030f03070107031f",
-      "residual_class": "FabricR1R5"
+      "pin_kind": "archetype_projection",
+      "residual_class": "FabricR1R5",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -141,7 +160,9 @@
       "named_nodes_covered": 42,
       "named_nodes_total": 42,
       "nucleus_footprint_hex": "0x0103010301030307",
-      "residual_class": "SurfaceSugar"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SurfaceSugar",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -151,7 +172,9 @@
       "named_nodes_covered": 72,
       "named_nodes_total": 72,
       "nucleus_footprint_hex": "0x0107030f0307071f",
-      "residual_class": "SemanticComposition"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SemanticComposition",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -161,7 +184,9 @@
       "named_nodes_covered": 104,
       "named_nodes_total": 104,
       "nucleus_footprint_hex": "0x0f1f070f070f0f3f",
-      "residual_class": "FabricR1R5"
+      "pin_kind": "upstream_git_rev",
+      "residual_class": "FabricR1R5",
+      "upstream_git_rev": "8503d3a0fe0f9e427863cb0055699ff2d29ae5f5"
     },
     {
       "coverage_pct_x10": 1000,
@@ -171,7 +196,9 @@
       "named_nodes_covered": 118,
       "named_nodes_total": 118,
       "nucleus_footprint_hex": "0x1f3f0f1f070f0f3f",
-      "residual_class": "FabricR1R5"
+      "pin_kind": "archetype_projection",
+      "residual_class": "FabricR1R5",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -181,7 +208,9 @@
       "named_nodes_covered": 92,
       "named_nodes_total": 92,
       "nucleus_footprint_hex": "0x0f1f070f0307071f",
-      "residual_class": "FabricR1R5"
+      "pin_kind": "archetype_projection",
+      "residual_class": "FabricR1R5",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -191,7 +220,9 @@
       "named_nodes_covered": 136,
       "named_nodes_total": 136,
       "nucleus_footprint_hex": "0x3f7f1f3f1f3f1f7f",
-      "residual_class": "SemanticComposition"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SemanticComposition",
+      "upstream_git_rev": null
     },
     {
       "coverage_pct_x10": 1000,
@@ -201,7 +232,9 @@
       "named_nodes_covered": 88,
       "named_nodes_total": 88,
       "nucleus_footprint_hex": "0x1f3f0f1f0f1f0f3f",
-      "residual_class": "SemanticComposition"
+      "pin_kind": "upstream_git_rev",
+      "residual_class": "SemanticComposition",
+      "upstream_git_rev": "add40814fda369f6efd989977b2c498aaddde984"
     },
     {
       "coverage_pct_x10": 1000,
@@ -211,7 +244,9 @@
       "named_nodes_covered": 52,
       "named_nodes_total": 52,
       "nucleus_footprint_hex": "0x070f0307030f071f",
-      "residual_class": "SemanticComposition"
+      "pin_kind": "archetype_projection",
+      "residual_class": "SemanticComposition",
+      "upstream_git_rev": null
     }
   ],
   "quantum_scorecard": {

@@ -2371,8 +2371,8 @@ pub fn run_silicon_v1_5_verification() -> SiliconV15Scorecard {
     let mg_bad = verify_mathground_silicon_and_rabitq(61_000, 2_100, 15_000, 256, 4, 1_500);
     let mg_ok = mg.all_silicon_safety_gates_ok && !mg_bad.all_silicon_safety_gates_ok;
 
-    // 5. Deep WAI Core 1.0 & WAI2 (1.1) verifier
-    let pin = "28e5ae4148e9d6023731911971f52f5728e5ae4148e9d6023731911971f52f57";
+    // 5. Deep WAI Core 1.0 & WAI2 (1.1) verifier (exact SHA-256("wai.int.butterfly:v1.1"))
+    let pin = "55f2ae9f0e6828f4ee3a944cc2cae20dd801b21f89dc8c19c6bcdc5ff0524257";
     let wai2_ok_bytes = build_wai_container_bytes(
         true,
         r#"{"wai":"1.1","width":1920,"height":1080,"level_idc":41,"fallback":"wai.video.av1"}"#,

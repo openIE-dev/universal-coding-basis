@@ -9,7 +9,9 @@
       "grammar_id": "austral-0.2",
       "named_nodes_mapped": 68,
       "named_nodes_total": 68,
-      "source_pin_sha256_prefix": "a107c4e98b12d304"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Ezhil",
@@ -20,7 +22,9 @@
       "grammar_id": "ezhil-1.0",
       "named_nodes_mapped": 42,
       "named_nodes_total": 42,
-      "source_pin_sha256_prefix": "b218d5fa9c23e415"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Nadeshiko",
@@ -31,7 +35,9 @@
       "grammar_id": "nadeshiko3-3.6",
       "named_nodes_mapped": 51,
       "named_nodes_total": 51,
-      "source_pin_sha256_prefix": "c329e60bad34f526"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Alusus",
@@ -42,7 +48,9 @@
       "grammar_id": "alusus-0.16",
       "named_nodes_mapped": 64,
       "named_nodes_total": 64,
-      "source_pin_sha256_prefix": "d43af71cbe450637"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "PARI/GP",
@@ -53,7 +61,9 @@
       "grammar_id": "pari-gp-2.17",
       "named_nodes_mapped": 58,
       "named_nodes_total": 58,
-      "source_pin_sha256_prefix": "e54b082dcf561748"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "FORM",
@@ -64,7 +74,9 @@
       "grammar_id": "vermaseren-form-4.3",
       "named_nodes_mapped": 49,
       "named_nodes_total": 49,
-      "source_pin_sha256_prefix": "f65c193ed0672859"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Cadabra",
@@ -75,7 +87,9 @@
       "grammar_id": "cadabra2-2.5",
       "named_nodes_mapped": 54,
       "named_nodes_total": 54,
-      "source_pin_sha256_prefix": "076d2a4fe178396a"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Lean4-Tactic",
@@ -86,7 +100,9 @@
       "grammar_id": "lean4-tactic-4.36",
       "named_nodes_mapped": 76,
       "named_nodes_total": 76,
-      "source_pin_sha256_prefix": "187e3b50f2894a7b"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Session-MPST",
@@ -97,7 +113,9 @@
       "grammar_id": "scribble-mpst-2.1",
       "named_nodes_mapped": 44,
       "named_nodes_total": 44,
-      "source_pin_sha256_prefix": "298f4c61039a5b8c"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Biscuit-Datalog",
@@ -108,7 +126,9 @@
       "grammar_id": "biscuit-datalog-3.2",
       "named_nodes_mapped": 39,
       "named_nodes_total": 39,
-      "source_pin_sha256_prefix": "3a905d7214ab6c9d"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "WAI-Falsify-Patch",
@@ -119,7 +139,9 @@
       "grammar_id": "wai-falsify-patch-1",
       "named_nodes_mapped": 36,
       "named_nodes_total": 36,
-      "source_pin_sha256_prefix": "4ba16e8325bc7dae"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "QEC-Phased-DEM",
@@ -130,7 +152,9 @@
       "grammar_id": "qec-phased-dem-1",
       "named_nodes_mapped": 47,
       "named_nodes_total": 47,
-      "source_pin_sha256_prefix": "5cb27f9436cd8ebf"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "P4-16-Packet",
@@ -141,7 +165,9 @@
       "grammar_id": "p4-16-packet-1.2",
       "named_nodes_mapped": 72,
       "named_nodes_total": 72,
-      "source_pin_sha256_prefix": "6dc380a547de9fc0"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Chisel-FIRRTL",
@@ -152,7 +178,9 @@
       "grammar_id": "chisel-firrtl-6.0",
       "named_nodes_mapped": 66,
       "named_nodes_total": 66,
-      "source_pin_sha256_prefix": "7ed491b658efa0d1"
+      "pin_kind": "upstream_git_rev",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": "8503d3a0fe0f9e427863cb0055699ff2d29ae5f5"
     },
     {
       "canonical_name": "Halide-Schedule",
@@ -163,7 +191,9 @@
       "grammar_id": "halide-schedule-18",
       "named_nodes_mapped": 53,
       "named_nodes_total": 53,
-      "source_pin_sha256_prefix": "8fe5a2c769f0b1e2"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     },
     {
       "canonical_name": "Flux-Dataflow",
@@ -174,7 +204,9 @@
       "grammar_id": "flux-dataflow-0.195",
       "named_nodes_mapped": 48,
       "named_nodes_total": 48,
-      "source_pin_sha256_prefix": "90f6b3d87a01c2f3"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned",
+      "upstream_git_rev": null
     }
   ],
   "bonding_arrive_scorecard": {
@@ -415,7 +447,7 @@
       "derived_n_cover_beta_milli": 790,
       "explicit_residual_nodes_total": 0,
       "gamma_level": "G1",
-      "ledger_head_cid_blake3": "615115112cea6061bcf50d5eedd5cf1d9db121fdb8c4f0fe316fe92a5c00fc0f",
+      "ledger_head_cid_blake3": "b59b0e6b31477a76868976b9dce476509ed233086ebbcc9bfdbd5e63a45ebdf6",
       "missing_7_names_closed": [
         "Austral",
         "Ezhil",
@@ -681,7 +713,7 @@
       ],
       "total_projections_evaluated": 144
     },
-    "lean4_modules_theorems_count": 12,
+    "lean4_modules_theorems_count": 26,
     "lean4_zero_axiom_zero_sorry": true,
     "measured_grammars_total": 334,
     "phased_qec_serve": {
@@ -746,5 +778,5 @@
     "schema": "openie.ucb.bonding-arrive.v1.9",
     "version": "1.9.0"
   },
-  "lean4_ucb_modules_sha256": "629c057462f604140d3f5e4f8c81f1e21e7e2e283a46592e97f79390b2297f12"
+  "lean4_ucb_modules_sha256": "983f432417e8ec2a331b3cba67daee69993e98c04b3ba027d34fc38e12ee5e93"
 }

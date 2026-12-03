@@ -8,7 +8,8 @@
       "grammar_id": "qudit-weyl-z24",
       "mapped_nodes": 42,
       "named_nodes_total": 42,
-      "source_pin_sha256_prefix": "1267ed6d3c003875"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "OTOC-1D-Replica",
@@ -18,7 +19,8 @@
       "grammar_id": "otoc-brickwork-replica",
       "mapped_nodes": 38,
       "named_nodes_total": 38,
-      "source_pin_sha256_prefix": "6281fb4308ee768c"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "Boson-Glynn-Sampler",
@@ -28,7 +30,8 @@
       "grammar_id": "glynn-boson-loss",
       "mapped_nodes": 36,
       "named_nodes_total": 36,
-      "source_pin_sha256_prefix": "53c4e8e94847ecf3"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "PermMatrix-CSS",
@@ -38,7 +41,8 @@
       "grammar_id": "apm-cpm-css",
       "mapped_nodes": 44,
       "named_nodes_total": 44,
-      "source_pin_sha256_prefix": "fafb0e07faac4f4c"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "Pelagos-Differential",
@@ -48,7 +52,8 @@
       "grammar_id": "pelagos-mcnemar-harness",
       "mapped_nodes": 31,
       "named_nodes_total": 31,
-      "source_pin_sha256_prefix": "94bce4abc265b283"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "QPU-SamplerV2-Seal",
@@ -58,7 +63,8 @@
       "grammar_id": "sampler-v2-calibration",
       "mapped_nodes": 34,
       "named_nodes_total": 34,
-      "source_pin_sha256_prefix": "76c7d494f4908a23"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "JPEG-T81-IDCT",
@@ -68,7 +74,8 @@
       "grammar_id": "itu-t81-picture-dct2",
       "mapped_nodes": 48,
       "named_nodes_total": 48,
-      "source_pin_sha256_prefix": "89f8953ac868e984"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "WJL1-Jam-Clock",
@@ -78,7 +85,8 @@
       "grammar_id": "wjl1-jam-ensemble",
       "mapped_nodes": 39,
       "named_nodes_total": 39,
-      "source_pin_sha256_prefix": "c9e981c6be27a911"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "MoQ-LiveEgress-Gap",
@@ -88,7 +96,8 @@
       "grammar_id": "moq-cmaf-live-egress",
       "mapped_nodes": 37,
       "named_nodes_total": 37,
-      "source_pin_sha256_prefix": "59217b1be0258ca4"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "SuRF-Louds-Filter",
@@ -98,7 +107,8 @@
       "grammar_id": "jouledb-surf-trie",
       "mapped_nodes": 41,
       "named_nodes_total": 41,
-      "source_pin_sha256_prefix": "1afbf4bcaefec7f0"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "PGM-Piecewise-Index",
@@ -108,7 +118,8 @@
       "grammar_id": "jouledb-pgm-index",
       "mapped_nodes": 35,
       "named_nodes_total": 35,
-      "source_pin_sha256_prefix": "75969f207214eb01"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "IEEE8023cz-Optical",
@@ -118,7 +129,8 @@
       "grammar_id": "ieee-8023cz-optical-sto",
       "mapped_nodes": 43,
       "named_nodes_total": 43,
-      "source_pin_sha256_prefix": "75969f20318df902"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "RFC9497-VOPRF-PSI",
@@ -128,7 +140,8 @@
       "grammar_id": "voprf-rfc9497-zkpsi",
       "mapped_nodes": 33,
       "named_nodes_total": 33,
-      "source_pin_sha256_prefix": "c8b58e10acc49102"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "WBSUBG61-Hoare-MHS",
@@ -138,7 +151,8 @@
       "grammar_id": "wbsubg61-hoare-hitting",
       "mapped_nodes": 46,
       "named_nodes_total": 46,
-      "source_pin_sha256_prefix": "4170da5e3d868e03"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "Felleisen-Macro-IR",
@@ -148,7 +162,8 @@
       "grammar_id": "felleisen-macro-core",
       "mapped_nodes": 29,
       "named_nodes_total": 29,
-      "source_pin_sha256_prefix": "1d475861fellei91"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     },
     {
       "canonical_name": "PeriodicStack-265",
@@ -158,7 +173,8 @@
       "grammar_id": "periodic-stack-gap-dsl",
       "mapped_nodes": 40,
       "named_nodes_total": 40,
-      "source_pin_sha256_prefix": "20260408stack265"
+      "pin_kind": "archetype_projection",
+      "source_pin_sha256_prefix": "unpinned"
     }
   ],
   "threebody_v2_0_scorecard": {

@@ -14,6 +14,9 @@
 
 extern crate alloc;
 
+pub mod compiler;
+pub use compiler::*;
+
 use alloc::collections::BTreeSet;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -986,26 +989,27 @@ pub struct LStarGrammarArrivalRow {
     pub explicit_residuals: u16,
     pub new_semantic_strata_needed: u8,
     pub footprint_u64: u64,
+    pub pin_kind: &'static str,
     pub source_pin_sha256_prefix: &'static str,
 }
 
 pub const LSTAR_V2_1_16_GRAMMARS: &[LStarGrammarArrivalRow] = &[
-    LStarGrammarArrivalRow { grammar_id: "lstar-formula-ir", canonical_name: "LStar-FixedPoint-IR", family: "Ideal Language Derivation", named_nodes_total: 34, mapped_nodes: 34, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9141_0103_0105_0307, source_pin_sha256_prefix: "8934d49d1451c7cd" },
-    LStarGrammarArrivalRow { grammar_id: "ebpf-rfc9669-isa", canonical_name: "eBPF-RFC9669", family: "Verified Kernel IR", named_nodes_total: 46, mapped_nodes: 46, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9343_0301_0107_0b0f, source_pin_sha256_prefix: "3971a33ecda3e9a6" },
-    LStarGrammarArrivalRow { grammar_id: "ising-hamiltonian-settle", canonical_name: "Ising-Settle-DSL", family: "Energy-Landscape Compute", named_nodes_total: 31, mapped_nodes: 31, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x8501_0303_0101_0305, source_pin_sha256_prefix: "3a3e69163df8d2b8" },
-    LStarGrammarArrivalRow { grammar_id: "janus-reversible-core", canonical_name: "Janus-Reversible", family: "Reversible Computing", named_nodes_total: 33, mapped_nodes: 33, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x8301_0101_0107_0303, source_pin_sha256_prefix: "c367cde55dab4c06" },
-    LStarGrammarArrivalRow { grammar_id: "gpac-ode-network", canonical_name: "Shannon-GPAC-ODE", family: "Continuous Analog Compute", named_nodes_total: 29, mapped_nodes: 29, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x8101_0301_0103_0313, source_pin_sha256_prefix: "bd4c973c74939b74" },
-    LStarGrammarArrivalRow { grammar_id: "qldpc-scope-reseed", canonical_name: "SCOPE-RelayBP-Reseed", family: "Quantum LDPC Decoding", named_nodes_total: 38, mapped_nodes: 38, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9541_0103_0303_030b, source_pin_sha256_prefix: "ea2793eb107b06ec" },
-    LStarGrammarArrivalRow { grammar_id: "qpu-energy-audit-spec", canonical_name: "QPU-ModeledEnergy", family: "Quantum Resource Audit", named_nodes_total: 35, mapped_nodes: 35, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9141_0101_0103_031b, source_pin_sha256_prefix: "8cb322ae07072f2a" },
-    LStarGrammarArrivalRow { grammar_id: "mcp-roots-confinement", canonical_name: "MCP-RootHandle-Policy", family: "Capability Sandboxing", named_nodes_total: 28, mapped_nodes: 28, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x8183_0100_0003_0103, source_pin_sha256_prefix: "932ec024625681a7" },
-    LStarGrammarArrivalRow { grammar_id: "jouledb-fastlanes-1024", canonical_name: "FastLanes-1024-CAS", family: "SIMD Columnar Storage", named_nodes_total: 40, mapped_nodes: 40, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9101_0101_0707_038b, source_pin_sha256_prefix: "0400fastlanes102" },
-    LStarGrammarArrivalRow { grammar_id: "plz23-seek-pareto", canonical_name: "PLZ23-Seek-Archive", family: "Random-Access Compression", named_nodes_total: 37, mapped_nodes: 37, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9103_0101_030b_038b, source_pin_sha256_prefix: "0126plz23seekidx" },
-    LStarGrammarArrivalRow { grammar_id: "ieee-1149-1-bsdl", canonical_name: "IEEE1149-1-JTAG-BSDL", family: "Silicon DFT & BIST", named_nodes_total: 49, mapped_nodes: 49, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9303_0301_0107_070b, source_pin_sha256_prefix: "0125ieee11491dft" },
-    LStarGrammarArrivalRow { grammar_id: "rtos-isr-wcet-contract", canonical_name: "RTOS-ISR-WCET", family: "Hard Real-Time Firmware", named_nodes_total: 32, mapped_nodes: 32, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9543_0300_0103_070b, source_pin_sha256_prefix: "0128rtosisrwcet1" },
-    LStarGrammarArrivalRow { grammar_id: "sky130a-cmti-miller", canonical_name: "SKY130A-CMTI-Clamp", family: "Power Gate-Driver Safety", named_nodes_total: 36, mapped_nodes: 36, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9901_0100_0103_031b, source_pin_sha256_prefix: "0082sky130cmtimc" },
-    LStarGrammarArrivalRow { grammar_id: "mipi-aphy-macsec-xpn", canonical_name: "MIPI-APHY-MACsec-XPN", family: "Automotive SerDes Security", named_nodes_total: 42, mapped_nodes: 42, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9387_0701_0107_038b, source_pin_sha256_prefix: "0082mipiaphyxpn2" },
-    LStarGrammarArrivalRow { grammar_id: "rfc9458-ohttp-bhttp", canonical_name: "RFC9458-OHTTP-Relay", family: "Oblivious HTTP Privacy", named_nodes_total: 34, mapped_nodes: 34, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9187_0301_0103_018b, source_pin_sha256_prefix: "0091rfc9458ohttp" },
-    LStarGrammarArrivalRow { grammar_id: "wbdead62-lock-order-dag", canonical_name: "WBDEAD62-LockDAG", family: "Concurrency Deadlock Guard", named_nodes_total: 30, mapped_nodes: 30, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9141_0705_1103_0303, source_pin_sha256_prefix: "0062wbdead62lock" },
+    LStarGrammarArrivalRow { grammar_id: "lstar-formula-ir", canonical_name: "LStar-FixedPoint-IR", family: "Ideal Language Derivation", named_nodes_total: 34, mapped_nodes: 34, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9141_0103_0105_0307, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "ebpf-rfc9669-isa", canonical_name: "eBPF-RFC9669", family: "Verified Kernel IR", named_nodes_total: 46, mapped_nodes: 46, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9343_0301_0107_0b0f, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "ising-hamiltonian-settle", canonical_name: "Ising-Settle-DSL", family: "Energy-Landscape Compute", named_nodes_total: 31, mapped_nodes: 31, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x8501_0303_0101_0305, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "janus-reversible-core", canonical_name: "Janus-Reversible", family: "Reversible Computing", named_nodes_total: 33, mapped_nodes: 33, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x8301_0101_0107_0303, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "gpac-ode-network", canonical_name: "Shannon-GPAC-ODE", family: "Continuous Analog Compute", named_nodes_total: 29, mapped_nodes: 29, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x8101_0301_0103_0313, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "qldpc-scope-reseed", canonical_name: "SCOPE-RelayBP-Reseed", family: "Quantum LDPC Decoding", named_nodes_total: 38, mapped_nodes: 38, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9541_0103_0303_030b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "qpu-energy-audit-spec", canonical_name: "QPU-ModeledEnergy", family: "Quantum Resource Audit", named_nodes_total: 35, mapped_nodes: 35, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9141_0101_0103_031b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "mcp-roots-confinement", canonical_name: "MCP-RootHandle-Policy", family: "Capability Sandboxing", named_nodes_total: 28, mapped_nodes: 28, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x8183_0100_0003_0103, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "jouledb-fastlanes-1024", canonical_name: "FastLanes-1024-CAS", family: "SIMD Columnar Storage", named_nodes_total: 40, mapped_nodes: 40, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9101_0101_0707_038b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "plz23-seek-pareto", canonical_name: "PLZ23-Seek-Archive", family: "Random-Access Compression", named_nodes_total: 37, mapped_nodes: 37, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9103_0101_030b_038b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "ieee-1149-1-bsdl", canonical_name: "IEEE1149-1-JTAG-BSDL", family: "Silicon DFT & BIST", named_nodes_total: 49, mapped_nodes: 49, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9303_0301_0107_070b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "rtos-isr-wcet-contract", canonical_name: "RTOS-ISR-WCET", family: "Hard Real-Time Firmware", named_nodes_total: 32, mapped_nodes: 32, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9543_0300_0103_070b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "sky130a-cmti-miller", canonical_name: "SKY130A-CMTI-Clamp", family: "Power Gate-Driver Safety", named_nodes_total: 36, mapped_nodes: 36, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9901_0100_0103_031b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "mipi-aphy-macsec-xpn", canonical_name: "MIPI-APHY-MACsec-XPN", family: "Automotive SerDes Security", named_nodes_total: 42, mapped_nodes: 42, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9387_0701_0107_038b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "rfc9458-ohttp-bhttp", canonical_name: "RFC9458-OHTTP-Relay", family: "Oblivious HTTP Privacy", named_nodes_total: 34, mapped_nodes: 34, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9187_0301_0103_018b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    LStarGrammarArrivalRow { grammar_id: "wbdead62-lock-order-dag", canonical_name: "WBDEAD62-LockDAG", family: "Concurrency Deadlock Guard", named_nodes_total: 30, mapped_nodes: 30, explicit_residuals: 0, new_semantic_strata_needed: 0, footprint_u64: 0x9141_0705_1103_0303, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -1170,6 +1174,7 @@ pub struct LStarV21Scorecard {
     pub differential_ruler_12117: DifferentialRuler12117Report,
     pub post_d426_quantum_mcp_moq: PostD426QuantumMcpMoqReport,
     pub jouledb_v040_and_366_grammars: JouleDbV040PatternMathAnd366Report,
+    pub executable_molecules_24: LStarExecutableCorpusReport,
     pub all_lstar_v2_1_gates_admitted: bool,
 }
 
@@ -1185,8 +1190,14 @@ pub fn evaluate_lstar_v2_1_custom(adversarial: bool) -> LStarV21Scorecard {
     let rul = evaluate_differential_12117_ruler(adversarial);
     let qmm = verify_post_d426_quantum_mcp_and_moq(adversarial);
     let jdb = verify_jouledb_v040_pattern_math_and_366_grammars(adversarial);
+    let exec_mols = evaluate_24_lstar_molecules();
 
-    let all_ok = ffl.admitted && msc.admitted && rul.admitted && qmm.admitted && jdb.admitted;
+    let exec_ok = !adversarial
+        && exec_mols.molecules_verified == 24
+        && exec_mols.all_10_primitives_exercised
+        && exec_mols.affine_double_use_statically_rejected;
+    let all_ok =
+        ffl.admitted && msc.admitted && rul.admitted && qmm.admitted && jdb.admitted && exec_ok;
 
     LStarV21Scorecard {
         schema: "openie.ucb.lstar.v2.1",
@@ -1199,6 +1210,7 @@ pub fn evaluate_lstar_v2_1_custom(adversarial: bool) -> LStarV21Scorecard {
         differential_ruler_12117: rul,
         post_d426_quantum_mcp_moq: qmm,
         jouledb_v040_and_366_grammars: jdb,
+        executable_molecules_24: exec_mols,
         all_lstar_v2_1_gates_admitted: all_ok,
     }
 }
@@ -1307,5 +1319,89 @@ mod tests {
         assert!(!adv.differential_ruler_12117.admitted);
         assert!(!adv.post_d426_quantum_mcp_moq.admitted);
         assert!(!adv.jouledb_v040_and_366_grammars.admitted);
+    }
+
+    #[test]
+    fn executable_lstar_compiler_runs_all_24_molecules_and_exercises_all_10_primitives() {
+        let rep = evaluate_24_lstar_molecules();
+        assert_eq!(rep.molecules_total, 24);
+        assert_eq!(rep.molecules_verified, 24, "{:?}", rep.records);
+        assert!(rep.all_10_primitives_exercised, "mask={}", rep.union_primitives_mask_hex);
+        assert_eq!(rep.union_primitives_mask_hex, "0x3ff");
+        assert!(rep.affine_double_use_statically_rejected);
+        assert!(rep.min_ast_nodes >= 4);
+        assert!(rep.max_ast_nodes >= rep.min_ast_nodes);
+        assert!(rep.mean_nodes_x100 > 800);
+        assert!(rep.total_small_step_transitions > 200);
+        assert!(rep.total_irreversible_erasures >= 3);
+    }
+
+    #[test]
+    fn affine_ownership_and_effect_rows_reject_double_move_aliasing_and_impure_pure_fn() {
+        // 1. Sequential double-move of linear capability rejected statically:
+        let e_dup = parse_lstar("(let (c (cap-new db)) (seq (cap-move c) (cap-move c)))").unwrap();
+        assert!(matches!(
+            typecheck_lstar(&e_dup),
+            Err(LStarTypeError::MovedLinearCapabilityReused { ref var }) if var == "c"
+        ));
+
+        // 2. Parallel capability aliasing in `(par ...)` rejected statically:
+        let e_par = parse_lstar("(let (c (cap-new gpu)) (par (cap-move c) (cap-move c)))").unwrap();
+        assert!(matches!(
+            typecheck_lstar(&e_par),
+            Err(LStarTypeError::ParallelCapabilityAliasing { ref var }) if var == "c"
+        ));
+
+        // 3. Moving a borrowed capability inside `cap-borrow` rejected statically:
+        let e_bor = parse_lstar("(let (c (cap-new fs)) (cap-borrow c (cap-move c)))").unwrap();
+        assert!(matches!(
+            typecheck_lstar(&e_bor),
+            Err(LStarTypeError::BorrowedCapabilityCannotBeMoved { ref var }) if var == "c"
+        ));
+
+        // 4. Moving an outer linear capability inside a loop body rejected statically:
+        let e_loop = parse_lstar(
+            "(let (c (cap-new net)) (loop 3 0 (acc i) (let (m (cap-move c)) (add acc 1))))",
+        )
+        .unwrap();
+        assert!(matches!(
+            typecheck_lstar(&e_loop),
+            Err(LStarTypeError::OuterLinearCapabilityCapturedOrMovedInClosureOrLoop { ref var }) if var == "c"
+        ));
+
+        // 5. Declaring `pure` lambda that mutates a `cell` (`state` effect) rejected statically:
+        let e_eff = parse_lstar("(lam (x : int) pure (let (r (cell x)) (set r 9)))").unwrap();
+        assert!(matches!(
+            typecheck_lstar(&e_eff),
+            Err(LStarTypeError::EffectRowViolation {
+                declared: EffectRow::PURE,
+                inferred,
+            }) if inferred == EffectRow::STATE
+        ));
+
+        // 6. Delimited algebraic effect handler discharges `alg` effect to `pure` and supports multi-shot resumption!
+        let e_multi = parse_lstar(
+            "(handle (add (perform choose 10 int) 5) (choose (v : int) (k : int) (add (app k v) (app k (mul v 2)))))",
+        )
+        .unwrap();
+        let chk = typecheck_lstar(&e_multi).unwrap();
+        assert!(chk.effect_row.is_pure());
+        let (val, met) = eval_lstar(&e_multi, 1_000).unwrap();
+        // (10 + 5) + (20 + 5) = 40!
+        assert_eq!(val, Value::Int(40));
+        assert!(met.steps > 10);
+
+        // 7. Fuel bound traps divergent fixpoint deterministically:
+        let e_div = parse_lstar("(app (fix omega (x : int) int pure (app omega x)) 0)").unwrap();
+        assert_eq!(
+            eval_lstar(&e_div, 25),
+            Err(LStarEvalError::FuelExhausted { steps: 25 })
+        );
+
+        // 8. Zero fabricated or non-hex SHA prefixes in `LSTAR_V2_1_16_GRAMMARS`:
+        for g in LSTAR_V2_1_16_GRAMMARS {
+            assert_eq!(g.pin_kind, "archetype_projection");
+            assert_eq!(g.source_pin_sha256_prefix, "unpinned");
+        }
     }
 }

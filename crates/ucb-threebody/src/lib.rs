@@ -986,26 +986,27 @@ pub struct ThreeBodyGrammarRow {
     pub mapped_nodes: u16,
     pub explicit_residuals: u16,
     pub footprint_u64: u64,
+    pub pin_kind: &'static str,
     pub source_pin_sha256_prefix: &'static str,
 }
 
 pub const THREEBODY_V2_16_GRAMMARS: [ThreeBodyGrammarRow; 16] = [
-    ThreeBodyGrammarRow { grammar_id: "qudit-weyl-z24", canonical_name: "Weyl-Qudit-SPD", family: "Quantum Qudit Dynamics", named_nodes_total: 42, mapped_nodes: 42, explicit_residuals: 0, footprint_u64: 0x9100_0045_0012_031b, source_pin_sha256_prefix: "1267ed6d3c003875" },
-    ThreeBodyGrammarRow { grammar_id: "otoc-brickwork-replica", canonical_name: "OTOC-1D-Replica", family: "Quantum Correlators", named_nodes_total: 38, mapped_nodes: 38, explicit_residuals: 0, footprint_u64: 0x9300_0045_0016_030b, source_pin_sha256_prefix: "6281fb4308ee768c" },
-    ThreeBodyGrammarRow { grammar_id: "glynn-boson-loss", canonical_name: "Boson-Glynn-Sampler", family: "Photonic Quantum", named_nodes_total: 36, mapped_nodes: 36, explicit_residuals: 0, footprint_u64: 0xd100_4041_0012_031a, source_pin_sha256_prefix: "53c4e8e94847ecf3" },
-    ThreeBodyGrammarRow { grammar_id: "apm-cpm-css", canonical_name: "PermMatrix-CSS", family: "Quantum LDPC Codes", named_nodes_total: 44, mapped_nodes: 44, explicit_residuals: 0, footprint_u64: 0x9500_0089_0902_0313, source_pin_sha256_prefix: "fafb0e07faac4f4c" },
-    ThreeBodyGrammarRow { grammar_id: "pelagos-mcnemar-harness", canonical_name: "Pelagos-Differential", family: "QEC Benchmarking", named_nodes_total: 31, mapped_nodes: 31, explicit_residuals: 0, footprint_u64: 0xb400_0081_0302_0312, source_pin_sha256_prefix: "94bce4abc265b283" },
-    ThreeBodyGrammarRow { grammar_id: "sampler-v2-calibration", canonical_name: "QPU-SamplerV2-Seal", family: "Quantum Providers", named_nodes_total: 34, mapped_nodes: 34, explicit_residuals: 0, footprint_u64: 0xb124_1f00_0080_130b, source_pin_sha256_prefix: "76c7d494f4908a23" },
-    ThreeBodyGrammarRow { grammar_id: "itu-t81-picture-dct2", canonical_name: "JPEG-T81-IDCT", family: "Media Invariants", named_nodes_total: 48, mapped_nodes: 48, explicit_residuals: 0, footprint_u64: 0x9120_0000_000c_0f8b, source_pin_sha256_prefix: "89f8953ac868e984" },
-    ThreeBodyGrammarRow { grammar_id: "wjl1-jam-ensemble", canonical_name: "WJL1-Jam-Clock", family: "MoQ Ensemble Audio", named_nodes_total: 39, mapped_nodes: 39, explicit_residuals: 0, footprint_u64: 0x9124_538b_0020_131b, source_pin_sha256_prefix: "c9e981c6be27a911" },
-    ThreeBodyGrammarRow { grammar_id: "moq-cmaf-live-egress", canonical_name: "MoQ-LiveEgress-Gap", family: "Media Transport", named_nodes_total: 37, mapped_nodes: 37, explicit_residuals: 0, footprint_u64: 0x9124_4353_0060_131a, source_pin_sha256_prefix: "59217b1be0258ca4" },
-    ThreeBodyGrammarRow { grammar_id: "jouledb-surf-trie", canonical_name: "SuRF-Louds-Filter", family: "Succinct Storage", named_nodes_total: 41, mapped_nodes: 41, explicit_residuals: 0, footprint_u64: 0x9120_0000_8b32_070b, source_pin_sha256_prefix: "1afbf4bcaefec7f0" },
-    ThreeBodyGrammarRow { grammar_id: "jouledb-pgm-index", canonical_name: "PGM-Piecewise-Index", family: "Learned Monotone Index", named_nodes_total: 35, mapped_nodes: 35, explicit_residuals: 0, footprint_u64: 0x9100_0000_0b32_071b, source_pin_sha256_prefix: "75969f207214eb01" },
-    ThreeBodyGrammarRow { grammar_id: "ieee-8023cz-optical-sto", canonical_name: "IEEE8023cz-Optical", family: "Automotive Optical", named_nodes_total: 43, mapped_nodes: 43, explicit_residuals: 0, footprint_u64: 0xb924_1b45_0088_131b, source_pin_sha256_prefix: "75969f20318df902" },
-    ThreeBodyGrammarRow { grammar_id: "voprf-rfc9497-zkpsi", canonical_name: "RFC9497-VOPRF-PSI", family: "Zero-Knowledge Crypto", named_nodes_total: 33, mapped_nodes: 33, explicit_residuals: 0, footprint_u64: 0xd124_3f00_0002_038b, source_pin_sha256_prefix: "c8b58e10acc49102" },
-    ThreeBodyGrammarRow { grammar_id: "wbsubg61-hoare-hitting", canonical_name: "WBSUBG61-Hoare-MHS", family: "Abductive Verification", named_nodes_total: 46, mapped_nodes: 46, explicit_residuals: 0, footprint_u64: 0xfd24_0000_3b30_171b, source_pin_sha256_prefix: "4170da5e3d868e03" },
-    ThreeBodyGrammarRow { grammar_id: "felleisen-macro-core", canonical_name: "Felleisen-Macro-IR", family: "Expressiveness Theory", named_nodes_total: 29, mapped_nodes: 29, explicit_residuals: 0, footprint_u64: 0x9100_0000_4800_4747, source_pin_sha256_prefix: "1d475861fellei91" },
-    ThreeBodyGrammarRow { grammar_id: "periodic-stack-gap-dsl", canonical_name: "PeriodicStack-265", family: "Hardware Gap Tensor", named_nodes_total: 40, mapped_nodes: 40, explicit_residuals: 0, footprint_u64: 0xb920_0045_1b02_078b, source_pin_sha256_prefix: "20260408stack265" },
+    ThreeBodyGrammarRow { grammar_id: "qudit-weyl-z24", canonical_name: "Weyl-Qudit-SPD", family: "Quantum Qudit Dynamics", named_nodes_total: 42, mapped_nodes: 42, explicit_residuals: 0, footprint_u64: 0x9100_0045_0012_031b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "otoc-brickwork-replica", canonical_name: "OTOC-1D-Replica", family: "Quantum Correlators", named_nodes_total: 38, mapped_nodes: 38, explicit_residuals: 0, footprint_u64: 0x9300_0045_0016_030b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "glynn-boson-loss", canonical_name: "Boson-Glynn-Sampler", family: "Photonic Quantum", named_nodes_total: 36, mapped_nodes: 36, explicit_residuals: 0, footprint_u64: 0xd100_4041_0012_031a, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "apm-cpm-css", canonical_name: "PermMatrix-CSS", family: "Quantum LDPC Codes", named_nodes_total: 44, mapped_nodes: 44, explicit_residuals: 0, footprint_u64: 0x9500_0089_0902_0313, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "pelagos-mcnemar-harness", canonical_name: "Pelagos-Differential", family: "QEC Benchmarking", named_nodes_total: 31, mapped_nodes: 31, explicit_residuals: 0, footprint_u64: 0xb400_0081_0302_0312, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "sampler-v2-calibration", canonical_name: "QPU-SamplerV2-Seal", family: "Quantum Providers", named_nodes_total: 34, mapped_nodes: 34, explicit_residuals: 0, footprint_u64: 0xb124_1f00_0080_130b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "itu-t81-picture-dct2", canonical_name: "JPEG-T81-IDCT", family: "Media Invariants", named_nodes_total: 48, mapped_nodes: 48, explicit_residuals: 0, footprint_u64: 0x9120_0000_000c_0f8b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "wjl1-jam-ensemble", canonical_name: "WJL1-Jam-Clock", family: "MoQ Ensemble Audio", named_nodes_total: 39, mapped_nodes: 39, explicit_residuals: 0, footprint_u64: 0x9124_538b_0020_131b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "moq-cmaf-live-egress", canonical_name: "MoQ-LiveEgress-Gap", family: "Media Transport", named_nodes_total: 37, mapped_nodes: 37, explicit_residuals: 0, footprint_u64: 0x9124_4353_0060_131a, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "jouledb-surf-trie", canonical_name: "SuRF-Louds-Filter", family: "Succinct Storage", named_nodes_total: 41, mapped_nodes: 41, explicit_residuals: 0, footprint_u64: 0x9120_0000_8b32_070b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "jouledb-pgm-index", canonical_name: "PGM-Piecewise-Index", family: "Learned Monotone Index", named_nodes_total: 35, mapped_nodes: 35, explicit_residuals: 0, footprint_u64: 0x9100_0000_0b32_071b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "ieee-8023cz-optical-sto", canonical_name: "IEEE8023cz-Optical", family: "Automotive Optical", named_nodes_total: 43, mapped_nodes: 43, explicit_residuals: 0, footprint_u64: 0xb924_1b45_0088_131b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "voprf-rfc9497-zkpsi", canonical_name: "RFC9497-VOPRF-PSI", family: "Zero-Knowledge Crypto", named_nodes_total: 33, mapped_nodes: 33, explicit_residuals: 0, footprint_u64: 0xd124_3f00_0002_038b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "wbsubg61-hoare-hitting", canonical_name: "WBSUBG61-Hoare-MHS", family: "Abductive Verification", named_nodes_total: 46, mapped_nodes: 46, explicit_residuals: 0, footprint_u64: 0xfd24_0000_3b30_171b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "felleisen-macro-core", canonical_name: "Felleisen-Macro-IR", family: "Expressiveness Theory", named_nodes_total: 29, mapped_nodes: 29, explicit_residuals: 0, footprint_u64: 0x9100_0000_4800_4747, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
+    ThreeBodyGrammarRow { grammar_id: "periodic-stack-gap-dsl", canonical_name: "PeriodicStack-265", family: "Hardware Gap Tensor", named_nodes_total: 40, mapped_nodes: 40, explicit_residuals: 0, footprint_u64: 0xb920_0045_1b02_078b, pin_kind: "archetype_projection", source_pin_sha256_prefix: "unpinned" },
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -1208,5 +1209,13 @@ mod tests {
         assert!(!adv.post_d412_quantum_qec.admitted);
         assert!(!adv.weyl_otoc_and_boson.admitted);
         assert!(!adv.dct2_surf_moq_and_grammars.admitted);
+    }
+
+    #[test]
+    fn zero_fabricated_or_non_hex_sha_pins_in_threebody_grammars() {
+        for g in THREEBODY_V2_16_GRAMMARS {
+            assert_eq!(g.pin_kind, "archetype_projection");
+            assert_eq!(g.source_pin_sha256_prefix, "unpinned");
+        }
     }
 }
