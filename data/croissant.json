@@ -284,7 +284,7 @@
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/treesitter-cst-conformance.json",
       "encodingFormat": "application/json",
       "name": "treesitter-cst-conformance.json",
-      "sha256": "dfb2c2aac0de66317ae88e0e5cca14a044f79169d81715d9a79100bd504bb47e"
+      "sha256": "85924c38efc4237d9394f6fcf89b390bf4e38ef3a84f61f3796fc26929afe6d5"
     },
     {
       "@id": "universal-coding-basis.wai",
@@ -293,11 +293,11 @@
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "03bfc43431bc93f5f367a0925507faf213d8fb8826769f70905a4dd83105f29f"
+      "sha256": "e89d13c1baaef164619ddc6149a3c6e2b6b94a834422145b56af33850ab35971"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "2.2.0"
+  "version": "2.3.0"
 }

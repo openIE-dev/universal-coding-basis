@@ -1329,7 +1329,7 @@ fn cmd_verify() -> Result<(), Box<dyn std::error::Error>> {
 
     let out = json!({
         "status": if ok { "VERIFIED_PASS" } else { "FAILED" },
-        "version": "2.2.0",
+        "version": "2.3.0",
         "crates_total": 27,
         "handoff_v1_8_realizability": {
             "landauer_limit_300k_yj_per_bit": LANDAUER_300K_YOCTOJOULES_PER_BIT,
@@ -2154,11 +2154,11 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let p_ts_conf = out_dir.join("treesitter-cst-conformance.json");
     fs::write(&p_ts_conf, serde_json::to_vec_pretty(&treesitter_report)?)?;
 
-    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v2.2.0)
+    // 9. `universal-coding-basis.wai` (`WAI1` Binary Envelope v2.3.0)
     let p_wai = out_dir.join("universal-coding-basis.wai");
     let wai_inner = serde_json::to_vec(&json!({
-        "format": "openie.wai1.universal-coding-basis.v22",
-        "version": "2.2.0",
+        "format": "openie.wai1.universal-coding-basis.v23",
+        "version": "2.3.0",
         "license": "Apache-2.0 OR MIT",
         "handoff_v1_8_realizability": &handoff_v1_8_payload,
         "bonding_arrive_v1_9_scorecard": &bonding_scorecard,
@@ -2335,7 +2335,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         },
         "@type": "Dataset",
         "name": "universal-coding-basis-n64",
-        "version": "2.2.0",
+        "version": "2.3.0",
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "url": "https://scholar.askdavidc.ai/nucleus",
         "codeRepository": "https://github.com/openIE-dev/universal-coding-basis",
@@ -2635,8 +2635,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     // 11. `manifest.json`
     let p_manifest = out_dir.join("manifest.json");
     let manifest = json!({
-        "schema": "openie.ucb.manifest.v22",
-        "version": "2.2.0",
+        "schema": "openie.ucb.manifest.v23",
+        "version": "2.3.0",
         "license": "Apache-2.0 OR MIT",
         "repository": "https://github.com/openIE-dev/universal-coding-basis",
         "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -2659,6 +2659,8 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "live_bonding_hub": "https://scholar.askdavidc.ai/bonding",
         "live_threebody_hub": "https://scholar.askdavidc.ai/threebody",
         "live_lstar_hub": "https://scholar.askdavidc.ai/lstar",
+        "live_liquid_hub": "https://scholar.askdavidc.ai/liquid",
+        "live_treesitter_hub": "https://scholar.askdavidc.ai/treesitter",
         "counts": {
             "nucleus_atoms": 64,
             "crates_total": 27,
@@ -2794,7 +2796,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v2.2.0 (27 Crates · 366 Measured Grammars + 411-Grammar Tree-Sitter CST Census + ucb-liquid Lambda* Universal Channel Formula, LIQB1 Fluid Binary & Clockless NCL Silicon) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v2.3.0 (27 Crates · 366 Measured Grammars + 411-Grammar Tree-Sitter CST Census + @sense 7-Carrier Liquid Channels + Computational RAID) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

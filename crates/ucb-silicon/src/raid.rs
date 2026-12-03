@@ -268,14 +268,14 @@ pub fn verify_matmul_freivalds_fp61(
 
     // 1. w = B * r (mod p)  [k * n muls]
     let mut w = vec![0u64; k];
-    for row in 0..k {
+    for (row, w_row) in w.iter_mut().enumerate().take(k) {
         let mut acc = 0u64;
         let base = row * n;
         for col in 0..n {
             let prod = fp61_mul(fp61_from_i64(b[base + col]), r[col]);
             acc = fp61_add(acc, prod);
         }
-        w[row] = acc;
+        *w_row = acc;
     }
 
     // 2. Compare (A * w)_i vs (C * r)_i row by row [m * k + m * n muls]
@@ -423,9 +423,9 @@ fn lagrange_interp_4_at(xs: &[u64; 4], ys: &[u64; 4], target_x: u64) -> u64 {
         }
     }
     let mut sum = 0u64;
-    for j in 0..4 {
+    for (j, &y_j) in ys.iter().enumerate().take(4) {
         let w = lagrange_basis_k4_fp61(xs, j, target_x);
-        sum = fp61_add(sum, fp61_mul(ys[j], w));
+        sum = fp61_add(sum, fp61_mul(y_j, w));
     }
     sum
 }

@@ -1,6 +1,6 @@
 {
   "schema": "openie.ucb.treesitter-cst-conformance.v1",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "crates_total": 27,
   "forbid_unsafe_enforced": true,
   "linked_c_grammars_count": 6,

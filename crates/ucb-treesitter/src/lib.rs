@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-//! `ucb-treesitter` (`v2.2.0` · Workspace Crate #27):
+//! `ucb-treesitter` (`v2.3.0` · Workspace Crate #27):
 //! Real Tree-sitter Concrete Syntax Tree (CST) Ingestion, Homomorphic `N64` `BondWord(u32)` &
 //! `L*_φ` (`P0..P9`) Lowering across `6` Upstream C Grammars (`Rust`, `Python`, `C`,
 //! `JavaScript`, `Go`, `Bash`), and Reproducible `411`-Grammar `node-types.json` Census Verifier.
@@ -925,10 +925,10 @@ fn lower_cst_via_cursor(
         loop {
             let sub = lower_cst_via_cursor(lang, cursor, depth + 1, acc)?;
             child_fp |= sub.footprint_u64;
-            if let Some(bt) = sub.bond_term {
-                if child_bonds.last() != Some(&bt) {
-                    child_bonds.push(bt);
-                }
+            if let Some(bt) = sub.bond_term
+                && child_bonds.last() != Some(&bt)
+            {
+                child_bonds.push(bt);
             }
             if let Some(sx) = sub.lstar_sexpr {
                 // Cap wide literal/statement lists to keep S-expression skeleton concise while
@@ -2112,7 +2112,7 @@ pub fn verify_node_types_corpus() -> Result<TreesitterConformanceReport, CstErro
 
     Ok(TreesitterConformanceReport {
         schema: String::from("openie.ucb.treesitter-cst-conformance.v1"),
-        version: String::from("2.2.0"),
+        version: String::from("2.3.0"),
         crates_total: 27,
         forbid_unsafe_enforced: true,
         linked_c_grammars_count: SupportedLang::ALL.len(),

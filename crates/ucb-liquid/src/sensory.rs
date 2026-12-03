@@ -212,7 +212,7 @@ impl SensoryChannelTier {
         self.ern_veto
             && self
                 .latency_ms
-                .map_or(true, |ms| (50..=250).contains(&ms))
+                .is_none_or(|ms| (50..=250).contains(&ms))
     }
 
     /// Returns `true` when latency falls strictly inside the canonical `80..=150 ms` human `ERN` band.
@@ -609,28 +609,28 @@ pub fn reconstruct_sensory_intent(
     }
 
     // 2. Continuous BioelectricSomatic (`sEMG`) proportional grip control:
-    if sense.carrier == SensoryCarrierClass::BioelectricSomatic {
-        if let Some(force_mn) = sense.force_mn {
-            let stiffness = sense.stiffness_permille.unwrap_or(500);
-            let target_id = sense
-                .target
-                .clone()
-                .unwrap_or_else(|| "obj#active_grasp".to_string());
-            let action = ReconstructedAction::ContinuousProportionalGrip {
-                object_id: target_id,
-                force_mn,
-                stiffness_permille: stiffness,
-            };
-            return finalize_intent(
-                sense.carrier,
-                action,
-                (1, 0),
-                IntentPhase::Affirmed,
-                1,
-                effective_need,
-                &context.active_room_id,
-            );
-        }
+    if sense.carrier == SensoryCarrierClass::BioelectricSomatic
+        && let Some(force_mn) = sense.force_mn
+    {
+        let stiffness = sense.stiffness_permille.unwrap_or(500);
+        let target_id = sense
+            .target
+            .clone()
+            .unwrap_or_else(|| "obj#active_grasp".to_string());
+        let action = ReconstructedAction::ContinuousProportionalGrip {
+            object_id: target_id,
+            force_mn,
+            stiffness_permille: stiffness,
+        };
+        return finalize_intent(
+            sense.carrier,
+            action,
+            (1, 0),
+            IntentPhase::Affirmed,
+            1,
+            effective_need,
+            &context.active_room_id,
+        );
     }
 
     // 3. Resolve primary visible scene object via 3D ray intersection (or explicit target tag when ray omitted):
@@ -716,27 +716,27 @@ pub fn reconstruct_sensory_intent(
                 &context.active_room_id,
             );
         }
-        if primary.is_closed_container {
-            if let Some(inner) = scene.objects.iter().find(|child| {
+        if primary.is_closed_container
+            && let Some(inner) = scene.objects.iter().find(|child| {
                 child.parent_container_id.as_deref() == Some(primary.object_id.as_str())
                     && child.satisfies_needs.contains(&effective_need)
-            }) && let Some(ref_kind) = inner.referent_kind
-            {
-                return finalize_intent(
-                    sense.carrier,
-                    ReconstructedAction::OpenAndRetrieve {
-                        container: cont_kind,
-                        referent: ref_kind,
-                        container_id: primary.object_id.clone(),
-                        referent_id: inner.object_id.clone(),
-                    },
-                    (1, 0),
-                    IntentPhase::Affirmed,
-                    1,
-                    effective_need,
-                    &context.active_room_id,
-                );
-            }
+            })
+            && let Some(ref_kind) = inner.referent_kind
+        {
+            return finalize_intent(
+                sense.carrier,
+                ReconstructedAction::OpenAndRetrieve {
+                    container: cont_kind,
+                    referent: ref_kind,
+                    container_id: primary.object_id.clone(),
+                    referent_id: inner.object_id.clone(),
+                },
+                (1, 0),
+                IntentPhase::Affirmed,
+                1,
+                effective_need,
+                &context.active_room_id,
+            );
         }
     }
 
@@ -799,16 +799,16 @@ fn finalize_intent(
         } => {
             h.update(b"proportional_grip:");
             h.update(object_id.as_bytes());
-            h.update(&force_mn.to_le_bytes());
-            h.update(&stiffness_permille.to_le_bytes());
+            h.update(force_mn.to_le_bytes());
+            h.update(stiffness_permille.to_le_bytes());
         }
         ReconstructedAction::VetoedByBiologicalErn {
             latency_ms,
             epist_rails,
         } => {
             h.update(b"ern_veto:");
-            h.update(&latency_ms.to_le_bytes());
-            h.update(&[epist_rails.0, epist_rails.1]);
+            h.update(latency_ms.to_le_bytes());
+            h.update([epist_rails.0, epist_rails.1]);
         }
         ReconstructedAction::Unresolved { reason } => {
             h.update(b"unresolved:");
@@ -983,14 +983,15 @@ pub fn evaluate_point_and_context_suite() -> PointAndContextSuiteReport {
     let mut carriers_seen = alloc::collections::BTreeSet::new();
 
     // Family A (8 trials): Container Deixis across multi-container scenes
-    let container_specs: [(
-        &str,
+    type ContainerTrialSpec<'a> = (
+        &'a str,
         ContainerKind,
-        &str,
+        &'a str,
         ReferentKind,
         Need,
         (i32, i32, i32),
-    ); 8] = [
+    );
+    let container_specs: [ContainerTrialSpec<'_>; 8] = [
         (
             "cupboard",
             ContainerKind::Cupboard,

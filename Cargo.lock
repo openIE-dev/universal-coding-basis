@@ -380,7 +380,7 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
 name = "ucb-arrive"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -392,7 +392,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-blueprint"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -402,7 +402,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-cleanroom"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -412,7 +412,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-cli"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -448,7 +448,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-core"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -457,7 +457,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-cospan"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -467,7 +467,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-crucible"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "ucb-core",
@@ -475,7 +475,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-dreaming"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -484,7 +484,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-fabric"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -494,7 +494,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-factory"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -508,7 +508,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-flight"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -519,7 +519,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-form"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "sha2",
@@ -527,7 +527,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-hourglass"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "sha2",
@@ -535,7 +535,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-kepler"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -543,7 +543,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-legacy"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -553,7 +553,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-liquid"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -565,7 +565,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-lstar"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -574,7 +574,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-omni"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -582,7 +582,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-quantum"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -592,7 +592,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-silicon"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -602,7 +602,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-standards"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -613,7 +613,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-substrate"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -625,7 +625,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-surface"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -635,7 +635,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-sweep"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "ucb-core",
@@ -643,7 +643,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-threebody"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -652,7 +652,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-treesitter"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",
@@ -671,7 +671,7 @@ dependencies = [
 
 [[package]]
 name = "ucb-vcs"
-version = "2.2.0"
+version = "2.3.0"
 dependencies = [
  "blake3",
  "serde",

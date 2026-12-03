@@ -246,9 +246,9 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "54623bbafb4a0a146b0d289096b0b64b705f9742f2c21f8002c219c8290cd789",
+      "blake3": "3415c98e891f5fd9a1cee911c47c2288650443acf9b4166a92e0cbe1a3fadb6d",
       "bytes": 10919,
-      "sha256": "e6b8f05c1c891a468b61da39683125df281b7eb4b6cb87b8075846baca061b8f"
+      "sha256": "06eacd86ea3b94fc63260ac94f76ca7d736622fc71c22ad9134ff4ddb3e11bee"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -271,14 +271,14 @@
       "sha256": "27dd1db4a45c9f97faebe6bc5a8c8a23ac5cba9c8470a2e73206164097fa547f"
     },
     "treesitter-cst-conformance.json": {
-      "blake3": "8c90936aed6ecdbf803c856eae93ddb81e6b3fde48b1da31252f661f874d73f8",
+      "blake3": "1db4a7d19f7902078c14094a5733b08a64849afbef28b71441cdccdfe7ef52e4",
       "bytes": 32900,
-      "sha256": "dfb2c2aac0de66317ae88e0e5cca14a044f79169d81715d9a79100bd504bb47e"
+      "sha256": "85924c38efc4237d9394f6fcf89b390bf4e38ef3a84f61f3796fc26929afe6d5"
     },
     "universal-coding-basis.wai": {
-      "blake3": "515c956af66626ffaf3dc9c6f5f5ebd8111256cd33fdf09b4e2630cb878c6712",
+      "blake3": "5e9174a0e22cd655819ce0474f76b09308942379d54d0e4bccc723a65ee3cff6",
       "bytes": 574545,
-      "sha256": "03bfc43431bc93f5f367a0925507faf213d8fb8826769f70905a4dd83105f29f"
+      "sha256": "e89d13c1baaef164619ddc6149a3c6e2b6b94a834422145b56af33850ab35971"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
@@ -377,6 +377,7 @@
   "live_form_hub": "https://scholar.askdavidc.ai/form",
   "live_hourglass_hub": "https://scholar.askdavidc.ai/hourglass",
   "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
+  "live_liquid_hub": "https://scholar.askdavidc.ai/liquid",
   "live_lstar_hub": "https://scholar.askdavidc.ai/lstar",
   "live_omni_hub": "https://scholar.askdavidc.ai/omni",
   "live_quantum_hub": "https://scholar.askdavidc.ai/quantum",
@@ -386,8 +387,9 @@
   "live_substrate_hub": "https://scholar.askdavidc.ai/substrate",
   "live_surface_hub": "https://scholar.askdavidc.ai/surface",
   "live_threebody_hub": "https://scholar.askdavidc.ai/threebody",
+  "live_treesitter_hub": "https://scholar.askdavidc.ai/treesitter",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v22",
-  "version": "2.2.0"
+  "schema": "openie.ucb.manifest.v23",
+  "version": "2.3.0"
 }
