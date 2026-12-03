@@ -135,6 +135,21 @@
       "bytes": 3082,
       "sha256": "67f56fb600280c43f9e4063de69f9943ebd0f31aa11429930f1cd89994f41ef3"
     },
+    "lstar-floors-and-falsifiers.jsonl": {
+      "blake3": "1e458ecdce31e69df11f4af282aad3d199a27729da1611c8b4d3855b785326b6",
+      "bytes": 16239,
+      "sha256": "77644490f29e6932dc37bbe417ae7604eebc6d9551bfd3a3822fa571e2f097f6"
+    },
+    "lstar-grammars-16.jsonl": {
+      "blake3": "43a318cafecb7a8876e02ce77e4ddbe67e4f724e74d502ab8bdc7280f3dc2049",
+      "bytes": 4595,
+      "sha256": "f02d2918d5dddc4a42c396b64628f78cb0bd5c3901c3a94d1284d76226cf79d0"
+    },
+    "lstar-v2-1-conformance.json": {
+      "blake3": "eb238b28f1fc334d18ba2c8fe504348df769546e31548af63b687b059788de3e",
+      "bytes": 10606,
+      "sha256": "0ac747293a9bc519eb6e20d4413d51edcdce9b7cd318afd304d76ccb21d2530a"
+    },
     "molecules-24.jsonl": {
       "blake3": "ec97989c5e22e8450c1f1617639b79d3acee4e848056bafe13cd09b09cf261bd",
       "bytes": 25584,
@@ -196,9 +211,9 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "2ba395da6b97b34cb35816c72db153b81f896a73124da48652557733e31eeacd",
+      "blake3": "4e82f61eea3de48603f2ac4387be148f8a3328e5006f43af39ec214583c267ba",
       "bytes": 10919,
-      "sha256": "05cc235a2bee98a4ccaed8b7ed1f34cc1592898e4cc579deadde33b1747e2000"
+      "sha256": "415e9deae12345d0c97bbc3d340266c3dc858cc96146a5b219035c7735994705"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -221,9 +236,9 @@
       "sha256": "497504ec9fe5cb1eeff58b84b243ada90fe7e091d3ebd38cc2354beafb5a9423"
     },
     "universal-coding-basis.wai": {
-      "blake3": "a5bf440f6ec3c193408a06f987277aa271370de69b4fce63004a7b3a2e50b54b",
-      "bytes": 478128,
-      "sha256": "bb86d55582e5741cd6a6909c250d41f77f2db15390c9e2ed3f700958ff7a8e93"
+      "blake3": "0790972c79fbb1135fd3df2d54a39faabe86f632d7239a8ba056590116b41df8",
+      "bytes": 502798,
+      "sha256": "eb4037ee4ec17b8163de85ed7fab8646e30408ab2242d07c3fc6430abdf2a7e0"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
@@ -249,7 +264,7 @@
     "cleanroom_soc2_controls_verified": 8,
     "constellation_catalogued_languages": 12117,
     "constellation_measured_grammars": 270,
-    "crates_total": 24,
+    "crates_total": 25,
     "dark_campaign_steps": 1000,
     "flight_day30_incidents_auto_healed": 4,
     "flight_systems_audited": 18,
@@ -268,6 +283,7 @@
     "measured_grammars_v1_7_total": 318,
     "measured_grammars_v1_9_total": 334,
     "measured_grammars_v2_0_total": 350,
+    "measured_grammars_v2_1_total": 366,
     "molecules_spanned_bits": 64,
     "mutants_generated": 512,
     "mutants_killed": 512,
@@ -316,6 +332,7 @@
   "live_form_hub": "https://scholar.askdavidc.ai/form",
   "live_hourglass_hub": "https://scholar.askdavidc.ai/hourglass",
   "live_kepler_hub": "https://scholar.askdavidc.ai/kepler",
+  "live_lstar_hub": "https://scholar.askdavidc.ai/lstar",
   "live_omni_hub": "https://scholar.askdavidc.ai/omni",
   "live_quantum_hub": "https://scholar.askdavidc.ai/quantum",
   "live_scholar_hub": "https://scholar.askdavidc.ai/nucleus",
@@ -326,6 +343,6 @@
   "live_threebody_hub": "https://scholar.askdavidc.ai/threebody",
   "live_vcs_hub": "https://scholar.askdavidc.ai/vcs",
   "repository": "https://github.com/openIE-dev/universal-coding-basis",
-  "schema": "openie.ucb.manifest.v20",
-  "version": "2.0.0"
+  "schema": "openie.ucb.manifest.v21",
+  "version": "2.1.0"
 }

@@ -1,0 +1,14 @@
+[package]
+name = "ucb-lstar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "25th-Crate Formulaic Language Ideal & UCB v2.1.0 Kernel: candidate L*_phi Fixed-Point Solver across 8 Computational Floors, Wave-1 21-Track Convergence (S1, S10 IDL-F1..F12, S11 5-IR LLVM/MLIR/Wasm/SPIR-V/eBPF, S16 M5 Max macmon + RAPL Fleet Energy, S21 Energy-Landscape Settle), 12,117-Language Differential Ruler (U, O, R; 7 Readiness Gates & 7 Reconciliation Items), Post-D426 Quantum qldpc::reseed + MegaQuOp QPU Energy + MCP Root-Handle Confinement, JouleDB v0.40 FastLanes-1024 + PLZ23+SEEK + SKY130A CMTI & 366-Grammar Kernel (#![no_std], #![forbid(unsafe_code)])."
+
+[dependencies]
+serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+ucb-core = { workspace = true }
+
+[dev-dependencies]
+serde_json.workspace = true

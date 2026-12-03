@@ -9,6 +9,10 @@ use serde::{Deserialize, Serialize};
 pub const CATALOGUED_UNIVERSE_TOTAL: usize = 12_117;
 pub const CONSTELLATION_RENDERED_NODES_TOTAL: usize = 12_067;
 pub const MEASURED_GRAMMARS_TOTAL: usize = 270;
+/// Historical Census v1 Tree-sitter AST node-name snapshot at `theta ~= 8.8%` on `G1` (`21/240` grammars;
+/// `45 +- 1` at `theta = 25%`). Kept strictly as the `census_v1` mapping baseline and Shannon entropy
+/// denominator; retired as a "universal/derived" headline in favor of `N64` (`64` compiler-IR generators)
+/// and `candidate L*_phi` (`crates/ucb-lstar`).
 pub const UNIVERSAL_CONSTRUCTS_TOTAL: usize = 131;
 pub const CLEANROOM_CORE_CONSTRUCTS_TOTAL: usize = 133;
 pub const PERIMETER_CONSTRUCTS_3: [&str; 3] = ["Unknown", "Intent", "Complexity-Status"];

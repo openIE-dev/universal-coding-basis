@@ -207,17 +207,35 @@
       "sha256": "c7655aea27a1b7c627998970d644477c45698d58fdb487d23c47ec52ff2f42eb"
     },
     {
+      "@id": "lstar-floors-and-falsifiers.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "16239",
+      "contentUrl": "https://scholar.askdavidc.ai/api/lstar/floors-and-falsifiers.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "lstar-floors-and-falsifiers.jsonl",
+      "sha256": "77644490f29e6932dc37bbe417ae7604eebc6d9551bfd3a3822fa571e2f097f6"
+    },
+    {
+      "@id": "lstar-grammars-16.jsonl",
+      "@type": "cr:FileObject",
+      "contentSize": "4595",
+      "contentUrl": "https://scholar.askdavidc.ai/api/lstar/grammars-16.jsonl",
+      "encodingFormat": "application/jsonl",
+      "name": "lstar-grammars-16.jsonl",
+      "sha256": "f02d2918d5dddc4a42c396b64628f78cb0bd5c3901c3a94d1284d76226cf79d0"
+    },
+    {
       "@id": "universal-coding-basis.wai",
       "@type": "cr:FileObject",
-      "contentSize": "478128",
+      "contentSize": "502798",
       "contentUrl": "https://scholar.askdavidc.ai/api/nucleus/basis.wai",
       "encodingFormat": "application/vnd.wai",
       "name": "universal-coding-basis.wai",
-      "sha256": "bb86d55582e5741cd6a6909c250d41f77f2db15390c9e2ed3f700958ff7a8e93"
+      "sha256": "eb4037ee4ec17b8163de85ed7fab8646e30408ab2242d07c3fc6430abdf2a7e0"
     }
   ],
   "license": "https://spdx.org/licenses/Apache-2.0.html",
   "name": "universal-coding-basis-n64",
   "url": "https://scholar.askdavidc.ai/nucleus",
-  "version": "2.0.0"
+  "version": "2.1.0"
 }
