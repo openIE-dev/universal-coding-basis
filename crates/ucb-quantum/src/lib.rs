@@ -1576,7 +1576,7 @@ fn prove_clause_rup_dpll(
         .find(|v| !assignment.contains_key(v));
 
     if chosen_var.is_none() {
-        'outer: for &(_, ref cl) in live_clauses.iter() {
+        'outer: for (_, cl) in live_clauses.iter() {
             let mut sat = false;
             let mut first_unassigned = None;
             for &cl_lit in cl {

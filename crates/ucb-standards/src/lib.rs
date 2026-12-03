@@ -923,7 +923,7 @@ pub fn sha512_rfc8032(chunks: &[&[u8]]) -> [u8; 64] {
     padded.extend_from_slice(&bit_len.to_be_bytes());
 
     let mut state = H512;
-    for blk in padded.chunks_exact(128) {
+    for blk in padded.as_chunks::<128>().0 {
         let mut w = [0u64; 80];
         for (i, slot) in w.iter_mut().take(16).enumerate() {
             let off = i * 8;
