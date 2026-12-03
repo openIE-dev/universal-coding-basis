@@ -77,8 +77,9 @@ use ucb_kepler::{
 };
 use ucb_legacy::{lift_legacy_source, run_legacy_modernization_benchmark};
 use ucb_liquid::{
-    GLOBAL_LIQUID_TRADITIONS, RigidSurfaceLang, build_sample_warehouse_clutch,
-    crystallize_to_solid, encode_liqb1, lower_to_liqb1, parse_liq_score, project_to_rigid_1d,
+    GLOBAL_LIQUID_WITNESS_WORKS, RigidSurfaceLang, crystallize_to_solid,
+    derive_universal_liquid_basis, emit_liqb1_ncl_systemverilog, encode_liqb1, lower_to_liqb1,
+    parse_liq_score, project_to_rigid_1d, verify_causal_non_histogram_index,
     verify_liquid_v2_2_suite,
 };
 use ucb_omni::{
@@ -1029,25 +1030,30 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .unwrap_or_else(|| PathBuf::from("data"));
             fs::create_dir_all(&out_dir)?;
             let rep = verify_liquid_v2_2_suite(false);
-            let clutch = build_sample_warehouse_clutch();
+            let formula = derive_universal_liquid_basis(GLOBAL_LIQUID_WITNESS_WORKS, 0);
+            let causal_idx = verify_causal_non_histogram_index();
+            let ncl_sv = emit_liqb1_ncl_systemverilog("liqb1_ref");
             fs::write(
                 out_dir.join("liquid-v2-2-conformance.json"),
                 serde_json::to_vec_pretty(&rep)?,
             )?;
-            let mut tf = fs::File::create(out_dir.join("liquid-global-traditions-8.jsonl"))?;
-            for t in GLOBAL_LIQUID_TRADITIONS {
-                writeln!(tf, "{}", serde_json::to_string(t)?)?;
+            let mut wf = fs::File::create(out_dir.join("liquid-global-witness-works.jsonl"))?;
+            for w in GLOBAL_LIQUID_WITNESS_WORKS {
+                writeln!(wf, "{}", serde_json::to_string(w)?)?;
             }
-            let mut cf = fs::File::create(out_dir.join("scholar-liquid-warehouse-clutch.jsonl"))?;
-            for c in &clutch {
-                writeln!(cf, "{}", serde_json::to_string(c)?)?;
-            }
+            fs::write(
+                out_dir.join("causal-channel-index-benchmark.json"),
+                serde_json::to_vec_pretty(&causal_idx)?,
+            )?;
+            fs::write(out_dir.join("liqb1-ncl-fluid-alu.sv"), &ncl_sv)?;
             println!(
                 "{}",
                 serde_json::to_string_pretty(&json!({
                     "exported_dir": out_dir.display().to_string(),
-                    "traditions": GLOBAL_LIQUID_TRADITIONS.len(),
-                    "warehouse_clutch_records": clutch.len(),
+                    "formula_rank": formula.derived_minimal_rank,
+                    "partition_invariant_all_counts": formula.partition_invariant_all_counts,
+                    "global_witness_works": GLOBAL_LIQUID_WITNESS_WORKS.len(),
+                    "causal_index_records": causal_idx.len(),
                     "all_liquid_gates_admitted": rep.all_liquid_gates_admitted,
                 }))?
             );
@@ -1958,28 +1964,28 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     if !liquid_scorecard.all_liquid_gates_admitted {
         return Err("Refusing dataset export: ucb-liquid v2.2.0 gate failed".into());
     }
-    let liquid_clutch = build_sample_warehouse_clutch();
-    let p_liq_trad = out_dir.join("liquid-global-traditions-8.jsonl");
+    let liquid_formula = derive_universal_liquid_basis(GLOBAL_LIQUID_WITNESS_WORKS, 0);
+    let liquid_causal_idx = verify_causal_non_histogram_index();
+    let liquid_ncl_sv = emit_liqb1_ncl_systemverilog("liqb1_ref");
+    let p_liq_wit = out_dir.join("liquid-global-witness-works.jsonl");
     {
-        let mut f = fs::File::create(&p_liq_trad)?;
-        for row in GLOBAL_LIQUID_TRADITIONS {
+        let mut f = fs::File::create(&p_liq_wit)?;
+        for row in GLOBAL_LIQUID_WITNESS_WORKS {
             writeln!(f, "{}", serde_json::to_string(row)?)?;
         }
     }
-    let p_liq_clutch = out_dir.join("scholar-liquid-warehouse-clutch.jsonl");
-    {
-        let mut f = fs::File::create(&p_liq_clutch)?;
-        for row in &liquid_clutch {
-            writeln!(f, "{}", serde_json::to_string(row)?)?;
-        }
-    }
+    let p_liq_cidx = out_dir.join("causal-channel-index-benchmark.json");
+    fs::write(&p_liq_cidx, serde_json::to_vec_pretty(&liquid_causal_idx)?)?;
+    let p_liq_sv = out_dir.join("liqb1-ncl-fluid-alu.sv");
+    fs::write(&p_liq_sv, &liquid_ncl_sv)?;
     let p_liq_conf = out_dir.join("liquid-v2-2-conformance.json");
     fs::write(
         &p_liq_conf,
         serde_json::to_vec_pretty(&json!({
             "liquid_v2_2_scorecard": &liquid_scorecard,
-            "global_traditions_8": GLOBAL_LIQUID_TRADITIONS,
-            "scholar_warehouse_clutch": &liquid_clutch,
+            "universal_channel_formula": &liquid_formula,
+            "global_witness_works_count": GLOBAL_LIQUID_WITNESS_WORKS.len(),
+            "causal_channel_index_records": &liquid_causal_idx,
         }))?,
     )?;
 
@@ -1994,8 +2000,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
         "threebody_v2_0_scorecard": &threebody_scorecard,
         "lstar_v2_1_scorecard": &lstar_scorecard,
         "liquid_v2_2_scorecard": &liquid_scorecard,
-        "liquid_global_traditions_8": GLOBAL_LIQUID_TRADITIONS,
-        "scholar_liquid_warehouse_clutch": &liquid_clutch,
+        "liquid_universal_formula": &liquid_formula,
+        "liquid_global_witness_works": GLOBAL_LIQUID_WITNESS_WORKS,
+        "causal_channel_index_records": &liquid_causal_idx,
         "lstar_floors_and_falsifiers": &lstar_ledger_rows,
         "lstar_v2_1_16_grammars": &LSTAR_V2_1_16_GRAMMARS,
         "landauer_v3_40_cohort": &LANDAUER_V3_40_COHORT,
@@ -2136,8 +2143,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let lsl_bytes = fs::read(&p_lstar_ledger)?;
     let lsg_bytes = fs::read(&p_ls_grammars)?;
     let lsc_bytes = fs::read(&p_lstar_conf)?;
-    let lqt_bytes = fs::read(&p_liq_trad)?;
-    let lqc_bytes = fs::read(&p_liq_clutch)?;
+    let lqw_bytes = fs::read(&p_liq_wit)?;
+    let lqc_idx_bytes = fs::read(&p_liq_cidx)?;
+    let lq_sv_bytes = fs::read(&p_liq_sv)?;
     let lqf_bytes = fs::read(&p_liq_conf)?;
     let sha256_hex = |b: &[u8]| -> String {
         let mut h = Sha256::new();
@@ -2377,21 +2385,29 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             },
             {
                 "@type": "cr:FileObject",
-                "@id": "liquid-global-traditions-8.jsonl",
-                "name": "liquid-global-traditions-8.jsonl",
-                "contentUrl": "https://research.openie.dev/data/liquid-language/global-8-traditions-matrix.json",
+                "@id": "liquid-global-witness-works.jsonl",
+                "name": "liquid-global-witness-works.jsonl",
+                "contentUrl": "https://research.openie.dev/data/liquid-language/global-witness-corpus.json",
                 "encodingFormat": "application/jsonl",
-                "contentSize": lqt_bytes.len().to_string(),
-                "sha256": sha256_hex(&lqt_bytes)
+                "contentSize": lqw_bytes.len().to_string(),
+                "sha256": sha256_hex(&lqw_bytes)
             },
             {
                 "@type": "cr:FileObject",
-                "@id": "scholar-liquid-warehouse-clutch.jsonl",
-                "name": "scholar-liquid-warehouse-clutch.jsonl",
-                "contentUrl": "https://research.openie.dev/data/liquid-language/scholar-clutch-warehouse.json",
-                "encodingFormat": "application/jsonl",
-                "contentSize": lqc_bytes.len().to_string(),
-                "sha256": sha256_hex(&lqc_bytes)
+                "@id": "causal-channel-index-benchmark.json",
+                "name": "causal-channel-index-benchmark.json",
+                "contentUrl": "https://research.openie.dev/data/liquid-language/causal-channel-index-benchmark.json",
+                "encodingFormat": "application/json",
+                "contentSize": lqc_idx_bytes.len().to_string(),
+                "sha256": sha256_hex(&lqc_idx_bytes)
+            },
+            {
+                "@type": "cr:FileObject",
+                "@id": "liqb1-ncl-fluid-alu.sv",
+                "name": "liqb1-ncl-fluid-alu.sv",
+                "encodingFormat": "text/plain",
+                "contentSize": lq_sv_bytes.len().to_string(),
+                "sha256": sha256_hex(&lq_sv_bytes)
             },
             {
                 "@type": "cr:FileObject",
@@ -2545,8 +2561,9 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
             "lstar-floors-and-falsifiers.jsonl": { "bytes": lsl_bytes.len(), "blake3": blake3::hash(&lsl_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsl_bytes) },
             "lstar-grammars-16.jsonl": { "bytes": lsg_bytes.len(), "blake3": blake3::hash(&lsg_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsg_bytes) },
             "lstar-v2-1-conformance.json": { "bytes": lsc_bytes.len(), "blake3": blake3::hash(&lsc_bytes).to_hex().to_string(), "sha256": sha256_hex(&lsc_bytes) },
-            "liquid-global-traditions-8.jsonl": { "bytes": lqt_bytes.len(), "blake3": blake3::hash(&lqt_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqt_bytes) },
-            "scholar-liquid-warehouse-clutch.jsonl": { "bytes": lqc_bytes.len(), "blake3": blake3::hash(&lqc_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqc_bytes) },
+            "liquid-global-witness-works.jsonl": { "bytes": lqw_bytes.len(), "blake3": blake3::hash(&lqw_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqw_bytes) },
+            "causal-channel-index-benchmark.json": { "bytes": lqc_idx_bytes.len(), "blake3": blake3::hash(&lqc_idx_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqc_idx_bytes) },
+            "liqb1-ncl-fluid-alu.sv": { "bytes": lq_sv_bytes.len(), "blake3": blake3::hash(&lq_sv_bytes).to_hex().to_string(), "sha256": sha256_hex(&lq_sv_bytes) },
             "liquid-v2-2-conformance.json": { "bytes": lqf_bytes.len(), "blake3": blake3::hash(&lqf_bytes).to_hex().to_string(), "sha256": sha256_hex(&lqf_bytes) },
             "thor-ina3221-shunt-receipts.json": { "bytes": thr_bytes.len(), "blake3": blake3::hash(&thr_bytes).to_hex().to_string(), "sha256": sha256_hex(&thr_bytes) },
             "basis-optimality.lean": { "bytes": lnm_bytes.len(), "blake3": blake3::hash(&lnm_bytes).to_hex().to_string(), "sha256": sha256_hex(&lnm_bytes) },
@@ -2558,7 +2575,7 @@ fn cmd_export(out_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     fs::write(&p_manifest, serde_json::to_vec_pretty(&manifest)?)?;
 
     println!(
-        "Exported Universal Coding Basis v2.2.0 (26 Crates · 366 Measured Grammars + ucb-liquid 5-Tier Liquid Language & LIQB1 Fluid Binary + Scholar Warehouse Clutch) to {} ({} B WAI1)",
+        "Exported Universal Coding Basis v2.2.0 (26 Crates · 366 Measured Grammars + ucb-liquid Lambda* Universal Channel Formula, LIQB1 Fluid Binary & Clockless NCL Silicon) to {} ({} B WAI1)",
         out_dir.display(),
         wai_bytes.len()
     );

@@ -30,6 +30,11 @@
       "bytes": 25497,
       "sha256": "041d9a82d21c5a40b5228af67dac4b8cebd6845cbd613ba450fc1d05b8ae5d64"
     },
+    "causal-channel-index-benchmark.json": {
+      "blake3": "1bf7fe6e64d9685f644036ba434e6001e1388af104a65581ba441b094922501c",
+      "bytes": 1746,
+      "sha256": "d0f73ec2911c732d83b459279501dc32b7dc1cf4027b08a39b7e5debdfdd4aac"
+    },
     "cleanroom-soc2-benchmarks.json": {
       "blake3": "eddc191da297816f8f16500f1c6d53ec87f01f3226e6b91c5d711631ffd748d1",
       "bytes": 29409,
@@ -130,10 +135,15 @@
       "bytes": 11182,
       "sha256": "e3d80e64a0d6a75b4d701055b6711927fe786698a527a60a01fe8e092cdbd0c8"
     },
-    "liquid-global-traditions-8.jsonl": {
-      "blake3": "18ad7783bc2eb620dbad06c734299662a3d07a455e6c9a176a98e11e8771bf49",
-      "bytes": 3538,
-      "sha256": "6e60fcdbaad7976786fc05549a31084516c772aa0494af1f413ab6d17f4fc59c"
+    "liqb1-ncl-fluid-alu.sv": {
+      "blake3": "4ec59e6d6c457cf0bdbf6e3cef6403947b2755cfe2ea823797b062e195c1414b",
+      "bytes": 1284,
+      "sha256": "aecf34c53d5f0eadfaa459ff7ca53f1a12b4019b304eac5c515ff2417a846bc4"
+    },
+    "liquid-global-witness-works.jsonl": {
+      "blake3": "3f35ff18eebeb9dec30f571ff485a20e3c175b388ab393a1c459395e05d77722",
+      "bytes": 15582,
+      "sha256": "ae77e6b8297c0628ce5c53a75b517b33fa08151238b1758e0bfca5c1eb66b6ce"
     },
     "liquid-silicon-9-targets.jsonl": {
       "blake3": "95ba75dfdad53780a02cc389d96657419c033b1ab0269074f6e11533c82da76a",
@@ -141,9 +151,9 @@
       "sha256": "67f56fb600280c43f9e4063de69f9943ebd0f31aa11429930f1cd89994f41ef3"
     },
     "liquid-v2-2-conformance.json": {
-      "blake3": "02d90ab6a0c61d12f525a114408873c74cf27865fc2409d50dabe551487db55a",
-      "bytes": 8881,
-      "sha256": "c402f2748695ba0939d10fedc2714f6fd1c5e9a95f00e37edf4b6e5da72f283d"
+      "blake3": "46185fba1451967b056582bafdfff6f215ada05e653279ddacd87b39d987c7b7",
+      "bytes": 5525,
+      "sha256": "84f2c6e1acf074571b68dbd957ce043baf50ff9dd43d2e6482209843c7427160"
     },
     "lstar-floors-and-falsifiers.jsonl": {
       "blake3": "1e458ecdce31e69df11f4af282aad3d199a27729da1611c8b4d3855b785326b6",
@@ -195,11 +205,6 @@
       "bytes": 7494,
       "sha256": "0ceb6bf0eeaee8d883bddb47c0e332318cb2a55adfab0481eb0c87503c261a96"
     },
-    "scholar-liquid-warehouse-clutch.jsonl": {
-      "blake3": "ed558e3b377da271efc4140f0f02824c8792e33b00a6d0f98c25ffd206c4f207",
-      "bytes": 2014,
-      "sha256": "ba762ab28c8f3b2270501ffb59df95ef219a74d35c05eba1d29cf98a15f4676d"
-    },
     "silicon-v1-5-conformance.json": {
       "blake3": "2393a7395a28f892d1ff21cd0dfa8300d885e6cd1606f9f37f38c1ebdbd46306",
       "bytes": 5249,
@@ -226,9 +231,9 @@
       "sha256": "c94faa6b3f836dd2d4075b6a76406493887f9da31f67c80b97b54b1e17f25ca5"
     },
     "swe-sweep-benchmark.json": {
-      "blake3": "a7502e5ff89bccd96921263cfd403bca79b92d3ce16cd59bbe01fea6938a4540",
+      "blake3": "43b3ea682080a5825ca1802850f93fcd2ce97515f1fbea75bc4ed54d155be380",
       "bytes": 10919,
-      "sha256": "8d66e4e6504ff2f8e8323606e61d909667663fc6b2feef50e57d8dd1be91a776"
+      "sha256": "ef748606d034d5a6fb7bbe795931131e34f56dd885b8bb437d3d3ecb99a2f1de"
     },
     "swe-sweep-verified-repairs.jsonl": {
       "blake3": "d871c13aa61a2eaeddb9f223f283260362e433a2875f320b10bab333e6c9bef7",
@@ -251,9 +256,9 @@
       "sha256": "497504ec9fe5cb1eeff58b84b243ada90fe7e091d3ebd38cc2354beafb5a9423"
     },
     "universal-coding-basis.wai": {
-      "blake3": "68bd463e6084fd507658b3196b9f629fdef9ccc60d1a452c18a29cde26a68e5e",
-      "bytes": 510371,
-      "sha256": "db96560c101c582e471457608e5814adbdd316fc2227d4bf2862ea47627f50de"
+      "blake3": "91cb1f494cc7f0c122db5faa7989a7e63e9a7e5b0dd81b1d845e21914a8d3061",
+      "bytes": 522965,
+      "sha256": "19d2bc7c5c42588a2d2a1f45832fb4c5c7855daaca6065f9dee90fec9fcf4497"
     },
     "unsilo-48-languages.jsonl": {
       "blake3": "ed42218a5cc46016605e3092013e40568a5b3a22ee796b6998b8e06785e58f96",
