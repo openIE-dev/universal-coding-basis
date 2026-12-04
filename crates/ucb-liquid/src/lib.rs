@@ -35,6 +35,8 @@ use sha2::{Digest, Sha256};
 use ucb_core::LANDAUER_300K_YOCTOJOULES_PER_BIT;
 use ucb_lstar::IDEAL_7_STRATA;
 
+pub mod blt;
+pub use blt::*;
 pub mod sensory;
 pub use sensory::*;
 
@@ -1709,6 +1711,105 @@ pub fn emit_liqb1_ncl_systemverilog(module_name: &str) -> String {
     )
 }
 
+/// Emits a synthesizable IEEE 1800 SystemVerilog sleep-gated Multi-Threshold NULL Convention Logic
+/// (`MTNCL`, Zhou et al., `doi:10.3390/jlpea5020081`) dual-rail `TH22`/`MTNCL` ALU module.
+/// The `sleep` input gates internal evaluation nodes during the `NULL` spacer phase to eliminate
+/// static subthreshold leakage while preserving delay-insensitive monotonic completion handshaking.
+pub fn emit_liqb1_mtncl_systemverilog(module_name: &str) -> String {
+    let clean_mod: String = module_name
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '_' { c } else { '_' })
+        .collect();
+    format!(
+        "// Synthesizable Sleep-Gated Multi-Threshold NCL (MTNCL) Fluid-Binary ALU ({clean_mod})\n\
+         // Reference: Zhou et al., J. Low Power Electron. Appl. 2015, doi:10.3390/jlpea5020081.\n\
+         // Sleep-gates internal dual-rail nodes during NULL spacer phase to eliminate idle\n\
+         // static subthreshold leakage while preserving delay-insensitive monotonic handshaking.\n\
+         module {clean_mod}_mtncl_fluid_alu (\n\
+           input  logic [63:0] mu_rail,\n\
+           input  logic [63:0] lambda_rail,\n\
+           input  logic [63:0] root_word,\n\
+           input  logic [63:0] flux_plane,\n\
+           input  logic        spacer_reset_n,\n\
+           input  logic        sleep,\n\
+           output logic [63:0] xor_bound_root,\n\
+           output logic [63:0] settle_strobe_cz,\n\
+           output logic [63:0] conflict_hold_11,\n\
+           output logic [63:0] null_wait_00,\n\
+           output logic        sleep_ack,\n\
+           output logic        crystallize_ready\n\
+         );\n\
+           logic        active_eval;\n\
+           logic [63:0] gated_mu;\n\
+           logic [63:0] gated_lambda;\n\
+           logic [63:0] gated_root;\n\
+           logic [63:0] gated_flux;\n\
+           assign active_eval      = spacer_reset_n & (~sleep);\n\
+           // Sleep-transistor virtual rail clamp to NULL (0) during idle/spacer phase\n\
+           assign gated_mu         = active_eval ? mu_rail     : 64'h0;\n\
+           assign gated_lambda     = active_eval ? lambda_rail : 64'h0;\n\
+           assign gated_root       = active_eval ? root_word   : 64'h0;\n\
+           assign gated_flux       = active_eval ? flux_plane  : 64'h0;\n\
+           // Monotonic dual-rail evaluation & completion handshaking\n\
+           assign settle_strobe_cz = gated_mu ^ gated_lambda;\n\
+           assign conflict_hold_11 = gated_mu & gated_lambda;\n\
+           assign null_wait_00     = active_eval ? (~(gated_mu | gated_lambda)) : 64'hFFFF_FFFF_FFFF_FFFF;\n\
+           assign xor_bound_root   = gated_root ^ gated_flux;\n\
+           assign sleep_ack        = sleep | (~spacer_reset_n) | (&null_wait_00);\n\
+           assign crystallize_ready = active_eval && (|settle_strobe_cz) && !(|conflict_hold_11);\n\
+         endmodule\n"
+    )
+}
+
+/// Emits a synthesizable IEEE 1800 SystemVerilog synchronous clocked `64`-bit (`8`-byte/rail-free)
+/// `LIQB1` ALU baseline (`clk`, `rst_n`, `data_in[63:0]`, `data_out[63:0]`, `valid`) packing and
+/// executing `@root`/`@flux`/`@epist`/`@tempo` parity without dual-rail spacer or sleep gating.
+pub fn emit_liqb1_sync_alu_systemverilog(module_name: &str) -> String {
+    let clean_mod: String = module_name
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '_' { c } else { '_' })
+        .collect();
+    format!(
+        "// Synthesizable Synchronous Clocked 64-bit LIQB1 ALU Baseline ({clean_mod})\n\
+         // Single-rail (8-byte/rail-free) clocked baseline executing @root/@flux/@epist/@tempo\n\
+         // parity & cross-tier binding without dual-rail NULL spacer or sleep gating.\n\
+         module {clean_mod}_sync_alu (\n\
+           input  logic        clk,\n\
+           input  logic        rst_n,\n\
+           input  logic [63:0] data_in,\n\
+           output logic [63:0] data_out,\n\
+           output logic        valid\n\
+         );\n\
+           logic [15:0] tier_root;\n\
+           logic [15:0] tier_flux;\n\
+           logic [15:0] tier_epist;\n\
+           logic [15:0] tier_tempo;\n\
+           logic [63:0] bound_next;\n\
+           logic        parity_ok;\n\
+           assign tier_root  = data_in[15:0];\n\
+           assign tier_flux  = data_in[31:16];\n\
+           assign tier_epist = data_in[47:32];\n\
+           assign tier_tempo = data_in[63:48];\n\
+           assign bound_next = {{\n\
+             tier_tempo ^ tier_root,\n\
+             tier_epist ^ tier_flux,\n\
+             tier_flux  ^ tier_root,\n\
+             tier_root  ^ tier_epist ^ tier_tempo\n\
+           }};\n\
+           assign parity_ok = (^(tier_root ^ tier_flux)) ^ (^(tier_epist ^ tier_tempo));\n\
+           always_ff @(posedge clk or negedge rst_n) begin\n\
+             if (!rst_n) begin\n\
+               data_out <= 64'h0;\n\
+               valid    <= 1'b0;\n\
+             end else begin\n\
+               data_out <= bound_next;\n\
+               valid    <= parity_ok | (|bound_next);\n\
+             end\n\
+           end\n\
+         endmodule\n"
+    )
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct InvariantPairAudit {
     pub pair_id: &'static str,
@@ -2040,6 +2141,27 @@ mod tests {
         assert!(sv.contains("module liqb1_unit_ncl_fluid_alu"));
         assert!(sv.contains("conflict_hold_11"));
         assert!(sv.contains("null_wait_00"));
+    }
+
+    #[test]
+    fn mtncl_and_sync_alu_systemverilog_emit_valid_ports_and_keywords() {
+        let mtncl = emit_liqb1_mtncl_systemverilog("liqb1_ref");
+        assert!(mtncl.contains("module liqb1_ref_mtncl_fluid_alu"));
+        assert!(mtncl.contains("input  logic        sleep"));
+        assert!(mtncl.contains("output logic        sleep_ack"));
+        assert!(mtncl.contains("gated_mu"));
+        assert!(mtncl.contains("assign settle_strobe_cz"));
+        assert!(mtncl.contains("endmodule"));
+
+        let sync = emit_liqb1_sync_alu_systemverilog("liqb1_ref");
+        assert!(sync.contains("module liqb1_ref_sync_alu"));
+        assert!(sync.contains("input  logic        clk"));
+        assert!(sync.contains("input  logic        rst_n"));
+        assert!(sync.contains("input  logic [63:0] data_in"));
+        assert!(sync.contains("output logic [63:0] data_out"));
+        assert!(sync.contains("output logic        valid"));
+        assert!(sync.contains("always_ff @(posedge clk or negedge rst_n)"));
+        assert!(sync.contains("endmodule"));
     }
 
     #[test]

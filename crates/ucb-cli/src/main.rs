@@ -37,9 +37,10 @@ use ucb_lstar::{
     EIGHT_CANDIDATE_FLOORS, FLAGSHIP_DIFFERENTIAL_DELTAS, LSTAR_V2_1_16_GRAMMARS,
     RECONCILIATION_7_ITEMS, THREE_BASIS_OBJECTS, WORKING_FLOOR_11_PRIMITIVES,
     describe_floor_or_primitive, emit_c99, eval_lstar, evaluate_24_lstar_molecules,
-    evaluate_differential_12117_ruler, evaluate_lstar_formula_and_floors,
-    evaluate_lstar_v2_1_custom, export_lstar_floors_and_falsifiers_rows, parse_lstar,
-    run_lstar_v2_1_verification, typecheck_lstar,
+    evaluate_differential_12117_ruler, evaluate_levine_three_target_equivalence,
+    evaluate_lstar_formula_and_floors, evaluate_lstar_v2_1_custom,
+    export_lstar_floors_and_falsifiers_rows, parse_lstar, run_lstar_v2_1_verification,
+    typecheck_lstar,
 };
 use ucb_blueprint::{
     canonical_24_software_ecosystems_matrix, canonical_4_verified_blueprints,
@@ -79,7 +80,8 @@ use ucb_kepler::{
 use ucb_legacy::{lift_legacy_source, run_legacy_modernization_benchmark};
 use ucb_liquid::{
     GLOBAL_LIQUID_WITNESS_WORKS, RigidSurfaceLang, crystallize_to_solid,
-    derive_universal_liquid_basis, emit_liqb1_ncl_systemverilog, encode_liqb1,
+    derive_universal_liquid_basis, emit_liqb1_mtncl_systemverilog, emit_liqb1_ncl_systemverilog,
+    emit_liqb1_sync_alu_systemverilog, encode_liqb1, evaluate_blt_vs_liqb1_safety_pairs,
     evaluate_point_and_context_suite, lower_to_liqb1, parse_liq_score, project_to_rigid_1d,
     verify_causal_non_histogram_index, verify_liquid_v2_2_suite,
 };
@@ -599,6 +601,50 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let rep = evaluate_point_and_context_suite();
             println!("{}", serde_json::to_string_pretty(&rep)?);
             if !rep.all_sensory_gates_admitted {
+                std::process::exit(1);
+            }
+            Ok(())
+        }
+        "mtncl-blt-levine-verify" => {
+            let blt = evaluate_blt_vs_liqb1_safety_pairs();
+            let levine = evaluate_levine_three_target_equivalence();
+            let mtncl_sv = emit_liqb1_mtncl_systemverilog("liqb1_ref");
+            let sync_sv = emit_liqb1_sync_alu_systemverilog("liqb1_ref");
+            let ncl_sv = emit_liqb1_ncl_systemverilog("liqb1_ref");
+            let hex_sha256 = |bytes: &[u8]| -> String {
+                Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect()
+            };
+            let mtncl_sv_sha256 = hex_sha256(mtncl_sv.as_bytes());
+            let sync_sv_sha256 = hex_sha256(sync_sv.as_bytes());
+            let ncl_sv_sha256 = hex_sha256(ncl_sv.as_bytes());
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "rtl_emitters": {
+                        "sync_alu": {
+                            "module": "liqb1_ref_sync_alu",
+                            "bytes": sync_sv.len(),
+                            "sha256": sync_sv_sha256,
+                        },
+                        "ncl_th22_alu": {
+                            "module": "liqb1_ref_ncl_fluid_alu",
+                            "bytes": ncl_sv.len(),
+                            "sha256": ncl_sv_sha256,
+                        },
+                        "mtncl_sleep_gated_alu": {
+                            "module": "liqb1_ref_mtncl_fluid_alu",
+                            "bytes": mtncl_sv.len(),
+                            "sha256": mtncl_sv_sha256,
+                        },
+                    },
+                    "blt_vs_liqb1": blt,
+                    "levine_three_target_equivalence": levine,
+                }))?
+            );
+            if !blt.min_liqb1_separation_meets_197_bits
+                || !blt.all_safe_admitted_all_unsafe_refused
+                || !levine.all_equivalence_gates_passed
+            {
                 std::process::exit(1);
             }
             Ok(())

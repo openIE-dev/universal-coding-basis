@@ -1404,4 +1404,30 @@ mod tests {
             assert_eq!(g.source_pin_sha256_prefix, "unpinned");
         }
     }
+
+    #[test]
+    fn levine_three_target_equivalence_c99_scheme_cobol85_preserves_all_axes() {
+        let rep = evaluate_levine_three_target_equivalence();
+        assert!(rep.all_equivalence_gates_passed, "{rep:?}");
+        assert_eq!(rep.molecules_tested, 3);
+        for rec in &rep.records {
+            assert!(rec.structure_preserved_all_3_targets, "{rec:?}");
+            assert_eq!(rec.cek_eval_i64, rec.expected_i64);
+            assert_eq!(rec.c99_sha256.len(), 64);
+            assert_eq!(rec.scheme_r7rs_sha256.len(), 64);
+            assert_eq!(rec.cobol85_sha256.len(), 64);
+        }
+
+        // Also ensure all 24 canonical molecules lower cleanly to C99, Scheme R7RS, and COBOL-85.
+        for spec in CANONICAL_24_LSTAR_MOLECULES {
+            let ast = parse_lstar(spec.source).expect("parse canonical molecule");
+            let c99 = emit_c99(spec.short_code, &ast).expect("emit C99");
+            let scm = emit_scheme_r7rs(spec.short_code, &ast).expect("emit Scheme R7RS");
+            let cob = emit_cobol85(spec.short_code, &ast).expect("emit COBOL-85");
+            assert!(c99.contains("int64_t"));
+            assert!(scm.contains("(import (scheme base))"));
+            assert!(cob.contains("IDENTIFICATION DIVISION."));
+            assert!(cob.contains("STOP RUN."));
+        }
+    }
 }

@@ -8,6 +8,7 @@ description = "25th-Crate Formulaic Language Ideal & UCB v2.1.0 Kernel: candidat
 
 [dependencies]
 serde = { workspace = true, default-features = false, features = ["alloc", "derive"] }
+sha2 = { workspace = true, default-features = false }
 ucb-core = { workspace = true }
 
 [dev-dependencies]
